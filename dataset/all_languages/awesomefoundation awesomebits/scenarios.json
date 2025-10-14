@@ -1,0 +1,3362 @@
+[
+  {
+    "feature": "Password reset",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "User is not signed up",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I reset the password for \"unknown.email@example.com\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I am told email is unknown",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "User is signed up and requests password reset",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I signed up with \"email@example.com\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I reset the password for \"email@example.com\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then instructions for changing my password are emailed to \"email@example.com\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "User tries to reset his password with a blank password",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I signed up with \"email@example.com\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I reset the password for \"email@example.com\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I follow the password reset link sent to \"email@example.com\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I update my password with \"\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I am told to enter a password",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should be signed out",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "User is signed up and updates his password",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I signed up with \"email@example.com\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I reset the password for \"email@example.com\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I follow the password reset link sent to \"email@example.com\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I update my password with \"newpassword\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be signed in",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I sign out",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be signed out",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I sign in with \"email@example.com\" and \"newpassword\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be signed in",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "User who was created before Clearance was installed creates password for first time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a user \"email@example.com\" exists without a salt, remember token, or password",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I reset the password for \"email@example.com\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I follow the password reset link sent to \"email@example.com\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I update my password with \"newpassword\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be signed in",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Sign in",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Visitor is not signed up",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I sign in as \"unknown.email@example.com\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I am told email or password is bad",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should be signed out",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Visitor enters wrong password",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am signed up as \"email@example.com\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I sign in as \"email@example.com\" and \"badpassword\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I am told email or password is bad",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should be signed out",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Visitor signs in successfully",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am signed up as \"email@example.com\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I sign in as \"email@example.com\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be signed in",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Visitor signs in successfully with uppercase email",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am signed up as \"email@example.com\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I sign in as \"Email@example.com\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be signed in",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Sign out",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "User signs out",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am signed up as \"email@example.com\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I sign in as \"email@example.com\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be signed in",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I sign out",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be signed out",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Sign up",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Visitor signs up with invalid email",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I sign up with \"invalidemail\" and \"password\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I am told to enter a valid email address",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Visitor signs up with blank password",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I sign up with \"email@example.com\" and \"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I am told to enter a password",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Visitor signs up with valid data",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I sign up with \"email@example.com\" and \"password\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be signed in",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Admins and Deans can invite users to chapters they have access to",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Admin invites trustee to any chapter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as an admin",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I invite a new trustee to the \"Boston\" chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I log out",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then that person should get an invitation email",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When they accept the invitation",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then they should get another email welcoming them",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And they should be a trustee",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the trustee can log in",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I log out",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I log back in",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I invite a new trustee to the \"Sydney\" chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I log out",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then that person should get an invitation email",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When they accept the invitation",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then they should get another email welcoming them",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the trustee can log in",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Lots of invitations to one user",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as an admin",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I invite a new trustee to the \"Boston\" chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I log out",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then that person should get an invitation email",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When they accept the invitation",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then they should get another email welcoming them",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I log back in",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the email backlog has been cleared",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I invite the same trustee to the \"Boston\" chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I log out",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then that person should get another invitation email",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When they accept the invitation",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then they should get another email welcoming them",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the trustee can log in",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given the email backlog has been cleared",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When the trustee tries to accept the invitation yet again",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then they should get yet another email welcoming them",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Invite a user to be a dean",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as an admin",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I invite a new dean to the \"Boston\" chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I log out",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then that person should get an invitation email",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When they accept the invitation",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then they should be a dean",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dean can only invite to their chapter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I invite a new trustee to my chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I log out",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then that person should get an invitation email",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When they accept the invitation",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then they should get another email welcoming them",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the trustee can log in",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I log out",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I log back in",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try to invite a new trustee to a chapter I am not dean of",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I am unable to invite them to that chapter",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dean will not see the chapter dropdown if they can only invite to one chapter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean for only one chapter",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I visit the invitation screen",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should not see a drop down menu with chapters",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Trustee can't invite others",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a trustee",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I have not navigated anywhere yet",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should not see a link to invite other trustees",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try to invite a new trustee to my chapter anyway",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I am unable to invite them",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Manage Chapters",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "An admin creates a chapter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as an admin",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create a new chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I go to the chapters index",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see this new chapter",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "An admin tries to create an invalid chapter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as an admin",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I go to create a new chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "But I just submit the form",
+            "original_keyword": "But",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the new chapter form with errors",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "A dean edits a chapter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I edit a chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the updated chapter",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "A trustee attempts to edit a chapter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a trustee",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I attempt to edit a chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see a permissions error",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Admin edits a user",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Admin edits a user's email address",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as an admin",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there is a trustee in the system",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I edit that trustee's email address",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the change reflected in the list of all users",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Export projects",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "admin exports all projects",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as an admin",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 7 days for a different chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 7 days for any chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I visit a chapters projects page",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I export all projects",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should receive a CSV file with 14 projects",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "admin exports a date range of projects",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as an admin",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 7 days for a different chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 7 days for any chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I visit a chapters projects page",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I filter to the last 1 days",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I export all projects",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should receive a CSV file with 4 projects",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "dean attempts to export all",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I visit a chapters projects page",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should not see the export all link",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Manage Promotions",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "As an admin, I can promote a trustee to an admin",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as an admin",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there is a trustee in the system",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I promote the trustee to admin",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the new admin",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "As an admin, I can promote a trustee of a chapter to be a dean",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as an admin",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there is a trustee in the system",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I promote the trustee to dean",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the new dean",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "As an admin, I can demote dean back to trustee",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as an admin",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there is a dean in the system",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I demote the dean to trustee",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the new trustee",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "As an admin, I can remove trustee from chapter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as an admin",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there is a trustee in the system",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I remove trustee from a chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the deactivated user",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Admin can view any chapter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Admin uses the chapter selection dropdown to view a chapter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as an admin",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 7 days for one chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 7 days for a different chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 7 days for any chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I am looking at the list of projects for the first chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I want to see my projects for the past 3 days",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see my projects for the past 3 days",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should not see projects that are not mine",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should not see any projects that are 4 or more days old",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I look at the projects for the \"Any\" chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see its projects for the past 3 days",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I look at the projects for the other chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see its projects for the past 3 days",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "A dean adds additional questions to the application process",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Additional Questions",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I attempt to edit my chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I enter new questions for applicants to answer",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I submit a project to the \"Boston\" chapter with the extra questions answered",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be thanked",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should get an email telling me the application went through",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I view the project in the admin area",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the questions and my answers to them",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I attempt to edit my chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I enter different questions for applicants to answer",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see them on the application form",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I go to the recently submitted project",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the questions and my answers to them",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "A dean adds custom application intro text",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Application intro",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I attempt to edit my chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I update a chapter with custom application intro text",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I am on the submission page",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I select the chapter to apply to",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see custom intro text",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Deleting projects",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Projects are spam, and the dean deletes it",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And someone has submitted spam to my chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I go to the projects list",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I delete the project",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should not see the project anymore",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Dean edits a project",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Dean adds and rearranges some photos to a project",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there is 1 winning project in my chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I edit that winning project",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I attach 3 photos",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I go to the public page for that project",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see 3 project images on the page",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I edit that winning project",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I set the last image to be first",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see that last image when I load the page",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dean sets the funding date for a winning project",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there is 1 winning project in my chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I edit that winning project",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I set the winning date to be February 2008",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I go to the public page for that project",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the project was funded in February 2008",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Manage Promotions",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "As a dean, I can remove trustee from chapter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there is a trustee for my chapter in the system",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I remove trustee from my chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the deactivated user",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "As a dean, I can promote a trustee of a chapter to be a dean",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there is a trustee for my chapter in the system",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I promote the trustee to dean",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the new dean",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "As a dean, I can demote dean back to trustee",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there is a dean for my chapter in the system",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I demote the dean to trustee",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the new trustee",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "As a non-dean, I should not see the trustee demotion links",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a trustee",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there is a trustee for my chapter in the system",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try to promote a user",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should not see promotion links",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "A dean picks a winner",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "A dean picks a winner for a chapter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there are some projects for this month with votes",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I view the list of projects for this month",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I expand the project menu",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I pick a winner",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I log out",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the project is visible to the public",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I log back in",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the winning project should look triumphant",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "The dean has made a terrible, terrible mistake",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there are some projects for this month with votes",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I view the list of projects for this month",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I expand the project menu",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I pick a winner",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I log out",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the project is visible to the public",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I log back in",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I expand the project menu",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I revoke the win from that project",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I log out",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the project is no longer visible to the public",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I log back in",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the project looks normal",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "A dean picks a winner from the \"Any\" chapter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there are some projects in the \"Any\" chapter for this month with votes",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I view the list of projects for this month in the \"Any\" chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I expand the project menu",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I pick a winner for my chapter",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be on the project page for that project",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I log out",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the project is visible to the public",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I log back in",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the winning project should look triumphant",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the winning project should belong to my chapter",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "A dean can view the voting tally for a chapter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Viewing the tally for a chapter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And someone has voted for a project in another chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And votes are cast once per day, consecutively leading up to today",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And projects are created the day of the first vote is cast",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given 3 people have voted on a project in my chapter",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 2 people have voted on another project in my chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 1 person has voted on another project in my chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 0 people have voted on another project in my chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I view the finalists for this month",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should only see the projects with votes in my chapter",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And they should be in descending order of vote count",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I filter the finalists to only show the day before yesterday",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see that 2 votes were cast on projects created in that time",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Switching between chapters",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean for 2 chapters",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I view the finalists for the first chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I select the other chapter from the navigation dropdown",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the finalists for the other chapter",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Dean views all projects",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Dean views first page of results by default",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there are enough winning projects in my chapter to spread over two pages",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I am looking at the list of projects for the current chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see only 30 projects",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dean can view second page",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a dean",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there are enough winning projects in my chapter to spread over two pages",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I am looking at the list of projects for the current chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I follow the link to the next page",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see only 1 project",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "A visitor to the site submits an application",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "A visitor submits an application",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am on the homepage",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I submit a project to the \"Boston\" chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be thanked",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should get an email telling me the application went through",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "A visitor sees character limts on description fields",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am on the submission page",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type into the description fields",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the amount of characters remaining",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "A visitor uploads multiple images",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am on the submission page",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I attach the file \"1.JPG\" to the submission",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see 1 attachment recognized",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I attach the file \"2.JPG\" to the submission",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see 2 attachments recognized",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I fill out the rest of the form",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I submit the form",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the files I attached should have been uploaded",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "A visitor messes up while submitting an application",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am on the homepage",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I submit a project to the \"Boston\" chapter, but it fails",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the error",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I fix the error and resubmit",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be thanked",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should get an email telling me the application went through",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "A visitor is trying to submit a spam application",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am on the submission page",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I submit a spam project to the \"Boston\" chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the notice flash",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the project count should be 0",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "A visitor submits an application in embed mode",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am on the submission page in embed mode",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should not see a header or footer",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should not see the chapter selection dropdown",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I fill in the application form",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I submit the form",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be thanked",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should not see a header or footer",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "View chapters in the system",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Guest can see recent winners on the chapter page",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a chapter in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And that chapter has 5 winning projects",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I go to the chapter page",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see those 5 projects",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should see when each has won",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Guest can see list of members on chapter page",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a chapter in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there are 5 trustees",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I go to the chapter page",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the trustees",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Guest can not see list of members on chapter page if list is hidden",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a chapter in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the chapter has trustees hidden",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there are 5 trustees",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I go to the chapter page",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should not see the trustees",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Guest can see previous winners for this chapter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a chapter in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 5 projects have won for this chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 5 projects have not won for this chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 5 projects have won, but not for this chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I go to the chapter page",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see only those 5 winning projects for this chapter listed",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Guest can click on trustees avatar to visit their website",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a chapter in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there is a trustee",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I go to the chapter page",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be able to click on a trustee",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Guest views the chapters index page",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a chapter in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I go to the chapters index",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should not see the Any chapter",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is an inactive chapter in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I go to the chapters index",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should not see an Inactive chapter",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is an inactive chapter in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I go to the chapters index",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I click the Show Inactive Chapters link",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see an Inactive chapter",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "A guest views the homepage",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Viewing the homepage",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there are 5 winning projects",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And those projects' chapters are in 4 countries total",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I am on the homepage",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see those 5 chapters",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should see those 5 winning projects in their proper order",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should see that 5 projects have been funded for $5000",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should see that the 5 chapters, not including Any, are spread across 4 countries",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Guest views a project's page",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Guest views a project",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is 1 winning project",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I am on the homepage",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I click on that project",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the page describing it and all its details",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Guest views project with no image",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a project with 0 photos",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I am on the homepage",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I view the project",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see 1 project image on the page",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should see the placeholder image",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Guest views project with one image",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a project with 1 photo",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I am on the homepage",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I view the project",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see 1 project image on the page",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Guest views a project with multiple images",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a project with 3 photos",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I am on the homepage",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I view the project",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see 3 project images on the page",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "As a trustee I can edit my profile",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Trustee changes account information",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a trustee",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I change my profile information",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then my profile is updated",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I am on the projects page of my last viewed chapter",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Trustee tries to change another users account",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a trustee",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there is another trustee in the system",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try to change the other trustees information",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see an update user permission error",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Trustee changes password",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a trustee",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I update my password",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I log out",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should be able to log in with updated password",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Trustee is not associated with a chpater",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I log in as a trustee with no chapter",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see an error about not having a chapter",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "A trustee can filter projects by funded status",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Trustee can filter projects based on funded status",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a trustee",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 7 days for my chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there is 1 winning project in my chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I am looking at the list of projects",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see only 8 projects",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I view only funded projects",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see only 1 project",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "A trustee can see all of the projects up for discussion and shortlist them",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "A trustee goes to the projects index",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a trustee",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 7 days for my chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 7 days for a different chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 7 days for any chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I am looking at the list of projects",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I want to see my projects for the past 3 days",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see my projects for the past 3 days",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should not see projects that are not mine",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should not see any projects that are 4 or more days old",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I look at the projects for the \"Any\" chapter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see its projects for the past 3 days",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Trustee creates project shortlist",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a trustee",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 7 days for my chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I am looking at the list of projects",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I shortlist a project",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the project indicates that I have shortlisted it",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I refresh the page",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the correct projects are displayed as shortlisted",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I de-shortlist that project",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then none of the projects should be shortlisted",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Trustee shortlists a project in \"Any\"",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a trustee",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I am a trustee for another chapter as well",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 7 days for any chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I am looking at the list of projects",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I look at the projects for the \"Any\" chapter",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I shortlist a project",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the project indicates that I have shortlisted it",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I look at the other chapter's finalists",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should not see the project I shortlisted",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I look at my chapter's finalists",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see the project I shortlisted",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Shortlist filter option does not reset",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a trustee",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 7 days for my chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I view only my shortlisted projects",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the shortlisted filter should be on",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I am looking at the list of projects",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the shortlisted filter should be off",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Trustee can filter projects list based on shortlist",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a trustee",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 7 days for my chapter",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I am looking at the list of projects",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I shortlist a project",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I view only my shortlisted projects",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should only see my shortlisted projects",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I de-shortlist that project",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I view only my shortlisted projects",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see no projects",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Trustee can filter projects list based on shortlist when projects are paginated",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a trustee",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there are enough winning projects in my chapter to spread over two pages",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I am looking at the list of projects",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I shortlist a project on the second page",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I go back to the first page of projects",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I view only my shortlisted projects",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should only see my shortlisted projects",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I de-shortlist that project",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I view only my shortlisted projects",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see no projects",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Shortlist is paginated",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am logged in as a trustee",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a project was created on each of the last 50 days for my chapter and I voted for them all",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I view only my shortlisted projects",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see pagination links",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  }
+]

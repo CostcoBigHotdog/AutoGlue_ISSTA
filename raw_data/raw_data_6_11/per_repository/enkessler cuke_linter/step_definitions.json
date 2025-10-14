@@ -1,0 +1,1989 @@
+{
+    "step_definitions_per_repo": {
+        "step_definitions_id": 111,
+        "step_definitions": [
+            {
+                "step_definition_id": 498,
+                "annotation": "When(/^the following command is executed:$/) do |command|",
+                "glue_code": "  command = \"bundle exec ruby #{@executable_directory || \"#{PROJECT_ROOT}/exe\"}/#{command}\"\n  command.gsub!('<path_to>', @root_test_directory)\n\n  Dir.chdir(@root_test_directory) do\n    @results = @output = `#{command}`\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/action_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "action_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 499,
+                "annotation": "\nWhen(/^it is formatted by the \"([^\"]*)\" formatter$/) do |linter_name|",
+                "glue_code": "When(/^it is formatted by the \"([^\"]*)\" formatter$/) do |linter_name|\n  @results = CukeLinter.const_get(\"#{linter_name.capitalize}Formatter\").new.format(@linter_data)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 9,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/action_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "action_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 500,
+                "annotation": "\nWhen(/^(?:the feature|the model|it) is linted$/) do",
+                "glue_code": "When(/^(?:the feature|the model|it) is linted$/) do\n  options           = { model_trees: [@model],\n                        formatters:  [[generate_fake_formatter, \"#{create_directory}/junk_output_file.txt\"]] }\n  options[:linters] = [@linter] if @linter\n\n  @results = CukeLinter.lint(**options)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [
+                    "the"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 13,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/action_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "action_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 501,
+                "annotation": "\nWhen(/^the configuration file is (?:used|loaded)$/) do",
+                "glue_code": "When(/^the configuration file is (?:used|loaded)$/) do\n  CukeLinter.load_configuration(config_file_path: @configuration_file_path)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [
+                    "used|loaded)$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 21,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/action_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "action_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 502,
+                "annotation": "\nAnd(/^the following code is used:$/) do |code|",
+                "glue_code": "And(/^the following code is used:$/) do |code|\n  code.sub!('<path_to>', @root_test_directory)\n  code.sub!('<code_to_generate_a_new_linter_instance>', 'generate_fake_linter')\n\n  if @working_directory\n    Dir.chdir(@working_directory) do\n      eval(code)\n    end",
+                "glue_code_by_parser": "",
+                "original_keyword": "And",
+                "keyword": "When",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 25,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/action_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "action_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 503,
+                "annotation": "\nWhen(/^\"([^\"]*)\" is the current directory$/) do |directory|",
+                "glue_code": "When(/^\"([^\"]*)\" is the current directory$/) do |directory|\n  @working_directory = \"#{@root_test_directory}/#{directory}\"\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 38,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/action_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "action_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 504,
+                "annotation": "\nWhen(/^the executable finds no linting problems$/) do",
+                "glue_code": "When(/^the executable finds no linting problems$/) do\n  # Linting an empty directory doesn't (currently) find any problems\n  command = \"bundle exec ruby #{PROJECT_ROOT}/exe/cuke_linter\"\n\n  std_out = std_err = status = nil\n\n  Dir.chdir(@root_test_directory) do\n    std_out, std_err, status = Open3.capture3(command)\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 42,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/action_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "action_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 505,
+                "annotation": "\nWhen(/^the executable finds linting problems$/) do",
+                "glue_code": "When(/^the executable finds linting problems$/) do\n  # This should be a problematic feature file\n  create_file(directory: @root_test_directory,\n              name:      'pretty_empty',\n              extension: '.feature',\n              text:      'Feature: ')\n\n\n  command = \"bundle exec ruby #{PROJECT_ROOT}/exe/cuke_linter\"\n\n  std_out = std_err = status = nil\n\n  Dir.chdir(@root_test_directory) do\n    std_out, std_err, status = Open3.capture3(command)\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 55,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/action_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "action_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 506,
+                "annotation": "\nWhen(/^the executable has a problem$/) do",
+                "glue_code": "When(/^the executable has a problem$/) do\n  # Missing a required argument for a flag should be a problem\n  command = \"bundle exec ruby #{PROJECT_ROOT}/exe/cuke_linter -r\"\n\n  std_out = std_err = status = nil\n\n  Dir.chdir(@root_test_directory) do\n    std_out, std_err, status = Open3.capture3(command)\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 74,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/action_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "action_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 507,
+                "annotation": "Given(/^the cuke_linter executable is available$/) do",
+                "glue_code": "  @executable_directory = \"#{PROJECT_ROOT}/exe\"\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 508,
+                "annotation": "\nGiven(/^the following linter data:$/) do |linter_data|",
+                "glue_code": "Given(/^the following linter data:$/) do |linter_data|\n  @linter_data = linter_data.hashes.map do |data_point|\n    { linter:   data_point['linter name'],\n      problem:  data_point['problem'],\n      location: data_point['location'] }\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 4,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 509,
+                "annotation": "\nGiven(/^the following feature:$/) do |text|",
+                "glue_code": "Given(/^the following feature:$/) do |text|\n  @model = CukeModeler::Feature.new(text)\n\n  fake_file_model      = CukeModeler::FeatureFile.new\n  fake_file_model.path = 'path_to_file'\n\n  @model.parent_model = fake_file_model\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 12,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 510,
+                "annotation": "\nGiven(/^a linter for features without scenarios$/) do",
+                "glue_code": "Given(/^a linter for features without scenarios$/) do\n  @linter = CukeLinter::FeatureWithoutScenariosLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 21,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 511,
+                "annotation": "\nGiven(/^a linter for features with invalid file names$/) do",
+                "glue_code": "Given(/^a linter for features with invalid file names$/) do\n  @linter = CukeLinter::FeatureFileWithInvalidNameLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 25,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 512,
+                "annotation": "\nAnd(/^a linter for features with mismatched file names$/) do",
+                "glue_code": "And(/^a linter for features with mismatched file names$/) do\n  @linter = CukeLinter::FeatureFileWithMismatchedNameLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "And",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 29,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 513,
+                "annotation": "\nGiven(/^no other linters have been registered or unregistered$/) do",
+                "glue_code": "Given(/^no other linters have been registered or unregistered$/) do\n  CukeLinter.reset_linters\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 33,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 514,
+                "annotation": "\nGiven(/^a linter for examples without names$/) do",
+                "glue_code": "Given(/^a linter for examples without names$/) do\n  @linter = CukeLinter::ExampleWithoutNameLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 37,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 515,
+                "annotation": "\nGiven(/^a linter for outlines with only one example row$/) do",
+                "glue_code": "Given(/^a linter for outlines with only one example row$/) do\n  @linter = CukeLinter::OutlineWithSingleExampleRowLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 41,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 516,
+                "annotation": "\nGiven(/^a linter for tests with bad names$/) do",
+                "glue_code": "Given(/^a linter for tests with bad names$/) do\n  @linter = CukeLinter::TestWithBadNameLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 45,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 517,
+                "annotation": "\nGiven(/^a linter for tests with too many steps$/) do",
+                "glue_code": "Given(/^a linter for tests with too many steps$/) do\n  @linter = CukeLinter::TestWithTooManyStepsLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 49,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 518,
+                "annotation": "\nGiven(/^a linter for steps the end with a period$/) do",
+                "glue_code": "Given(/^a linter for steps the end with a period$/) do\n  @linter = CukeLinter::StepWithEndPeriodLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 53,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 519,
+                "annotation": "\nGiven(/^a linter for backgrounds applied to only one test$/) do",
+                "glue_code": "Given(/^a linter for backgrounds applied to only one test$/) do\n  @linter = CukeLinter::SingleTestBackgroundLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 57,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 520,
+                "annotation": "\nGiven(/^a linter for backgrounds that do more than setup$/) do",
+                "glue_code": "Given(/^a linter for backgrounds that do more than setup$/) do\n  @linter = CukeLinter::BackgroundDoesMoreThanSetupLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 61,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 521,
+                "annotation": "\nGiven(/^a linter for test steps with too many characters$/) do",
+                "glue_code": "Given(/^a linter for test steps with too many characters$/) do\n  @linter = CukeLinter::StepWithTooManyCharactersLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 65,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 522,
+                "annotation": "\nGiven(/^a linter for test names with too many characters$/) do",
+                "glue_code": "Given(/^a linter for test names with too many characters$/) do\n  @linter = CukeLinter::TestNameWithTooManyCharactersLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 69,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 523,
+                "annotation": "\nGiven(/^a linter for tests with no action step$/) do",
+                "glue_code": "Given(/^a linter for tests with no action step$/) do\n  @linter = CukeLinter::TestWithNoActionStepLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 73,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 524,
+                "annotation": "\nGiven(/^a linter for tests with no verification step$/) do",
+                "glue_code": "Given(/^a linter for tests with no verification step$/) do\n  @linter = CukeLinter::TestWithNoVerificationStepLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 77,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 525,
+                "annotation": "\nGiven(/^a linter for features without a name$/) do",
+                "glue_code": "Given(/^a linter for features without a name$/) do\n  @linter = CukeLinter::FeatureWithoutNameLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 81,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 526,
+                "annotation": "\nGiven(/^a linter for elements with too many tags$/) do",
+                "glue_code": "Given(/^a linter for elements with too many tags$/) do\n  @linter = CukeLinter::ElementWithTooManyTagsLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 85,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 527,
+                "annotation": "\nGiven(/^a linter for features with too many different tags$/) do",
+                "glue_code": "Given(/^a linter for features with too many different tags$/) do\n  @linter = CukeLinter::FeatureWithTooManyDifferentTagsLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 89,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 528,
+                "annotation": "\nGiven(/^a linter for elements with too many tags has been registered$/) do",
+                "glue_code": "Given(/^a linter for elements with too many tags has been registered$/) do\n  CukeLinter.register_linter(linter: CukeLinter::ElementWithTooManyTagsLinter.new,\n                             name:   'ElementWithTooManyTagsLinter')\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 93,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 529,
+                "annotation": "\nGiven(/^a linter for elements with duplicate tags has been registered$/) do",
+                "glue_code": "Given(/^a linter for elements with duplicate tags has been registered$/) do\n  CukeLinter.register_linter(linter: CukeLinter::ElementWithDuplicateTagsLinter.new,\n                             name:   'ElementWithDuplicateTagsLinter')\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 98,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 530,
+                "annotation": "\nGiven(/^a linter for tests with too many steps has been registered$/) do",
+                "glue_code": "Given(/^a linter for tests with too many steps has been registered$/) do\n  CukeLinter.register_linter(linter: CukeLinter::TestWithTooManyStepsLinter.new,\n                             name:   'TestWithTooManyStepsLinter')\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 103,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 531,
+                "annotation": "\nGiven(/^a linter for backgrounds that do more than setup has been registered$/) do",
+                "glue_code": "Given(/^a linter for backgrounds that do more than setup has been registered$/) do\n  CukeLinter.register_linter(linter: CukeLinter::BackgroundDoesMoreThanSetupLinter.new,\n                             name:   'BackgroundDoesMoreThanSetupLinter')\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 108,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 532,
+                "annotation": "\nGiven(/^a linter for tests with an action step as the final step has been registered$/) do",
+                "glue_code": "Given(/^a linter for tests with an action step as the final step has been registered$/) do\n  CukeLinter.register_linter(linter: CukeLinter::TestWithActionStepAsFinalStepLinter.new,\n                             name:   'TestWithActionStepAsFinalStepLinter')\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 113,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 533,
+                "annotation": "\nGiven(/^a linter for tests with no action step has been registered$/) do",
+                "glue_code": "Given(/^a linter for tests with no action step has been registered$/) do\n  CukeLinter.register_linter(linter: CukeLinter::TestWithNoActionStepLinter.new,\n                             name:   'TestWithNoActionStepLinter')\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 118,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 534,
+                "annotation": "\nGiven(/^a linter for tests with no verification step has been registered$/) do",
+                "glue_code": "Given(/^a linter for tests with no verification step has been registered$/) do\n  CukeLinter.register_linter(linter: CukeLinter::TestWithNoVerificationStepLinter.new,\n                             name:   'TestWithNoVerificationStepLinter')\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 123,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 535,
+                "annotation": "\nGiven(/^a linter for tests with a setup step after an action step has been registered$/) do",
+                "glue_code": "Given(/^a linter for tests with a setup step after an action step has been registered$/) do\n  CukeLinter.register_linter(linter: CukeLinter::TestWithSetupStepAfterActionStepLinter.new,\n                             name:   'TestWithSetupStepAfterActionStepLinter')\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 128,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 536,
+                "annotation": "\nGiven(/^a linter for tests with a setup step after a verification step has been registered$/) do",
+                "glue_code": "Given(/^a linter for tests with a setup step after a verification step has been registered$/) do\n  CukeLinter.register_linter(linter: CukeLinter::TestWithSetupStepAfterVerificationStepLinter.new,\n                             name:   'TestWithSetupStepAfterVerificationStepLinter')\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 133,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 537,
+                "annotation": "\nGiven(/^a linter for tests with a setup step as the final step has been registered$/) do",
+                "glue_code": "Given(/^a linter for tests with a setup step as the final step has been registered$/) do\n  CukeLinter.register_linter(linter: CukeLinter::TestWithSetupStepAsFinalStepLinter.new,\n                             name:   'TestWithSetupStepAsFinalStepLinter')\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 138,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 538,
+                "annotation": "\nGiven(/^a linter for features without a description$/) do",
+                "glue_code": "Given(/^a linter for features without a description$/) do\n  @linter = CukeLinter::FeatureWithoutDescriptionLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 143,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 539,
+                "annotation": "\nGiven(/^a linter for tests with no name$/) do",
+                "glue_code": "Given(/^a linter for tests with no name$/) do\n  @linter = CukeLinter::TestWithNoNameLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 147,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 540,
+                "annotation": "\nGiven(/^a linter for tests that should use a background$/) do",
+                "glue_code": "Given(/^a linter for tests that should use a background$/) do\n  @linter = CukeLinter::TestShouldUseBackgroundLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 151,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 541,
+                "annotation": "\nGiven(/^a linter for tests with a setup step after an action step$/) do",
+                "glue_code": "Given(/^a linter for tests with a setup step after an action step$/) do\n  @linter = CukeLinter::TestWithSetupStepAfterActionStepLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 155,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 542,
+                "annotation": "\nGiven(/^a linter for tests with a setup step after a verification step$/) do",
+                "glue_code": "Given(/^a linter for tests with a setup step after a verification step$/) do\n  @linter = CukeLinter::TestWithSetupStepAfterVerificationStepLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 159,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 543,
+                "annotation": "\nGiven(/^a linter for tests with a setup step as the final step$/) do",
+                "glue_code": "Given(/^a linter for tests with a setup step as the final step$/) do\n  @linter = CukeLinter::TestWithSetupStepAsFinalStepLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 163,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 544,
+                "annotation": "\nGiven(/^a linter for tests with an action step as the final step$/) do",
+                "glue_code": "Given(/^a linter for tests with an action step as the final step$/) do\n  @linter = CukeLinter::TestWithActionStepAsFinalStepLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 167,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 545,
+                "annotation": "\nGiven(/^a linter for elements with duplicate tags$/) do",
+                "glue_code": "Given(/^a linter for elements with duplicate tags$/) do\n  @linter = CukeLinter::ElementWithDuplicateTagsLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 171,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 546,
+                "annotation": "\nGiven(/^a linter for elements with common tags$/) do",
+                "glue_code": "Given(/^a linter for elements with common tags$/) do\n  @linter = CukeLinter::ElementWithCommonTagsLinter.new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 175,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 547,
+                "annotation": "\nGiven(/^a linter for test steps with too many characters has been registered$/) do",
+                "glue_code": "Given(/^a linter for test steps with too many characters has been registered$/) do\n  CukeLinter.register_linter(linter: CukeLinter::StepWithTooManyCharactersLinter.new,\n                             name:   'StepWithTooManyCharactersLinter')\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 179,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 548,
+                "annotation": "\nGiven(/^a linter for test names with too many characters has been registered$/) do",
+                "glue_code": "Given(/^a linter for test names with too many characters has been registered$/) do\n  CukeLinter.register_linter(linter: CukeLinter::TestNameWithTooManyCharactersLinter.new,\n                             name:   'TestNameWithTooManyCharactersLinter')\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 184,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 549,
+                "annotation": "\nGiven(/^a linter for features with too many different tags has been registered$/) do",
+                "glue_code": "Given(/^a linter for features with too many different tags has been registered$/) do\n  CukeLinter.register_linter(linter: CukeLinter::FeatureWithTooManyDifferentTagsLinter.new,\n                             name:   'FeatureWithTooManyDifferentTagsLinter')\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 189,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 550,
+                "annotation": "\nGiven(/^the following configuration file(?: \"([^\"]*)\")?:$/) do |file_name, text|",
+                "glue_code": "Given(/^the following configuration file(?: \"([^\"]*)\")?:$/) do |file_name, text|\n  file_name ||= '.cuke_linter'\n\n  @configuration_file_path = create_file(directory: @root_test_directory, name: file_name, extension: '', text: text)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 194,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 551,
+                "annotation": "\nGiven(/^a linter \"([^\"]*)\"$/) do |linter_class|",
+                "glue_code": "Given(/^a linter \"([^\"]*)\"$/) do |linter_class|\n  @linter = CukeLinter.const_get(linter_class).new\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 200,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 552,
+                "annotation": "\nGiven(/^a linter registered as \"([^\"]*)\"$/) do |linter_name|",
+                "glue_code": "Given(/^a linter registered as \"([^\"]*)\"$/) do |linter_name|\n  CukeLinter.register_linter(linter: generate_fake_linter(name: linter_name), name: linter_name)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 204,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 553,
+                "annotation": "\nGiven(/^a directory \"([^\"]*)\"$/) do |directory_name|",
+                "glue_code": "Given(/^a directory \"([^\"]*)\"$/) do |directory_name|\n  @test_directory = create_directory(directory: @root_test_directory, name: directory_name)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 208,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 554,
+                "annotation": "\nGiven(/^no linters are currently registered$/) do",
+                "glue_code": "Given(/^no linters are currently registered$/) do\n  CukeLinter.clear_registered_linters\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 212,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 555,
+                "annotation": "\nGiven(/^the following custom linter object:$/) do |code|",
+                "glue_code": "Given(/^the following custom linter object:$/) do |code|\n  code.sub!('<path_to>', @root_test_directory)\n  code.sub!('<code_to_generate_a_new_linter_instance>', 'generate_fake_linter')\n\n  if @working_directory\n    Dir.chdir(@working_directory) do\n      eval(code)\n    end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 216,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 556,
+                "annotation": "\nAnd(/^a model to lint$/) do",
+                "glue_code": "And(/^a model to lint$/) do\n  # Any old model should be fine\n  @model = CukeModeler::Feature.new\n\n  fake_file_model      = CukeModeler::FeatureFile.new\n  fake_file_model.path = 'path_to_file'\n\n  @model.parent_model = fake_file_model\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "And",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 229,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 557,
+                "annotation": "\nGiven(/^the following custom linter class:$/) do |code|",
+                "glue_code": "Given(/^the following custom linter class:$/) do |code|\n  eval(code)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 239,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 558,
+                "annotation": "\nGiven(/^the following(?: feature)? file \"([^\"]*)\":$/) do |file_path, text|",
+                "glue_code": "Given(/^the following(?: feature)? file \"([^\"]*)\":$/) do |file_path, text|\n  path, extension = file_path.split('.')\n\n  @created_files ||= []\n  @created_files << create_file(directory: @root_test_directory, name: path, extension: \".#{extension}\", text: text)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 243,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 559,
+                "annotation": "\nGiven(/^the default linters are being used$/) do",
+                "glue_code": "Given(/^the default linters are being used$/) do\n  CukeLinter.reset_linters\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 250,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 560,
+                "annotation": "\nAnd(/^a feature file model based on the following text:$/) do |text|",
+                "glue_code": "And(/^a feature file model based on the following text:$/) do |text|\n  file_path = create_file(directory: @root_test_directory, extension: '.feature', text: text)\n\n  @created_files ||= []\n  @created_files << file_path\n\n  @model = CukeModeler::FeatureFile.new(file_path)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "And",
+                "keyword": "Given",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 254,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 561,
+                "annotation": "\nGiven(/^a feature file model named \"([^\"]*)\"$/) do |file_path|",
+                "glue_code": "Given(/^a feature file model named \"([^\"]*)\"$/) do |file_path|\n  @model = CukeModeler::FeatureFile.new\n\n  @model.path = file_path\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 263,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 562,
+                "annotation": "\nGiven(/^a feature file model based on the file \"([^\"]*)\" with the following text:$/) do |file_name, text|",
+                "glue_code": "Given(/^a feature file model based on the file \"([^\"]*)\" with the following text:$/) do |file_name, text|\n  file_path = create_file(directory: @root_test_directory, extension: '.feature', text: text, name: file_name)\n\n  @created_files ||= []\n  @created_files << file_path\n\n  @model = CukeModeler::FeatureFile.new(file_path)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 269,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/setup_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "setup_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 484,
+                "annotation": "Then(/^a linting report will be made for all features$/) do",
+                "glue_code": "  expect(@output).to match(/\\d+ issues found/)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/verification_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "verification_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 485,
+                "annotation": "\nThen(/^the resulting output is the following:$/) do |text|",
+                "glue_code": "Then(/^the resulting output is the following:$/) do |text|\n  text.gsub!('<path_to>', @root_test_directory)\n\n  expect(@results.strip).to eq(text)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 4,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/verification_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "verification_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 486,
+                "annotation": "\nThen(/^the resulting output will include the following:$/) do |text|",
+                "glue_code": "Then(/^the resulting output will include the following:$/) do |text|\n  text.gsub!('<path_to>', @root_test_directory)\n\n  expect(@results.chomp).to include(text)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 10,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/verification_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "verification_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 487,
+                "annotation": "\nThen(/^an error is reported:$/) do |table|",
+                "glue_code": "Then(/^an error is reported:$/) do |table|\n  if @model.is_a?(CukeModeler::FeatureFile)\n    model_path        = @model.path\n    model_source_line = ''\n  else\n    model_path        = @model.get_ancestor(:feature_file).path\n    model_source_line = @model.source_line.to_s\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 16,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/verification_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "verification_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 488,
+                "annotation": "\nThen(/^the following problems are( not)? reported:$/) do |exclude, table|",
+                "glue_code": "Then(/^the following problems are( not)? reported:$/) do |exclude, table|\n  assertion_method = exclude ? :to_not : :to\n\n  if @model.is_a?(CukeModeler::FeatureFile)\n    feature_file_model = @model\n    source_line        = ''\n  else\n    feature_file_model = @model.get_ancestor(:feature_file)\n    source_line        = @model.source_line.to_s\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 34,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/verification_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "verification_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 489,
+                "annotation": "\nThen(/^the following linters are registered(?: by default)?$/) do |linter_names|",
+                "glue_code": "Then(/^the following linters are registered(?: by default)?$/) do |linter_names|\n  expect(CukeLinter.registered_linters.keys).to match_array(linter_names.raw.flatten)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 54,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/verification_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "verification_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 490,
+                "annotation": "\nThen(/^an error is reported$/) do",
+                "glue_code": "Then(/^an error is reported$/) do\n  expect(@results).to_not be_empty\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 58,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/verification_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "verification_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 491,
+                "annotation": "\nThen(/^no error is reported$/) do",
+                "glue_code": "Then(/^no error is reported$/) do\n  expect(@results).to be_empty\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 62,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/verification_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "verification_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 492,
+                "annotation": "\nThen(/^the linter \"([^\"]*)\" is no longer registered$/) do |linter_name|",
+                "glue_code": "Then(/^the linter \"([^\"]*)\" is no longer registered$/) do |linter_name|\n  expect(CukeLinter.registered_linters).to_not have_key(linter_name)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 66,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/verification_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "verification_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 493,
+                "annotation": "\nThen(/^the following help is displayed:$/) do |text|",
+                "glue_code": "Then(/^the following help is displayed:$/) do |text|\n  expect(@output.chomp).to eq(text)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 70,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/verification_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "verification_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 494,
+                "annotation": "\nThen(/^the version of the tool is displayed:$/) do |text|",
+                "glue_code": "Then(/^the version of the tool is displayed:$/) do |text|\n  major_number, minor_number, patch_number = CukeLinter::VERSION.split('.')\n  text.sub!('<major>', major_number)\n  text.sub!('<minor>', minor_number)\n  text.sub!('<patch>', patch_number)\n\n  expect(@output.chomp).to eq(text)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 74,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/verification_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "verification_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 495,
+                "annotation": "\nThen(/^the linting report will be output to \"([^\"]*)\"$/) do |file_path|",
+                "glue_code": "Then(/^the linting report will be output to \"([^\"]*)\"$/) do |file_path|\n  file_path.gsub!('<path_to>', @root_test_directory)\n\n  expect(File.read(file_path)).to match(/\\d+ issues found/)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 83,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/verification_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "verification_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 496,
+                "annotation": "\nAnd(/^the file \"([^\"]*)\" contains:$/) do |file_path, text|",
+                "glue_code": "And(/^the file \"([^\"]*)\" contains:$/) do |file_path, text|\n  file_path.gsub!('<path_to>', @root_test_directory)\n\n  expect(File.read(file_path)).to eq(text)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "And",
+                "keyword": "Then",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 89,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/verification_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "verification_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 497,
+                "annotation": "\nThen(/^the exit code is \"([^\"]*)\"$/) do |exit_code|",
+                "glue_code": "Then(/^the exit code is \"([^\"]*)\"$/) do |exit_code|\n  expect(@results[:status].exitstatus).to eq(exit_code.to_i)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 95,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/cucumber/step_definitions/verification_steps.rb",
+                    "directory": "testing/cucumber/step_definitions",
+                    "filename": "verification_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 566,
+                "annotation": "                                When a step",
+                "glue_code": "                                Then a step')\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 17,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/integration/cli_integration_spec.rb",
+                    "directory": "testing/rspec/spec/integration",
+                    "filename": "cli_integration_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 567,
+                "annotation": "                                Then a step')",
+                "glue_code": "  end\n\n  # Stuff that is not always needed and so can be lazy instantiated\n  let(:executable_directory) { \"#{PROJECT_ROOT}/exe\" }\n  let(:executable_name) { 'cuke_linter' }\n  let(:executable_path) { \"#{executable_directory}/#{executable_name}\" }\n  let(:command) { \"bundle exec ruby #{executable_path}\" }\n  let(:results) do\n    std_out = std_err = status = nil\n\n    Dir.chdir(test_directory) do\n      std_out, std_err, status = Open3.capture3(command)\n    end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 18,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/integration/cli_integration_spec.rb",
+                    "directory": "testing/rspec/spec/integration",
+                    "filename": "cli_integration_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 568,
+                "annotation": "                                    When a step",
+                "glue_code": "                                    Then a step')\n      end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 111,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/integration/cli_integration_spec.rb",
+                    "directory": "testing/rspec/spec/integration",
+                    "filename": "cli_integration_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 569,
+                "annotation": "                                    Then a step')",
+                "glue_code": "      end\n\n      it 'returns a zero exit code' do\n        expect(results[:status].exitstatus).to eq(0)\n      end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 112,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/integration/cli_integration_spec.rb",
+                    "directory": "testing/rspec/spec/integration",
+                    "filename": "cli_integration_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 570,
+                "annotation": "                                          When a step",
+                "glue_code": "                                          Then a step')\n            end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 165,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/integration/cli_integration_spec.rb",
+                    "directory": "testing/rspec/spec/integration",
+                    "filename": "cli_integration_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 571,
+                "annotation": "                                          Then a step')",
+                "glue_code": "            end\n            let(:file_2) do\n              create_file(directory: test_directory,\n                          name:      'a_directory/with/some_feature',\n                          extension: '.feature',\n                          text:      'Feature: Some feature\n                                        Scenario: A scenario\n                                          When a step\n                                          Then a step')\n            end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 166,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/integration/cli_integration_spec.rb",
+                    "directory": "testing/rspec/spec/integration",
+                    "filename": "cli_integration_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 572,
+                "annotation": "                                          When a step",
+                "glue_code": "                                          Then a step')\n            end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 174,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/integration/cli_integration_spec.rb",
+                    "directory": "testing/rspec/spec/integration",
+                    "filename": "cli_integration_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 573,
+                "annotation": "                                          Then a step')",
+                "glue_code": "            end\n            let(:file_1_path) { file_1 }\n            let(:file_2_directory) { File.dirname(file_2) }\n            let(:command) { \"bundle exec ruby #{executable_path} #{flag} #{file_1_path} #{flag} #{file_2_directory}\" }\n\n            # TODO: add a negative test that makes sure that non-included paths\n            # aren't linted when paths are explicitly included\n\n            it \"lints that locations specified by '#{path_flag}'\" do\n              expect(results[:std_out]).to eq(['FeatureWithoutDescriptionLinter',\n                                               '  Feature has no description',\n                                               '    <path_to>/a_directory/with/some_feature.feature:1',\n                                               '    <path_to>/some_feature.feature:1',\n                                               '',\n                                               '2 issues found',\n                                               ''].join(\"\\n\").gsub('<path_to>', test_directory))\n            end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 175,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/integration/cli_integration_spec.rb",
+                    "directory": "testing/rspec/spec/integration",
+                    "filename": "cli_integration_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 574,
+                "annotation": "                                          When a step",
+                "glue_code": "                                          Then a step')\n            end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 233,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/integration/cli_integration_spec.rb",
+                    "directory": "testing/rspec/spec/integration",
+                    "filename": "cli_integration_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 575,
+                "annotation": "                                          Then a step')",
+                "glue_code": "            end\n            let(:formatter_class) { 'AFakeFormatter' }\n            let(:formatter_class_in_module) { 'CukeLinter::AnotherFakeFormatter' }\n            let(:formatter_class_file) do\n              create_file(extension: '.rb',\n                          text:      'class AFakeFormatter\n                                        def format(data)\n                                          data.reduce(\"#{self.class}: \") { |final, lint_error| final << \"#{lint_error[:problem]}: #{lint_error[:location]}\\n\" }\n                                        end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 234,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/integration/cli_integration_spec.rb",
+                    "directory": "testing/rspec/spec/integration",
+                    "filename": "cli_integration_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 576,
+                "annotation": "                                          When a step",
+                "glue_code": "                                          Then a step')\n            end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 306,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/integration/cli_integration_spec.rb",
+                    "directory": "testing/rspec/spec/integration",
+                    "filename": "cli_integration_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 577,
+                "annotation": "                                          Then a step')",
+                "glue_code": "            end\n            let(:formatter_class_1) { 'AFakeFormatter' }\n            let(:formatter_class_2) { 'AnotherFakeFormatter' }\n            let(:formatter_class_file) do\n              create_file(extension: '.rb',\n                          text:      'class AFakeFormatter\n                                        def format(data)\n                                          \"Formatting done by #{self.class}\"\n                                        end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 307,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/integration/cli_integration_spec.rb",
+                    "directory": "testing/rspec/spec/integration",
+                    "filename": "cli_integration_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 563,
+                "annotation": "                                                       When something')",
+                "glue_code": "      end\n\n      it_should_behave_like 'a linter linting a bad model'\n\n\n      it 'records a problem' do\n        result = subject.lint(test_model)\n\n        expect(result[:problem]).to eq('Background has non-setup steps')\n      end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 20,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/background_does_more_than_setup_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "background_does_more_than_setup_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 564,
+                "annotation": "                                                       Then something')",
+                "glue_code": "      end\n\n      it_should_behave_like 'a linter linting a bad model'\n\n\n      it 'records a problem' do\n        result = subject.lint(test_model)\n\n        expect(result[:problem]).to eq('Background has non-setup steps')\n      end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 39,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/background_does_more_than_setup_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "background_does_more_than_setup_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 565,
+                "annotation": "                       Given something",
+                "glue_code": "                       * (plus something)'\n\n        generate_background_model(source_text: gherkin)\n      end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 57,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/background_does_more_than_setup_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "background_does_more_than_setup_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 578,
+                "annotation": "                                                When a step')",
+                "glue_code": "      end\n\n      context 'with configuration' do\n\n        before(:each) do\n          subject.configure(configuration)\n        end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 166,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/test_with_no_action_step_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "test_with_no_action_step_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 579,
+                "annotation": "                                                Then a step')",
+                "glue_code": "      end\n\n      context 'with configuration' do\n\n        before(:each) do\n          subject.configure(configuration)\n        end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 169,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/test_with_no_verification_step_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "test_with_no_verification_step_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 580,
+                "annotation": "                                                                   Given a step",
+                "glue_code": "                                                                   When a step\n                                                                   Given a step\n                                                                   When a step')\n\n          model       = send(\"generate_#{model_type}_model\")\n          model.steps = [CukeModeler::Step.new('Given a step')]\n\n          model.parent_model = feature_model\n          feature_model.tests << model\n\n          model\n        end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 91,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/test_with_setup_step_after_action_step_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "test_with_setup_step_after_action_step_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 581,
+                "annotation": "                                                                   When a step",
+                "glue_code": "                                                                   Given a step\n                                                                   When a step')\n\n          model       = send(\"generate_#{model_type}_model\")\n          model.steps = [CukeModeler::Step.new('Given a step')]\n\n          model.parent_model = feature_model\n          feature_model.tests << model\n\n          model\n        end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 92,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/test_with_setup_step_after_action_step_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "test_with_setup_step_after_action_step_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 582,
+                "annotation": "                                                                   Given a step",
+                "glue_code": "                                                                   When a step')\n\n          model       = send(\"generate_#{model_type}_model\")\n          model.steps = [CukeModeler::Step.new('Given a step')]\n\n          model.parent_model = feature_model\n          feature_model.tests << model\n\n          model\n        end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 93,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/test_with_setup_step_after_action_step_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "test_with_setup_step_after_action_step_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 583,
+                "annotation": "                                                                   When a step')",
+                "glue_code": "\n          model       = send(\"generate_#{model_type}_model\")\n          model.steps = [CukeModeler::Step.new('Given a step')]\n\n          model.parent_model = feature_model\n          feature_model.tests << model\n\n          model\n        end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 94,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/test_with_setup_step_after_action_step_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "test_with_setup_step_after_action_step_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 584,
+                "annotation": "                                                When a step",
+                "glue_code": "                                                Given a step')\n      end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 117,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/test_with_setup_step_after_action_step_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "test_with_setup_step_after_action_step_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 585,
+                "annotation": "                                                Given a step')",
+                "glue_code": "      end\n\n      context 'with configuration' do\n\n        before(:each) do\n          subject.configure(configuration)\n        end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 118,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/test_with_setup_step_after_action_step_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "test_with_setup_step_after_action_step_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 586,
+                "annotation": "                                                                   Given a step",
+                "glue_code": "                                                                   Then a step\n                                                                   Given a step\n                                                                   Then a step')\n\n          model       = send(\"generate_#{model_type}_model\")\n          model.steps = [CukeModeler::Step.new('Given a step')]\n\n          model.parent_model = feature_model\n          feature_model.tests << model\n\n          model\n        end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 92,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/test_with_setup_step_after_verification_step_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "test_with_setup_step_after_verification_step_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 587,
+                "annotation": "                                                                   Then a step",
+                "glue_code": "                                                                   Given a step\n                                                                   Then a step')\n\n          model       = send(\"generate_#{model_type}_model\")\n          model.steps = [CukeModeler::Step.new('Given a step')]\n\n          model.parent_model = feature_model\n          feature_model.tests << model\n\n          model\n        end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 93,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/test_with_setup_step_after_verification_step_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "test_with_setup_step_after_verification_step_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 588,
+                "annotation": "                                                                   Given a step",
+                "glue_code": "                                                                   Then a step')\n\n          model       = send(\"generate_#{model_type}_model\")\n          model.steps = [CukeModeler::Step.new('Given a step')]\n\n          model.parent_model = feature_model\n          feature_model.tests << model\n\n          model\n        end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 94,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/test_with_setup_step_after_verification_step_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "test_with_setup_step_after_verification_step_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 589,
+                "annotation": "                                                                   Then a step')",
+                "glue_code": "\n          model       = send(\"generate_#{model_type}_model\")\n          model.steps = [CukeModeler::Step.new('Given a step')]\n\n          model.parent_model = feature_model\n          feature_model.tests << model\n\n          model\n        end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 95,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/test_with_setup_step_after_verification_step_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "test_with_setup_step_after_verification_step_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 590,
+                "annotation": "                                                Then a step",
+                "glue_code": "                                                Given a step')\n      end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 118,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/test_with_setup_step_after_verification_step_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "test_with_setup_step_after_verification_step_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 591,
+                "annotation": "                                                Given a step')",
+                "glue_code": "      end\n\n      context 'with configuration' do\n\n        before(:each) do\n          subject.configure(configuration)\n        end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 119,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "testing/rspec/spec/unit/linters/test_with_setup_step_after_verification_step_linter_unit_spec.rb",
+                    "directory": "testing/rspec/spec/unit/linters",
+                    "filename": "test_with_setup_step_after_verification_step_linter_unit_spec.rb",
+                    "extension": ".rb"
+                }
+            }
+        ]
+    }
+}

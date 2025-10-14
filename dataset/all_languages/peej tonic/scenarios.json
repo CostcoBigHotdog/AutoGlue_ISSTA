@@ -1,0 +1,3560 @@
+[
+  {
+    "feature": "Caching of annotation information",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Store resource metadata into a cache",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a \"GET\" resource method \"method2\" that provides \"text/html\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a resource definition \"Cache2\" with URI \"/cache2\" and priority of 1",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/cache2.html\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I supply an empty cache object",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"method2\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the cache object should contain \"Cache2\" \"method2\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Load resource metadata from a cache",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a \"GET\" resource method \"method3\" that provides \"text/html\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a resource definition \"Cache3\" with URI \"/cache3\" and priority of 1",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/cache3.html\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a cache object containing the class \"Cache3\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"method3\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the cache object should contain \"Cache3\" \"method3\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "A Tonic application",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Given two resources with the same matching URI, the one with the highest priority should be loaded",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the request URI of \"/request2\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a resource definition \"pri1\" with URI \"/request2\" and priority of 1",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a resource definition \"pri2\" with URI \"/request2\" and priority of 2",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the loaded resource should have a class of \"pri2\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Regular expression @uri annotations should match",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a resource definition \"regex\" with URI \"/regex/([0-9])/([a-z])\" and priority of 1",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/regex/1/a\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the loaded resource should have a class of \"regex\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the loaded resource should have a param \"0\" with the value \"1\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the loaded resource should have a param \"1\" with the value \"a\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "URL template expression @uri annotations should match",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a resource definition \"urlTemplate\" with URI \"/urlTemplate/{number}/{letter}\" and priority of 1",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/urlTemplate/1/a\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the loaded resource should have a class of \"urlTemplate\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the loaded resource should have a param \"number\" with the value \"1\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the loaded resource should have a param \"letter\" with the value \"a\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Rails route style expression @uri annotations should match",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a resource definition \"rails\" with URI \"/rails/:number/:letter\" and priority of 1",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/rails/1/a\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the loaded resource should have a class of \"rails\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the loaded resource should have a param \"number\" with the value \"1\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the loaded resource should have a param \"letter\" with the value \"a\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "To link resources together, I need to know programatically the URL(s) a resource will be available on",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a resource definition \"request4\" with URI \"/request4/:test\" and priority of 1",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then fetching the URI for the resource \"request4\" with the parameter \"woot\" should get \"/request4/woot\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "There should be some flexibility to the whitespace around annotations",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a class definition:\n\"\"\"\n/**\n * @uri /annotation\n *   @uri /annotation2\n *** @uri /annotation3\n * @uri      /annotation4   \n */\nclass AnnotationTest extends Tonic\\Resource {}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the resource \"AnnotationTest\" should have the URI \"/annotation\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the resource \"AnnotationTest\" should have the URI \"/annotation2\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the resource \"AnnotationTest\" should have the URI \"/annotation3\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the resource \"AnnotationTest\" should have the URI \"/annotation4\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Windows style line endings shouldn't break annotations",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a resource definition \"windows\" with URI \"/windows\" and windows style line endings",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/windows\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the loaded resource should have a class of \"windows\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 105",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Go to base URL without auth",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue105\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue105\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then a \"Tonic\\UnauthorizedException\" should be thrown",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Go to user URL without auth",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue105\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue105/username\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then a \"Tonic\\UnauthorizedException\" should be thrown",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Go to base URL with auth",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue105\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue105\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a \"auth user\" header of \"username\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a \"auth password\" header of \"password\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"Hello Papa\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Go to user URL with auth",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue105\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue105/username\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a \"auth user\" header of \"username\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a \"auth password\" header of \"password\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"Hello username\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Go to self URL",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue105\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue105/self\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a \"auth user\" header of \"username\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a \"auth password\" header of \"password\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"Hello username\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 107",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Go to base URL",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue107\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue107\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"get default\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Go to ID URL",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue107\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue107/id\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"get id\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Go to self URL",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue107\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue107/self\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"get SELF\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 120",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Go to child resource URL",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue120\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue120/123\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"123\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Go to base resource URL",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue120\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue120\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then a PHP warning should occur",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 122",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Non standard @method annotation",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue122\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue122\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"get\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 127",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "No accept header",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue127\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue127\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"text\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "JSON accept header",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue127\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue127\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an \"accept\" header of 'application/json'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"json\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 130",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "URI parameters with '.' in them get garbled",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue130\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue130/abc.123\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"abc.123\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Mimetype shortcodes should get removed from URL and turned into accept header",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue130\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue130/abc.en.123.txt\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"abc.123\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should see an \"accept\" string of \"text/plain\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should see an \"accept language\" string of \"en\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 132",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "loadResourceFiles uses glob() which return emtpy array",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a resource file \"issues/bad[chars]/Issue[132].php\" to load",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue132\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"loaded\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 133",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Wildcard in load statement no longer works",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a resource file \"issues/b?d[ch?rs]/*.php\" to load",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue132\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"loaded\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 134",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Adding a no-cache condition should set the correct cache header",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue134\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue134/nocache\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the response should have the header \"Cache-Control\" with the value \"no-cache\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Adding a cache life condition should set the correct cache header",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue134\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue134/cache\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the response should have the header \"Cache-Control\" with the value \"max-age=10, must-revalidate\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 136",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Extending a parent class should inherit method annotations",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue136\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue136\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"get call me maybe?\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Implementing an interface should inherit method annotations",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue136\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue136\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"POST\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"post call me super!\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Extending a parent class should inherit method annotations but override conflicts",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue136\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue136\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"PUT\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"override\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 140",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Resource startup method should get called",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue140\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue140\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"setup\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 142",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Accept header that contains spaces",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the request URI of \"/issue142\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an \"accept\" header of 'text/html, image/gif;q=0.5, image/jpeg ; q=.8, */*; q=.2'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create a request object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see an \"accept\" string of \"text/html,image/jpeg,image/gif,*/*\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 145",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "GET request should throw authentication exception",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue145\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue145\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then a \"Tonic\\UnauthorizedException\" should be thrown",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "PUT request should throw authentication exception",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue145\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue145\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"PUT\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then a \"Tonic\\UnauthorizedException\" should be thrown",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 146",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Getting x-blah HTTP headers",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue146\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue146\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a \"x-authentication\" header of \"foo\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"foo\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 147",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Multiple calls to conditions methods",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue147\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue147\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"1bar\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 151",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "URL without a trailing slash",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue151\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue151\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the loaded resource should have a class of \"Tonic\\Issue151NoSlash\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "URL with a trailing slash",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue151\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue151/\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the loaded resource should have a class of \"Tonic\\Issue151Slash\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 154",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Resource without a URI annotation",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a resource file \"issues/Issue154/*.php\" to load",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue154\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the application has a resource for class \"Issue154\\WithAnnotation\", URI \"/issue154\", and priority 1",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the application does not have a resource for class \"Issue154\\WithoutAnnotation\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 178",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a response object",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When set the response header of \"Content-MD5\" to \"blah\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the response should have the header \"Content-MD5\" with the value \"blah\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 187",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Doccomment with many stars",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an issue \"Issue187\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue187\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the loaded resource should have a class of \"Tonic\\Issue187\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Issue 51",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "URL template variable should only match a single URL segment",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a resource definition \"issue51\" with URI \"/issue51/(?P<child>.+)\" and priority of 1",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue51/1/a\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the loaded resource should have a class of \"issue51\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the loaded resource should have a param \"child\" with the value \"1/a\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "URL template variable should only match a single URL segment",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a resource definition \"issue51c\" with URI \"/issue51c/(.+)\" and priority of 1",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue51c/1/a\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the loaded resource should have a class of \"issue51c\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the loaded resource should have a param \"0\" with the value \"1/a\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "URL template variable should only match a single URL segment",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a resource definition \"issue51b\" with URI \"/issue51b/{child}\" and priority of 1",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/issue51b/1a\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the loaded resource should have a class of \"issue51b\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the loaded resource should have a param \"child\" with the value \"1a\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Mounting in resources to the global URI space",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Mount in resources from a namespace",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a resource definition \"mounting1\" with URI \"/mounting1\" and namespace of \"mountingNamespace\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/mountpoint1/mounting1\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I mount \"mountingNamespace\" at the URI \"/mountpoint1\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the loaded resource should have a class of \"mountingNamespace\\mounting1\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Include a PHP file and mount the contents",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a resource definition \"mounting3\" with URI \"/mounting3\" and namespace annotation of \"mountingNamespace\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/mountpoint3/mounting3\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I mount \"mountingNamespace\" at the URI \"/mountpoint3\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the loaded resource should have a class of \"mounting3\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "HTTP request object",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Have access to the request data",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the request URI of \"/request1.jpg\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"POST\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an \"accept\" header of 'text/html,application/xml;q=0.9,application/xhtml+xml,*/*;q=0.8'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an \"accept language\" header of 'en;q=0.8,en-GB'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an \"if-none-match\" header of '\"xyzzy\", \"quux\"'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an \"if-match\" header of '\"quux\"'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a \"content-type\" header of 'text/plain'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And body data of 'woo yay'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create a request object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see a request URI of \"/request1\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should see a request method of \"POST\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should see an \"accept\" string of \"image/jpeg,text/html,application/xhtml+xml,application/xml,*/*\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should see an \"accept language\" string of \"en-gb,en\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should see an \"if-none-match\" string of \"xyzzy,quux\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should see an \"if-match\" string of \"quux\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should see a \"content-type\" string of \"text/plain\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I should see body data of \"woo yay\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Querystrings should be ignored from request URIs",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the request URI of \"/request3?foo=bar\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create a request object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see a request URI of \"/request3\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Request content type contains encoding data",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the request URI of \"/request4\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a \"content-type\" header of 'application/json; charset=UTF-8'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create a request object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see a \"content-type\" string of \"application/json\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "HTTP resource object",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Execute the correct method for the given HTTP request",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a \"GET\" resource method \"method1\" that provides \"text/html\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a \"GET\" resource method \"method2\" that provides \"application/json\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a resource definition \"resource1\" with URI \"/resource1\" and priority of 1",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/resource1.json\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an \"accept\" header of 'text/html'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"method2\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Execute the correct method for the given HTTP request",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a \"POST\" resource method \"method1\" that accepts \"text/html\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a \"POST\" resource method \"method2\" that accepts \"application/json\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a resource definition \"resource2\" with URI \"/resource2\" and priority of 1",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/resource2\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"POST\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request content type of \"application/json\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request data of \"xyzzy\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"method2\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Execute the correct method for the given HTTP request",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a \"GET\" resource method \"method1\" with lang \"en\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a \"GET\" resource method \"method2\" with lang \"nl\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a resource definition \"resourceLang\" with URI \"/resourceLang\" and priority of 1",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/resourceLang.json\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an \"accept language\" header of 'nl-nl, nl'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"method2\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No resource found",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the request URI of \"/resourceDoesNotExist\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then a \"Tonic\\NotFoundException\" should be thrown",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No acceptable method is found",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a \"GET\" resource method \"method1\" that provides \"text/plain\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a resource definition \"resource3\" with URI \"/resource3\" and priority of 1",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/resource3\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an \"accept\" header of 'text/html'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then a \"Tonic\\NotAcceptableException\" should be thrown",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Incorrect media provided to method",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a \"POST\" resource method \"method1\" that accepts \"text/plain\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a resource definition \"resource4\" with URI \"/resource4\" and priority of 1",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/resource4\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"POST\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request content type of \"application/json\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request data of \"xyzzy\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then a \"Tonic\\UnsupportedMediaTypeException\" should be thrown",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Method not allowed",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a \"GET\" resource method \"method1\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a resource definition \"resource5\" with URI \"/resource5\" and priority of 1",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/resource5\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"PUT\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then a \"Tonic\\MethodNotAllowedException\" should be thrown",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "When extending a resource, parent method annotations should be available to child",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a \"GET\" resource method \"method1\" that provides \"text/html\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a resource definition \"parent1\" with URI \"/parent1\" and priority of 1",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a resource definition \"child1\" with URI \"/child1\" and priority of 1",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the loaded resource \"child1\" should respond with the method \"method1\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Condition methods should be passed all of the annotation parameters",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a class definition:\n\"\"\"\n/**\n * @uri /resource6\n */\nclass Resource6 extends Tonic\\Resource {\n  /**\n   * @method get\n   * @foo bar baz quux\n   */\n  function test() {}\n  function foo($bar, $baz, $quux) {\n    $this->after(function ($response) use ($bar, $baz, $quux) {\n      $response->body = $bar.$baz.$quux;\n    });\n  }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/resource6\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"barbazquux\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Before and after filters",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a class definition:\n\"\"\"\n/**\n * @uri /resource7\n */\nclass Resource7 extends Tonic\\Resource {\n  /**\n   * @method get\n   * @myBeforeFilter\n   * @myAfterFilter\n   */\n  function test() {}\n  function myBeforeFilter() {\n    $this->before(function ($request) {\n      $request->setData('foo');\n    });\n  }\n  function myAfterFilter() {\n    $this->after(function ($response) {\n      $response->body = 'bar';\n    });\n  }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/resource7\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should see body data of \"foo\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And response should be \"bar\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Custom conditions shouldn't increase match likelihood",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a class definition:\n\"\"\"\n/**\n * @uri /resource8\n */\nclass Resource8 extends Tonic\\Resource {\n  /**\n   * @method get\n   * @foo\n   */\n  function test() {}\n  function foo() {}\n  /**\n   * @method get\n   * @bar\n   */\n  function test2() {}\n  function bar() { return true; }\n  /**\n   * @method get\n   * @baz\n   */\n  function test3() {}\n  function baz() { return false; }\n  /**\n   * @method get\n   * @quux\n   */\n  function test4() {}\n  function quux() { return 10; }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/resource8\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the method priority for \"test\" should be \"1\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the method priority for \"test2\" should be \"2\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the method priority for \"test3\" should be \"1\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the method priority for \"test4\" should be \"11\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Conditions that throw exceptions should still generate the expected priority",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a class definition:\n\"\"\"\n/**\n * @uri /resource9\n */\nclass Resource9 extends Tonic\\Resource {\n  /**\n   * @method get\n   * @foo\n   */\n  function test() {}\n  function foo() {\n    throw new Tonic\\NotFoundException;\n  }\n  /**\n   * @method get\n   * @bar\n   */\n  function test2() {}\n  function bar() {\n    throw new Tonic\\UnauthorizedException;\n  }\n  /**\n   * @method get\n   * @baz\n   */\n  function test3() {}\n  function baz() {\n    throw new Tonic\\ConditionException;\n  }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/resource9\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the method priority for \"test\" should be \"1\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the method priority for \"test2\" should be \"1\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the method priority for \"test3\" should be \"-\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Condition annotations that have quotes around the parameters should be treated as a single variable when passed to the condition method",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a class definition:\n\"\"\"\n/**\n * @uri /resource10\n */\nclass Resource10 extends Tonic\\Resource {\n  /**\n   * @method get\n   * @foo param1 \"param 2\"\n   */\n  function test() {}\n  function foo($param1, $param2) {\n    $this->after(function ($response) use ($param1, $param2) {\n      $response->body = $param1.','.$param2;\n    });\n  }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request URI of \"/resource10\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the request method of \"GET\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I create an application object",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create a request object",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And load the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And execute the resource",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then response should be \"param1,param 2\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  }
+]

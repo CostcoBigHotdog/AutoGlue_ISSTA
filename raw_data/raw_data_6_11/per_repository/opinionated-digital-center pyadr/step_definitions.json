@@ -1,0 +1,83 @@
+{
+    "step_definitions_per_repo": {
+        "step_definitions_id": 84,
+        "step_definitions": [
+            {
+                "step_definition_id": 2539,
+                "annotation": "@given('a proposed adr file named \"{filename}\"')",
+                "glue_code": "def step_an_proposed_adr_file_named_filename(context, filename):\n    path = Path(filename)\n    assert_that(path.name, matches_regexp(r\"^.*-[a-z0-9-]*\\.md\"))\n\n    title_slug = path.stem.split(\"-\", 1)[1]\n    title = \" \".join([word.capitalize() for word in title_slug.split(\"-\")])\n\n    context.surrogate_text = f\"\"\"",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "filename"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 10,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/adr_steps.py",
+                    "directory": "features/steps",
+                    "filename": "adr_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 2540,
+                "annotation": "@given('an accepted adr file named \"{filename}\"')",
+                "glue_code": "def step_an_accepted_adr_file_named_filename(context, filename):\n    path = Path(filename)\n    assert_that(path.name, matches_regexp(VALID_ADR_FILENAME_WITH_ID_REGEX))\n\n    title_slug = path.stem.split(\"-\", 1)[1]\n    title = \" \".join([word.capitalize() for word in title_slug.split(\"-\")])\n\n    context.surrogate_text = f\"\"\"",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "filename"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 35,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/adr_steps.py",
+                    "directory": "features/steps",
+                    "filename": "adr_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 2541,
+                "annotation": "@given(\"an initialised git adr repo\")",
+                "glue_code": "def step_an_initialised_git_adr_repo(context):\n    step_a_starting_git_repo_with_initial_branch(context, \"main\")\n    step_i_successfully_run_command(context, \"git adr init\")\n    context.repo.heads.main.checkout()\n    context.repo.git.merge(\"adr-init-repo\")\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 6,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/git_steps.py",
+                    "directory": "features/steps",
+                    "filename": "git_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 2542,
+                "annotation": "@given(\"an initialised git adr only repo\")",
+                "glue_code": "def step_an_initialised_git_adr_only_repo(context):\n    step_a_starting_git_repo_with_initial_branch(context, \"main\")\n    step_i_successfully_run_command(context, \"git adr init --adr-only-repo\")\n    context.repo.heads.main.checkout()\n    context.repo.git.merge(\"adr-init-repo\")",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 14,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/git_steps.py",
+                    "directory": "features/steps",
+                    "filename": "git_steps.py",
+                    "extension": ".py"
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,1262 @@
+[
+  {
+    "step_definition_id": 50,
+    "annotation": "\n    @Given(\"^\\\"([^\\\"]*)\\\" is registered in the system with the password \\\"([^\\\"]*)\\\"$\")",
+    "glue_code": "    @Given(\"^\\\"([^\\\"]*)\\\" is registered in the system with the password \\\"([^\\\"]*)\\\"$\")\n    public void isRegisteredInSystemWithPassword(String username, String password) {\n        initializeDatabaseAccess();\n\n        registrationUtils.processRegistration(username, password);\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 25,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/authentication/LoginStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/authentication",
+      "filename": "LoginStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 51,
+    "annotation": "\n    @Then(\"^The system decides that they are authenticated.$\")",
+    "glue_code": "    @Then(\"^The system decides that they are authenticated.$\")\n    public void theSystemDecidesThatTheyAreAuthenticated() {\n        Assert.assertTrue(isRegisteredUser);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 32,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/authentication/LoginStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/authentication",
+      "filename": "LoginStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 52,
+    "annotation": "\n    @Then(\"^The system decides that they are not authenticated, because .*$\")",
+    "glue_code": "    @Then(\"^The system decides that they are not authenticated, because .*$\")\n    public void theSystemDecidesThatTheyAreNotAuthenticated() {\n        Assert.assertFalse(isRegisteredUser);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 37,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/authentication/LoginStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/authentication",
+      "filename": "LoginStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 53,
+    "annotation": "\n\n    @When(\"^when a user authenticates with \\\"([^\\\"]*)\\\" and \\\"([^\\\"]*)\\\"$\")",
+    "glue_code": "\n    @When(\"^when a user authenticates with \\\"([^\\\"]*)\\\" and \\\"([^\\\"]*)\\\"$\")\n    public void whenAUserAuthenticatesWithAnd(String username, String password) {\n        isRegisteredUser = loginUtils.isUserRegistered(username, password);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 42,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/authentication/LoginStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/authentication",
+      "filename": "LoginStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 54,
+    "annotation": "\n    @Given(\"^a user \\\"([^\\\"]*)\\\" is not currently registered in the system$\")",
+    "glue_code": "    @Given(\"^a user \\\"([^\\\"]*)\\\" is not currently registered in the system$\")\n    public void aUserIsNotCurrentlyRegisteredInTheSystem(String username) {\n        initializeDatabaseAccess();\n        Assert.assertFalse(userIsRegistered(username));\n        myUsername = username;\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 34,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/authentication/RegistrationStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/authentication",
+      "filename": "RegistrationStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 55,
+    "annotation": "\n    @When(\"^they register with that username and use the password \\\"([^\\\"]*)\\\"$\")",
+    "glue_code": "    @When(\"^they register with that username and use the password \\\"([^\\\"]*)\\\"$\")\n    public void theyRegisterWithThatUsernameAndUseThePassword(String pw) {\n        registrationUtils.processRegistration(myUsername, pw);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 41,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/authentication/RegistrationStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/authentication",
+      "filename": "RegistrationStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 56,
+    "annotation": "\n    @Then(\"they become registered\")",
+    "glue_code": "    @Then(\"they become registered\")\n    public void they_become_registered() {\n        registrationUtils.isUserInDatabase(myUsername);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 46,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/authentication/RegistrationStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/authentication",
+      "filename": "RegistrationStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 57,
+    "annotation": "\n    @Given(\"^a username of \\\"([^\\\"]*)\\\" is registered$\")",
+    "glue_code": "    @Given(\"^a username of \\\"([^\\\"]*)\\\" is registered$\")\n    public void aUsernameOfIsRegistered(String username) {\n        initializeDatabaseAccess();\n        registrationUtils.processRegistration(username, TYPICAL_PASSWORD);\n        Assert.assertTrue(userIsRegistered(username));\n        myUsername = username;\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 55,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/authentication/RegistrationStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/authentication",
+      "filename": "RegistrationStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 58,
+    "annotation": "\n    @When(\"a user tries to register with that same name\")",
+    "glue_code": "    @When(\"a user tries to register with that same name\")\n    public void a_user_tries_to_register_with_that_same_name() {\n        myRegistrationResult = registrationUtils.processRegistration(myUsername, TYPICAL_PASSWORD);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 63,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/authentication/RegistrationStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/authentication",
+      "filename": "RegistrationStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 59,
+    "annotation": "\n\n    @Then(\"the system indicates a failure to register\")",
+    "glue_code": "\n    @Then(\"the system indicates a failure to register\")\n    public void the_system_indicates_a_failure_to_register() {\n        Assert.assertEquals(ALREADY_REGISTERED, myRegistrationResult);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 68,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/authentication/RegistrationStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/authentication",
+      "filename": "RegistrationStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 60,
+    "annotation": "\n    @When(\"^they enter their username and provide a poor password of (.*)$\")",
+    "glue_code": "    @When(\"^they enter their username and provide a poor password of (.*)$\")\n    public void theyEnterTheirUsernameAndProvideAPoorPassword(String password) {\n        myRegistrationResult = registrationUtils.processRegistration(myUsername, password);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 74,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/authentication/RegistrationStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/authentication",
+      "filename": "RegistrationStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 61,
+    "annotation": "\n    @Then(\"^they fail to register and the system indicates a response: (.*)$\")",
+    "glue_code": "    @Then(\"^they fail to register and the system indicates a response: (.*)$\")\n    public void theyFailToRegisterAndTheSystemIndicatesAResponse(String response) {\n        Assert.assertTrue(myRegistrationResult.toString()\n                .toLowerCase()\n                .replace(\"_\", \" \")\n                .contains(response));\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 79,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/authentication/RegistrationStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/authentication",
+      "filename": "RegistrationStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 62,
+    "annotation": "\n    @Given(\"^a user is in the midst of registering for an account$\")",
+    "glue_code": "    @Given(\"^a user is in the midst of registering for an account$\")\n    public void aUserIsInTheMidstOfRegisteringForAnAccount() {\n        // just a comment.  No state needs to be set up.\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 87,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/authentication/RegistrationStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/authentication",
+      "filename": "RegistrationStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 63,
+    "annotation": "\n    @When(\"^they try registering with the password (.*)$\")",
+    "glue_code": "    @When(\"^they try registering with the password (.*)$\")\n    public void theyTryRegisteringWithThePasswordPassword(String password) {\n        passwordResult = RegistrationUtils.isPasswordGood(password);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 92,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/authentication/RegistrationStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/authentication",
+      "filename": "RegistrationStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 64,
+    "annotation": "\n    @Then(\"the system returns that the password has insufficient entropy\")",
+    "glue_code": "    @Then(\"the system returns that the password has insufficient entropy\")\n    public void theSystemReturnsThatThePasswordHasInsufficientEntropyTakingThisLongToCrackTime_to_crack() {\n        Assert.assertEquals(INSUFFICIENT_ENTROPY, passwordResult.status);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 97,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/authentication/RegistrationStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/authentication",
+      "filename": "RegistrationStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 66,
+    "annotation": "\n    @Given(\"lists as follows:\")",
+    "glue_code": "    @Given(\"lists as follows:\")\n    public void listsAsFollows(DataTable randomLists) {\n        final List<String> oldLists = randomLists.asList();\n        setOfSets = new HashSet<>();\n\n        for (int i = 0; i < oldLists.size(); i++) {\n            StringTokenizer defaultTokenizer = new StringTokenizer(oldLists.get(i));\n            final Set<String> tempSet = new HashSet<>();\n            while (defaultTokenizer.hasMoreTokens())\n            {\n                tempSet.add(defaultTokenizer.nextToken());\n            }\n            setOfSets.add(tempSet);\n        }\n\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 19,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/cartesianproduct/CartesianProductStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/cartesianproduct",
+      "filename": "CartesianProductStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 67,
+    "annotation": "\n    @When(\"we calculate the combinations\")",
+    "glue_code": "    @When(\"we calculate the combinations\")\n    public void weCalculateTheCombinations() {\n        result = CartesianProduct.calculate(setOfSets);\n        throw new PendingException();\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 36,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/cartesianproduct/CartesianProductStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/cartesianproduct",
+      "filename": "CartesianProductStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 68,
+    "annotation": "\n    @Then(\"the resulting combinations should be as follows:\")",
+    "glue_code": "    @Then(\"the resulting combinations should be as follows:\")\n    public void theResultingCombinationsShouldBeAsFollows(String expectedResults) {\n        Assert.assertEquals(expectedResults, result);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 42,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/cartesianproduct/CartesianProductStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/cartesianproduct",
+      "filename": "CartesianProductStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 72,
+    "annotation": "\n    @Given(\"a dinner with the following prices in dollars:\")",
+    "glue_code": "    @Given(\"a dinner with the following prices in dollars:\")\n    public void aDinnerWithTheFollowingPricesInDollars(DataTable prices) {\n        final Map<String, String> data = prices.asMaps().get(0);\n        dinnerPrices = new DinnerPrices(\n                Double.parseDouble(data.get(\"subtotal\")),\n                Double.parseDouble(data.get(\"food total\")),\n                Double.parseDouble(data.get(\"tip\")),\n                Double.parseDouble(data.get(\"tax\")));\n\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 16,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/expenses/AlcoholStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/expenses",
+      "filename": "AlcoholStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 73,
+    "annotation": "\n    @When(\"I calculate the alcohol-related portion\")",
+    "glue_code": "    @When(\"I calculate the alcohol-related portion\")\n    public void iCalculateTheAlcoholRelatedPortion() {\n        alcoholResult = AlcoholCalculator.calculate(dinnerPrices);\n        throw new PendingException();\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 27,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/expenses/AlcoholStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/expenses",
+      "filename": "AlcoholStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 74,
+    "annotation": "\n    @Then(\"I get the following results:\")",
+    "glue_code": "    @Then(\"I get the following results:\")\n    public void iGetTheFollowingResults(DataTable expectedData) {\n        final Map<String, String> data = expectedData.asMaps().get(0);\n        AlcoholResult expectedResult = new AlcoholResult(\n                Double.parseDouble(data.get(\"total food price\")),\n                Double.parseDouble(data.get(\"total alcohol price\")),\n                Double.parseDouble(data.get(\"food ratio\")));\n        Assert.assertEquals(alcoholResult, expectedResult);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 33,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/expenses/AlcoholStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/expenses",
+      "filename": "AlcoholStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 1,
+    "annotation": "\n    @Given(\"a book, {string}, is not currently registered in the system\")",
+    "glue_code": "    @Given(\"a book, {string}, is not currently registered in the system\")\n    public void a_book_is_not_currently_registered_in_the_system(String bookTitle) {\n        myBookTitle = bookTitle;\n        initializeEmptyDatabaseAndUtility();\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 47,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 2,
+    "annotation": "\n    @When(\"a librarian registers that book\")",
+    "glue_code": "    @When(\"a librarian registers that book\")\n    public void a_librarian_registers_that_book() {\n        libraryActionResults = libraryUtils.registerBook(myBookTitle);\n        myBook = libraryUtils.searchForBookByTitle(myBookTitle);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 53,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 3,
+    "annotation": "\n    @Then(\"the system has the book registered\")",
+    "glue_code": "    @Then(\"the system has the book registered\")\n    public void the_system_has_the_book_registered() {\n        assertEquals(LibraryActionResults.SUCCESS, libraryActionResults);\n        Assert.assertTrue(myBook.id > 0);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 59,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 4,
+    "annotation": "\n    @Given(\"a book, {string}, is currently registered in the system\")",
+    "glue_code": "    @Given(\"a book, {string}, is currently registered in the system\")\n    public void a_book_is_currently_registered_in_the_system(String bookTitle) {\n        initializeEmptyDatabaseAndUtility();\n        myBookTitle = bookTitle;\n        libraryUtils.registerBook(bookTitle);\n        myBook = libraryUtils.searchForBookByTitle(bookTitle);\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 65,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 5,
+    "annotation": "\n    @When(\"a librarian deletes that book\")",
+    "glue_code": "    @When(\"a librarian deletes that book\")\n    public void a_librarian_deletes_that_book() {\n        myBook = new Book(1, myBookTitle);\n        libraryActionResults = libraryUtils.deleteBook(myBook);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 73,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 6,
+    "annotation": "\n    @Then(\"the system does not have the book registered\")",
+    "glue_code": "    @Then(\"the system does not have the book registered\")\n    public void the_system_does_not_have_the_book_registered() {\n        myBook = libraryUtils.searchForBookByTitle(myBook.title);\n        Assert.assertTrue(myBook.isEmpty());\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 79,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 7,
+    "annotation": "\n    @Then(\"the system reports an error indicating that the book is already registered\")",
+    "glue_code": "    @Then(\"the system reports an error indicating that the book is already registered\")\n    public void the_system_reports_an_error_indicating_that_TheBookIsAlreadyRegistered() {\n        assertEquals(LibraryActionResults.ALREADY_REGISTERED_BOOK, libraryActionResults);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 85,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 8,
+    "annotation": "\n\n    @Then(\"the system reports an error indicating that the book cannot be deleted because it was never registered\")",
+    "glue_code": "\n    @Then(\"the system reports an error indicating that the book cannot be deleted because it was never registered\")\n    public void theSystemReportsAnErrorIndicatingThatTheBookCannotBeDeletedBecauseItWasNeverRegistered() {\n        assertEquals(LibraryActionResults.NON_REGISTERED_BOOK_CANNOT_BE_DELETED, libraryActionResults);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 90,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 9,
+    "annotation": "\n    @Given(\"a borrower, {string}, is not currently registered in the system\")",
+    "glue_code": "    @Given(\"a borrower, {string}, is not currently registered in the system\")\n    public void a_borrower_is_not_currently_registered_in_the_system(String borrower) {\n        myBorrowerName = borrower;\n        initializeEmptyDatabaseAndUtility();\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 96,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 10,
+    "annotation": "\n    @When(\"a librarian registers that borrower\")",
+    "glue_code": "    @When(\"a librarian registers that borrower\")\n    public void a_librarian_registers_that_borrower() {\n        libraryActionResults = libraryUtils.registerBorrower(myBorrowerName);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 102,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 11,
+    "annotation": "\n    @Then(\"the system has the borrower registered\")",
+    "glue_code": "    @Then(\"the system has the borrower registered\")\n    public void the_system_has_the_borrower_registered() {\n        final Borrower borrower = libraryUtils.searchForBorrowerByName(myBorrowerName);\n        assertEquals(borrower.name, myBorrowerName);\n        Assert.assertTrue(borrower.id > 0);\n        assertEquals(LibraryActionResults.SUCCESS, libraryActionResults);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 107,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 12,
+    "annotation": "\n    @Given(\"a borrower, {string}, is currently registered in the system\")",
+    "glue_code": "    @Given(\"a borrower, {string}, is currently registered in the system\")\n    public void a_borrower_is_currently_registered_in_the_system(String borrowerName) {\n        initializeEmptyDatabaseAndUtility();\n        myBorrowerName = borrowerName;\n        libraryActionResults = libraryUtils.registerBorrower(borrowerName);\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 115,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 13,
+    "annotation": "\n    @When(\"a librarian deletes that borrower\")",
+    "glue_code": "    @When(\"a librarian deletes that borrower\")\n    public void a_librarian_deletes_that_borrower() {\n        final Borrower borrower = new Borrower(1, myBorrowerName);\n        libraryActionResults = libraryUtils.deleteBorrower(borrower);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 122,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 14,
+    "annotation": "\n    @Then(\"the system does not have the borrower registered\")",
+    "glue_code": "    @Then(\"the system does not have the borrower registered\")\n    public void the_system_does_not_have_the_borrower_registered() {\n        final Borrower borrower = libraryUtils.searchForBorrowerByName(myBorrowerName);\n        Assert.assertTrue(borrower.isEmpty());\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 128,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 15,
+    "annotation": "\n    @Given(\"a library with the following books registered: a, b, c\")",
+    "glue_code": "    @Given(\"a library with the following books registered: a, b, c\")\n    public void a_library_with_the_following_books_registered() {\n        initializeEmptyDatabaseAndUtility();\n        libraryUtils.registerBook(\"a\");\n        libraryUtils.registerBook(\"b\");\n        libraryUtils.registerBook(\"c\");\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 134,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 16,
+    "annotation": "\n    @When(\"a librarian lists all the registered books\")",
+    "glue_code": "    @When(\"a librarian lists all the registered books\")\n    public void a_librarian_lists_all_the_registered_books() {\n        allBooks = libraryUtils.listAllBooks();\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 142,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 17,
+    "annotation": "\n    @Then(\"the whole list of books is returned\")",
+    "glue_code": "    @Then(\"the whole list of books is returned\")\n    public void the_whole_list_of_books_is_returned() {\n        final List<Book> expectedBooks = generateListOfBooks(new String[]{\"a\", \"b\", \"c\"});\n        assertEquals(expectedBooks, allBooks);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 147,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 18,
+    "annotation": "\n    @Then(\"the whole list of borrowers is returned\")",
+    "glue_code": "    @Then(\"the whole list of borrowers is returned\")\n    public void the_whole_list_of_borrowers_is_returned() {\n        final List<Borrower> expectedBorrowers = generateListOfBorrowers(new String[]{\"a\", \"b\", \"c\"});\n        assertEquals(expectedBorrowers, allBorrowers);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 153,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 19,
+    "annotation": "\n    @When(\"a librarian searches by that title\")",
+    "glue_code": "    @When(\"a librarian searches by that title\")\n    public void a_librarian_searches_by_that_title() {\n        myBook = libraryUtils.searchForBookByTitle(myBookTitle);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 159,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 20,
+    "annotation": "\n    @When(\"a librarian searches by its id\")",
+    "glue_code": "    @When(\"a librarian searches by its id\")\n    public void a_librarian_searches_by_its_id() {\n        myBook = libraryUtils.searchForBookById(myBook.id);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 176,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 21,
+    "annotation": "\n    @Given(\"no books are registered in the system\")",
+    "glue_code": "    @Given(\"no books are registered in the system\")\n    public void no_books_are_registered_in_the_system() {\n        initializeEmptyDatabaseAndUtility();\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 181,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 22,
+    "annotation": "\n    @When(\"a librarian searches for a book by id {int}\")",
+    "glue_code": "    @When(\"a librarian searches for a book by id {int}\")\n    public void a_librarian_searches_for_a_book_by_id(Integer bookId) {\n        myBook = libraryUtils.searchForBookById(bookId);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 186,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 23,
+    "annotation": "\n    @Then(\"the system returns an empty result for the book\")",
+    "glue_code": "    @Then(\"the system returns an empty result for the book\")\n    public void the_system_returns_an_empty_result_for_the_book() {\n        Assert.assertTrue(myBook.isEmpty());\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 191,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 24,
+    "annotation": "\n    @Then(\"the system returns an empty result for the borrower\")",
+    "glue_code": "    @Then(\"the system returns an empty result for the borrower\")\n    public void the_system_returns_an_empty_result_for_the_borrower() {\n        Assert.assertTrue(myBorrower.isEmpty());\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 196,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 25,
+    "annotation": "\n    @When(\"a librarian searches for a book by title of {string}\")",
+    "glue_code": "    @When(\"a librarian searches for a book by title of {string}\")\n    public void a_librarian_searches_for_a_book_by_title_of(String bookTitle) {\n        myBook = libraryUtils.searchForBookByTitle(bookTitle);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 201,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 26,
+    "annotation": "\n    @Then(\"the system reports that there are no books in the system\")",
+    "glue_code": "    @Then(\"the system reports that there are no books in the system\")\n    public void the_system_reports_that_there_are_no_books_in_the_system() {\n        Assert.assertTrue(allBooks.isEmpty());\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 206,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 27,
+    "annotation": "\n    @Given(\"a library with the following borrowers registered: a, b, c\")",
+    "glue_code": "    @Given(\"a library with the following borrowers registered: a, b, c\")\n    public void a_library_with_the_following_borrowers_registered() {\n        initializeEmptyDatabaseAndUtility();\n        libraryUtils.registerBorrower(\"a\");\n        libraryUtils.registerBorrower(\"b\");\n        libraryUtils.registerBorrower(\"c\");\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 211,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 28,
+    "annotation": "\n    @When(\"a librarian lists all the registered borrowers\")",
+    "glue_code": "    @When(\"a librarian lists all the registered borrowers\")\n    public void a_librarian_lists_all_the_registered_borrowers() {\n        allBorrowers = libraryUtils.listAllBorrowers();\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 219,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 29,
+    "annotation": "\n    @When(\"a librarian searches by that name\")",
+    "glue_code": "    @When(\"a librarian searches by that name\")\n    public void a_librarian_searches_by_that_name() {\n        myBorrower = libraryUtils.searchForBorrowerByName(myBorrowerName);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 224,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 30,
+    "annotation": "\n    @Given(\"no borrowers are registered in the system\")",
+    "glue_code": "    @Given(\"no borrowers are registered in the system\")\n    public void no_borrowers_are_registered_in_the_system() {\n        initializeEmptyDatabaseAndUtility();\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 229,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 31,
+    "annotation": "\n    @When(\"a librarian searches for a borrower by id {int}\")",
+    "glue_code": "    @When(\"a librarian searches for a borrower by id {int}\")\n    public void a_librarian_searches_for_a_borrower_by_id(Integer id) {\n        myBorrower = libraryUtils.searchForBorrowerById(id);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 234,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 32,
+    "annotation": "\n    @Then(\"the system reports that there are no borrowers with that id\")",
+    "glue_code": "    @Then(\"the system reports that there are no borrowers with that id\")\n    public void the_system_reports_that_there_are_no_borrowers_with_that_id() {\n        Assert.assertTrue(myBorrower.isEmpty());\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 239,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 33,
+    "annotation": "\n    @When(\"a librarian searches for a borrower by name of {string}\")",
+    "glue_code": "    @When(\"a librarian searches for a borrower by name of {string}\")\n    public void a_librarian_searches_for_a_borrower_by_name_of(String name) {\n        myBorrower = libraryUtils.searchForBorrowerByName(name);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 244,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 34,
+    "annotation": "\n    @Then(\"the system reports that there are no borrowers found with that name\")",
+    "glue_code": "    @Then(\"the system reports that there are no borrowers found with that name\")\n    public void the_system_reports_that_there_are_no_borrowers_found_with_that_name() {\n        Assert.assertTrue(myBorrower.isEmpty());\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 249,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 35,
+    "annotation": "\n    @When(\"a librarian lists all the borrowers\")",
+    "glue_code": "    @When(\"a librarian lists all the borrowers\")\n    public void a_librarian_lists_all_the_borrowers() {\n        allBorrowers = libraryUtils.listAllBorrowers();\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 254,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 36,
+    "annotation": "\n    @Then(\"the system returns an empty list of borrowers\")",
+    "glue_code": "    @Then(\"the system returns an empty list of borrowers\")\n    public void the_system_returns_an_empty_list_of_borrowers() {\n        Assert.assertTrue(allBorrowers.isEmpty());\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 259,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 37,
+    "annotation": "\n    @Then(\"the system reports an error indicating that the borrower is already registered\")",
+    "glue_code": "    @Then(\"the system reports an error indicating that the borrower is already registered\")\n    public void the_system_reports_an_error_indicating_that_the_borrower_is_already_registered() {\n        assertEquals(LibraryActionResults.ALREADY_REGISTERED_BORROWER, libraryActionResults);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 264,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 38,
+    "annotation": "\n    @Then(\"the system reports an error indicating that the borrower cannot be deleted because he or she was never registered\")",
+    "glue_code": "    @Then(\"the system reports an error indicating that the borrower cannot be deleted because he or she was never registered\")\n    public void the_system_reports_an_error_indicating_that_the_borrower_cannot_be_deleted_because_he_or_she_was_never_registered() {\n        assertEquals(LibraryActionResults.NON_REGISTERED_BORROWER_CANNOT_BE_DELETED, libraryActionResults);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 269,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 39,
+    "annotation": "\n    @When(\"a librarian searches by that id\")",
+    "glue_code": "    @When(\"a librarian searches by that id\")\n    public void a_librarian_searches_by_that_id() {\n        final Borrower tempBorrower = libraryUtils.searchForBorrowerByName(myBorrowerName);\n        myBorrower = libraryUtils.searchForBorrowerById(tempBorrower.id);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 274,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 40,
+    "annotation": "\n    @Given(\"a book, {string}, is currently loaned out\")",
+    "glue_code": "    @Given(\"a book, {string}, is currently loaned out\")\n    public void aBookIsCurrentlyLoanedOut(String bookTitle) {\n        initializeEmptyDatabaseAndUtility();\n        libraryUtils.registerBorrower(ALICE);\n        libraryUtils.registerBook(bookTitle);\n        myBookTitle = bookTitle;\n        libraryUtils.lendBook(bookTitle, ALICE, JAN_1ST);\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 280,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 41,
+    "annotation": "\n    @Given(\"a book is currently loaned out to {string}\")",
+    "glue_code": "    @Given(\"a book is currently loaned out to {string}\")\n    public void aBookIsCurrentlyLoanedOutTo(String borrowerName) {\n        initializeEmptyDatabaseAndUtility();\n        libraryUtils.registerBorrower(borrowerName);\n        myBorrowerName = borrowerName;\n        libraryUtils.registerBook(DEVOPS_HANDBOOK);\n        libraryUtils.lendBook(DEVOPS_HANDBOOK, borrowerName, JAN_1ST);\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 289,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 42,
+    "annotation": "\n    @Given(\"a book is loaned to {string}\")",
+    "glue_code": "    @Given(\"a book is loaned to {string}\")\n    public void aBookIsLoanedTo(String borrowerName) {\n        myBorrowerName = borrowerName;\n        initializeEmptyDatabaseAndUtility();\n        libraryUtils.registerBook(DEVOPS_HANDBOOK);\n        libraryUtils.registerBorrower(borrowerName);\n        libraryUtils.lendBook(DEVOPS_HANDBOOK, borrowerName, JAN_2ND);\n        myBook = libraryUtils.searchForBookByTitle(DEVOPS_HANDBOOK);\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 298,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 43,
+    "annotation": "\n    @Then(\"the loan is deleted as well\")",
+    "glue_code": "    @Then(\"the loan is deleted as well\")\n    public void theLoanIsDeletedAsWell() {\n        final Loan loan = libraryUtils.searchForLoanByBook(myBook);\n        Assert.assertTrue(loan.isEmpty());\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 308,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 44,
+    "annotation": "\n    @Given(\"a book, {string}, is loaned out\")",
+    "glue_code": "    @Given(\"a book, {string}, is loaned out\")\n    public void aBookIsLoanedOut(String bookTitle) {\n        initializeEmptyDatabaseAndUtility();\n        myBookTitle = bookTitle;\n        libraryUtils.registerBook(myBookTitle);\n        libraryUtils.registerBorrower(ALICE);\n        libraryUtils.lendBook(bookTitle, ALICE, JAN_1ST);\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 314,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 45,
+    "annotation": "\n    @Given(\"some books are checked out\")",
+    "glue_code": "    @Given(\"some books are checked out\")\n    public void some_books_are_checked_out() {\n        initializeEmptyDatabaseAndUtility();\n        // register a, b, and c\n        libraryUtils.registerBook(\"a\");\n        libraryUtils.registerBook(\"b\");\n        libraryUtils.registerBook(\"c\");\n        libraryUtils.registerBorrower(\"someone\");\n\n        // loan out b\n        libraryUtils.lendBook(\"b\", \"someone\", JAN_1ST);\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 323,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 46,
+    "annotation": "\n    @When(\"a librarian lists the available books\")",
+    "glue_code": "    @When(\"a librarian lists the available books\")\n    public void a_librarian_lists_the_available_books() {\n        allBooks = libraryUtils.listAvailableBooks();\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 336,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 47,
+    "annotation": "\n    @Then(\"the system responds with only the available books\")",
+    "glue_code": "    @Then(\"the system responds with only the available books\")\n    public void the_system_responds_with_only_the_available_books() {\n        List<Book> expectedBooks = new ArrayList<>();\n        expectedBooks.add(new Book(1, \"a\"));\n        expectedBooks.add(new Book(3, \"c\"));\n        assertEquals(expectedBooks, allBooks);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 341,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "AddDeleteListSearchBooksAndBorrowersStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 75,
+    "annotation": "\n    @Given(\"^a borrower, \\\"([^\\\"]*)\\\", is registered$\")",
+    "glue_code": "    @Given(\"^a borrower, \\\"([^\\\"]*)\\\", is registered$\")\n    public void aBorrowerIsRegistered(String borrowerName) {\n        initializeEmptyDatabaseAndUtility();\n\n        libraryUtils.registerBorrower(borrowerName);\n        myBorrower = libraryUtils.searchForBorrowerByName(borrowerName);\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 41,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 76,
+    "annotation": "\n    @And(\"^a book, \\\"([^\\\"]*)\\\" is available for borrowing$\")",
+    "glue_code": "    @And(\"^a book, \\\"([^\\\"]*)\\\" is available for borrowing$\")\n    public void aBookIsAvailableForBorrowing(String title) {\n        libraryUtils.registerBook(title);\n        myBook = libraryUtils.searchForBookByTitle(title);\n    }",
+    "original_keyword": "And",
+    "keyword": "Given",
+    "line_in_the_file": 49,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 77,
+    "annotation": "\n    @When(\"^they try to check out the book on \\\"([^\\\"]*)\\\"$\")",
+    "glue_code": "    @When(\"^they try to check out the book on \\\"([^\\\"]*)\\\"$\")\n    public void theyTryToCheckOutTheBookOn(String date) {\n        Date borrowTime = Date.valueOf(LocalDate.parse(date, DateTimeFormatter.ofPattern(\"MMMM dd, yyyy\")));\n        libraryUtils.lendBook(myBook, myBorrower, borrowTime);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 55,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 78,
+    "annotation": "\n    @Then(\"^the system indicates the book is loaned to them on that date$\")",
+    "glue_code": "    @Then(\"^the system indicates the book is loaned to them on that date$\")\n    public void theSystemIndicatesTheBookIsLoanedToThemOnThatDate() {\n        final Loan loan = libraryUtils.searchForLoanByBook(myBook);\n        Assert.assertEquals(Date.valueOf(\"2018-01-31\"), loan.checkoutDate);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 61,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 79,
+    "annotation": "\n    @When(\"^they try to check out the book$\")",
+    "glue_code": "    @When(\"^they try to check out the book$\")\n    public void theyCheckOutTheBook() {\n        libraryUtils.lendBook(myBook, myBorrower, JAN_2ND);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 67,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 80,
+    "annotation": "\n    @Then(\"^the system indicates the book is loaned to them on some date$\")",
+    "glue_code": "    @Then(\"^the system indicates the book is loaned to them on some date$\")\n    public void theSystemIndicatesTheBookIsLoanedToThemOnSomeDate() {\n        final Loan loan = libraryUtils.searchForLoanByBook(myBook);\n        Assert.assertEquals(Date.valueOf(\"2018-01-31\"), loan.checkoutDate);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 72,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 81,
+    "annotation": "\n    @Given(\"^an individual, \\\"([^\\\"]*)\\\", is not registered$\")",
+    "glue_code": "    @Given(\"^an individual, \\\"([^\\\"]*)\\\", is not registered$\")\n    public void anIndividualIsNotRegistered(String borrower) {\n        initializeEmptyDatabaseAndUtility();\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 78,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 82,
+    "annotation": "\n    @When(\"^they try to check out a book, \\\"([^\\\"]*)\\\" that is available$\")",
+    "glue_code": "    @When(\"^they try to check out a book, \\\"([^\\\"]*)\\\" that is available$\")\n    public void theyTryToCheckOutABookThatIsAvailable(String title) {\n        libraryUtils.registerBook(title);\n        myBook = libraryUtils.searchForBookByTitle(title);\n\n        libraryActionResults = libraryUtils.lendBook(myBook, myBorrower, JAN_2ND);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 83,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 83,
+    "annotation": "\n    @Then(\"^the system indicates that they are not registered$\")",
+    "glue_code": "    @Then(\"^the system indicates that they are not registered$\")\n    public void theSystemIndicatesThatHeIsNotRegistered() {\n        Assert.assertEquals(LibraryActionResults.BORROWER_NOT_REGISTERED, libraryActionResults);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 91,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 84,
+    "annotation": "\n    @Given(\"^and a book, \\\"([^\\\"]*)\\\" is already checked out to \\\"([^\\\"]*)\\\"$\")",
+    "glue_code": "    @Given(\"^and a book, \\\"([^\\\"]*)\\\" is already checked out to \\\"([^\\\"]*)\\\"$\")\n    public void andABookIsAlreadyCheckedOutTo(String title, String borrower_b) {\n        libraryUtils.registerBorrower(borrower_b);\n        libraryUtils.registerBook(title);\n        final Book book = libraryUtils.searchForBookByTitle(title);\n        final Borrower borrower = libraryUtils.searchForBorrowerByName(borrower_b);\n\n        // a previous person already checked it out.\n        libraryUtils.lendBook(book, borrower, JAN_1ST);\n\n        // now we try to check it out.  It should indicate BOOK_CHECKED_OUT.\n        libraryActionResults = libraryUtils.lendBook(book, myBorrower, JAN_2ND);\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 96,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 85,
+    "annotation": "\n    @Then(\"^the system indicates that the book is not available$\")",
+    "glue_code": "    @Then(\"^the system indicates that the book is not available$\")\n    public void theSystemIndicatesThatTheBookIsNotAvailable() {\n        Assert.assertEquals(LibraryActionResults.BOOK_CHECKED_OUT, libraryActionResults);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 110,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 86,
+    "annotation": "\n    @Given(\"a borrower, {string}, has one book, {string}, already borrowed\")",
+    "glue_code": "    @Given(\"a borrower, {string}, has one book, {string}, already borrowed\")\n    public void a_borrower_has_one_book_already_borrowed(String borrowerName, String bookTitle) {\n        initializeEmptyDatabaseAndUtility();\n        myBookTitle = bookTitle;\n        myBorrowerName = borrowerName;\n        libraryUtils.registerBook(myBookTitle);\n        libraryUtils.registerBorrower(borrowerName);\n        libraryUtils.lendBook(bookTitle, borrowerName, JAN_1ST);\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 115,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 87,
+    "annotation": "\n    @When(\"they borrow another book\")",
+    "glue_code": "    @When(\"they borrow another book\")\n    public void they_borrow_another_book() {\n        libraryUtils.registerBook(ANOTHER_BOOK);\n        libraryUtils.lendBook(ANOTHER_BOOK, myBorrowerName, JAN_1ST);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 125,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 88,
+    "annotation": "\n    @Then(\"they have two books currently borrowed\")",
+    "glue_code": "    @Then(\"they have two books currently borrowed\")\n    public void they_have_two_books_currently_borrowed() {\n        final Borrower borrower = libraryUtils.searchForBorrowerByName(myBorrowerName);\n        final List<Loan> loans = libraryUtils.searchForLoanByBorrower(borrower);\n        Assert.assertEquals(2, loans.size());\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 131,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 89,
+    "annotation": "\n    @When(\"another borrower, {string} tries to borrow that book\")",
+    "glue_code": "    @When(\"another borrower, {string} tries to borrow that book\")\n    public void another_borrower_tries_to_borrow_that_book(String string) {\n        libraryUtils.registerBorrower(\"someone else\");\n        libraryActionResults = libraryUtils.lendBook(myBookTitle, \"someone else\", JAN_1ST);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 138,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 90,
+    "annotation": "\n    @Then(\"they cannot borrow it because it is already checked out\")",
+    "glue_code": "    @Then(\"they cannot borrow it because it is already checked out\")\n    public void they_cannot_borrow_it_because_it_is_already_checked_out() {\n        Assert.assertEquals(LibraryActionResults.BOOK_CHECKED_OUT, libraryActionResults);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 144,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/library/BookCheckOutStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/library",
+      "filename": "BookCheckOutStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 65,
+    "annotation": "\n    @Then(\"the Ackermann result is {int}\")",
+    "glue_code": "    @Then(\"the Ackermann result is {int}\")\n    public void i_get(int expected) {\n        final BigInteger bigExpected = BigInteger.valueOf(expected);\n        Assert.assertEquals(bigExpected, result);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 18,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/math/AckermannStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/math",
+      "filename": "AckermannStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 48,
+    "annotation": "\n    @When(\"I calculate the {int} Fibonacci number\")",
+    "glue_code": "    @When(\"I calculate the {int} Fibonacci number\")\n    public void i_calculate_the(Integer nth_fibonacci_number) {\n        result = Fibonacci.calculate(nth_fibonacci_number);\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 11,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/math/FibonacciStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/math",
+      "filename": "FibonacciStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 49,
+    "annotation": "\n    @Then(\"the Fibonacci result is {long}\")",
+    "glue_code": "    @Then(\"the Fibonacci result is {long}\")\n    public void iGetResult(long expected_result) {\n        Assert.assertEquals(expected_result, result);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 16,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/math/FibonacciStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/math",
+      "filename": "FibonacciStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 69,
+    "annotation": "\n    @Given(\"^my website is running and can do math$\")",
+    "glue_code": "    @Given(\"^my website is running and can do math$\")\n    public void myWebsiteIsRunningAndCanDoMath() {\n        // just a comment.  No state to set up.\n    }",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 11,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/math/MathStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/math",
+      "filename": "MathStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 70,
+    "annotation": "\n    @When(\"I add {int} to {int}\")",
+    "glue_code": "    @When(\"I add {int} to {int}\")\n    public void i_add_to(int num1, int num2) {\n        calculated_total = num1 + num2;\n    }",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 16,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/math/MathStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/math",
+      "filename": "MathStepDefs.java",
+      "extension": ".java"
+    }
+  },
+  {
+    "step_definition_id": 71,
+    "annotation": "\n    @Then(\"the result should be {int}\")",
+    "glue_code": "    @Then(\"the result should be {int}\")\n    public void the_result_should_be(int total) {\n        Assert.assertEquals(total, calculated_total);\n    }",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 21,
+    "file_info": {
+      "path": "src/bdd_test/java/com/coveros/training/math/MathStepDefs.java",
+      "directory": "src/bdd_test/java/com/coveros/training/math",
+      "filename": "MathStepDefs.java",
+      "extension": ".java"
+    }
+  }
+]

@@ -1,0 +1,184 @@
+[
+  {
+    "step_definition_id": 1107,
+    "annotation": "@given('I clean mysql deploy environment')",
+    "glue_code": "def delete_mysqls(context: Context):\n    for name, ssh_conn in context.ssh_clients.items():\n        if name in INIT_SCOPE:\n            LOGGER.info(f'delete {name}')\n            delete_mysql(ssh_conn)\n                \n",
+    "original_keyword": "given",
+    "keyword": "given",
+    "line_in_the_file": 32,
+    "file_info": {
+      "path": "behave_dble/features/steps/mysql_deploy.py",
+      "directory": "behave_dble/features/steps",
+      "filename": "mysql_deploy.py",
+      "extension": ".py"
+    }
+  },
+  {
+    "step_definition_id": 1108,
+    "annotation": "@given('I deploy mysql')",
+    "glue_code": "def deploy_mysqls(context: Context):\n    mysql_version = context.test_conf[\"mysql_version\"]\n    mysql_sandbox = context.constant[\"mysql_sandbox_dir\"]\n    conf = f'--sandbox-directory {mysql_sandbox} --port-as-server-id --remote-access % --bind-address 0.0.0.0' \\\n           f' -c skip-name-resolve --gtid'\n    mysql_cnf_list = [\n        # \"default_authentication_plugin=mysql_native_password\",\n        \"secure_file_priv=\",\n        \"local-infile=1\",\n        \"sql_mode=NO_ENGINE_SUBSTITUTION,STRICT_TRANS_TABLES\",\n        # \"session_track_schema=1\",\n        # \"session_track_state_change=1\",\n        # \"session_track_system_variables=\\\"*\\\"\",\n    ]\n    mysql_cnf_param = ' '.join([\"--my-cnf-options={}\".format(x) for x in mysql_cnf_list])\n\n    single_cmd = f'dbdeployer deploy single {mysql_version} --port 3306 {conf} {mysql_cnf_param}'\n    repl_cmd = f'dbdeployer deploy replication --topology=master-slave {mysql_version} --base-port 3305 ' \\\n               f'--concurrent {conf} {mysql_cnf_param}'\n\n    for group, info in context.cfg_mysql.items():\n        if group in INIT_SCOPE:\n            ssh_conn = context.ssh_clients[group]\n            if len(info) == 1:\n                rc, sto, ste = ssh_conn.exec_command(single_cmd)\n                assert_that(rc, equal_to(0), ste)\n            else:\n                rc, sto, ste = ssh_conn.exec_command(f'{repl_cmd} --nodes {len(info)}')\n                assert_that(rc, equal_to(0), ste)\n\n            cmd = 'dbdeployer sandboxes --catalog'\n            rc, sto, ste = ssh_conn.exec_command(cmd)\n            assert_that(rc, equal_to(0), ste)\n\n            version = sto.split()[1]\n            cmd = f'ln -sf /root/opt/mysql/{version}/bin/mysql /usr/bin/'\n            rc, sto, ste = ssh_conn.exec_command(cmd)\n            assert_that(rc, equal_to(0), ste)\n\n",
+    "original_keyword": "given",
+    "keyword": "given",
+    "line_in_the_file": 52,
+    "file_info": {
+      "path": "behave_dble/features/steps/mysql_deploy.py",
+      "directory": "behave_dble/features/steps",
+      "filename": "mysql_deploy.py",
+      "extension": ".py"
+    }
+  },
+  {
+    "step_definition_id": 1109,
+    "annotation": "@given('I reset the mysql uuid')",
+    "glue_code": "def reset_mysql_server_uuid(context: Context):\n    sandbox_home = os.path.join('/root/sandboxes/', context.constant[\"mysql_sandbox_dir\"])\n\n    @wait_for(context)\n    def condition(ssh_conn_: SSHClient, cmd_: str) -> bool:\n        rc_, _, _ = ssh_conn_.exec_command(cmd_)\n        LOGGER.debug(f'host-<{ssh_conn_.host}> Expected rc-<0> Actual rc-<{rc_}>')\n        return bool(rc_ == 0)\n\n    for group, group_info in context.cfg_mysql.items():\n        if group in INIT_SCOPE:\n            ssh_conn = context.ssh_clients[group]\n            if len(group_info) == 1:\n                LOGGER.info(f'reset mysql server-uuid on node: <{group}>')\n                get_uuid = f'cat {sandbox_home}/data/auto.cnf'\n                \n                rc, old_uuid, ste = ssh_conn.exec_command(get_uuid)\n                assert_that(rc, equal_to(0), ste)\n\n                cmd = f'rm -f {sandbox_home}/data/auto.cnf'\n                rc, _, ste = ssh_conn.exec_command(cmd)\n                assert_that(rc, equal_to(0), ste)\n                cmd = f'bash {sandbox_home}/restart'\n                rc, _, ste = ssh_conn.exec_command(cmd)\n                assert_that(rc, equal_to(0), ste)\n\n                rc, new_uuid, ste = ssh_conn.exec_command(get_uuid)\n                assert_that(rc, equal_to(0), ste)\n                assert_that(old_uuid, is_not(equal_to(new_uuid)), '重置uuid失败')\n\n                check_connectivity = f'bash {sandbox_home}/use -BN -e \"select 1\"'\n                condition(ssh_conn_=ssh_conn, cmd_=check_connectivity)\n            else:\n                count = len(group_info)\n                for idx in range(1, count):\n                    cmd = f'cat {sandbox_home}/node{idx}/data/auto.cnf'\n                    rc, _, ste = ssh_conn.exec_command(cmd)\n                    assert_that(rc, equal_to(0), ste)\n\n                    cmd = f'rm -f {sandbox_home}/node{idx}/data/auto.cnf'\n                    rc, _, ste = ssh_conn.exec_command(cmd)\n                    assert_that(rc, equal_to(0), ste)\n\n                cmd = f'cat {sandbox_home}/master/data/auto.cnf'\n                rc, _, ste = ssh_conn.exec_command(cmd)\n                assert_that(rc, equal_to(0), ste)\n\n                cmd = f'rm -f {sandbox_home}/master/data/auto.cnf'\n                rc, _, ste = ssh_conn.exec_command(cmd)\n                assert_that(rc, equal_to(0), ste)\n\n                restart_mysql = f'bash {sandbox_home}/restart_all'\n                rc, _, ste = ssh_conn.exec_command(restart_mysql)\n                assert_that(rc, equal_to(0), ste)\n\n                for idx in range(1, count):\n                    check_connectivity = f'bash {sandbox_home}/node{idx}/use -BN -e \"select 1\"'\n                    condition(ssh_conn_=ssh_conn, cmd_=check_connectivity)\n\n                check_connectivity = f'bash {sandbox_home}/master/use -BN -e \"select 1\"'\n                condition(ssh_conn_=ssh_conn, cmd_=check_connectivity)\n\n",
+    "original_keyword": "given",
+    "keyword": "given",
+    "line_in_the_file": 93,
+    "file_info": {
+      "path": "behave_dble/features/steps/mysql_deploy.py",
+      "directory": "behave_dble/features/steps",
+      "filename": "mysql_deploy.py",
+      "extension": ".py"
+    }
+  },
+  {
+    "step_definition_id": 1110,
+    "annotation": "@given('I create mysql test user')",
+    "glue_code": "def create_mysql_test_user(context: Context):\n    privileges = context.constant['client_privilege']\n    if context.test_conf['mysql_version'].startswith('8'):\n        privileges.extend(context.constant['client_privilege_extend_mysql_8'])\n    client_privilege = ', '.join(privileges)\n    sandbox_home = os.path.join('/root/sandboxes/', context.constant[\"mysql_sandbox_dir\"])\n    mysql_cnf = create_dir(context.current_log, 'mysql_cnf')\n\n    for group, group_info in context.cfg_mysql.items():\n        # group1 \n        # group2\n        # compare \n        if group in INIT_SCOPE:\n            ssh_conn = context.ssh_clients[group]\n            if len(group_info) == 1:\n                cmd_prefix = f'bash {sandbox_home}/use -u root'\n            else:\n                cmd_prefix = f'bash {sandbox_home}/master/use -u root'\n\n            for inst, _ in group_info.items():\n                user = context.cfg_mysql[group][inst]['user']\n                password = context.cfg_mysql[group][inst]['password']\n                cmd = f\"{cmd_prefix} -e \\\"CREATE USER '{user}'@'%' IDENTIFIED BY '{password}'\\\"\"\n                rc, _, ste = ssh_conn.exec_command(cmd)\n                assert_that(rc, equal_to(0), ste)\n\n                cmd = f\"{cmd_prefix} -e \\\"GRANT ALL PRIVILEGES ON *.* TO '{user}'@'%' WITH GRANT OPTION\\\"\"\n                rc, _, ste = ssh_conn.exec_command(cmd)\n                assert_that(rc, equal_to(0), ste)\n\n                # client_user = context.cfg_mysql[group][inst]['client_user']\n                # client_password = context.cfg_mysql[group][inst]['client_password']\n                # cmd = f\"{cmd_prefix} -e \\\"CREATE USER '{client_user}'@'%' IDENTIFIED BY '{client_password}'\\\"\"\n                # rc, _, ste = ssh_conn.exec_command(cmd)\n                # assert_that(rc, equal_to(0), ste)\n\n                # cmd = f\"{cmd_prefix} -e \\\"GRANT {client_privilege} ON *.* TO '{client_user}'@'%'\\\"\"\n                # rc, _, ste = ssh_conn.exec_command(cmd)\n                # assert_that(rc, equal_to(0), ste)\n\n                # MySQL可以免密登录\n                lines = ['[client]\\n',\n                         f\"user={context.cfg_mysql[group][inst]['user']}\\n\",\n                         f\"password={context.cfg_mysql[group][inst]['password']}\\n\",\n                         f\"socket=/tmp/mysql_sandbox{context.cfg_mysql[group][inst]['port']}.sock\\n\",\n                          \"local-infile=1\"]\n                with open(f'{mysql_cnf}/{group}_{inst}.cnf', 'w', encoding='utf8') as f:\n                    f.writelines(lines)\n\n                ssh_conn.put(f'{mysql_cnf}/{group}_{inst}.cnf', '/etc/my.cnf')\n\n                cmd = 'echo \"if [ -f ~/.bash_aliases ]; then\" >> /root/.bashrc && ' \\\n                      'echo \"\t. ~/.bash_aliases\" >> /root/.bashrc && ' \\\n                      'echo \"fi\" >> /root/.bashrc'\n                rc, _, ste = ssh_conn.exec_command(cmd)\n                assert_that(rc, equal_to(0), ste)\n\n                lines = []\n                for inst_, inst_info_ in group_info.items():\n                    idx = inst_.split('-')[1]\n                    lines.append(f'alias mysql{idx}=\\'mysql -u{inst_info_[\"user\"]} -p{inst_info_[\"password\"]}'\n                                 f' -S /tmp/mysql_sandbox{inst_info_[\"port\"]}.sock\\'\\n')\n\n                with open(f'{mysql_cnf}/bash_aliases_{group}', 'w', encoding='utf8') as f:\n                    f.writelines(lines)\n\n                ssh_conn.put(f'{mysql_cnf}/bash_aliases_{group}', '/root/.bash_aliases')\n\n                # 主从复制MySQL group只需在主实例上创建用户\n                break\n\n",
+    "original_keyword": "given",
+    "keyword": "given",
+    "line_in_the_file": 157,
+    "file_info": {
+      "path": "behave_dble/features/steps/mysql_deploy.py",
+      "directory": "behave_dble/features/steps",
+      "filename": "mysql_deploy.py",
+      "extension": ".py"
+    }
+  },
+  {
+    "step_definition_id": 1111,
+    "annotation": "@given('I create databases named {db_names:strings+} on {alias_names:strings+}')",
+    "glue_code": "def create_databases(context: Context, db_names: List[str], alias_names: List[str]):\n    for alias_name in alias_names:\n        mysql_info = get_mysql_info_by_alias(context, alias_name)\n        for db_name in db_names:\n            create_database(context, mysql_info, db_name)\n\n",
+    "original_keyword": "given",
+    "keyword": "given",
+    "line_in_the_file": 230,
+    "file_info": {
+      "path": "behave_dble/features/steps/mysql_deploy.py",
+      "directory": "behave_dble/features/steps",
+      "filename": "mysql_deploy.py",
+      "extension": ".py"
+    }
+  },
+  {
+    "step_definition_id": 1112,
+    "annotation": "@given('I create symbolic link for mysql in dble cluster')",
+    "glue_code": "@given('I create symbolic link for mysql in {nodes_name:string+}')",
+    "original_keyword": "given",
+    "keyword": "given",
+    "line_in_the_file": 271,
+    "file_info": {
+      "path": "behave_dble/features/steps/mysql_deploy.py",
+      "directory": "behave_dble/features/steps",
+      "filename": "mysql_deploy.py",
+      "extension": ".py"
+    }
+  },
+  {
+    "step_definition_id": 1113,
+    "annotation": "@given('I create symbolic link for mysql in {nodes_name:string+}')",
+    "glue_code": "def deploy_mysql_in_node(context: Context, nodes_name: Optional[List[str]] = None):\n    if context.test_conf[\"mysql_version\"] == '5.7':\n        version = '5.7.25'\n    else:\n        version = '8.0.18'\n\n    if nodes_name is None:\n        nodes_name = [node_name for node_name, _ in context.dbles[context.test_conf['dble_topo']].items()]\n\n    mysql_cnf = create_dir(context.current_log, 'mysql_cnf')\n\n    for node_name in nodes_name:\n        ssh_conn = context.ssh_clients.get(node_name)\n        assert_that(node_name, not_none(), f'Can not find dble node: <{node_name}>')\n\n        cmd = f'ln -sf /root/opt/mysql/{version}/bin/mysql /usr/bin/'\n        rc, _, ste = ssh_conn.exec_command(cmd)\n        assert_that(rc, equal_to(0), ste)\n\n        lines = ['[client]\\n',\n                 f\"password=111111\\n\"]\n        with open(f'{mysql_cnf}/{node_name}.cnf', 'w', encoding='utf8') as f:\n            f.writelines(lines)\n\n        ssh_conn.put(f'{mysql_cnf}/{node_name}.cnf', '/etc/my.cnf')",
+    "original_keyword": "given",
+    "keyword": "given",
+    "line_in_the_file": 272,
+    "file_info": {
+      "path": "behave_dble/features/steps/mysql_deploy.py",
+      "directory": "behave_dble/features/steps",
+      "filename": "mysql_deploy.py",
+      "extension": ".py"
+    }
+  },
+  {
+    "step_definition_id": 1114,
+    "annotation": "@given('change the primary instance of mysql group named \"{group_name}\" to \"{hostname}\"')",
+    "glue_code": "@given('restore mysql replication of the mysql group named \"{group_name}\" to the initial state')",
+    "original_keyword": "given",
+    "keyword": "given",
+    "line_in_the_file": 470,
+    "file_info": {
+      "path": "behave_dble/features/steps/mysql_steps.py",
+      "directory": "behave_dble/features/steps",
+      "filename": "mysql_steps.py",
+      "extension": ".py"
+    }
+  },
+  {
+    "step_definition_id": 1115,
+    "annotation": "@given('restore mysql replication of the mysql group named \"{group_name}\" to the initial state')",
+    "glue_code": "def step_impl(context, group_name, hostname=\"\"):\n\n    if hostname == \"\":\n        hostname = context.cfg_mysql[group_name][\"inst-1\"][\"hostname\"]\n\n    node = get_node(hostname)\n    master_ip = node.ip\n    master_port = node.mysql_port\n\n    reset_sql = \"reset master;stop slave;reset slave all;\"\n    change_to_new_master = \"change master to master_host='{0}', master_port={1},master_user='rsandbox',master_password='rsandbox',master_auto_position=1;\".format(master_ip, master_port)\n    start_slave = \"start slave;\"\n\n    execute_sql_in_host(hostname, {\"sql\": reset_sql})\n\n    for _, info in context.cfg_mysql[group_name].items():\n        if info[\"hostname\"] != hostname:\n            execute_sql_in_host(info[\"hostname\"], {\"sql\": reset_sql})\n            execute_sql_in_host(info[\"hostname\"], {\"sql\": change_to_new_master})\n            execute_sql_in_host(info[\"hostname\"], {\"sql\": start_slave})\n\n    logger.info(\"{0} primary instance has been changed to {1} success\".format(group_name, hostname))",
+    "original_keyword": "given",
+    "keyword": "given",
+    "line_in_the_file": 471,
+    "file_info": {
+      "path": "behave_dble/features/steps/mysql_steps.py",
+      "directory": "behave_dble/features/steps",
+      "filename": "mysql_steps.py",
+      "extension": ".py"
+    }
+  },
+  {
+    "step_definition_id": 1116,
+    "annotation": "@then('Test the data types supported by the sharding column in \"{sql_name}\"')",
+    "glue_code": "def test_data_type(context, sql_name):\n    logger.info(\"test all data types\")\n    sql_path = \"sharding_func/{0}\".format(sql_name)\n    context.execute_steps(u'Then execute sql in \"{0}\" to check read-write-split work fine and log dest slave'.format(sql_path))\n",
+    "original_keyword": "then",
+    "keyword": "then",
+    "line_in_the_file": 32,
+    "file_info": {
+      "path": "behave_dble/features/steps/step_function.py",
+      "directory": "behave_dble/features/steps",
+      "filename": "step_function.py",
+      "extension": ".py"
+    }
+  },
+  {
+    "step_definition_id": 1117,
+    "annotation": "@then('execute query and get expect result count')",
+    "glue_code": "def step_impl(context):\n    for row in context.table:\n        sql = row[\"query\"]\n        conn = get_dble_conn(context)\n        res,err = conn.query(sql)\n        assert len(res) == int(row[\"expect_result_count\"]), \"query: {0}'s execute result seems not as except, real result:{1}\".format(sql,res)\n",
+    "original_keyword": "then",
+    "keyword": "then",
+    "line_in_the_file": 83,
+    "file_info": {
+      "path": "behave_dble/features/steps/step_function.py",
+      "directory": "behave_dble/features/steps",
+      "filename": "step_function.py",
+      "extension": ".py"
+    }
+  },
+  {
+    "step_definition_id": 1118,
+    "annotation": "@given('uninstall dble in \"{hostname}\"')",
+    "glue_code": "def unistall_dble_by_hostname(context, hostname):\n    node = get_node(hostname)\n    uninstall_dble_in_node(context, node)\n\n\n",
+    "original_keyword": "given",
+    "keyword": "given",
+    "line_in_the_file": 33,
+    "file_info": {
+      "path": "behave_dble/features/steps/step_install.py",
+      "directory": "behave_dble/features/steps",
+      "filename": "step_install.py",
+      "extension": ".py"
+    }
+  },
+  {
+    "step_definition_id": 1119,
+    "annotation": "@given('stop dble cluster and zk service')",
+    "glue_code": "def dble_cluster_to_single(context):\n    for node in DbleMeta.dbles:\n        stop_dble_in_node(context, node)\n        disable_cluster_config_in_node(context, node)\n        stop_zk_service(context, node)\n\n",
+    "original_keyword": "given",
+    "keyword": "given",
+    "line_in_the_file": 519,
+    "file_info": {
+      "path": "behave_dble/features/steps/step_install.py",
+      "directory": "behave_dble/features/steps",
+      "filename": "step_install.py",
+      "extension": ".py"
+    }
+  }
+]

@@ -1,0 +1,758 @@
+[
+  {
+    "step_definition_id": 3747,
+    "annotation": "\nThen(/^the \"(.+)\" of the top non-bugsnag stackframe equals (\\d+|\".+\")$/) do |element, value|",
+    "glue_code": "Then(/^the \"(.+)\" of the top non-bugsnag stackframe equals (\\d+|\".+\")$/) do |element, value|\n  body = Maze::Server.errors.current[:body]\n  stacktrace = Maze::Helper.read_key_path(body, 'events.0.exceptions.0.stacktrace')\n\n  frame_index = stacktrace.find_index { |frame| ! /.*lib\\/bugsnag.*\\.rb/.match(frame[\"file\"]) }\n\n  steps %Q{\n    the \"#{element}\" of stack frame #{frame_index} equals #{value}\n  }\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 3,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3748,
+    "annotation": "\nThen(/^the \"(.+)\" of the first in-project stack frame equals (\\d+|\".+\")$/) do |key, expected|",
+    "glue_code": "Then(/^the \"(.+)\" of the first in-project stack frame equals (\\d+|\".+\")$/) do |key, expected|\n  body = Maze::Server.errors.current[:body]\n  stacktrace = Maze::Helper.read_key_path(body, 'events.0.exceptions.0.stacktrace')\n\n  frame_index = stacktrace.find_index { |frame| frame[\"inProject\"] == true }\n\n  if frame_index.nil?\n    raise \"Unable to find an in-project stack frame in stacktrace: #{stacktrace.inspect}\"\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 14,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3749,
+    "annotation": "\nThen(/^the total sessionStarted count equals (\\d+)$/) do |value|",
+    "glue_code": "Then(/^the total sessionStarted count equals (\\d+)$/) do |value|\n  body = Maze::Server.sessions.current[:body]\n  session_counts = Maze::Helper.read_key_path(body, \"sessionCounts\")\n\n  total_count = session_counts.sum { |session| session[\"sessionsStarted\"] }\n  assert_equal(value, total_count)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 29,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3750,
+    "annotation": "\nGiven(\"I start the rails service\") do",
+    "glue_code": "Given(\"I start the rails service\") do\n  steps %Q{\n    When I start the service \"#{RAILS_FIXTURE.docker_service}\"\n    And I wait for the host \"#{RAILS_FIXTURE.host}\" to open port \"#{RAILS_FIXTURE.port}\"\n  }\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 37,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3751,
+    "annotation": "    When I start the service \"#{RAILS_FIXTURE.docker_service}\"",
+    "glue_code": "    And I wait for the host \"#{RAILS_FIXTURE.host}\" to open port \"#{RAILS_FIXTURE.port}\"\n  }\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 40,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3752,
+    "annotation": "    And I wait for the host \"#{RAILS_FIXTURE.host}\" to open port \"#{RAILS_FIXTURE.port}\"",
+    "glue_code": "  }\nend",
+    "original_keyword": "And",
+    "keyword": "When",
+    "line_in_the_file": 41,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3753,
+    "annotation": "\nGiven(\"I start the rails service with the database\") do",
+    "glue_code": "Given(\"I start the rails service with the database\") do\n  steps %Q{\n    Given I start the rails service\n    And I run the \"db:prepare\" rake task in the rails app\n    And I run the \"db:migrate\" rake task in the rails app\n  }\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 44,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3754,
+    "annotation": "    Given I start the rails service",
+    "glue_code": "    And I run the \"db:prepare\" rake task in the rails app\n    And I run the \"db:migrate\" rake task in the rails app\n  }\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 47,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3755,
+    "annotation": "    And I run the \"db:prepare\" rake task in the rails app",
+    "glue_code": "    And I run the \"db:migrate\" rake task in the rails app\n  }\nend",
+    "original_keyword": "And",
+    "keyword": "Given",
+    "line_in_the_file": 48,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3756,
+    "annotation": "    And I run the \"db:migrate\" rake task in the rails app",
+    "glue_code": "  }\nend",
+    "original_keyword": "And",
+    "keyword": "Given",
+    "line_in_the_file": 49,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3757,
+    "annotation": "\nWhen(\"I navigate to the route {string} on the rails app\") do |route|",
+    "glue_code": "When(\"I navigate to the route {string} on the rails app\") do |route|\n  RAILS_FIXTURE.navigate_to(route)\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 52,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3758,
+    "annotation": "\nWhen(\"I run {string} in the rails app\") do |command|",
+    "glue_code": "When(\"I run {string} in the rails app\") do |command|\n  steps %Q{\n    When I execute the command \"#{command}\" in the service \"rails#{ENV['RAILS_VERSION']}\"\n  }\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 56,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3759,
+    "annotation": "    When I execute the command \"#{command}\" in the service \"rails#{ENV['RAILS_VERSION']}\"",
+    "glue_code": "  }\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 59,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3760,
+    "annotation": "\nWhen(\"I run {string} in the rails app in the background\") do |command|",
+    "glue_code": "When(\"I run {string} in the rails app in the background\") do |command|\n  steps %Q{\n    When I execute the command \"#{command}\" in the service \"rails#{ENV['RAILS_VERSION']}\" in the background\n  }\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 62,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3761,
+    "annotation": "    When I execute the command \"#{command}\" in the service \"rails#{ENV['RAILS_VERSION']}\" in the background",
+    "glue_code": "  }\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 65,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3762,
+    "annotation": "\nWhen(\"I run the {string} rake task in the rails app\") do |task|",
+    "glue_code": "When(\"I run the {string} rake task in the rails app\") do |task|\n  steps %Q{\n    When I run \"bundle exec rake #{task}\" in the rails app\n  }\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 68,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3763,
+    "annotation": "    When I run \"bundle exec rake #{task}\" in the rails app",
+    "glue_code": "  }\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 71,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3764,
+    "annotation": "\nWhen(\"I run the {string} rake task in the rails app in the background\") do |task|",
+    "glue_code": "When(\"I run the {string} rake task in the rails app in the background\") do |task|\n  steps %Q{\n    When I run \"bundle exec rake #{task}\" in the rails app in the background\n  }\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 74,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3765,
+    "annotation": "    When I run \"bundle exec rake #{task}\" in the rails app in the background",
+    "glue_code": "  }\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 77,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3766,
+    "annotation": "\nWhen(\"I run {string} with the rails runner\") do |code|",
+    "glue_code": "When(\"I run {string} with the rails runner\") do |code|\n  steps %Q{\n    When I execute the command \"bundle exec rails runner #{code}\" in the service \"rails#{ENV['RAILS_VERSION']}\"\n  }\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 80,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3767,
+    "annotation": "    When I execute the command \"bundle exec rails runner #{code}\" in the service \"rails#{ENV['RAILS_VERSION']}\"",
+    "glue_code": "  }\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 83,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3768,
+    "annotation": "\nGiven(\"I start the rack service\") do",
+    "glue_code": "Given(\"I start the rack service\") do\n  steps %Q{\n    When I start the service \"#{RACK_FIXTURE.docker_service}\"\n    And I wait for the host \"#{RACK_FIXTURE.host}\" to open port \"#{RACK_FIXTURE.port}\"\n  }\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 86,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3769,
+    "annotation": "    When I start the service \"#{RACK_FIXTURE.docker_service}\"",
+    "glue_code": "    And I wait for the host \"#{RACK_FIXTURE.host}\" to open port \"#{RACK_FIXTURE.port}\"\n  }\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 89,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3770,
+    "annotation": "    And I wait for the host \"#{RACK_FIXTURE.host}\" to open port \"#{RACK_FIXTURE.port}\"",
+    "glue_code": "  }\nend",
+    "original_keyword": "And",
+    "keyword": "When",
+    "line_in_the_file": 90,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3771,
+    "annotation": "\nWhen(\"I navigate to the route {string} on the rack app\") do |route|",
+    "glue_code": "When(\"I navigate to the route {string} on the rack app\") do |route|\n  RACK_FIXTURE.navigate_to(route)\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 93,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3772,
+    "annotation": "\nWhen(\"I navigate to the route {string} on the rack app with these cookies:\") do |route, data|",
+    "glue_code": "When(\"I navigate to the route {string} on the rack app with these cookies:\") do |route, data|\n  # e.g. { \"a\" => \"b\", \"c\" => \"d\" } -> \"a=b;c=d\"\n  cookie = data.rows_hash.map { |key, value| \"#{key}=#{value}\" }.join(\";\")\n\n  RACK_FIXTURE.navigate_to(route, { \"Cookie\" => cookie })\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 97,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3773,
+    "annotation": "\nWhen(\"I send a POST request to {string} in the rack app with the following form data:\") do |route, data|",
+    "glue_code": "When(\"I send a POST request to {string} in the rack app with the following form data:\") do |route, data|\n  RACK_FIXTURE.post_form(route, data.rows_hash)\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 104,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3774,
+    "annotation": "\nWhen(\"I send a POST request to {string} in the rack app with the following JSON:\") do |route, data|",
+    "glue_code": "When(\"I send a POST request to {string} in the rack app with the following JSON:\") do |route, data|\n  RACK_FIXTURE.post_json(route, data.rows_hash)\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 108,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3775,
+    "annotation": "\nThen(\"the event {string} matches the appropriate Sidekiq handled payload\") do |field|",
+    "glue_code": "Then(\"the event {string} matches the appropriate Sidekiq handled payload\") do |field|\n  # Sidekiq 2 doesn't include the \"created_at\" field\n  created_at_present = ENV[\"SIDEKIQ_VERSION\"] > \"2\"\n\n  steps %Q{\n    And the event \"#{field}\" matches the JSON fixture in \"features/fixtures/sidekiq/payloads/handled_metadata_ca_#{created_at_present}.json\"\n  }\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 112,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3776,
+    "annotation": "    And the event \"#{field}\" matches the JSON fixture in \"features/fixtures/sidekiq/payloads/handled_metadata_ca_#{created_at_present}.json\"",
+    "glue_code": "  }\nend",
+    "original_keyword": "And",
+    "keyword": "Then",
+    "line_in_the_file": 118,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3777,
+    "annotation": "\nThen(\"the event {string} matches the appropriate Sidekiq unhandled payload\") do |field|",
+    "glue_code": "Then(\"the event {string} matches the appropriate Sidekiq unhandled payload\") do |field|\n  # Sidekiq 2 doesn't include the \"created_at\" field\n  created_at_present = ENV[\"SIDEKIQ_VERSION\"] > \"2\"\n\n  steps %Q{\n    And the event \"#{field}\" matches the JSON fixture in \"features/fixtures/sidekiq/payloads/unhandled_metadata_ca_#{created_at_present}.json\"\n  }\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 121,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3778,
+    "annotation": "    And the event \"#{field}\" matches the JSON fixture in \"features/fixtures/sidekiq/payloads/unhandled_metadata_ca_#{created_at_present}.json\"",
+    "glue_code": "  }\nend",
+    "original_keyword": "And",
+    "keyword": "Then",
+    "line_in_the_file": 127,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3779,
+    "annotation": "\nThen(\"in Rails versions {string} {int} the event {string} equals {string}\") do |operator, version, path, expected|",
+    "glue_code": "Then(\"in Rails versions {string} {int} the event {string} equals {string}\") do |operator, version, path, expected|\n  if RAILS_FIXTURE.version_matches?(operator, version)\n    steps %Q{\n      And the event \"#{path}\" equals \"#{expected}\"\n    }\n  else\n    steps %Q{\n      And the event \"#{path}\" is null\n    }\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 130,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3780,
+    "annotation": "      And the event \"#{path}\" equals \"#{expected}\"",
+    "glue_code": "    }\n  else\n    steps %Q{\n      And the event \"#{path}\" is null\n    }\n  end",
+    "original_keyword": "And",
+    "keyword": "Then",
+    "line_in_the_file": 134,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3781,
+    "annotation": "      And the event \"#{path}\" is null",
+    "glue_code": "    }\n  end",
+    "original_keyword": "And",
+    "keyword": "Then",
+    "line_in_the_file": 138,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3782,
+    "annotation": "\nThen(\"in Rails versions {string} {int} the event {string} equals {int}\") do |operator, version, path, expected|",
+    "glue_code": "Then(\"in Rails versions {string} {int} the event {string} equals {int}\") do |operator, version, path, expected|\n  if RAILS_FIXTURE.version_matches?(operator, version)\n    steps %Q{\n      And the event \"#{path}\" equals #{expected}\n    }\n  else\n    steps %Q{\n      And the event \"#{path}\" is null\n    }\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 142,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3783,
+    "annotation": "      And the event \"#{path}\" equals #{expected}",
+    "glue_code": "    }\n  else\n    steps %Q{\n      And the event \"#{path}\" is null\n    }\n  end",
+    "original_keyword": "And",
+    "keyword": "Then",
+    "line_in_the_file": 146,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3784,
+    "annotation": "      And the event \"#{path}\" is null",
+    "glue_code": "    }\n  end",
+    "original_keyword": "And",
+    "keyword": "Then",
+    "line_in_the_file": 150,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3785,
+    "annotation": "\nThen(\"in Rails versions {string} {int} the event {string} matches {string}\") do |operator, version, path, expected|",
+    "glue_code": "Then(\"in Rails versions {string} {int} the event {string} matches {string}\") do |operator, version, path, expected|\n  if RAILS_FIXTURE.version_matches?(operator, version)\n    steps %Q{\n      And the event \"#{path}\" matches \"#{expected}\"\n    }\n  else\n    steps %Q{\n      And the event \"#{path}\" is null\n    }\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 154,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3786,
+    "annotation": "      And the event \"#{path}\" matches \"#{expected}\"",
+    "glue_code": "    }\n  else\n    steps %Q{\n      And the event \"#{path}\" is null\n    }\n  end",
+    "original_keyword": "And",
+    "keyword": "Then",
+    "line_in_the_file": 158,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3787,
+    "annotation": "      And the event \"#{path}\" is null",
+    "glue_code": "    }\n  end",
+    "original_keyword": "And",
+    "keyword": "Then",
+    "line_in_the_file": 162,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3788,
+    "annotation": "\nThen(\"in Rails versions {string} {int} the event {string} is a timestamp\") do |operator, version, path|",
+    "glue_code": "Then(\"in Rails versions {string} {int} the event {string} is a timestamp\") do |operator, version, path|\n  if RAILS_FIXTURE.version_matches?(operator, version)\n    RAILS_TS_REGEX = /^\\d{4}\\-\\d{2}\\-\\d{2} \\d{2}:\\d{2}:[\\d\\.]+( UTC)?$/\n    value = Maze::Helper.read_key_path(Maze::Server.errors.current[:body], path)\n    [TIMESTAMP_REGEX, RAILS_TS_REGEX].any? { |regex| regex.match?(value) }\n  else\n    steps %Q{\n      And the event \"#{path}\" is null\n    }\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 166,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3789,
+    "annotation": "      And the event \"#{path}\" is null",
+    "glue_code": "    }\n  end",
+    "original_keyword": "And",
+    "keyword": "Then",
+    "line_in_the_file": 174,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3790,
+    "annotation": "\nThen(\"the event {string} matches the current Que version\") do |path|",
+    "glue_code": "Then(\"the event {string} matches the current Que version\") do |path|\n  # append a '.' to make this assertion stricter, e.g. if QUE_VERSION is '1'\n  # we'll use '1.'\n  que_version = ENV.fetch(\"QUE_VERSION\") + \".\"\n\n  steps %Q{\n    And the event \"#{path}\" starts with \"#{que_version}\"\n  }\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 178,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3791,
+    "annotation": "    And the event \"#{path}\" starts with \"#{que_version}\"",
+    "glue_code": "  }\nend",
+    "original_keyword": "And",
+    "keyword": "Then",
+    "line_in_the_file": 185,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3792,
+    "annotation": "\nGiven(\"I configure the BUGSNAG_PROXY environment variables\") do",
+    "glue_code": "Given(\"I configure the BUGSNAG_PROXY environment variables\") do\n  host = running_in_docker? ? \"maze-runner\" : current_ip\n\n  steps %Q{\n    When I set environment variable \"BUGSNAG_PROXY_HOST\" to \"#{host}\"\n    And I set environment variable \"BUGSNAG_PROXY_PORT\" to \"#{Maze.config.port}\"\n    And I set environment variable \"BUGSNAG_PROXY_USER\" to \"tester\"\n    And I set environment variable \"BUGSNAG_PROXY_PASSWORD\" to \"testpass\"\n  }\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 188,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3793,
+    "annotation": "    When I set environment variable \"BUGSNAG_PROXY_HOST\" to \"#{host}\"",
+    "glue_code": "    And I set environment variable \"BUGSNAG_PROXY_PORT\" to \"#{Maze.config.port}\"\n    And I set environment variable \"BUGSNAG_PROXY_USER\" to \"tester\"\n    And I set environment variable \"BUGSNAG_PROXY_PASSWORD\" to \"testpass\"\n  }\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 193,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3794,
+    "annotation": "    And I set environment variable \"BUGSNAG_PROXY_PORT\" to \"#{Maze.config.port}\"",
+    "glue_code": "    And I set environment variable \"BUGSNAG_PROXY_USER\" to \"tester\"\n    And I set environment variable \"BUGSNAG_PROXY_PASSWORD\" to \"testpass\"\n  }\nend",
+    "original_keyword": "And",
+    "keyword": "When",
+    "line_in_the_file": 194,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3795,
+    "annotation": "    And I set environment variable \"BUGSNAG_PROXY_USER\" to \"tester\"",
+    "glue_code": "    And I set environment variable \"BUGSNAG_PROXY_PASSWORD\" to \"testpass\"\n  }\nend",
+    "original_keyword": "And",
+    "keyword": "When",
+    "line_in_the_file": 195,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3796,
+    "annotation": "    And I set environment variable \"BUGSNAG_PROXY_PASSWORD\" to \"testpass\"",
+    "glue_code": "  }\nend",
+    "original_keyword": "And",
+    "keyword": "When",
+    "line_in_the_file": 196,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3797,
+    "annotation": "\nGiven(\"I configure the http_proxy environment variable\") do",
+    "glue_code": "Given(\"I configure the http_proxy environment variable\") do\n  host = running_in_docker? ? \"maze-runner\" : current_ip\n\n  steps %Q{\n    Given I set environment variable \"http_proxy\" to \"http://tester:testpass@#{host}:#{Maze.config.port}\"\n  }\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 199,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3798,
+    "annotation": "    Given I set environment variable \"http_proxy\" to \"http://tester:testpass@#{host}:#{Maze.config.port}\"",
+    "glue_code": "  }\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 204,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3799,
+    "annotation": "\nGiven(\"I configure the https_proxy environment variable\") do",
+    "glue_code": "Given(\"I configure the https_proxy environment variable\") do\n  host = running_in_docker? ? \"maze-runner\" : current_ip\n\n  steps %Q{\n    Given I set environment variable \"https_proxy\" to \"https://tester:testpass@#{host}:#{Maze.config.port}\"\n  }\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 207,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 3800,
+    "annotation": "    Given I set environment variable \"https_proxy\" to \"https://tester:testpass@#{host}:#{Maze.config.port}\"",
+    "glue_code": "  }\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 212,
+    "file_info": {
+      "path": "features/steps/ruby_notifier_steps.rb",
+      "directory": "features/steps",
+      "filename": "ruby_notifier_steps.rb",
+      "extension": ".rb"
+    }
+  }
+]

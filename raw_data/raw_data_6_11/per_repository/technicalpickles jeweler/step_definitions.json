@@ -1,0 +1,1353 @@
+{
+    "step_definitions_per_repo": {
+        "step_definitions_id": 94,
+        "step_definitions": [
+            {
+                "step_definition_id": 425,
+                "annotation": "Then /^I debug$/ do",
+                "glue_code": "  require 'ruby-debug'\n  breakpoint\n  0\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/debug_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "debug_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 426,
+                "annotation": "Given 'a working directory' do",
+                "glue_code": "  @working_dir = create_construct\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/filesystem_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "filesystem_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 427,
+                "annotation": "\nGiven /^I use the jeweler command to generate the \"([^\"]+)\" project in the working directory$/ do |name|",
+                "glue_code": "Given /^I use the jeweler command to generate the \"([^\"]+)\" project in the working directory$/ do |name|\n  @name = name\n\n  return_to = Dir.pwd\n  path_to_jeweler = File.expand_path File.join(File.dirname(__FILE__), '..', '..', 'bin', 'jeweler')\n\n  begin\n    FileUtils.cd @working_dir\n    @stdout = `#{path_to_jeweler} #{@name}`\n  ensure\n    FileUtils.cd return_to\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 8,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/filesystem_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "filesystem_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 428,
+                "annotation": "\nGiven /^\"([^\"]+)\" does not exist$/ do |file|",
+                "glue_code": "Given /^\"([^\"]+)\" does not exist$/ do |file|\n  assert !File.exist?(File.join(@working_dir, file))\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 22,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/filesystem_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "filesystem_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 429,
+                "annotation": "\nWhen /^I run \"([^\"]+)\" in \"([^\"]+)\"$/ do |command, directory|",
+                "glue_code": "When /^I run \"([^\"]+)\" in \"([^\"]+)\"$/ do |command, directory|\n  full_path = File.join(@working_dir, directory)\n\n  lib_path = File.expand_path 'lib'\n  command.gsub!(/^rake /, \"rake --trace -I#{lib_path} \")\n\n  assert File.directory?(full_path), \"#{full_path} is not a directory\"\n\n  @stdout = `cd #{full_path} && #{command}`\n  @exited_cleanly = $CHILD_STATUS.exited?\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 26,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/filesystem_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "filesystem_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 430,
+                "annotation": "\nThen /^the updated version, (.*), is displayed$/ do |version|",
+                "glue_code": "Then /^the updated version, (.*), is displayed$/ do |version|\n  assert_match \"Updated version: #{version}\", @stdout\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 38,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/filesystem_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "filesystem_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 431,
+                "annotation": "\nThen /^the current version, (\\d+\\.\\d+\\.\\d+), is displayed$/ do |version|",
+                "glue_code": "Then /^the current version, (\\d+\\.\\d+\\.\\d+), is displayed$/ do |version|\n  assert_match \"Current version: #{version}\", @stdout\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 42,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/filesystem_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "filesystem_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 432,
+                "annotation": "\nThen /^the process should exit cleanly$/ do",
+                "glue_code": "Then /^the process should exit cleanly$/ do\n  assert @exited_cleanly, \"Process did not exit cleanly: #{@stdout}\"\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 46,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/filesystem_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "filesystem_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 433,
+                "annotation": "\nThen /^the process should not exit cleanly$/ do",
+                "glue_code": "Then /^the process should not exit cleanly$/ do\n  assert !@exited_cleanly, \"Process did exit cleanly: #{@stdout}\"\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 50,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/filesystem_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "filesystem_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 434,
+                "annotation": "\nGiven /^I use the existing project \"([^\"]+)\" as a template$/ do |fixture_project|",
+                "glue_code": "Given /^I use the existing project \"([^\"]+)\" as a template$/ do |fixture_project|\n  @name = fixture_project\n  FileUtils.cp_r File.join(fixture_dir, fixture_project), @working_dir\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 54,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/filesystem_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "filesystem_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 435,
+                "annotation": "\nGiven /^\"VERSION\\.yml\" contains hash \"([^\"]+)\"$/ do |ruby_string|",
+                "glue_code": "Given /^\"VERSION\\.yml\" contains hash \"([^\"]+)\"$/ do |ruby_string|\n  version_hash = YAML.load(File.read(File.join(@working_dir, @name, 'VERSION.yml')))\n  evaled_hash = eval(ruby_string)\n  assert_equal evaled_hash, version_hash\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 59,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/filesystem_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "filesystem_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 436,
+                "annotation": "\nGiven /^\"VERSION\" contains \"([^\\\"]*)\"$/ do |expected|",
+                "glue_code": "Given /^\"VERSION\" contains \"([^\\\"]*)\"$/ do |expected|\n  version = File.read(File.join(@working_dir, @name, 'VERSION')).chomp\n  assert_equal expected, version\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 65,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/filesystem_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "filesystem_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 410,
+                "annotation": "Given /^I do not want cucumber stories$/ do",
+                "glue_code": "  @use_cucumber = false\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 411,
+                "annotation": "\nGiven /^I want cucumber stories$/ do",
+                "glue_code": "Given /^I want cucumber stories$/ do\n  @use_cucumber = true\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 4,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 412,
+                "annotation": "\nGiven /^I do not want reek$/ do",
+                "glue_code": "Given /^I do not want reek$/ do\n  @use_reek = false\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 8,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 413,
+                "annotation": "\nGiven /^I want reek$/ do",
+                "glue_code": "Given /^I want reek$/ do\n  @use_reek = true\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 12,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 414,
+                "annotation": "\nGiven /^I do not want bundler$/ do",
+                "glue_code": "Given /^I do not want bundler$/ do\n  @use_bundler = false\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 16,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 415,
+                "annotation": "\nGiven /^I want bundler$/ do",
+                "glue_code": "Given /^I want bundler$/ do\n  @use_bundler = true\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 20,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 416,
+                "annotation": "\nGiven /^I do not want roodi$/ do",
+                "glue_code": "Given /^I do not want roodi$/ do\n  @use_roodi = false\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 24,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 417,
+                "annotation": "\nGiven /^I want roodi$/ do",
+                "glue_code": "Given /^I want roodi$/ do\n  @use_roodi = true\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 28,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 418,
+                "annotation": "\nAnd /^I do not want rubyforge setup$/ do",
+                "glue_code": "And /^I do not want rubyforge setup$/ do\n  @use_rubyforge = false\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "And",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 32,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 419,
+                "annotation": "\nAnd /^I want rubyforge setup$/ do",
+                "glue_code": "And /^I want rubyforge setup$/ do\n  @use_rubyforge = true\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "And",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 36,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 420,
+                "annotation": "\nGiven /^I want to use yard instead of rdoc$/ do",
+                "glue_code": "Given /^I want to use yard instead of rdoc$/ do\n  @documentation_framework = 'yard'\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 40,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 421,
+                "annotation": "\nGiven /^I want to use rdoc instead of yard$/ do",
+                "glue_code": "Given /^I want to use rdoc instead of yard$/ do\n  @documentation_framework = 'rdoc'\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 44,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 422,
+                "annotation": "\nGiven /^I intend to test with (\\w+)$/ do |testing_framework|",
+                "glue_code": "Given /^I intend to test with (\\w+)$/ do |testing_framework|\n  @testing_framework = testing_framework.to_sym\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 48,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 423,
+                "annotation": "\nGiven /^I have configured git sanely$/ do",
+                "glue_code": "Given /^I have configured git sanely$/ do\n  @user_email = 'bar@example.com'\n  @user_name = 'foo'\n  @github_user = 'technicalpickles'\n\n  require 'git'\n  Git.stubs(:global_config)\n     .returns('user.name' => @user_name,\n              'user.email' => @user_email,\n              'github.user' => @github_user)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 52,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 424,
+                "annotation": "\nGiven /^I set JEWELER_OPTS env variable to \"(.*)\"$/ do |val|",
+                "glue_code": "Given /^I set JEWELER_OPTS env variable to \"(.*)\"$/ do |val|\n  ENV['JEWELER_OPTS'] = val\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 64,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 438,
+                "annotation": "\nWhen /^I generate a (.*)project named '((?:\\w|-|_)+)' that is '([^']*)'$/ do |testing_framework, name, summary|",
+                "glue_code": "When /^I generate a (.*)project named '((?:\\w|-|_)+)' that is '([^']*)'$/ do |testing_framework, name, summary|\n  step \"I generate a #{testing_framework}project named '#{name}' that is '#{summary}' and described as ''\"\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [
+                    "\\w|-|_)+)'"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 68,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 439,
+                "annotation": "\nWhen /^I generate a (.*)project named '((?:\\w|-|_)+)' that is '([^']*)' and described as '([^']*)'$/ do |testing_framework, name, summary, description|",
+                "glue_code": "When /^I generate a (.*)project named '((?:\\w|-|_)+)' that is '([^']*)' and described as '([^']*)'$/ do |testing_framework, name, summary, description|\n  @name = name\n  @summary = summary\n  @description = description\n\n  testing_framework = testing_framework.squeeze.strip\n  @testing_framework = testing_framework.to_sym unless testing_framework.blank?\n\n  arguments = ['--summary', @summary,\n               '--description', @description,\n               @use_cucumber ? '--cucumber' : nil,\n               @testing_framework ? \"--#{@testing_framework}\" : nil,\n               @use_rubyforge ? '--rubyforge' : nil,\n               @use_roodi ? '--roodi' : nil,\n               @use_reek ? '--reek' : nil,\n               case @use_bundler\n               when true then '--bundler'\n               when false then '--no-bundler'\n               end,\n               @documentation_framework ? \"--#{@documentation_framework}\" : nil,\n               \"#{@working_dir}/#{@name}\"].compact\n\n  @stdout = OutputCatcher.catch_out do\n    Jeweler::Generator::Application.run! *arguments\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [
+                    "\\w|-|_)+)'"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 72,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 440,
+                "annotation": "\nThen /^a directory named '(.*)' is created$/ do |directory|",
+                "glue_code": "Then /^a directory named '(.*)' is created$/ do |directory|\n  directory = File.join(@working_dir, directory)\n\n  assert File.exist?(directory), \"#{directory} did not exist\"\n  assert File.directory?(directory), \"#{directory} is not a directory\"\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 101,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 441,
+                "annotation": "\nThen 'cucumber directories are created' do",
+                "glue_code": "Then 'cucumber directories are created' do\n  step \"a directory named 'the-perfect-gem/features' is created\"\n  step \"a directory named 'the-perfect-gem/features/support' is created\"\n  step \"a directory named 'the-perfect-gem/features/step_definitions' is created\"\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 108,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 442,
+                "annotation": "\nThen /^a file named '(.*)' is created$/ do |file|",
+                "glue_code": "Then /^a file named '(.*)' is created$/ do |file|\n  file = File.join(@working_dir, file)\n\n  assert File.exist?(file), \"#{file} expected to exist, but did not\"\n  assert File.file?(file), \"#{file} expected to be a file, but is not\"\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 114,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 443,
+                "annotation": "\nThen /^a file named '(.*)' is not created$/ do |file|",
+                "glue_code": "Then /^a file named '(.*)' is not created$/ do |file|\n  file = File.join(@working_dir, file)\n\n  assert !File.exist?(file), \"#{file} expected to not exist, but did\"\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 121,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 444,
+                "annotation": "\nThen /^a sane '.gitignore' is created$/ do",
+                "glue_code": "Then /^a sane '.gitignore' is created$/ do\n  step \"a file named 'the-perfect-gem/.gitignore' is created\"\n  step \"'coverage' is ignored by git\"\n  step \"'coverage.data' is ignored by git\"\n  step \"'*.swp' is ignored by git\"\n  step \"'.DS_Store' is ignored by git\"\n  step \"'rdoc' is ignored by git\"\n  step \"'pkg' is ignored by git\"\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 127,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 445,
+                "annotation": "\nThen /^'(.*)' is ignored by git$/ do |git_ignore|",
+                "glue_code": "Then /^'(.*)' is ignored by git$/ do |git_ignore|\n  @gitignore_content ||= File.read(File.join(@working_dir, @name, '.gitignore'))\n\n  assert_match git_ignore, @gitignore_content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 137,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 446,
+                "annotation": "\nThen /^Rakefile has '(.*)' for the (.*) (.*)$/ do |value, task_class, field|",
+                "glue_code": "Then /^Rakefile has '(.*)' for the (.*) (.*)$/ do |value, task_class, field|\n  @rakefile_content ||= File.read(File.join(@working_dir, @name, 'Rakefile'))\n  block_variable, task_block = yank_task_info(@rakefile_content, task_class)\n  # raise \"Found in #{task_class}: #{block_variable.inspect}: #{task_block.inspect}\"\n\n  assert_match /#{block_variable}\\.#{field} = (%Q\\{|\"|')#{Regexp.escape(value)}(\\}|\"|')/, task_block\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 143,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 447,
+                "annotation": "\nThen /^Rakefile adds '(.*)' as a development dependency to Jeweler::Tasks$/ do |dependency|",
+                "glue_code": "Then /^Rakefile adds '(.*)' as a development dependency to Jeweler::Tasks$/ do |dependency|\n  @rakefile_content ||= File.read(File.join(@working_dir, @name, 'Rakefile'))\n  block_variable, task_block = yank_task_info(@rakefile_content, 'Jeweler::Tasks')\n\n  assert_match /#{block_variable}\\.add_development_dependency \"#{dependency}\"/, task_block\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    ":Tasks$/"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 151,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 448,
+                "annotation": "\nThen /^Rakefile does not add '(.*)' as a development dependency to Jeweler::Tasks$/ do |dependency|",
+                "glue_code": "Then /^Rakefile does not add '(.*)' as a development dependency to Jeweler::Tasks$/ do |dependency|\n  @rakefile_content ||= File.read(File.join(@working_dir, @name, 'Rakefile'))\n  block_variable, task_block = yank_task_info(@rakefile_content, 'Jeweler::Tasks')\n\n  assert_no_match /#{block_variable}\\.add_development_dependency \"#{dependency}\"/, task_block\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    ":Tasks$/"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 158,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 449,
+                "annotation": "\nThen /^Rakefile has '(.*)' in the Rcov::RcovTask libs$/ do |libs|",
+                "glue_code": "Then /^Rakefile has '(.*)' in the Rcov::RcovTask libs$/ do |libs|\n  @rakefile_content ||= File.read(File.join(@working_dir, @name, 'Rakefile'))\n  block_variable, task_block = yank_task_info(@rakefile_content, 'Rcov::RcovTask')\n\n  assert_match \"#{block_variable}.libs << '#{libs}'\", @rakefile_content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    ":RcovTask"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 165,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 450,
+                "annotation": "\nThen /^Rakefile has '(.*)' in the Rcov::RcovTask rcov_opts$/ do |rcov_opts|",
+                "glue_code": "Then /^Rakefile has '(.*)' in the Rcov::RcovTask rcov_opts$/ do |rcov_opts|\n  @rakefile_content ||= File.read(File.join(@working_dir, @name, 'Rakefile'))\n  block_variable, task_block = yank_task_info(@rakefile_content, 'Rcov::RcovTask')\n\n  assert_match \"#{block_variable}.rcov_opts << '#{rcov_opts}'\", @rakefile_content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    ":RcovTask"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 172,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 451,
+                "annotation": "\nThen /^'(.*)' contains '(.*)'$/ do |file, expected_string|",
+                "glue_code": "Then /^'(.*)' contains '(.*)'$/ do |file, expected_string|\n  contents = File.read(File.join(@working_dir, @name, file))\n  assert_match expected_string, contents\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 179,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 452,
+                "annotation": "\nThen /^'(.*)' mentions copyright belonging to me in (\\d{4})$/ do |file, year|",
+                "glue_code": "Then /^'(.*)' mentions copyright belonging to me in (\\d{4})$/ do |file, year|\n  contents = File.read(File.join(@working_dir, @name, file))\n  assert_match \"Copyright (c) #{year} #{@user_name}\", contents\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    "4"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 184,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 453,
+                "annotation": "\nThen /^'(.*)' mentions copyright belonging to me in the current year$/ do |file|",
+                "glue_code": "Then /^'(.*)' mentions copyright belonging to me in the current year$/ do |file|\n  current_year = Time.now.year\n  step \"'#{file}' mentions copyright belonging to me in #{current_year}\"\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 189,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 454,
+                "annotation": "\nThen /^LICENSE\\.txt credits '(.*)'$/ do |copyright_holder|",
+                "glue_code": "Then /^LICENSE\\.txt credits '(.*)'$/ do |copyright_holder|\n  step \"a file named 'the-perfect-gem/LICENSE.txt' is created\"\n  @license_content ||= File.read(File.join(@working_dir, @name, 'LICENSE.txt'))\n  assert_match copyright_holder, @license_content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 194,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 455,
+                "annotation": "\nGiven /^it is the year (\\d+)$/ do |year|",
+                "glue_code": "Given /^it is the year (\\d+)$/ do |year|\n  time = Time.local(year.to_i, 9, 1, 10, 5, 0)\n  Timecop.travel(time)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 200,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 456,
+                "annotation": "\nThen /^LICENSE\\.txt has a copyright in the year (\\d+)$/ do |year|",
+                "glue_code": "Then /^LICENSE\\.txt has a copyright in the year (\\d+)$/ do |year|\n  step \"a file named 'the-perfect-gem/LICENSE.txt' is created\"\n  @license_content ||= File.read(File.join(@working_dir, @name, 'LICENSE.txt'))\n  assert_match year, @license_content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 205,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 457,
+                "annotation": "\nThen /^'(.*)' should define '(.*)' as a subclass of '(.*)'$/ do |file, class_name, superclass_name|",
+                "glue_code": "Then /^'(.*)' should define '(.*)' as a subclass of '(.*)'$/ do |file, class_name, superclass_name|\n  @test_content = File.read(File.join(@working_dir, @name, file))\n\n  assert_match \"class #{class_name} < #{superclass_name}\", @test_content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 211,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 458,
+                "annotation": "\nThen /^'(.*)' should describe '(.*)'$/ do |file, describe_name|",
+                "glue_code": "Then /^'(.*)' should describe '(.*)'$/ do |file, describe_name|\n  @spec_content ||= File.read(File.join(@working_dir, @name, file))\n\n  assert_match %(describe \"#{describe_name}\" do), @spec_content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 217,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 459,
+                "annotation": "\nThen /^'(.*)' should contextualize '(.*)'$/ do |file, describe_name|",
+                "glue_code": "Then /^'(.*)' should contextualize '(.*)'$/ do |file, describe_name|\n  @spec_content ||= File.read(File.join(@working_dir, @name, file))\n\n  assert_match %(context \"#{describe_name}\" do), @spec_content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 223,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 460,
+                "annotation": "\nThen /^'(.*)' should have tests for '(.*)'$/ do |file, describe_name|",
+                "glue_code": "Then /^'(.*)' should have tests for '(.*)'$/ do |file, describe_name|\n  @tests_content ||= File.read(File.join(@working_dir, @name, file))\n\n  assert_match %{Shindo.tests(\"#{describe_name}\") do}, @tests_content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 229,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 461,
+                "annotation": "\nThen /^'(.*)' requires '(.*)'$/ do |file, lib|",
+                "glue_code": "Then /^'(.*)' requires '(.*)'$/ do |file, lib|\n  content = File.read(File.join(@working_dir, @name, file))\n\n  assert_match /require ['\"]#{Regexp.escape(lib)}['\"]/, content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 235,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 462,
+                "annotation": "\nThen /^'(.*)' does not require '(.*)'$/ do |file, lib|",
+                "glue_code": "Then /^'(.*)' does not require '(.*)'$/ do |file, lib|\n  content = File.read(File.join(@working_dir, @name, file))\n\n  assert_no_match /require ['\"]#{Regexp.escape(lib)}['\"]/, content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 241,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 463,
+                "annotation": "\nThen /^Rakefile does not require '(.*)'$/ do |file|",
+                "glue_code": "Then /^Rakefile does not require '(.*)'$/ do |file|\n  step \"'Rakefile' does not require '#{file}'\"\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 247,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 464,
+                "annotation": "\nThen /^Rakefile requires '(.*)'$/ do |file|",
+                "glue_code": "Then /^Rakefile requires '(.*)'$/ do |file|\n  step \"'Rakefile' requires '#{file}'\"\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 251,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 465,
+                "annotation": "\nThen /^Rakefile does not instantiate a (.*)$/ do |task_name|",
+                "glue_code": "Then /^Rakefile does not instantiate a (.*)$/ do |task_name|\n  content = File.read(File.join(@working_dir, @name, 'Rakefile'))\n  assert_no_match /#{task_name}/, content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 255,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 466,
+                "annotation": "\nThen /^Rakefile instantiates a (.*)$/ do |task_name|",
+                "glue_code": "Then /^Rakefile instantiates a (.*)$/ do |task_name|\n  content = File.read(File.join(@working_dir, @name, 'Rakefile'))\n  assert_match /#{task_name}/, content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 260,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 467,
+                "annotation": "\nThen /^'(.+?)' should autorun tests$/ do |test_helper|",
+                "glue_code": "Then /^'(.+?)' should autorun tests$/ do |test_helper|\n  content = File.read(File.join(@working_dir, @name, test_helper))\n\n  assert_match \"require 'minitest/autorun'\", content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 265,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 468,
+                "annotation": "\nThen /^cucumber world extends \"(.*)\"$/ do |module_to_extend|",
+                "glue_code": "Then /^cucumber world extends \"(.*)\"$/ do |module_to_extend|\n  content = File.read(File.join(@working_dir, @name, 'features', 'support', 'env.rb'))\n  assert_match \"World(#{module_to_extend})\", content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 271,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 469,
+                "annotation": "\nThen /^'features\\/support\\/env\\.rb' sets up features to use test\\/unit assertions$/ do",
+                "glue_code": "Then /^'features\\/support\\/env\\.rb' sets up features to use test\\/unit assertions$/ do\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 276,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 470,
+                "annotation": "\nThen /^'features\\/support\\/env\\.rb' sets up features to use minitest assertions$/ do",
+                "glue_code": "Then /^'features\\/support\\/env\\.rb' sets up features to use minitest assertions$/ do\n  content = File.read(File.join(@working_dir, @name, 'features', 'support', 'env.rb'))\n\n  assert_match 'world.extend(Mini::Test::Assertions)', content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 279,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 471,
+                "annotation": "\nThen /^git repository has '(.*)' remote$/ do |remote|",
+                "glue_code": "Then /^git repository has '(.*)' remote$/ do |remote|\n  remote = @repo.remotes.first\n\n  assert_equal 'origin', remote.name\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 285,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 472,
+                "annotation": "\nThen /^git repository '(.*)' remote should be '(.*)'/ do |remote, _remote_url|",
+                "glue_code": "Then /^git repository '(.*)' remote should be '(.*)'/ do |remote, _remote_url|\n  remote = @repo.remotes.first\n\n  assert_equal 'git@github.com:technicalpickles/the-perfect-gem.git', remote.url\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 291,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 473,
+                "annotation": "\nThen /^a commit with the message '(.*)' is made$/ do |message|",
+                "glue_code": "Then /^a commit with the message '(.*)' is made$/ do |message|\n  assert_match message, @repo.log.first.message\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 297,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 474,
+                "annotation": "\nThen /^'(.*)' was checked in$/ do |file|",
+                "glue_code": "Then /^'(.*)' was checked in$/ do |file|\n  status = @repo.status[file]\n\n  assert_not_nil status, \"wasn't able to get status for #{file}\"\n  assert !status.untracked, \"#{file} was untracked\"\n  assert_nil status.type, \"#{file} had a type. it should have been nil\"\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 301,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 475,
+                "annotation": "\nThen /^no files are (\\w+)$/ do |type|",
+                "glue_code": "Then /^no files are (\\w+)$/ do |type|\n  assert_equal 0, @repo.status.send(type).size\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 309,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 476,
+                "annotation": "\nThen /^Rakefile has \"(.*)\" as the default task$/ do |task|",
+                "glue_code": "Then /^Rakefile has \"(.*)\" as the default task$/ do |task|\n  @rakefile_content ||= File.read(File.join(@working_dir, @name, 'Rakefile'))\n  assert_match \"task :default => :#{task}\", @rakefile_content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 313,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 477,
+                "annotation": "\nThen /^'Gemfile' has a (\\w+) dependency on '(.*)'$/ do |group, name|",
+                "glue_code": "Then /^'Gemfile' has a (\\w+) dependency on '(.*)'$/ do |group, name|\n  @gemfile_content ||= File.read(File.join(@working_dir, @name, 'Gemfile'))\n\n  group_block = yank_group_info(@gemfile_content, group)\n\n  assert_match name, group_block\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 322,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 478,
+                "annotation": "\nThen /^'Gemfile' does not have a (\\w+) dependency on '(.*)'$/ do |group, name|",
+                "glue_code": "Then /^'Gemfile' does not have a (\\w+) dependency on '(.*)'$/ do |group, name|\n  @gemfile_content ||= File.read(File.join(@working_dir, @name, 'Gemfile'))\n\n  group_block = yank_group_info(@gemfile_content, group)\n\n  assert_no_match Regexp.new(Regexp.escape(name)), group_block\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 330,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 479,
+                "annotation": "\nThen /^'Gemfile' has a development dependency on the current version of jeweler$/ do",
+                "glue_code": "Then /^'Gemfile' has a development dependency on the current version of jeweler$/ do\n  @gemfile_content ||= File.read(File.join(@working_dir, @name, 'Gemfile'))\n  group_block = yank_group_info(@gemfile_content, 'development')\n\n  assert_match %(gem \"jeweler\", \"~> #{Jeweler::Version::STRING}\"), group_block\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 338,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 480,
+                "annotation": "\nThen /^'(.*)' sets up bundler using the default and development groups$/ do |file|",
+                "glue_code": "Then /^'(.*)' sets up bundler using the default and development groups$/ do |file|\n  content = File.read(File.join(@working_dir, @name, file))\n\n  assert_match 'Bundler.setup(:default, :development)', content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 345,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 481,
+                "annotation": "\nThen /^'(.*)' does not setup bundler$/ do |file|",
+                "glue_code": "Then /^'(.*)' does not setup bundler$/ do |file|\n  content = File.read(File.join(@working_dir, @name, file))\n\n  assert_no_match /Bundler\\.setup/, content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 351,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 482,
+                "annotation": "\nThen /^'Gemfile' uses the (.*) source$/ do |_source|",
+                "glue_code": "Then /^'Gemfile' uses the (.*) source$/ do |_source|\n  content = File.read(File.join(@working_dir, @name, 'Gemfile'))\n\n  assert_match %(source \"https://rubygems.org\"), content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 357,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 483,
+                "annotation": "\nThen /^Rakefile has a magic comment for UTF\\-(\\d+)$/ do |_arg1|",
+                "glue_code": "Then /^Rakefile has a magic comment for UTF\\-(\\d+)$/ do |_arg1|\n  content = File.read(File.join(@working_dir, @name, 'Rakefile'))\n  assert_match '# encoding: utf-8', content\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 363,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/generator_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "generator_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 437,
+                "annotation": "Then /^I can gem install \"([^\"]+)\"$/ do |gem_path|",
+                "glue_code": "  @stdout = `cd #{@working_dir}; gem install --install-dir #{@working_dir}/gem-install-dir --no-ri --no-rdoc #{gem_path} 2>&1`\n  assert_no_match /ERROR/, @stdout\n  assert $CHILD_STATUS.exited?\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/task_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "task_steps.rb",
+                    "extension": ".rb"
+                }
+            }
+        ]
+    }
+}

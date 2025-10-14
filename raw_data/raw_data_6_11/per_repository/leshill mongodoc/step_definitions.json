@@ -1,0 +1,1416 @@
+{
+    "step_definitions_per_repo": {
+        "step_definitions_id": 113,
+        "step_definitions": [
+            {
+                "step_definition_id": 882,
+                "annotation": "Given /a new collection named '(.*)'/ do |name|",
+                "glue_code": "  MongoDoc::Connection.database.drop_collection(name)\n  @collection = MongoDoc::Collection.new(name)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/collection_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "collection_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 883,
+                "annotation": "\nGiven /^an empty (\\w+) collection$/ do |name|",
+                "glue_code": "Given /^an empty (\\w+) collection$/ do |name|\n  MongoDoc::Connection.database.drop_collection(name)\n  MongoDoc::Connection.database.create_collection(name, :strict => true)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 5,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/collection_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "collection_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 884,
+                "annotation": "\nThen /the collection should have (\\d+) documents?/ do |count|",
+                "glue_code": "Then /the collection should have (\\d+) documents?/ do |count|\n  @collection.count.should == count.to_i\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 10,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/collection_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "collection_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 885,
+                "annotation": "\nWhen \"I query the collection '$collection_name' with the criteria $criteria\" do |collection_name, criteria|",
+                "glue_code": "When \"I query the collection '$collection_name' with the criteria $criteria\" do |collection_name, criteria|\n  @query = eval(\"@collection.#{criteria}\")\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 14,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/collection_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "collection_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 853,
+                "annotation": "Given /^a new connection to the database \"([^\"]*)\" with user \"([^\"]*)\" and password \"([^\"]*)\"$/ do |db, user, password|",
+                "glue_code": "  begin\n    MongoDoc::Connection.connection = Mongo::Connection.from_uri(\"mongodb://#{user}:#{password}@localhost/#{db}\")\n    MongoDoc::Connection.send(:verify_server_version)\n  rescue StandardError => e\n    @exception = e\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/connection_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "connection_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 854,
+                "annotation": "\nThen /^a \"([^\"]*)\" exception is thrown$/ do |exception|",
+                "glue_code": "Then /^a \"([^\"]*)\" exception is thrown$/ do |exception|\n  @exception.class.name.should == exception\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 9,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/connection_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "connection_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 856,
+                "annotation": "Given /^an empty (\\w+) document collection$/ do |doc|",
+                "glue_code": "  klass = doc.constantize\n  step \"an empty #{klass.collection_name} collection\"\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 857,
+                "annotation": "\nGiven /^an? (\\w+) document named '(.*)' :$/ do |doc, name, table|",
+                "glue_code": "Given /^an? (\\w+) document named '(.*)' :$/ do |doc, name, table|\n  @all = []\n  klass = doc.constantize\n  table.hashes.each do |hash|\n    @last = klass.new\n    hash.each do |attr, value|\n      @last.send(\"#{attr.underscore.gsub(' ', '_')}=\", value)\n    end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 5,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 858,
+                "annotation": "\nGiven /^'(.*)' has one (.*?) as (.*) :$/ do |doc_name, class_name, assoc_name, table|",
+                "glue_code": "Given /^'(.*)' has one (.*?) as (.*) :$/ do |doc_name, class_name, assoc_name, table|\n  doc = instance_variable_get(\"@#{doc_name}\")\n  obj = class_name.constantize.new\n  table.hashes.each do |hash|\n    hash.each do |key, value|\n      obj.send(\"#{key.underscore.gsub(' ', '_')}=\", value)\n    end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 18,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 859,
+                "annotation": "\nGiven /^'(.*)' has (?:a|an|many) (.*) :$/ do |doc_name, assoc_name, table|",
+                "glue_code": "Given /^'(.*)' has (?:a|an|many) (.*) :$/ do |doc_name, assoc_name, table|\n  doc = instance_variable_get(\"@#{doc_name}\")\n  table.hashes.each do |hash|\n    doc.send(assoc_name).build(hash.inject({}) do |attrs, (attr, value)|\n      attrs[\"#{attr.underscore.gsub(' ', '_')}\"] = value\n      attrs\n    end)\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "a|an|many)",
+                    "$/"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 30,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 860,
+                "annotation": "\nGiven /^I set the id on the document '(.*)' to (.*)$/ do |doc_name, value|",
+                "glue_code": "Given /^I set the id on the document '(.*)' to (.*)$/ do |doc_name, value|\n  doc = instance_variable_get(\"@#{doc_name}\")\n  doc._id = BSON::ObjectId.from_string(\"%024x\" % value.to_i(16))\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 42,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 861,
+                "annotation": "\nGiven /^'(.+)' has one (.+?) as (.+?) \\(identified by '(.+)'\\):$/ do |doc_name, class_name, assoc_name, var_name, table|",
+                "glue_code": "Given /^'(.+)' has one (.+?) as (.+?) \\(identified by '(.+)'\\):$/ do |doc_name, class_name, assoc_name, var_name, table|\n  doc = instance_variable_get(\"@#{doc_name}\")\n  obj = class_name.constantize.new\n  table.hashes.each do |hash|\n    hash.each do |key, value|\n      obj.send(\"#{key.underscore.gsub(' ', '_')}=\", value)\n    end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 47,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 862,
+                "annotation": "\nWhen /^I save the document '(.*)'$/ do |name|",
+                "glue_code": "When /^I save the document '(.*)'$/ do |name|\n  object = instance_variable_get(\"@#{name}\")\n  @last_return = object.save\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 60,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 863,
+                "annotation": "\nWhen /^I save the last document$/ do",
+                "glue_code": "When /^I save the last document$/ do\n  @last_return = @last.save\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 65,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 864,
+                "annotation": "\nWhen /^I create an (.*) '(.*)' from the hash '(.*)'$/ do |doc, name, hash|",
+                "glue_code": "When /^I create an (.*) '(.*)' from the hash '(.*)'$/ do |doc, name, hash|\n  klass = doc.constantize\n  attrs = instance_variable_get(\"@#{hash}\")\n  instance_variable_set(\"@#{name}\", klass.create(attrs))\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 69,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 865,
+                "annotation": "\nWhen /^I update the document '(.*)' with the hash named '(.*)'$/ do |doc_name, hash_name|",
+                "glue_code": "When /^I update the document '(.*)' with the hash named '(.*)'$/ do |doc_name, hash_name|\n  doc = instance_variable_get(\"@#{doc_name}\")\n  attrs = instance_variable_get(\"@#{hash_name}\")\n  @last_return = doc.update_attributes(attrs)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 75,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 866,
+                "annotation": "\nWhen /^I query (.*) with criteria (.*)$/ do |doc, criteria_text|",
+                "glue_code": "When /^I query (.*) with criteria (.*)$/ do |doc, criteria_text|\n  klass = doc.singularize.camelize\n  @query = @last_return = eval(\"#{klass}.criteria.#{criteria_text}\")\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 81,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 867,
+                "annotation": "\nWhen /^I query (.*) with the '(.*)' id$/ do |doc, name|",
+                "glue_code": "When /^I query (.*) with the '(.*)' id$/ do |doc, name|\n  klass = doc.singularize.camelize.constantize\n  doc = instance_variable_get(\"@#{name}\")\n  @query = @last_return = klass.criteria.id(doc.id).entries\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 86,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 868,
+                "annotation": "\nWhen /^I find a (.*) using the id of '(.*)'$/ do |type, doc_name|",
+                "glue_code": "When /^I find a (.*) using the id of '(.*)'$/ do |type, doc_name|\n  klass = type.camelize.constantize\n  doc = instance_variable_get(\"@#{doc_name}\")\n  @last_return = klass.find(doc.id)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 92,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 869,
+                "annotation": "\nWhen /^'(.+)' is the first (.+?) of '(.+)'$/ do |var_name, single_assoc, doc_name|",
+                "glue_code": "When /^'(.+)' is the first (.+?) of '(.+)'$/ do |var_name, single_assoc, doc_name|\n  doc = instance_variable_get(\"@#{doc_name}\")\n  instance_variable_set(\"@#{var_name}\", doc.send(single_assoc.pluralize).first)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 98,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 870,
+                "annotation": "\nThen /^'(.*)' is not a new record$/ do |name|",
+                "glue_code": "Then /^'(.*)' is not a new record$/ do |name|\n  instance_variable_get(\"@#{name}\").new_record?.should be_false\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 103,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 871,
+                "annotation": "\nThen /the (.*) collection should have (\\d+) documents?/ do |doc, count|",
+                "glue_code": "Then /the (.*) collection should have (\\d+) documents?/ do |doc, count|\n  klass = doc.constantize\n  klass.count.should == count.to_i\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 107,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 872,
+                "annotation": "\nThen /^the document '(.*)' roundtrips$/ do |name|",
+                "glue_code": "Then /^the document '(.*)' roundtrips$/ do |name|\n  object = instance_variable_get(\"@#{name}\")\n  from_db = object.class.find_one(object._id)\n  from_db.should == object\n  instance_variable_set(\"@#{name}\", from_db)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 112,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 873,
+                "annotation": "\nThen /^the document '(.+)' does not roundtrip$/ do |name|",
+                "glue_code": "Then /^the document '(.+)' does not roundtrip$/ do |name|\n  object = instance_variable_get(\"@#{name}\")\n  from_db = object.class.find_one(object._id)\n  from_db.should_not == object\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 119,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 874,
+                "annotation": "\nThen /^the document '(\\w+)' is reloaded$/ do |name|",
+                "glue_code": "Then /^the document '(\\w+)' is reloaded$/ do |name|\n  object = instance_variable_get(\"@#{name}\")\n  from_db = object.class.find_one(object._id)\n  instance_variable_set(\"@#{name}\", from_db)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 125,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 875,
+                "annotation": "\nThen /^the last return value is (.+)$/ do |bool_val|",
+                "glue_code": "Then /^the last return value is (.+)$/ do |bool_val|\n  @last_return.should send(\"be_#{bool_val}\")\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 131,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 876,
+                "annotation": "\nThen /^the first (.*) of '(.*)' is not a new record$/ do |assoc, name|",
+                "glue_code": "Then /^the first (.*) of '(.*)' is not a new record$/ do |assoc, name|\n  object = instance_variable_get(\"@#{name}\")\n  plural = assoc.pluralize\n  object.send(plural).first.should_not be_new_record\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 135,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 877,
+                "annotation": "\nThen /^the (\\w*) of '(.*)' is not a new record$/ do |assoc, name|",
+                "glue_code": "Then /^the (\\w*) of '(.*)' is not a new record$/ do |assoc, name|\n  object = instance_variable_get(\"@#{name}\")\n  object.send(assoc).should_not be_new_record\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 141,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 878,
+                "annotation": "\nThen /^the (\\w*) of '(.*)' roundtrips$/ do |assoc, name|",
+                "glue_code": "Then /^the (\\w*) of '(.*)' roundtrips$/ do |assoc, name|\n  object = instance_variable_get(\"@#{name}\")\n  from_db = object.class.find_one(object._id)\n  object.send(assoc).id.should == from_db.send(assoc).id\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 146,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 879,
+                "annotation": "\nThen /^the size of the last return value is (.*)$/ do |count|",
+                "glue_code": "Then /^the size of the last return value is (.*)$/ do |count|\n  @last_return.size.should == count.to_i\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 152,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/document_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "document_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 855,
+                "annotation": "Given /^I put the '(\\w+)' object on key '(\\w+)' of the '(\\w+)' hash of '(\\w+)'$/ do |value_name, key, assoc, doc_name|",
+                "glue_code": "  value = instance_variable_get(\"@#{value_name}\")\n  doc = instance_variable_get(\"@#{doc_name}\")\n  doc.send(assoc)[key] = value\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/embed_hash_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "embed_hash_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 848,
+                "annotation": "Then /^the field (\\w+) of the document '(\\w+)' is not nil$/ do |field, name|",
+                "glue_code": "  doc = instance_variable_get(\"@#{name}\")\n  doc.send(field).should_not be_nil\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/field_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "field_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 849,
+                "annotation": "\nWhen /^'(\\w+)' references '(\\w+)' as '(\\w+)'$/ do |parent, child, field|",
+                "glue_code": "When /^'(\\w+)' references '(\\w+)' as '(\\w+)'$/ do |parent, child, field|\n  parent_doc = instance_variable_get(\"@#{parent}\")\n  child_doc = instance_variable_get(\"@#{child}\")\n  parent_doc.send(\"#{field}=\", child_doc)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 5,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/field_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "field_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 850,
+                "annotation": "\nWhen /^'(\\w+)' references '(\\w+)' through '(\\w+)'$/ do |parent, child, field|",
+                "glue_code": "When /^'(\\w+)' references '(\\w+)' through '(\\w+)'$/ do |parent, child, field|\n  parent_doc = instance_variable_get(\"@#{parent}\")\n  child_doc = instance_variable_get(\"@#{child}\")\n  parent_doc.send(\"#{field.singularize}_ids\") << child_doc._id\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 11,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/field_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "field_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 851,
+                "annotation": "\nThen /^'(\\w+)' refers to '(\\w+)' as '(\\w+)'$/ do |name, other, field|",
+                "glue_code": "Then /^'(\\w+)' refers to '(\\w+)' as '(\\w+)'$/ do |name, other, field|\n  doc = instance_variable_get(\"@#{name}\")\n  other_doc = instance_variable_get(\"@#{other}\")\n  doc.send(\"#{field}\").should == other_doc\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 17,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/field_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "field_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 852,
+                "annotation": "\nThen /^'(\\w+)' has '(\\w+)' that include '(\\w+)'$/ do |name, field, included|",
+                "glue_code": "Then /^'(\\w+)' has '(\\w+)' that include '(\\w+)'$/ do |name, field, included|\n  doc = instance_variable_get(\"@#{name}\")\n  included_doc = instance_variable_get(\"@#{included}\")\n  doc.send(\"#{field}\").should include(included_doc)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 23,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/field_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "field_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 886,
+                "annotation": "\nWhen /^I query (.+) with (\\w+)$/ do |doc, finder|",
+                "glue_code": "When /^I query (.+) with (\\w+)$/ do |doc, finder|\n  self.finder_query = klass(doc).send(finder)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 4,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/finder_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "finder_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 887,
+                "annotation": "\nWhen /^I query (.+) to find_one with the (.+) of the '(.+)' document$/ do |collection, id, doc_name|",
+                "glue_code": "When /^I query (.+) to find_one with the (.+) of the '(.+)' document$/ do |collection, id, doc_name|\n  self.finder_query = klass(collection).find_one(instance_variable_get(\"@#{doc_name}\").send(id))\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 8,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/finder_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "finder_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 888,
+                "annotation": "\nThen /^the query result (?:is|was) (\\d+) documents$/ do |count|",
+                "glue_code": "Then /^the query result (?:is|was) (\\d+) documents$/ do |count|\n  query.should == count.to_i\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    "is|was)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 12,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/finder_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "finder_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 895,
+                "annotation": "When /^I create an index named (.*) on the (.*) collection$/ do |index_name, doc|",
+                "glue_code": "  klass = doc.constantize\n  klass.index(index_name)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/index_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "index_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 896,
+                "annotation": "\nThen /^there is an index on (.*) on the (.*) collection$/ do |index_name, doc|",
+                "glue_code": "Then /^there is an index on (.*) on the (.*) collection$/ do |index_name, doc|\n  klass = doc.constantize\n  klass.collection.index_information.should include(\"#{index_name}_1\")\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 5,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/index_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "index_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 880,
+                "annotation": "When /^I save the json '(\\{.*\\})'$/ do |json_text|",
+                "glue_code": "  json = JSON.parse(json_text)\n  @last_save = @collection.save(json)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [
+                    ".*\\"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/json_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "json_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 881,
+                "annotation": "\nThen /^the json '(\\{.*\\})' roundtrips$/ do |json_text|",
+                "glue_code": "Then /^the json '(\\{.*\\})' roundtrips$/ do |json_text|\n  json = JSON.parse(json_text)\n  @collection.find_one(@last_save).should be_mongo_eql(json, false)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    ".*\\"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 5,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/json_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "json_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 889,
+                "annotation": "Given /^an object '(.*)'$/ do |name|",
+                "glue_code": "  @movie = Movie.new\n  @movie.title = 'Gone with the Wind'\n  @movie.director = 'Victor Fleming'\n  @movie.writers = ['Sidney Howard']\n  @director = Director.new\n  @director.name = 'Victor Fleming'\n  @award = AcademyAward.new\n  @award.year = '1940'\n  @award.category = 'Best Director'\n  @director.awards = [@award]\n  @movie.director = @director\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/object_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "object_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 890,
+                "annotation": "\nGiven /^a hash named '(.*)':$/ do |name, table|",
+                "glue_code": "Given /^a hash named '(.*)':$/ do |name, table|\n  @all = []\n  table.hashes.each do |hash|\n    @last = hash.inject({}) do |h, (key, value)|\n      h[\"#{key.underscore.gsub(' ', '_')}\"] = value\n      h\n    end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 14,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/object_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "object_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 891,
+                "annotation": "\nGiven /^'(.*)' has (.*), an array of:$/ do |name, attribute, table|",
+                "glue_code": "Given /^'(.*)' has (.*), an array of:$/ do |name, attribute, table|\n  object = instance_variable_get(\"@#{name}\")\n  object.send(attribute + \"=\", [])\n  table.hashes.each do |hash|\n    hash.each {|key, value| object.send(attribute) << value}\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 26,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/object_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "object_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 892,
+                "annotation": "\n\nWhen /^I save the object '(.*)'$/ do |name|",
+                "glue_code": "\nWhen /^I save the object '(.*)'$/ do |name|\n  object = instance_variable_get(\"@#{name}\")\n  @last_save = @collection.save(object)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 34,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/object_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "object_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 893,
+                "annotation": "\nThen /^the object '(.*)' roundtrips$/ do |name|",
+                "glue_code": "Then /^the object '(.*)' roundtrips$/ do |name|\n  object = instance_variable_get(\"@#{name}\")\n  object.instance_variable_set(\"@_id\", @last_save)\n  @collection.find_one(@last_save).should == object\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 40,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/object_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "object_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 894,
+                "annotation": "\nThen /^the attribute '(.*)' of '(.*)' is '(.*)'$/ do |attr, var, value|",
+                "glue_code": "Then /^the attribute '(.*)' of '(.*)' is '(.*)'$/ do |attr, var, value|\n  object = instance_variable_get(\"@#{var}\")\n  object.send(attr).to_s.should == value\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 46,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/object_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "object_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 900,
+                "annotation": "When /^I update the '(.+)' for '(.+)' to '(.+)'$/ do |attr, doc_name, value|",
+                "glue_code": "  doc = instance_variable_get(\"@#{doc_name}\")\n  attrs = {attr => value}\n  @last_return = doc.update_attributes(attrs)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/partial_update_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "partial_update_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 901,
+                "annotation": "\nWhen /^someone else changes the (.+?) '(.+)' of '(.+)' to$/ do |assoc_klass, assoc_name, name, table|",
+                "glue_code": "When /^someone else changes the (.+?) '(.+)' of '(.+)' to$/ do |assoc_klass, assoc_name, name, table|\n  orig = instance_variable_get(\"@#{name}\")\n  doc = orig.class.find_one(orig._id)\n  obj = assoc_klass.constantize.new\n  table.hashes.each do |hash|\n    hash.each do |key, value|\n      obj.send(\"#{key.underscore.gsub(' ', '_')}=\", value)\n    end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 6,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/partial_update_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "partial_update_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 902,
+                "annotation": "\nWhen /^someone else changes the (.+) of '(.+)':$/ do |assoc_name, name, table|",
+                "glue_code": "When /^someone else changes the (.+) of '(.+)':$/ do |assoc_name, name, table|\n  orig = instance_variable_get(\"@#{name}\")\n  doc = orig.class.find_one(orig._id)\n  doc.send(assoc_name).clear\n  table.hashes.each do |hash|\n    doc.send(assoc_name) << hash.inject({}) do |attrs, (attr, value)|\n      attrs[\"#{attr.underscore.gsub(' ', '_')}\"] = value\n      attrs\n    end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [
+                    "$/"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 19,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/partial_update_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "partial_update_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 903,
+                "annotation": "\nWhen \"I also want a $number query with criteria $criteria\" do |number, criteria|",
+                "glue_code": "When \"I also want a $number query with criteria $criteria\" do |number, criteria|\n  instance_variable_set(\"@#{number}\", eval(\"query.#{criteria}\"))\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 8,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/query_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "query_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 904,
+                "annotation": "\nWhen /^I requery$/ do",
+                "glue_code": "When /^I requery$/ do\n  # do nothing\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 12,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/query_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "query_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 905,
+                "annotation": "\nThen /^the query result is equal to the document '(.*)'$/ do |name|",
+                "glue_code": "Then /^the query result is equal to the document '(.*)'$/ do |name|\n  doc = instance_variable_get(\"@#{name}\")\n  query.should == doc\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 16,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/query_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "query_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 906,
+                "annotation": "\nThen /^one of the query results is the document '(.*)'$/ do |name|",
+                "glue_code": "Then /^one of the query results is the document '(.*)'$/ do |name|\n  doc = instance_variable_get(\"@#{name}\")\n  query.any? {|d| d == doc}.should be_true\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 21,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/query_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "query_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 907,
+                "annotation": "\nThen /^the query result with \"(.*)\" == \"(.*)\" has a count of (.*)$/ do |key, value, count|",
+                "glue_code": "Then /^the query result with \"(.*)\" == \"(.*)\" has a count of (.*)$/ do |key, value, count|\n  query.find {|r| r.has_key?(key) and r[key] == value }['count'].should == count.to_i\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 26,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/query_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "query_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 908,
+                "annotation": "\nThen /^the query result with \"([^\\\"]*)\" == \"([^\\\"]*)\" has the document '(.*)'$/ do |key, value, name|",
+                "glue_code": "Then /^the query result with \"([^\\\"]*)\" == \"([^\\\"]*)\" has the document '(.*)'$/ do |key, value, name|\n  doc = instance_variable_get(\"@#{name}\")\n  query.find {|r| r.has_key?(key) and r[key] == value }['group'].should include(doc)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 30,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/query_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "query_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 909,
+                "annotation": "\nThen /^the query result has (.*) documents*$/ do |count|",
+                "glue_code": "Then /^the query result has (.*) documents*$/ do |count|\n  if query.respond_to?(:size)\n    query.size.should == count.to_i\n  else\n    query.count.should == count.to_i\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 35,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/query_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "query_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 910,
+                "annotation": "\nThen /^the (first|last) query result is the document '(.*)'$/ do |position, name|",
+                "glue_code": "Then /^the (first|last) query result is the document '(.*)'$/ do |position, name|\n  doc = instance_variable_get(\"@#{name}\")\n  query.entries.send(position).should == doc\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 43,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/query_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "query_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 911,
+                "annotation": "\nThen /^the size of the query result is (.*)$/ do |count|",
+                "glue_code": "Then /^the size of the query result is (.*)$/ do |count|\n  query.to_a.size.should == count.to_i\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 48,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/query_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "query_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 912,
+                "annotation": "\nThen /^the query result is the document '(.*)'$/ do |name|",
+                "glue_code": "Then /^the query result is the document '(.*)'$/ do |name|\n  object = instance_variable_get(\"@#{name}\")\n  if query.kind_of?(Array)\n    query.size.should == 1\n    query.first.should == object\n  else\n    query.should == object\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 52,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/query_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "query_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 913,
+                "annotation": "\nThen /^the query (is|is not) (empty|blank)$/ do |is, empty|",
+                "glue_code": "Then /^the query (is|is not) (empty|blank)$/ do |is, empty|\n  query.send(\"#{empty}?\").should == (is == 'is')\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 62,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/query_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "query_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 914,
+                "annotation": "\nThen /^the (.+) query (is|is not) (empty|blank)$/ do |number, is, empty|",
+                "glue_code": "Then /^the (.+) query (is|is not) (empty|blank)$/ do |number, is, empty|\n  instance_variable_get(\"@#{number}\").send(\"#{empty}?\").should == (is == 'is')\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 66,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/query_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "query_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 897,
+                "annotation": "When /^I remove '(.+)'$/ do |doc_name|",
+                "glue_code": "  doc = instance_variable_get(\"@#{doc_name}\")\n  doc.remove\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/removing_documents_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "removing_documents_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 898,
+                "annotation": "\nThen /^the document '(.+)' is not found$/ do |doc_name|",
+                "glue_code": "Then /^the document '(.+)' is not found$/ do |doc_name|\n  doc = instance_variable_get(\"@#{doc_name}\")\n  doc.class.find_one(doc.id)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 5,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/removing_documents_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "removing_documents_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 899,
+                "annotation": "\nThen /^an exception is raised if I remove '(.+)'$/ do |doc_name|",
+                "glue_code": "Then /^an exception is raised if I remove '(.+)'$/ do |doc_name|\n  doc = instance_variable_get(\"@#{doc_name}\")\n  lambda { doc.remove }.should raise_error\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 10,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/removing_documents_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "removing_documents_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 920,
+                "annotation": "\nWhen /^I query (.*) with scope '(.*)'$/ do |doc, scope|",
+                "glue_code": "When /^I query (.*) with scope '(.*)'$/ do |doc, scope|\n  self.scope_query = klass(doc).send(scope)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 4,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/scope_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "scope_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 921,
+                "annotation": "\nWhen /^I query (.*) with scopes '(.*)'$/ do |doc, scopes|",
+                "glue_code": "When /^I query (.*) with scopes '(.*)'$/ do |doc, scopes|\n  self.scope_query = scopes.split(',').inject(klass(doc)) do |result, scope|\n    result.send(scope.strip)\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 8,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/scope_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "scope_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 922,
+                "annotation": "\nWhen /^I query (.*) with lambda scope '(.*)' with parameters '(.*)'$/ do |doc, scope, params_text|",
+                "glue_code": "When /^I query (.*) with lambda scope '(.*)' with parameters '(.*)'$/ do |doc, scope, params_text|\n  params = params_text.split(',').map(&:strip)\n  self.scope_query = klass(doc).send(scope, *params)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 14,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/scope_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "scope_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 915,
+                "annotation": "\nGiven /^a class (.+)$/ do |type_name|",
+                "glue_code": "Given /^a class (.+)$/ do |type_name|\n  type_name.constantize.should be_kind_of(Class)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 16,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/string_casting_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "string_casting_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 916,
+                "annotation": "\nGiven /^I create an (.+) '(.+)' with:$/ do |klass_name, object_name, table|",
+                "glue_code": "Given /^I create an (.+) '(.+)' with:$/ do |klass_name, object_name, table|\n  step \"an #{klass_name} document named '#{object_name}' :\", table\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 20,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/string_casting_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "string_casting_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 917,
+                "annotation": "\nThen /^the object '(.+)' has an attribute '(.+)' of type (.*)$/ do |object_name, attr_name, type_name|",
+                "glue_code": "Then /^the object '(.+)' has an attribute '(.+)' of type (.*)$/ do |object_name, attr_name, type_name|\n  object = instance_variable_get(\"@#{object_name}\")\n  type_name.constantize.should === object.send(attr_name)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 24,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/string_casting_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "string_casting_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 923,
+                "annotation": "Given /^I wait (\\d+) seconds$/ do |count|",
+                "glue_code": "  sleep(count.to_i)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/timestamp_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "timestamp_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 924,
+                "annotation": "\nThen /^the created_at timestamp is not equal to the updated_at timestamp for the document '(\\w+)'$/ do |doc_name|",
+                "glue_code": "Then /^the created_at timestamp is not equal to the updated_at timestamp for the document '(\\w+)'$/ do |doc_name|\n  doc = instance_variable_get(\"@#{doc_name}\")\n  doc.created_at.should_not == doc.updated_at\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 4,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/timestamp_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "timestamp_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 918,
+                "annotation": "Given /^that @last is named '(.*)'$/ do |name|",
+                "glue_code": "  instance_variable_set(\"@#{name}\", @last)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/util_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "util_steps.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 919,
+                "annotation": "\nThen /^I invoke the debugger$/ do",
+                "glue_code": "Then /^I invoke the debugger$/ do\n  require 'ruby-debug'; Debugger.start; Debugger.settings[:autoeval] = 1; Debugger.settings[:autolist] = 1; debugger\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 4,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/util_steps.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "util_steps.rb",
+                    "extension": ".rb"
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,475 @@
+{
+    "step_definitions_per_repo": {
+        "step_definitions_id": 60,
+        "step_definitions": [
+            {
+                "step_definition_id": 4813,
+                "annotation": "@when('leadership.is_leader')",
+                "glue_code": "def i_am_leader():\n    '''The leader is the Kubernetes master node. '''\n    leader_set({'master-address': hookenv.unit_private_ip()})\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 43,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4814,
+                "annotation": "@when_not('tls.client.authorization.required')",
+                "glue_code": "def configure_easrsa():\n    '''Require the tls layer to generate certificates with \"clientAuth\". '''\n    # By default easyrsa generates the server certificates without clientAuth\n    # Setting this state before easyrsa is configured ensures the tls layer is\n    # configured to generate certificates with client authentication.\n    set_state('tls.client.authorization.required')\n    domain = hookenv.config().get('dns_domain')\n    cidr = hookenv.config().get('cidr')\n    sdn_ip = get_sdn_ip(cidr)\n    # Create extra sans that the tls layer will add to the server cert.\n    extra_sans = [\n        sdn_ip,\n        'kubernetes',\n        'kubernetes.{0}'.format(domain),\n        'kubernetes.default',\n        'kubernetes.default.svc',\n        'kubernetes.default.svc.{0}'.format(domain)\n    ]\n    unitdata.kv().set('extra_sans', extra_sans)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 49,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4815,
+                "annotation": "@when('tls.server.certificate available')",
+                "glue_code": "@when_not('k8s.server.certificate available')",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 109,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4816,
+                "annotation": "@when_not('k8s.server.certificate available')",
+                "glue_code": "def server_cert():\n    '''When the server certificate is available, get the server certificate\n    from the charm unitdata and write it to the kubernetes directory. '''\n    server_cert = '/srv/kubernetes/server.crt'\n    server_key = '/srv/kubernetes/server.key'\n    # Save the server certificate from unit data to the destination.\n    tlslib.server_cert(None, server_cert, user='ubuntu', group='ubuntu')\n    # Copy the server key from the default location to the destination.\n    tlslib.server_key(None, server_key, user='ubuntu', group='ubuntu')\n    set_state('k8s.server.certificate available')\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 110,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4817,
+                "annotation": "@when('tls.client.certificate available')",
+                "glue_code": "@when_not('k8s.client.certficate available')",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 123,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4818,
+                "annotation": "@when_not('k8s.client.certficate available')",
+                "glue_code": "def client_cert():\n    '''When the client certificate is available, get the client certificate\n    from the charm unitdata and write it to the kubernetes directory. '''\n    client_cert = '/srv/kubernetes/client.crt'\n    client_key = '/srv/kubernetes/client.key'\n    # Save the client certificate from the default location to the destination.\n    tlslib.client_cert(None, client_cert, user='ubuntu', group='ubuntu')\n    # Copy the client key from the default location to the destination.\n    tlslib.client_key(None, client_key, user='ubuntu', group='ubuntu')\n    set_state('k8s.client.certficate available')\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 124,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4819,
+                "annotation": "@when('tls.certificate.authority available')",
+                "glue_code": "@when_not('k8s.certificate.authority available')",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 137,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4820,
+                "annotation": "@when_not('k8s.certificate.authority available')",
+                "glue_code": "def ca():\n    '''When the Certificate Authority is available, copy the CA from the\n    default location to the /srv/kubernetes directory. '''\n    ca_crt = '/srv/kubernetes/ca.crt'\n    # Copy the Certificate Authority to the destination directory.\n    tlslib.ca(None, ca_crt, user='ubuntu', group='ubuntu')\n    set_state('k8s.certificate.authority available')\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 138,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4821,
+                "annotation": "@when('kubelet.available', 'leadership.is_leader')",
+                "glue_code": "@when_not('kubedns.available', 'skydns.available')",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 148,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4822,
+                "annotation": "@when_not('kubedns.available', 'skydns.available')",
+                "glue_code": "def launch_dns():\n    '''Create the \"kube-system\" namespace, the kubedns resource controller,\n    and the kubedns service. '''\n    hookenv.log('Creating kubernetes kubedns on the master node.')\n    # Only launch and track this state on the leader.\n    # Launching duplicate kubeDNS rc will raise an error\n    # Run a command to check if the apiserver is responding.\n    return_code = call(split('kubectl cluster-info'))\n    if return_code != 0:\n        hookenv.log('kubectl command failed, waiting for apiserver to start.')\n        remove_state('kubedns.available')\n        # Return without setting kubedns.available so this method will retry.\n        return\n    # Check for the \"kube-system\" namespace.\n    return_code = call(split('kubectl get namespace kube-system'))\n    if return_code != 0:\n        # Create the kube-system namespace that is used by the kubedns files.\n        check_call(split('kubectl create namespace kube-system'))\n    # Check for the kubedns replication controller.\n    return_code = call(split('kubectl get -f files/manifests/kubedns-rc.yaml'))\n    if return_code != 0:\n        # Create the kubedns replication controller from the rendered file.\n        check_call(split('kubectl create -f files/manifests/kubedns-rc.yaml'))\n    # Check for the kubedns service.\n    return_code = call(split('kubectl get -f files/manifests/kubedns-svc.yaml'))\n    if return_code != 0:\n        # Create the kubedns service from the rendered file.\n        check_call(split('kubectl create -f files/manifests/kubedns-svc.yaml'))\n    set_state('kubedns.available')\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 149,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4823,
+                "annotation": "@when('skydns.available', 'leadership.is_leader')",
+                "glue_code": "def convert_to_kubedns():\n    '''Delete the skydns containers to make way for the kubedns containers.'''\n    hookenv.log('Deleteing the old skydns deployment.')\n    # Delete the skydns replication controller.\n    return_code = call(split('kubectl delete rc kube-dns-v11'))\n    # Delete the skydns service.\n    return_code = call(split('kubectl delete svc kube-dns'))\n    remove_state('skydns.available')\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 181,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4824,
+                "annotation": "@when('docker.available')",
+                "glue_code": "@when_not('etcd.available')",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 192,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4825,
+                "annotation": "@when_not('etcd.available')",
+                "glue_code": "def relation_message():\n    '''Take over messaging to let the user know they are pending a relationship\n    to the ETCD cluster before going any further. '''\n    status_set('waiting', 'Waiting for relation to ETCD')\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 193,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4826,
+                "annotation": "@when('kubeconfig.created')",
+                "glue_code": "@when('etcd.available')",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 200,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4827,
+                "annotation": "@when('etcd.available')",
+                "glue_code": "@when_not('kubelet.available', 'proxy.available')",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 201,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4828,
+                "annotation": "@when_not('kubelet.available', 'proxy.available')",
+                "glue_code": "def start_kubelet(etcd):\n    '''Run the hyperkube container that starts the kubernetes services.\n    When the leader, run the master services (apiserver, controller, scheduler,\n    proxy)\n    using the master.json from the rendered manifest directory.\n    When a follower, start the node services (kubelet, and proxy). '''\n    render_files(etcd)\n    # Use the Compose class that encapsulates the docker-compose commands.\n    compose = Compose('files/kubernetes')\n    status_set('maintenance', 'Starting the Kubernetes services.')\n    if is_leader():\n        compose.up('master')\n        compose.up('proxy')\n        set_state('kubelet.available')\n        # Open the secure port for api-server.\n        hookenv.open_port(6443)\n    else:\n        # Start the Kubernetes kubelet container using docker-compose.\n        compose.up('kubelet')\n        set_state('kubelet.available')\n        # Start the Kubernetes proxy container using docker-compose.\n        compose.up('proxy')\n        set_state('proxy.available')\n    status_set('active', 'Kubernetes services started')\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 202,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4829,
+                "annotation": "@when('docker.available')",
+                "glue_code": "@when_not('kubectl.downloaded')",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 229,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4830,
+                "annotation": "@when_not('kubectl.downloaded')",
+                "glue_code": "def download_kubectl():\n    '''Download the kubectl binary to test and interact with the cluster.'''\n    status_set('maintenance', 'Downloading the kubectl binary')\n    version = hookenv.config()['version']\n    cmd = 'wget -nv -O /usr/local/bin/kubectl https://storage.googleapis.com' \\\n          '/kubernetes-release/release/{0}/bin/linux/{1}/kubectl'\n    cmd = cmd.format(version, arch())\n    hookenv.log('Downloading kubelet: {0}'.format(cmd))\n    check_call(split(cmd))\n    cmd = 'chmod +x /usr/local/bin/kubectl'\n    check_call(split(cmd))\n    set_state('kubectl.downloaded')\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 230,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4831,
+                "annotation": "@when('kubectl.downloaded', 'leadership.is_leader', 'k8s.certificate.authority available', 'k8s.client.certficate available')  # noqa",
+                "glue_code": "@when_not('kubeconfig.created')",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 245,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4832,
+                "annotation": "@when_not('kubeconfig.created')",
+                "glue_code": "def master_kubeconfig():\n    '''Create the kubernetes configuration for the master unit. The master\n    should create a package with the client credentials so the user can\n    interact securely with the apiserver.'''\n    hookenv.log('Creating Kubernetes configuration for master node.')\n    directory = '/srv/kubernetes'\n    ca = '/srv/kubernetes/ca.crt'\n    key = '/srv/kubernetes/client.key'\n    cert = '/srv/kubernetes/client.crt'\n    # Get the public address of the apiserver so users can access the master.\n    server = 'https://{0}:{1}'.format(hookenv.unit_public_ip(), '6443')\n    # Create the client kubeconfig so users can access the master node.\n    create_kubeconfig(directory, server, ca, key, cert)\n    # Copy the kubectl binary to this directory.\n    cmd = 'cp -v /usr/local/bin/kubectl {0}'.format(directory)\n    check_call(split(cmd))\n    # Use a context manager to run the tar command in a specific directory.\n    with chdir(directory):\n        # Create a package with kubectl and the files to use it externally.\n        cmd = 'tar -cvzf /home/ubuntu/kubectl_package.tar.gz ca.crt ' \\\n              'client.key client.crt kubectl kubeconfig'\n        check_call(split(cmd))\n\n    # This sets up the client workspace consistently on the leader and nodes.\n    node_kubeconfig()\n    set_state('kubeconfig.created')\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 246,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4833,
+                "annotation": "@when('kubectl.downloaded', 'k8s.certificate.authority available', 'k8s.server.certificate available')  # noqa",
+                "glue_code": "@when_not('kubeconfig.created', 'leadership.is_leader')",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 275,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4834,
+                "annotation": "@when_not('kubeconfig.created', 'leadership.is_leader')",
+                "glue_code": "def node_kubeconfig():\n    '''Create the kubernetes configuration (kubeconfig) for this unit.\n    The the nodes will create a kubeconfig with the server credentials so\n    the services can interact securely with the apiserver.'''\n    hookenv.log('Creating Kubernetes configuration for worker node.')\n    directory = '/var/lib/kubelet'\n    ca = '/srv/kubernetes/ca.crt'\n    cert = '/srv/kubernetes/server.crt'\n    key = '/srv/kubernetes/server.key'\n    # Get the private address of the apiserver for communication between units.\n    server = 'https://{0}:{1}'.format(leader_get('master-address'), '6443')\n    # Create the kubeconfig for the other services.\n    kubeconfig = create_kubeconfig(directory, server, ca, key, cert)\n    # Install the kubeconfig in the root user's home directory.\n    install_kubeconfig(kubeconfig, '/root/.kube', 'root')\n    # Install the kubeconfig in the ubunut user's home directory.\n    install_kubeconfig(kubeconfig, '/home/ubuntu/.kube', 'ubuntu')\n    set_state('kubeconfig.created')\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 276,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4835,
+                "annotation": "@when('proxy.available')",
+                "glue_code": "@when_not('cadvisor.available')",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 297,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4836,
+                "annotation": "@when_not('cadvisor.available')",
+                "glue_code": "def start_cadvisor():\n    '''Start the cAdvisor container that gives metrics about the other\n    application containers on this system. '''\n    compose = Compose('files/kubernetes')\n    compose.up('cadvisor')\n    hookenv.open_port(8088)\n    status_set('active', 'cadvisor running on port 8088')\n    set_state('cadvisor.available')\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 298,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4837,
+                "annotation": "@when('kubelet.available', 'kubeconfig.created')",
+                "glue_code": "@when_any('proxy.available', 'cadvisor.available', 'kubedns.available')",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 309,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 4838,
+                "annotation": "@when_any('proxy.available', 'cadvisor.available', 'kubedns.available')",
+                "glue_code": "def final_message():\n    '''Issue some final messages when the services are started. '''\n    # TODO: Run a simple/quick health checks before issuing this message.\n    status_set('active', 'Kubernetes running.')\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 310,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive/k8s.py",
+                    "directory": "gcb-builder/vendor/k8s.io/kubernetes/cluster/juju/layers/kubernetes/reactive",
+                    "filename": "k8s.py",
+                    "extension": ".py"
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,489 @@
+{
+    "gherkin_extracted_per_repo": {
+        "ghrkin_extrated_id": 106,
+        "gherkin_extrated": [
+            {
+                "feature": "processing caps",
+                "background": [],
+                "scenarios": [
+                    {
+                        "scenario_name": "",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"input.html\" with:\n\"\"\"\nL. A. Paul is a name\nL.A.P.D. is an acronym\nLA is the normal case\nLA. is a twist on the normal case that does no harm\nLA..PD and LA...PD are fringe cases, but also do no harm\n\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"input.html\" with:\n\"\"\"\nL. A. Paul is a name\nL.A.P.D. is an acronym\nLA is the normal case\nLA. is a twist on the normal case that does no harm\nLA..PD and LA...PD are fringe cases, but also do no harm\n\n\"\"\"",
+                                "simple_template": "a file named \"input.html\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "When I run `typogruby -c input.html`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I run `typogruby -c input.html`",
+                                "simple_template": "I run `typogruby -c input.html`",
+                                "regex_to_link_to_step": "^I\\ run\\ `typogruby\\ \\-c\\ input\\.html`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain exactly:\n\"\"\"\nL. A. Paul is a name\n<span class=\"caps\">L.A.P.D.</span> is an acronym\n<span class=\"caps\">LA</span> is the normal case\n<span class=\"caps\">LA.</span> is a twist on the normal case that does no harm\n<span class=\"caps\">LA..PD</span> and <span class=\"caps\">LA.</span>..<span class=\"caps\">PD</span> are fringe cases, but also do no harm\n\n\"\"\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain exactly:\n\"\"\"\nL. A. Paul is a name\n<span class=\"caps\">L.A.P.D.</span> is an acronym\n<span class=\"caps\">LA</span> is the normal case\n<span class=\"caps\">LA.</span> is a twist on the normal case that does no harm\n<span class=\"caps\">LA..PD</span> and <span class=\"caps\">LA.</span>..<span class=\"caps\">PD</span> are fringe cases, but also do no harm\n\n\"\"\"",
+                                "simple_template": "the output should contain exactly:",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ exactly:$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "And the exit status should be 0",
+                                "original_keyword": "And",
+                                "keyword": "Then",
+                                "template": "the exit status should be 0",
+                                "simple_template": "the exit status should be 0",
+                                "regex_to_link_to_step": "^the\\ exit\\ status\\ should\\ be\\ 0$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    }
+                ]
+            },
+            {
+                "feature": "ignoring parts of a file",
+                "background": [],
+                "scenarios": [
+                    {
+                        "scenario_name": "",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"input.html\" with:\n\"\"\"\n<script>\ndocument.write(\"<p>Foo BAR!</p>\");\n</script>\n<p>\"This IS a simple file!</p>\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"input.html\" with:\n\"\"\"\n<script>\ndocument.write(\"<p>Foo BAR!</p>\");\n</script>\n<p>\"This IS a simple file!</p>\n\"\"\"",
+                                "simple_template": "a file named \"input.html\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "When I run `typogruby input.html`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I run `typogruby input.html`",
+                                "simple_template": "I run `typogruby input.html`",
+                                "regex_to_link_to_step": "^I\\ run\\ `typogruby\\ input\\.html`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain exactly:\n\"\"\"\n<script>\ndocument.write(\"<p>Foo BAR!</p>\");\n</script>\n<p><span class=\"dquo\">&#8220;</span>This <span class=\"caps\">IS</span> a simple&nbsp;file!</p>\n\"\"\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain exactly:\n\"\"\"\n<script>\ndocument.write(\"<p>Foo BAR!</p>\");\n</script>\n<p><span class=\"dquo\">&#8220;</span>This <span class=\"caps\">IS</span> a simple&nbsp;file!</p>\n\"\"\"",
+                                "simple_template": "the output should contain exactly:",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ exactly:$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "And the exit status should be 0",
+                                "original_keyword": "And",
+                                "keyword": "Then",
+                                "template": "the exit status should be 0",
+                                "simple_template": "the exit status should be 0",
+                                "regex_to_link_to_step": "^the\\ exit\\ status\\ should\\ be\\ 0$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    }
+                ]
+            },
+            {
+                "feature": "various inputs",
+                "background": [
+                    {
+                        "step": "Given a file named \"input.html\" with:\n\"\"\"\n<p>\"This IS a simple file!</p>\n\"\"\"",
+                        "original_keyword": "Given",
+                        "keyword": "Given",
+                        "template": "a file named \"input.html\" with:\n\"\"\"\n<p>\"This IS a simple file!</p>\n\"\"\"",
+                        "simple_template": "a file named \"input.html\" with:",
+                        "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                        "step_definition_id": -1
+                    },
+                    {
+                        "step": "And a file named \"input2.html\" with:\n\"\"\"\n<p>This is another file</p>\n\"\"\"",
+                        "original_keyword": "And",
+                        "keyword": "Given",
+                        "template": "a file named \"input2.html\" with:\n\"\"\"\n<p>This is another file</p>\n\"\"\"",
+                        "simple_template": "a file named \"input2.html\" with:",
+                        "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                        "step_definition_id": -1
+                    }
+                ],
+                "scenarios": [
+                    {
+                        "scenario_name": "take input from STDIN",
+                        "steps": [
+                            {
+                                "step": "When I run `typogruby < input.html`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I run `typogruby < input.html`",
+                                "simple_template": "I run `typogruby < input.html`",
+                                "regex_to_link_to_step": "^I\\ run\\ `typogruby\\ <\\ input\\.html`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain exactly:\n\"\"\"\n<p><span class=\"dquo\">&#8220;</span>This <span class=\"caps\">IS</span> a simple&nbsp;file!</p>\n\"\"\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain exactly:\n\"\"\"\n<p><span class=\"dquo\">&#8220;</span>This <span class=\"caps\">IS</span> a simple&nbsp;file!</p>\n\"\"\"",
+                                "simple_template": "the output should contain exactly:",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ exactly:$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "And the exit status should be 0",
+                                "original_keyword": "And",
+                                "keyword": "Then",
+                                "template": "the exit status should be 0",
+                                "simple_template": "the exit status should be 0",
+                                "regex_to_link_to_step": "^the\\ exit\\ status\\ should\\ be\\ 0$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    },
+                    {
+                        "scenario_name": "multiple input files",
+                        "steps": [
+                            {
+                                "step": "When I run `typogruby input.html input2.html`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I run `typogruby input.html input2.html`",
+                                "simple_template": "I run `typogruby input.html input2.html`",
+                                "regex_to_link_to_step": "^I\\ run\\ `typogruby\\ input\\.html\\ input2\\.html`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain exactly:\n\"\"\"\n<p><span class=\"dquo\">&#8220;</span>This <span class=\"caps\">IS</span> a simple&nbsp;file!</p><p>This is another&nbsp;file</p>\n\"\"\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain exactly:\n\"\"\"\n<p><span class=\"dquo\">&#8220;</span>This <span class=\"caps\">IS</span> a simple&nbsp;file!</p><p>This is another&nbsp;file</p>\n\"\"\"",
+                                "simple_template": "the output should contain exactly:",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ exactly:$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "And the exit status should be 0",
+                                "original_keyword": "And",
+                                "keyword": "Then",
+                                "template": "the exit status should be 0",
+                                "simple_template": "the exit status should be 0",
+                                "regex_to_link_to_step": "^the\\ exit\\ status\\ should\\ be\\ 0$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    }
+                ]
+            },
+            {
+                "feature": "selective filtering",
+                "background": [
+                    {
+                        "step": "Given a file named \"input.html\" with:\n\"\"\"\n<p>\"This IS a simple file!</p>\n\"\"\"",
+                        "original_keyword": "Given",
+                        "keyword": "Given",
+                        "template": "a file named \"input.html\" with:\n\"\"\"\n<p>\"This IS a simple file!</p>\n\"\"\"",
+                        "simple_template": "a file named \"input.html\" with:",
+                        "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                        "step_definition_id": -1
+                    }
+                ],
+                "scenarios": [
+                    {
+                        "scenario_name": "using just one filter",
+                        "steps": [
+                            {
+                                "step": "When I run `typogruby -w input.html`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I run `typogruby -w input.html`",
+                                "simple_template": "I run `typogruby -w input.html`",
+                                "regex_to_link_to_step": "^I\\ run\\ `typogruby\\ \\-w\\ input\\.html`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain exactly:\n\"\"\"\n<p>\"This IS a simple&nbsp;file!</p>\n\"\"\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain exactly:\n\"\"\"\n<p>\"This IS a simple&nbsp;file!</p>\n\"\"\"",
+                                "simple_template": "the output should contain exactly:",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ exactly:$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "And the exit status should be 0",
+                                "original_keyword": "And",
+                                "keyword": "Then",
+                                "template": "the exit status should be 0",
+                                "simple_template": "the exit status should be 0",
+                                "regex_to_link_to_step": "^the\\ exit\\ status\\ should\\ be\\ 0$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    },
+                    {
+                        "scenario_name": "using just several filters",
+                        "steps": [
+                            {
+                                "step": "When I run `typogruby -cw input.html`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I run `typogruby -cw input.html`",
+                                "simple_template": "I run `typogruby -cw input.html`",
+                                "regex_to_link_to_step": "^I\\ run\\ `typogruby\\ \\-cw\\ input\\.html`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain exactly:\n\"\"\"\n<p>\"This <span class=\"caps\">IS</span> a simple&nbsp;file!</p>\n\"\"\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain exactly:\n\"\"\"\n<p>\"This <span class=\"caps\">IS</span> a simple&nbsp;file!</p>\n\"\"\"",
+                                "simple_template": "the output should contain exactly:",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ exactly:$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "And the exit status should be 0",
+                                "original_keyword": "And",
+                                "keyword": "Then",
+                                "template": "the exit status should be 0",
+                                "simple_template": "the exit status should be 0",
+                                "regex_to_link_to_step": "^the\\ exit\\ status\\ should\\ be\\ 0$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    },
+                    {
+                        "scenario_name": "excluding a single filter",
+                        "steps": [
+                            {
+                                "step": "When I run `typogruby --no-widows input.html`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I run `typogruby --no-widows input.html`",
+                                "simple_template": "I run `typogruby --no-widows input.html`",
+                                "regex_to_link_to_step": "^I\\ run\\ `typogruby\\ \\-\\-no\\-widows\\ input\\.html`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain exactly:\n\"\"\"\n<p><span class=\"dquo\">&#8220;</span>This <span class=\"caps\">IS</span> a simple file!</p>\n\"\"\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain exactly:\n\"\"\"\n<p><span class=\"dquo\">&#8220;</span>This <span class=\"caps\">IS</span> a simple file!</p>\n\"\"\"",
+                                "simple_template": "the output should contain exactly:",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ exactly:$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "And the exit status should be 0",
+                                "original_keyword": "And",
+                                "keyword": "Then",
+                                "template": "the exit status should be 0",
+                                "simple_template": "the exit status should be 0",
+                                "regex_to_link_to_step": "^the\\ exit\\ status\\ should\\ be\\ 0$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    },
+                    {
+                        "scenario_name": "excluding multiple filters",
+                        "steps": [
+                            {
+                                "step": "When I run `typogruby --no-widows --no-caps input.html`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I run `typogruby --no-widows --no-caps input.html`",
+                                "simple_template": "I run `typogruby --no-widows --no-caps input.html`",
+                                "regex_to_link_to_step": "^I\\ run\\ `typogruby\\ \\-\\-no\\-widows\\ \\-\\-no\\-caps\\ input\\.html`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain exactly:\n\"\"\"\n<p><span class=\"dquo\">&#8220;</span>This IS a simple file!</p>\n\"\"\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain exactly:\n\"\"\"\n<p><span class=\"dquo\">&#8220;</span>This IS a simple file!</p>\n\"\"\"",
+                                "simple_template": "the output should contain exactly:",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ exactly:$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "And the exit status should be 0",
+                                "original_keyword": "And",
+                                "keyword": "Then",
+                                "template": "the exit status should be 0",
+                                "simple_template": "the exit status should be 0",
+                                "regex_to_link_to_step": "^the\\ exit\\ status\\ should\\ be\\ 0$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    }
+                ]
+            },
+            {
+                "feature": "Simple usage",
+                "background": [],
+                "scenarios": [
+                    {
+                        "scenario_name": "getting help",
+                        "steps": [
+                            {
+                                "step": "When I run `typogruby -h`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I run `typogruby -h`",
+                                "simple_template": "I run `typogruby -h`",
+                                "regex_to_link_to_step": "^I\\ run\\ `typogruby\\ \\-h`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain \"Usage: typogruby [options] filename [filename, ...]\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain \"Usage: typogruby [options] filename [filename, ...]\"",
+                                "simple_template": "the output should contain \"Usage: typogruby [options] filename [filename, ...]\"",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ (.+?)$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "And the exit status should be 0",
+                                "original_keyword": "And",
+                                "keyword": "Then",
+                                "template": "the exit status should be 0",
+                                "simple_template": "the exit status should be 0",
+                                "regex_to_link_to_step": "^the\\ exit\\ status\\ should\\ be\\ 0$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    },
+                    {
+                        "scenario_name": "getting the version number",
+                        "steps": [
+                            {
+                                "step": "When I run `typogruby -v`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I run `typogruby -v`",
+                                "simple_template": "I run `typogruby -v`",
+                                "regex_to_link_to_step": "^I\\ run\\ `typogruby\\ \\-v`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain \"Typogruby \"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain \"Typogruby \"",
+                                "simple_template": "the output should contain \"Typogruby \"",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ (.+?)$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    },
+                    {
+                        "scenario_name": "filtering a file",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"input.html\" with:\n\"\"\"\n<p>\"This IS a simple file!</p>\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"input.html\" with:\n\"\"\"\n<p>\"This IS a simple file!</p>\n\"\"\"",
+                                "simple_template": "a file named \"input.html\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "When I run `typogruby input.html`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I run `typogruby input.html`",
+                                "simple_template": "I run `typogruby input.html`",
+                                "regex_to_link_to_step": "^I\\ run\\ `typogruby\\ input\\.html`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain exactly:\n\"\"\"\n<p><span class=\"dquo\">&#8220;</span>This <span class=\"caps\">IS</span> a simple&nbsp;file!</p>\n\"\"\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain exactly:\n\"\"\"\n<p><span class=\"dquo\">&#8220;</span>This <span class=\"caps\">IS</span> a simple&nbsp;file!</p>\n\"\"\"",
+                                "simple_template": "the output should contain exactly:",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ exactly:$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "And the exit status should be 0",
+                                "original_keyword": "And",
+                                "keyword": "Then",
+                                "template": "the exit status should be 0",
+                                "simple_template": "the exit status should be 0",
+                                "regex_to_link_to_step": "^the\\ exit\\ status\\ should\\ be\\ 0$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    },
+                    {
+                        "scenario_name": "Writing output to a file",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"input.html\" with:\n\"\"\"\n<p>\"This IS a simple file!</p>\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"input.html\" with:\n\"\"\"\n<p>\"This IS a simple file!</p>\n\"\"\"",
+                                "simple_template": "a file named \"input.html\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "When I run `typogruby -o output.html input.html`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I run `typogruby -o output.html input.html`",
+                                "simple_template": "I run `typogruby -o output.html input.html`",
+                                "regex_to_link_to_step": "^I\\ run\\ `typogruby\\ \\-o\\ output\\.html\\ input\\.html`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the file \"output.html\" should contain exactly:\n\"\"\"\n<p><span class=\"dquo\">&#8220;</span>This <span class=\"caps\">IS</span> a simple&nbsp;file!</p>\n\"\"\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the file \"output.html\" should contain exactly:\n\"\"\"\n<p><span class=\"dquo\">&#8220;</span>This <span class=\"caps\">IS</span> a simple&nbsp;file!</p>\n\"\"\"",
+                                "simple_template": "the file \"output.html\" should contain exactly:",
+                                "regex_to_link_to_step": "^the\\ file\\ (.+?)\\ should\\ contain\\ exactly:$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "And the exit status should be 0",
+                                "original_keyword": "And",
+                                "keyword": "Then",
+                                "template": "the exit status should be 0",
+                                "simple_template": "the exit status should be 0",
+                                "regex_to_link_to_step": "^the\\ exit\\ status\\ should\\ be\\ 0$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    }
+                ]
+            }
+        ]
+    }
+}

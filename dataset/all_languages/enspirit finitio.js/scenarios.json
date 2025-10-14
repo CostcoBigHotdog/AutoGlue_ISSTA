@@ -1,0 +1,5414 @@
+[
+  {
+    "feature": "MultiRelationType",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nAge  = Integer( i | i>=0 )\nInfo = {{ name : String, age :? Age }}\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nAge  = Integer( i | i>=0 )\nInfo = {{ name : String, age :? Age }}\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Dressing a valid multi relation",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[{ \"name\": \"Finitio\", \"age\": 1 }]' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Info",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing when age is missing",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[{ \"name\": \"Finitio\" }]' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Info",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing when name is missing",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[{ \"age\": 1 }]' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Missing attribute `name` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing with an extra attribute",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[{ \"name\": \"Finitio\", \"age\": 1, \"extra\": \"foo\" }]' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Unrecognized attribute `extra` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing with an invalid attribute",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[{ \"name\": \"Finitio\", \"age\": -1 }]' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Invalid Age: `-1` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "MultiTupleType",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nAge   = Integer( i | i>=0 )\nInfo  = { name : String, age :? Age }\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nAge   = Integer( i | i>=0 )\nInfo  = { name : String, age :? Age }\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Dressing a valid multi tuple",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"name\": \"Finitio\", \"age\": 1 }' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Info",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing when age is missing",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"name\": \"Finitio\" }' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Info",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing when name is missing",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"age\": 1 }' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Missing attribute `name` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing with an extra attribute",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"name\": \"Finitio\", \"age\": 1, \"extra\": \"foo\" }' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Unrecognized attribute `extra` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing with an invalid attribute",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"name\": \"Finitio\", \"age\": -1 }' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Invalid Age: `-1` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "RelationType",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nAge  = Integer( i | i>=0 )\nInfo = {{ name: String, age: Age }}\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nAge  = Integer( i | i>=0 )\nInfo = {{ name: String, age: Age }}\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Dressing a valid tuple",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[{ \"name\": \"Finitio\", \"age\": 1 }]' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Info",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing when an invalid tuple",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[{ \"name\": \"Finitio\" }]' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Missing attribute `age` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing in presence of duplicates",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document with Info:\n\"\"\"\n[{ \"name\": \"Finitio\", \"age\": 1 },\n { \"name\": \"Finitio\", \"age\": 1 }]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Duplicate Tuple: `{\"name\":\"Finitio\",\"age\":1}` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "SeqType",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nIntSeq = [Integer]\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nIntSeq = [Integer]\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Dressing an empty sequence",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[]' with IntSeq",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for IntSeq",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing a sequence of integers",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[12, 16]' with IntSeq",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for IntSeq",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing a sequence with duplicates",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[12, 15, 12]' with IntSeq",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for IntSeq",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing a sequence containing reals",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[12, 2.5]' with IntSeq",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid IntSeq |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Invalid Integer: `2.5` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "SetType",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nIntSet = {Integer}\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nIntSet = {Integer}\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Dressing an empty set",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[]' with IntSet",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for IntSet",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing a set of integers",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[12, 16]' with IntSet",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for IntSet",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing in presence of duplicates",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[12, 15, 12]' with IntSet",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Duplicate value: `12` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing a set containing reals",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[12, 2.5]' with IntSet",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Invalid Integer: `2.5` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "StructType",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nAge  = Integer( i | i>=0 )\nInfo = <String, Age>\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nAge  = Integer( i | i>=0 )\nInfo = <String, Age>\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Dressing a valid struct",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[\"Finitio\", 1]' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Info",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing when an attribute is missing",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[\"Finitio\"]' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Struct size mismatch: 1 for 2 |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing with an extra attribute",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[\"Finitio\", 1, \"foo\"]' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Struct size mismatch: 3 for 2 |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing with an invalid attribute",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '[\"Finitio\", -1]' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Invalid Age: `-1` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "SubType",
+    "background": [
+      {
+        "step": "Given the World is\n\"\"\"\n{\n  _: { isEven: function(i){ return i%2 == 0; } }\n}\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the World is\n\"\"\"\n{\n  _: { isEven: function(i){ return i%2 == 0; } }\n}\n\"\"\"",
+        "simple_template": "the World is",
+        "regex_to_link_to_step": "^the\\ World\\ is$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "Given the System is\n\"\"\"\nPosint = Integer( i | i>= 0 )\nName   = String :: /^[a-z]+$/\nAge    = Integer :: 1..99\nScore  = Integer :: { 1, 5, 10, 20 }\nEven   = Integer :: &_.isEven\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nPosint = Integer( i | i>= 0 )\nName   = String :: /^[a-z]+$/\nAge    = Integer :: 1..99\nScore  = Integer :: { 1, 5, 10, 20 }\nEven   = Integer :: &_.isEven\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Dressing a valid integer",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12' with Posint",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Posint",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing an invalid integer",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '-12' with Posint",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Posint: `-12` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing a valid Name",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"hello\"' with Name",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Name",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing an invalid Name",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"hello world\"' with Name",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Name: `hello world` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing a valid Age",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '35' with Age",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Age",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing an invalid Age",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '265' with Age",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Age: `265` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing a valid Score",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '10' with Score",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Score",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing an invalid Score",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '265' with Score",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Score: `265` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing a valid Even",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '10' with Even",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Even",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing an invalid Even",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '265' with Even",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Even: `265` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "TupleType with extra",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nAge  = Integer( i | i>=0 )\nInfo = { name: String, ... }\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nAge  = Integer( i | i>=0 )\nInfo = { name: String, ... }\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Dressing a valid tuple",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"name\": \"Finitio\", \"age\": 1, \"foo\": 42 }' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Info",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing with extra attributes of different types",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"name\": \"Finitio\", \"age\": 1, \"extra\": \"foo\" }' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Info",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing when an attribute is missing",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"age\": 42, \"foo\": 42 }' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Missing attribute `name` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "TupleType with typed extra",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nAge  = Integer( i | i>=0 )\nInfo = { name: String, ...: Integer }\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nAge  = Integer( i | i>=0 )\nInfo = { name: String, ...: Integer }\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Dressing a valid tuple",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"name\": \"Finitio\", \"age\": 1, \"foo\": 42 }' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Info",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing with an invalid extra field",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"name\": \"Finitio\", \"age\": 42, \"foo\": \"42\" }' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Invalid Integer: `42` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "TupleType",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nAge  = Integer( i | i>=0 )\nInfo = { name: String, age: Age }\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nAge  = Integer( i | i>=0 )\nInfo = { name: String, age: Age }\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Dressing a valid tuple",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"name\": \"Finitio\", \"age\": 1 }' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Info",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing when an attribute is missing",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"name\": \"Finitio\" }' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Missing attribute `age` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing with an extra attribute",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"name\": \"Finitio\", \"age\": 1, \"extra\": \"foo\" }' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Unrecognized attribute `extra` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing with an invalid attribute",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"name\": \"Finitio\", \"age\": -1 }' with Info",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Invalid Age: `-1` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "UnionType",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nAnyNumber = Integer|Real\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nAnyNumber = Integer|Real\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Dressing an integer",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12' with AnyNumber",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for AnyNumber",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing a real",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12.5' with AnyNumber",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for AnyNumber",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Dressing anything else",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"foo\"' with AnyNumber",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid AnyNumber: `foo` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Invalid Real: `foo` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Any#isSuperType",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nTop    = .\nInt    = Integer\nSub    = Integer( i | i>0 )\nSeq    = [Integer]\nSet    = {Integer}\nTuple  = { age: Integer }\nRel    = {{ age: Integer }}\nStruct = <Integer>\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nTop    = .\nInt    = Integer\nSub    = Integer( i | i>0 )\nSeq    = [Integer]\nSet    = {Integer}\nTuple  = { age: Integer }\nRel    = {{ age: Integer }}\nStruct = <Integer>\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against itself",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Top is a super type of Top",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against any other type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Top is a super type of Int",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And Top is a super type of Sub",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And Top is a super type of Seq",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And Top is a super type of Set",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And Top is a super type of Tuple",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And Top is a super type of Rel",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And Top is a super type of Struct",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Relation#isSuperTypeOf",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nTop = {{ foo: Numeric, bar: Integer }}\nSub = {{ foo: Real,    bar: Integer( i | i>0 ) }}\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nTop = {{ foo: Numeric, bar: Integer }}\nSub = {{ foo: Real,    bar: Integer( i | i>0 ) }}\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against itself",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Top is a super type of Top",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a relation type with sbyc sub types",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Top is a super type of Sub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Seq#isSuperTypeOf",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nTop  = [Integer]\nSub  = [Integer( i | i > 100 )]\nSuub = Sub( s | size(s) > 0 )\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nTop  = [Integer]\nSub  = [Integer( i | i > 100 )]\nSuub = Sub( s | size(s) > 0 )\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against itself",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Top is a super type of Top",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a subtype of the element type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Top is a super type of Sub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a sbyc type subtyping it further",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Sub is a super type of Suub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is a super type of Suub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Set#isSuperTypeOf",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nTop  = {Integer}\nSub  = {Integer( i | i > 100 )}\nSuub = Sub( s | size(s) > 0 )\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nTop  = {Integer}\nSub  = {Integer( i | i > 100 )}\nSuub = Sub( s | size(s) > 0 )\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against itself",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Top is a super type of Top",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a subtype for the element type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Top is a super type of Sub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a sbyc type subtyping it further",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Sub is a super type of Suub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is a super type of Suub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Struct#isSuperTypeOf",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nTop = <Numeric, Integer>\nSub = <Real, Integer( i | i>0 )>\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nTop = <Numeric, Integer>\nSub = <Real, Integer( i | i>0 )>\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against itself",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Top is a super type of Top",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a struct type with sbyc sub types",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Top is a super type of Sub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "SubType#isSuperTypeOf",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nTop = Integer\nPos = Integer( i | i > 0 )\nBig = Pos( i | i > 100 )\nSug = Top :: /[0..9]+/\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nTop = Integer\nPos = Integer( i | i > 0 )\nBig = Pos( i | i > 100 )\nSug = Top :: /[0..9]+/\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against itself",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Top is a super type of Top",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against sbyc subtypes",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Top is a super type of Pos",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is a super type of Big",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against sbyc of sbyc",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Pos is a super type of Big",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "With syntactic sugar for constraints",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Top is a super type of Sug",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Tuple#isSuperTypeOf",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Against itself",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nTop = { foo: Numeric, bar: Integer }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is a super type of Top",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against an equivalent type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nTop = { foo: Numeric, bar: Integer }\nSub = { foo: Numeric, bar: Integer }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is a super type of Sub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And Sub is a super type of Top",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a tuple type with sbyc sub types",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nTop = { foo: Numeric, bar: Integer }\nSub = { foo: Real,    bar: Integer( i | i>0 ) }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is a super type of Sub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And Sub is not a super type of Top",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a tuple type that reinforces a maybe",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nTop = { foo: Numeric, bar :? Integer }\nSub = { foo: Numeric, bar :  Integer }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is a super type of Sub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And Sub is not a super type of Top",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a tuple type that reinforces an extra",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nTop = { foo: Numeric, bar: Integer, ... }\nSub = { foo: Numeric, bar: Integer }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is a super type of Sub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And Sub is not a super type of Top",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given the System is\n\"\"\"\nTop = { foo: Numeric, bar: Integer, ... }\nSub = { foo: Numeric, bar: Integer, ...: Integer }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is a super type of Sub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And Sub is not a super type of Top",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given the System is\n\"\"\"\nTop = { foo: Numeric, bar: Integer, ...: Integer }\nSub = { foo: Numeric, bar: Integer, ... }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is not a super type of Sub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And Sub is a super type of Top",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "UnionType#isSuperTypeOf",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Against itself",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nTop = Integer|Real\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is a super type of Top",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against one of the component",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nTop = Integer|Real\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is a super type of Integer",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is a super type of Real",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a subtype of component",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nTop = Integer|Real\nPosint = Integer( i | i>0 )\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is a super type of Posint",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against the same union but with a different order",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nTop = Integer|Real\nSub = Real|Integer\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is a super type of Sub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a sub union",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nPosint = Integer( i | i>0 )\nNegint = Integer( i | i<0 )\nZero   = Integer( i | i==0 )\nTop = Posint|Negint|Zero\nSub = Posint|Zero\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Top is a super type of Sub",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "The ability to import systems",
+    "background": [
+      {
+        "step": "Given the following system is known as 'import/example'\n\"\"\"\n@import finitio/data\n\nFoo = Integer( i | i > 0 )\nBar = Integer( i | i < 0 )\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following system is known as 'import/example'\n\"\"\"\n@import finitio/data\n\nFoo = Integer( i | i > 0 )\nBar = Integer( i | i < 0 )\n\"\"\"",
+        "simple_template": "the following system is known as 'import/example'",
+        "regex_to_link_to_step": "^the\\ following\\ system\\ is\\ known\\ as\\ (.+?)$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Importing an entire system",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n@import import/example\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it includes a type named Foo",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it includes a type named Bar",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Denoting a system by a prefix",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n@import import/example as ex\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it does not include a type named Foo",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it does not include a type named Bar",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it includes a type named ex.Foo",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it includes a type named ex.Bar",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Support for boolean literals",
+    "background": [
+      {
+        "step": "Given the grammar rule is literal",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the grammar rule is literal",
+        "simple_template": "the grammar rule is literal",
+        "regex_to_link_to_step": "^the\\ grammar\\ rule\\ is\\ literal$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Parsing boolean literals",
+        "examples": [
+          {
+            "source": "true",
+            "type": "Boolean"
+          },
+          {
+            "source": "false",
+            "type": "Boolean"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Given the source is\n\"\"\"\n<source>\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it evaluates to a <type>",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Support for integer literals",
+    "background": [
+      {
+        "step": "Given the grammar rule is literal",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the grammar rule is literal",
+        "simple_template": "the grammar rule is literal",
+        "regex_to_link_to_step": "^the\\ grammar\\ rule\\ is\\ literal$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Parsing integer literals",
+        "examples": [
+          {
+            "source": "0",
+            "type": "Integer"
+          },
+          {
+            "source": "10",
+            "type": "Integer"
+          },
+          {
+            "source": "1024",
+            "type": "Integer"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Given the source is\n\"\"\"\n<source>\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it evaluates to a <type>",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Support for real literals",
+    "background": [
+      {
+        "step": "Given the grammar rule is literal",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the grammar rule is literal",
+        "simple_template": "the grammar rule is literal",
+        "regex_to_link_to_step": "^the\\ grammar\\ rule\\ is\\ literal$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Parsing real literals",
+        "examples": [
+          {
+            "source": ".0",
+            "type": "Real"
+          },
+          {
+            "source": "0.0",
+            "type": "Real"
+          },
+          {
+            "source": "0.000",
+            "type": "Real"
+          },
+          {
+            "source": "0.0001",
+            "type": "Real"
+          },
+          {
+            "source": "0.1024",
+            "type": "Real"
+          },
+          {
+            "source": ".1024",
+            "type": "Real"
+          },
+          {
+            "source": "1.024",
+            "type": "Real"
+          },
+          {
+            "source": "10.24",
+            "type": "Real"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Given the source is\n\"\"\"\n<source>\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it evaluates to a <type>",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Support for string literals",
+    "background": [
+      {
+        "step": "Given the grammar rule is literal",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the grammar rule is literal",
+        "simple_template": "the grammar rule is literal",
+        "regex_to_link_to_step": "^the\\ grammar\\ rule\\ is\\ literal$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Parsing string literals",
+        "examples": [
+          {
+            "source": "\"\"",
+            "type": "String"
+          },
+          {
+            "source": "\"Finitio\"",
+            "type": "String"
+          },
+          {
+            "source": "\"Hello \\\"Finitio\\\"\"",
+            "type": "String"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Given the source is\n\"\"\"\n<source>\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it evaluates to a <type>",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Support for metadata on first-class citizen",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\n/- label: \"Posint\", description: \"The set of positive integers\" -/\nPosint = Integer( i | i >= 0 )\n\n/- label: \"Year\", description: \"A year data type\" -/\nYear = Posint\n\n/- label: \"90's\", description: \"The nineties\" -/\nNineties = Year( y |\n  /- after 1990 -/\n  min: y >= 1990,\n\n  /- before 2000 -/\n  max: y < 2000\n)\n\n/- label: \"Color\", description: \"A color ADT\" -/\nColor =\n  /- Common RGB information contract -/\n  <rgb> { r: Integer, g: Integer, b: Integer }\n\n/- label: \"Main\", description: \"Person main type\" -/\n{\n  /-\n    label: \"Name\",\n    description: \"Person's name\" -/\n  name: String,\n\n  /- label: \"Year of birth\",\n     description: \"Person's year of birth\" -/\n  yob: Year\n}\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\n/- label: \"Posint\", description: \"The set of positive integers\" -/\nPosint = Integer( i | i >= 0 )\n\n/- label: \"Year\", description: \"A year data type\" -/\nYear = Posint\n\n/- label: \"90's\", description: \"The nineties\" -/\nNineties = Year( y |\n  /- after 1990 -/\n  min: y >= 1990,\n\n  /- before 2000 -/\n  max: y < 2000\n)\n\n/- label: \"Color\", description: \"A color ADT\" -/\nColor =\n  /- Common RGB information contract -/\n  <rgb> { r: Integer, g: Integer, b: Integer }\n\n/- label: \"Main\", description: \"Person main type\" -/\n{\n  /-\n    label: \"Name\",\n    description: \"Person's name\" -/\n  name: String,\n\n  /- label: \"Year of birth\",\n     description: \"Person's year of birth\" -/\n  yob: Year\n}\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Metadata on type definitions",
+        "examples": [
+          {
+            "path": "Posint",
+            "label": "Posint",
+            "description": "The set of positive integers"
+          },
+          {
+            "path": "Year",
+            "label": "Year",
+            "description": "A year data type"
+          },
+          {
+            "path": "Nineties",
+            "label": "90's",
+            "description": "The nineties"
+          },
+          {
+            "path": "Color",
+            "label": "Color",
+            "description": "A color ADT"
+          },
+          {
+            "path": "Main",
+            "label": "Main",
+            "description": "Person main type"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Then metadata at <path> should be as follows\n| label | description |\n| <label> | <description> |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Metadata on attributes",
+        "examples": [
+          {
+            "path": "Main/name",
+            "label": "Name",
+            "description": "Person's name"
+          },
+          {
+            "path": "Main/yob",
+            "label": "Year of birth",
+            "description": "Person's year of birth"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Then metadata at <path> should be as follows\n| label | description |\n| <label> | <description> |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Matadata on constraints",
+        "examples": [
+          {
+            "path": "Nineties/min",
+            "description": "after 1990"
+          },
+          {
+            "path": "Nineties/max",
+            "description": "before 2000"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Then metadata at <path> should be as follows\n| description |\n| <description> |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Matadata on information contracts",
+        "examples": [
+          {
+            "path": "Color/rgb",
+            "description": "Common RGB information contract"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Then metadata at <path> should be as follows\n| description |\n| <description> |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Friendly scoping of type definitions",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Using a type definition that comes later",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nBigint = Posint( i | i >= 255 )\nPosint = Integer( i | i >= 0 )\n{ length: Bigint }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles fine",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I dress JSON's '257' with Bigint",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be the integer 257",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I dress JSON's '257' with Posint",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be the integer 257",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Support for convenient comma rules",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "allowing commas in various inline scenarios",
+        "examples": [
+          {
+            "source": "{ name: String, year: Integer }"
+          },
+          {
+            "source": "{ name: String, year: Integer, ... }"
+          },
+          {
+            "source": "{ name: String, year: Integer, }"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n<source>\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles fine",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "allowing commas to be omitted in various inline scenarios",
+        "examples": [
+          {
+            "source": "{ name: String, year: Integer ... }"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n<source>\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles fine",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "allowing commas to be omitted in multiline headings",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n{\n  name: String\n  year: Integer \n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles fine",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "allowing trailing commas in multiline headings",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n{\n  name: String,\n  year: Integer, \n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles fine",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "allowing commas to be omitted in multiline constraints",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nInteger( i |\n  min: i>0\n  max: i<99\n)\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles fine",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "allowing trailing commas in multiline constraints",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nInteger( i |\n  min: i>0,\n  max: i<99,\n)\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles fine",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "allowing commas to be omitted in multiline info contracts",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nColor =\n  <rgb> { ... }\n  <hex> String\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles fine",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "allowing trailing commas in multiline info contracts",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nColor =\n  <rgb> { ... },\n  <hex> String,\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles fine",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Support for convenient spacing rules",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "allowing spaces in union types",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nInteger | String\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles fine",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "allowing spaces to be omitted in union types",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nInteger|String\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles fine",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Support for namespaces",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Namespacing types",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nPerson.ID = Integer( i | i>0 )\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles fine",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Support for rich relation types",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Pure relation types",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n{{ length: Integer, angle: Real }}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles to a relation type",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And `length` and `angle` are mandatory",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it does not allow extra attributes",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Support for optional attributes",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n{{ length: Integer, angle :? Real }}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles to a relation type",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And `length` is mandatory, but `angle` is optional",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it does not allow extra attributes",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Support for extra attributes",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n{{ length: Integer, ... }}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles to a relation type",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And `length` is mandatory",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it allows extra attributes",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Support for catch all relation type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n{{ ... }}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles to a relation type",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it allows extra attributes",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Support for sub typing by constraint",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Through an explicit constraint",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nInteger( i | i>0 )\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles to a sub type of Integer",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Through a range constraint shortcut",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nInteger :: 0..\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles to a sub type of Integer",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Through a set constraint shortcut",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nInteger :: { 1, 4, 17 }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles to a sub type of Integer",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Support for rich tuple types",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Pure tuple types",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n{ length: Integer, angle: Real }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles to a tuple type",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And `length` and `angle` are mandatory",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it does not allow extra attributes",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Support for optional attributes",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n{ length: Integer, angle :? Real }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles to a tuple type",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And `length` is mandatory, but `angle` is optional",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it does not allow extra attributes",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Support for extra attributes",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n{ length: Integer, ... }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles to a tuple type",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And `length` is mandatory",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it allows extra attributes",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Support for catch all tuple type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n{ ... }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles to a tuple type",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it allows extra attributes",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Support for typed extra attributes",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n{ length: Integer, ...: String }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles to a tuple type",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And `length` is mandatory",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it allows extra attributes of type String",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Support for catch all (typed) tuple type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\n{ ...: String }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles to a tuple type",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it allows extra attributes of type String",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Support for type aliases",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Aliasing a named type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nPosint = Integer( i | i>0 )\nAlias  = Posint\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles fine",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Aliasing through information contracts",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nTimestamp = <epoch> Integer\nAlias     = Timestamp/epoch\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it compiles fine",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "TestSystem.Any",
+    "background": [
+      {
+        "step": "Given the type under test is Any",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the type under test is Any",
+        "simple_template": "the type under test is Any",
+        "regex_to_link_to_step": "^the\\ type\\ under\\ test\\ is\\ Any$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against null",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'null'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Nil",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a string",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be the integer 12",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "TestSystem.Boolean",
+    "background": [
+      {
+        "step": "Given the type under test is Boolean",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the type under test is Boolean",
+        "simple_template": "the type under test is Boolean",
+        "regex_to_link_to_step": "^the\\ type\\ under\\ test\\ is\\ Boolean$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against true",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'true'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Boolean",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the Boolean true",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against false",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'false'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Boolean",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the Boolean false",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against null",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'null'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Boolean: `null` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against an arbitrary value",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Boolean: `12` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "TestSystem.Date",
+    "background": [
+      {
+        "step": "Given the type under test is Date",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the type under test is Date",
+        "simple_template": "the type under test is Date",
+        "regex_to_link_to_step": "^the\\ type\\ under\\ test\\ is\\ Date$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against a valid date string in iso8601",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"2014-03-13\"'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Date",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the 13st of March 2014",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a valid date string as milliseconds",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '1394668800000'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Date",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the 13st of March 2014",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against an invalid date string",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"2014-15-13\"'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Date: `2014-15-13` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against null",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'null'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Date: `null` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "TestSystem.False",
+    "background": [
+      {
+        "step": "Given the type under test is False",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the type under test is False",
+        "simple_template": "the type under test is False",
+        "regex_to_link_to_step": "^the\\ type\\ under\\ test\\ is\\ False$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against false",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'false'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for False",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Boolean",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the Boolean false",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against true",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'true'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid False: `true` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against null",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'null'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid False: `null` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against an arbitrary value",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid False: `12` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Type Hierarchy in the TestSystem",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "True/False are subtypes of Boolean",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Boolean is a super type of Boolean",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Boolean is a super type of True",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Boolean is a super type of False",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Numeric and its sub types",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Then Numeric is a super type of Numeric",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Numeric is a super type of Integer",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Numeric is a super type of Real",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Real is not a super type of Numeric",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then Real is not a super type of Integer",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "TestSystem.Integer",
+    "background": [
+      {
+        "step": "Given the type under test is Integer",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the type under test is Integer",
+        "simple_template": "the type under test is Integer",
+        "regex_to_link_to_step": "^the\\ type\\ under\\ test\\ is\\ Integer$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against an integer",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Integer",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the integer 12",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a real",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12.5'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Integer: `12.5` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against an integer literal",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"12\"'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Integer: `12` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against null",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'null'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Integer: `null` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against true",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'true'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Integer: `true` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against an arbitrary value",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"foo\"'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Integer: `foo` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "TestSystem.Nil",
+    "background": [
+      {
+        "step": "Given the type under test is Nil",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the type under test is Nil",
+        "simple_template": "the type under test is Nil",
+        "regex_to_link_to_step": "^the\\ type\\ under\\ test\\ is\\ Nil$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against null",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'null'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Nil",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a string",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"bar\"'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Nil: `bar` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "TestSystem.Numeric",
+    "background": [
+      {
+        "step": "Given the type under test is Numeric",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the type under test is Numeric",
+        "simple_template": "the type under test is Numeric",
+        "regex_to_link_to_step": "^the\\ type\\ under\\ test\\ is\\ Numeric$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against an integer",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Numeric",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the integer 12",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a real",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12.5'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Numeric",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the real 12.5",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against an integer literal",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"12\"'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Numeric: `12` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against null",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'null'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Numeric: `null` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against an arbitrary value",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"foo\"'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Numeric: `foo` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "TestSystem.Real",
+    "background": [
+      {
+        "step": "Given the type under test is Real",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the type under test is Real",
+        "simple_template": "the type under test is Real",
+        "regex_to_link_to_step": "^the\\ type\\ under\\ test\\ is\\ Real$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against an real",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12.5'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Real",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the real 12.5",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against zero",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '0.00'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Real",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the real 0.0",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against an integer",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Real: `12` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against a real literal",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"12.5\"'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Real: `12.5` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against null",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'null'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Real: `null` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against an arbitrary value",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"foo\"'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Real: `foo` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "TestSystem.String",
+    "background": [
+      {
+        "step": "Given the type under test is String",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the type under test is String",
+        "simple_template": "the type under test is String",
+        "regex_to_link_to_step": "^the\\ type\\ under\\ test\\ is\\ String$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against a string",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"foo\"'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for String",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the string 'foo'",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against null",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'null'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid String: `null` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against true",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'true'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid String: `true` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against an integer",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid String: `12` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "TestSystem.Time",
+    "background": [
+      {
+        "step": "Given the type under test is Time",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the type under test is Time",
+        "simple_template": "the type under test is Time",
+        "regex_to_link_to_step": "^the\\ type\\ under\\ test\\ is\\ Time$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against a valid time string in iso8601",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"2014-03-13T08:30:00\"'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Time",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the 13st of March 2014 at 08:30",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against an invalid date string",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"2014-03-13T98:20:11\"'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Time: `2014-03-13T98:20:11` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against null",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'null'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Time: `null` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "TestSystem.True",
+    "background": [
+      {
+        "step": "Given the type under test is True",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the type under test is True",
+        "simple_template": "the type under test is True",
+        "regex_to_link_to_step": "^the\\ type\\ under\\ test\\ is\\ True$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against true",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'true'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for True",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Boolean",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the Boolean true",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against false",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'false'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid True: `false` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against null",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'null'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid True: `null` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against an arbitrary value",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid True: `12` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Undressing between equivalent types",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Undressing between equivalent Integer types",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = Integer\nTarget = Integer\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '12' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be the integer 12",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing between equivalent Tuple types",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = { age: Integer }\nTarget = { age: Integer }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '{ \"age\": 12 }' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Target",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Undressing from an ADT type",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Undressing from unbound ADT",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = <as> Integer\nTarget = Integer\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '12' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be the integer 12",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing from bound ADT",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = Date\nTarget = String\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '\"2014-03-13\"' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the string '2014-03-13'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Undressing from a relation type",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Undressing to another compatible relation type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = {{since: Date}}\nTarget = {{since: String}}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I undress JSON's '[{\"since\": \"2014-03-13\"}]' from Source to Target",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Target",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing to a compatible seq type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = {{since: Date}}\nTarget = [{since: String}]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I undress JSON's '[{\"since\": \"2014-03-13\"}]' from Source to Target",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Target",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing to an incompatible type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = {{since: Date}}\nTarget = {{since: String, foo: Integer}}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I undress JSON's '[{\"since\": \"2014-03-13\"}]' from Source to Target",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a UndressError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Undressing from a seq type",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Undressing to another compatible seq type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = [Date]\nTarget = [String]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I undress JSON's '[\"2014-03-13\"]' from Source to Target",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Target",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing to an incompatible type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = [Date]\nTarget = Integer\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I undress JSON's '[\"2014-03-13\"]' from Source to Target",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a UndressError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing to an set type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = [Date]\nTarget = {Date}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I undress JSON's '[\"2014-03-13\"]' from Source to Target",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a UndressError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Undressing from a set type",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Undressing to another compatible set type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = {Date}\nTarget = {String}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I undress JSON's '[\"2014-03-13\"]' from Source to Target",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Target",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing to a seq type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = {Date}\nTarget = [Date]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I undress JSON's '[\"2014-03-13\"]' from Source to Target",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Target",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing to an incompatible type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = {Date}\nTarget = Integer\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I undress JSON's '[\"2014-03-13\"]' from Source to Target",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a UndressError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Undressing from a struct type",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Undressing towards a super struct type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = <Integer( i | i>0 ), String>\nTarget = <Integer, String>\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '[12, \"foo\"]' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Target",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing towards a compatible struct type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = <Date>\nTarget = <String>\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '[\"2014-03-13\"]' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Target",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing towards an incompatible struct type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = <Date>\nTarget = <String, Integer>\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '[\"2014-03-13\"]' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a UndressError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing when sub-undressing fails",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = <String>\nTarget = <Integer>\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '[\"2014-03-13\"]' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a UndressError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Undressing from a tuple type",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Undressing from pure tuple type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = { since: Date   }\nTarget = { since: String }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I undress JSON's '{ \"since\": \"2014-03-13\" }' from Source to Target",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Target",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing when attribute may be missing",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = { since :? Date   }\nTarget = { since :? String }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I undress JSON's '{ }' from Source to Target",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Target",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should not have a 'since' attribute",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing when target type has an additional attribute",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = { since: Date }\nTarget = { since: String, foo: Integer }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I undress JSON's '{ \"since\": \"2014-03-13\" }' from Source to Target",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a UndressError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing when target type has a missing attribute",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = { since: Date }\nTarget = { }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I undress JSON's '{ \"since\": \"2014-03-13\" }' from Source to Target",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a UndressError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing when target type disagrees on required attribute",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = { since: Date }\nTarget = { since :? Date }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I undress JSON's '{ \"since\": \"2014-03-13\" }' from Source to Target",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a UndressError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Undressing from an union type",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Undressing to Any",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = Integer|String\nTarget = .\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '12' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be the integer 12",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing to an equivalent candidate",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = Integer|String\nTarget = Integer\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '12' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be the integer 12",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing to a supertype of a candidate",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nPosint = Integer( i | i>0 )\nSource = Posint|String\nTarget = Integer\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '12' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be the integer 12",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing when no candidate",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = Integer|String\nTarget = Integer( i | i < 0 )\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '12' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a UndressError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Undressing towards alias types",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Undressing from an ADT",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = Date\nAlias  = String\nTarget = Alias\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '\"2014-03-13\"' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be the string '2014-03-13'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Undressing towards super type",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Undressing towards Any",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = Integer\nTarget = .\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '12' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be the integer 12",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Undressing towards the supertype of a SubType",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = Integer( i | i>0 )\nTarget = Integer\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '12' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be the integer 12",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Undressing when the value belongs to the target",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Undressing towards Any",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the System is\n\"\"\"\nSource = .\nTarget = Integer\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I undress JSON's '12' from Source to Target",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be the integer 12",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Using Finitio to coerce input data have date attributes",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\n{\n  name: String,\n  at: Date\n}\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\n{\n  name: String,\n  at: Date\n}\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Coercing a valid representation",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document:\n\"\"\"\n{ \"name\": \"Finitio\", \"at\": \"2014-03-01\" }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a success",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be a Tuple representation",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its 'at' attribute should be a Date representation",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Using Finitio to define a single-tuple document",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nByte   = Integer( i | i >= 0 && i <= 255 )\nGender = <mf> String( s | s == 'M' || s == 'F' )\n{\n  name: String,\n  color: { red: Byte, green: Byte, blue: Byte },\n  gender: Gender\n}\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nByte   = Integer( i | i >= 0 && i <= 255 )\nGender = <mf> String( s | s == 'M' || s == 'F' )\n{\n  name: String,\n  color: { red: Byte, green: Byte, blue: Byte },\n  gender: Gender\n}\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Validating data against valid document",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document:\n\"\"\"\n{\n  \"name\": \"Bernard Lambeau\",\n  \"gender\":  \"M\",\n  \"color\": {\n    \"red\": 12,\n    \"green\": 14,\n    \"blue\": 156\n  }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a success",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Validating data against an invalid document (I)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document:\n\"\"\"\n{\n  \"name\": \"Bernard Lambeau\",\n  \"gender\":  \"M\",\n  \"color\": {\n    \"red\": 12,\n    \"green\": \"bar\",\n    \"blue\": 156\n  }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Invalid Byte: `bar` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Validating data against an invalid document (II)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document:\n\"\"\"\n{\n  \"name\": \"Bernard Lambeau\",\n  \"gender\":  \"bar\",\n  \"color\": {\n    \"red\": 12,\n    \"green\": 14,\n    \"blue\": 156\n  }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Invalid value: `bar` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Missing information using Nil",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nMaybeInt = Nil|Integer\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nMaybeInt = Nil|Integer\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Validating non nil against Integer",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12' with Integer",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a success",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the integer 12",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Validating nil against Integer",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'null' with Integer",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError as:\n| message |\n| Invalid Integer: `null` |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Validating nil against MaybeInt",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's 'null' with MaybeInt",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a success",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be a representation for Nil",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Missing information using optional tuple attributes",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\n{ name: String, age :? Integer }\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\n{ name: String, age :? Integer }\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Validating when age is not specified",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"name\": \"Finitio\" }'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a success",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Moving back and forth between physical and logical abstractions",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nAge = Integer( i | i>0 )\n\nHigh = {\n  age: Age\n  at:  Time\n}\n\nLow = {\n  age: Integer\n  at:  Time/iso8601\n}\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nAge = Integer( i | i>0 )\n\nHigh = {\n  age: Age\n  at:  Time\n}\n\nLow = {\n  age: Integer\n  at:  Time/iso8601\n}\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "round tripping",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '{ \"age\": 34, \"at\": \"2014-06-22T12:00\" }' with High",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for High",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its 'at' attribute should be a Time representation",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I undress the result from High to Low",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Low",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its 'at' attribute should be a String representation",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Using Finitio High-Order types",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nData<T,A> = {\n  type       : T\n  id         : Integer\n  attributes : A\n}\n\nResource<Type,Attrs> = {\n  data  : Data<Type,Attrs>\n  links : [String]\n}\n\nCollection<Type,Attrs> = {\n  data  : [Data<Type,Attrs>]\n  links : [String]\n}\n\nPeople.Type = String(s | s==\"People\")\nPeople.Attrs = {\n  firstname: String\n  lastname: String\n}\n\nPeople = Resource<People.Type,People.Attrs>\nPeoples = Collection<People.Type,People.Attrs>\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nData<T,A> = {\n  type       : T\n  id         : Integer\n  attributes : A\n}\n\nResource<Type,Attrs> = {\n  data  : Data<Type,Attrs>\n  links : [String]\n}\n\nCollection<Type,Attrs> = {\n  data  : [Data<Type,Attrs>]\n  links : [String]\n}\n\nPeople.Type = String(s | s==\"People\")\nPeople.Attrs = {\n  firstname: String\n  lastname: String\n}\n\nPeople = Resource<People.Type,People.Attrs>\nPeoples = Collection<People.Type,People.Attrs>\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Coercing a valid representation of an object",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document with People:\n\"\"\"\n{\n  \"data\": {\n    \"type\": \"People\",\n    \"id\": 1,\n    \"attributes\": {\n      \"firstname\": \"Bernard\",\n      \"lastname\": \"Lambeau\"\n    }\n  },\n  \"links\": []\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a success",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Coercing a valid representation of a collection",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document with Peoples:\n\"\"\"\n{\n  \"data\": [{\n    \"type\": \"People\",\n    \"id\": 1,\n    \"attributes\": {\n      \"firstname\": \"Bernard\",\n      \"lastname\": \"Lambeau\"\n    }\n  },{\n    \"type\": \"People\",\n    \"id\": 2,\n    \"attributes\": {\n      \"firstname\": \"Yoann\",\n      \"lastname\": \"Guyot\"\n    }\n  }],\n  \"links\": []\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a success",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Recursive type",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nTree = <as> {\n  label: String,\n  children: [Tree]\n}\nTree\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nTree = <as> {\n  label: String,\n  children: [Tree]\n}\nTree\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Dressing a valid tree",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document:\n\"\"\"\n{\n  \"label\": \"/\",\n  \"children\": [\n    {\n      \"label\": \"/etc\",\n      \"children\": []\n    }\n  ]\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a success",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Validating against Finitio relations",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nByte   = Integer( i | i>=0 && i<=255 )\nColor  = { r: Byte, g: Byte, b: Byte }\nColors = {{ r: Byte, g: Byte, b: Byte }}\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nByte   = Integer( i | i>=0 && i<=255 )\nColor  = { r: Byte, g: Byte, b: Byte }\nColors = {{ r: Byte, g: Byte, b: Byte }}\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Validating against a valid Colors representation",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document with Colors:\n\"\"\"\n[{ \"r\": 121, \"g\": 12, \"b\": 87 },\n { \"r\": 132, \"g\": 1,  \"b\": 12 }]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a success",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be a representation for Colors",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Validating against an invalid Colors representation (I)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document with Colors:\n\"\"\"\n[{ \"r\": 121, \"g\": 12, \"b\": 87 },\n { \"r\": 132, \"g\": -121,  \"b\": 12 }]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Invalid Byte: `-121` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Validating against an invalid Colors representation (II)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document with Colors:\n\"\"\"\n[{ \"r\": 121, \"g\": 12, \"b\": 87 },\n { \"r\": 132, \"g\": 121 }]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Missing attribute `b` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Validating against Finitio scalars",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nByte = Integer( i | i>=0 && i<=255 )\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nByte = Integer( i | i>=0 && i<=255 )\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Against a valid byte",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '12' with Byte",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the result should be a representation for Byte",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be the integer 12",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Against an invalid byte",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress JSON's '\"foo\"' with Byte",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Invalid Byte: `foo` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Validating against Finitio tuples",
+    "background": [
+      {
+        "step": "Given the System is\n\"\"\"\nByte  = Integer( i | i>=0 && i<=255 )\nColor = { r: Byte, g: Byte, b: Byte }\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the System is\n\"\"\"\nByte  = Integer( i | i>=0 && i<=255 )\nColor = { r: Byte, g: Byte, b: Byte }\n\"\"\"",
+        "simple_template": "the System is",
+        "regex_to_link_to_step": "^the\\ System\\ is$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Validating against a valid Color representation",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document with Color:\n\"\"\"\n{ \"r\": 121, \"g\": 12, \"b\": 87 }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a success",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the result should be a representation for Color",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Validating an incomplete Color representation",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document with Color:\n\"\"\"\n{ \"r\": 121, \"g\": 12 }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Missing attribute `b` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Validating a Color representation with extra attributes",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document with Color:\n\"\"\"\n{ \"r\": 121, \"g\": 12, \"b\": 255, \"i\": 143 }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Unrecognized attribute `i` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Validating a Color representation with an invalid attribute type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document with Color:\n\"\"\"\n{ \"r\": \"foo\", \"g\": 12, \"b\": 255 }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Invalid Byte: `foo` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Validating a Color representation with an invalid value",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I dress the following JSON document with Color:\n\"\"\"\n{ \"r\": -12, \"g\": 12, \"b\": 255 }\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should be a TypeError",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And its root cause should be:\n| message |\n| Invalid Byte: `-12` |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  }
+]

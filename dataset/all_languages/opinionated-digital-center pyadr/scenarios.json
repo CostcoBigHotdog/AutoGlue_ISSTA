@@ -1,0 +1,3899 @@
+[
+  {
+    "feature": "Accept or reject proposed ADR - Git included",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And an initialised git adr repo",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "an initialised git adr repo",
+        "simple_template": "an initialised git adr repo",
+        "regex_to_link_to_step": "^an\\ initialised\\ git\\ adr\\ repo$",
+        "step_definition_id": 2541
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "The proposed ADR should be already staged or committed",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a proposed adr file named \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "When I run \"git adr accept docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the command output should contain\n\"\"\"\n  PyadrGitAdrNotStagedOrCommittedError\n  docs/adr/XXXX-my-adr-title.md\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the command output should contain\n\"\"\"\nADR 'docs/adr/XXXX-my-adr-title.md' should be staged or committed first.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Accepting should pass when the proposed ADR is staged (code shared with rejected => no need to duplicate test)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a proposed adr file named \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "And I stage the file \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr accept docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Accepting should pass when the proposed ADR is committed (code shared with rejected => no need to duplicate test)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a proposed adr file named \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "And I stage the file \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I commit the staged files with message \"foo bar\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr accept docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "An incremented ID number should be assigned to the accepted ADR (code shared with rejected => no need to duplicate test)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a proposed adr file named \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "And I stage the file \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr accept docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/XXXX-my-adr-title.md\" should not exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/0002-my-adr-title.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "The accepted ADR's filename should correspond to title of the ADR (code shared with rejected => no need to duplicate test)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"docs/adr/XXXX-my-adr-title.md\" with:\n\"\"\"\n# My Adr Updated Title\n\n* Status: proposed\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I stage the file \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr accept docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/XXXX-my-adr-title.md\" should not exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/0002-my-adr-updated-title.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "The renaming of the ADR file should be traced by git (code shared with rejected => no need to duplicate test)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a proposed adr file named \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "And I stage the file \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I commit the staged files with message \"dummy message\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr accept docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/0002-my-adr-title.md\" should be staged as renamed",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Accepted ADR's Status and Date should be updated",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a proposed adr file named \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "And I stage the file \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr accept docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/0002-my-adr-title.md\" should contain:\n\"\"\"\n# My Adr Title\n\n* Status: accepted\n* Date: {__TODAY_YYYY_MM_DD__}\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Rejected ADR's Status and Date should be updated",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a proposed adr file named \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "And I stage the file \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr reject docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/XXXX-my-adr-title.md\" should not exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/0002-my-adr-title.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/0002-my-adr-title.md\" should contain:\n\"\"\"\n# My Adr Title\n\n* Status: rejected\n* Date: {__TODAY_YYYY_MM_DD__}\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Optionnaly, one should be able to re-generate the index upon acceptance",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a proposed adr file named \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "And I stage the file \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr accept docs/adr/XXXX-my-adr-title.md --toc\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with:\n\"\"\"\nMarkdown table of content generated in 'docs/adr/index.md'\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/index.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/index.md\" should be staged",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Optionnaly, one should be able to re-generate the index upon rejection",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a proposed adr file named \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "And I stage the file \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr reject docs/adr/XXXX-my-adr-title.md --toc\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with:\n\"\"\"\nMarkdown table of content generated in 'docs/adr/index.md'\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/index.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/index.md\" should be staged",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Optionnaly, one should be able to commit the ADR upon acceptance",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a proposed adr file named \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "And I stage the file \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr accept docs/adr/XXXX-my-adr-title.md --commit\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/0002-my-adr-title.md\" should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the head commit message should be\n\"\"\"\ndocs(adr): [accepted] 0002-my-adr-title\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Optionnaly, one should be able to commit the ADR upon rejection",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a proposed adr file named \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "And I stage the file \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr reject docs/adr/XXXX-my-adr-title.md --commit\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/0002-my-adr-title.md\" should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the head commit message should be\n\"\"\"\ndocs(adr): [rejected] 0002-my-adr-title\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Git steps reused throughout the features",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Create a starting repo",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a starting git repo with \"main\" as initial branch",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then a git repo should exist",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"initial_commit_file\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"initial_commit_file\" should contain\n\"\"\"\nfoo bar\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the head commit message should be\n\"\"\"\nchore: initial commit\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 1 files should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"initial_commit_file\" should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Create a starting repo",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an initialised git adr repo",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2541
+          },
+          {
+            "step": "Then a git repo should exist",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the directory \"docs/adr\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 3 files should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/template.md\" should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/0000-record-architecture-decisions.md\" should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/0001-use-markdown-architectural-decision-records.md\" should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Commit adrs",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Commit proposed ADR in standard repo",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an initialised git adr repo",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2541
+          },
+          {
+            "step": "And a proposed adr file named \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "And I stage the file \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr commit docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/XXXX-my-adr-title.md\" should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the head commit message should be\n\"\"\"\nchore(adr): [proposed] XXXX-my-adr-title\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Commit proposed ADR in adr only repo",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an initialised git adr only repo",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2542
+          },
+          {
+            "step": "And a proposed adr file named \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "And I stage the file \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr commit docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/XXXX-my-adr-title.md\" should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the head commit message should be\n\"\"\"\nchore(adr): [proposed] XXXX-my-adr-title\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Commit accepted ADR in standard repo",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an initialised git adr repo",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2541
+          },
+          {
+            "step": "And an accepted adr file named \"docs/adr/0002-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 2540
+          },
+          {
+            "step": "And I stage the file \"docs/adr/0002-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr commit docs/adr/0002-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/0002-my-adr-title.md\" should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the head commit message should be\n\"\"\"\ndocs(adr): [accepted] 0002-my-adr-title\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Commit accepted ADR in adr only repo",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an initialised git adr only repo",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2542
+          },
+          {
+            "step": "And an accepted adr file named \"docs/adr/0002-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 2540
+          },
+          {
+            "step": "And I stage the file \"docs/adr/0002-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr commit docs/adr/0002-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/0002-my-adr-title.md\" should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the head commit message should be\n\"\"\"\nfeat(adr): [accepted] 0002-my-adr-title\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Commit ADR command output",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an initialised git adr repo",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2541
+          },
+          {
+            "step": "And a proposed adr file named \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "And I stage the file \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr commit docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the command output should contain\n\"\"\"\nCommitting ADR 'docs/adr/XXXX-my-adr-title.md'...\nCommitted ADR 'docs/adr/XXXX-my-adr-title.md' with message 'chore(adr): [proposed] XXXX-my-adr-title'.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Commit proposed ADR: Fail if not previously staged",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an initialised git adr repo",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2541
+          },
+          {
+            "step": "And a proposed adr file named \"docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "When I run \"git adr commit docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with\n\"\"\"\nADR 'docs/adr/XXXX-my-adr-title.md' should be staged first.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Configure Git ADR cli - Git specific",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Valid config settings",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"git adr config --list\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nadr-only-repo = false\nrecords-dir = docs/adr\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Get  config setting value",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"git adr config adr-only-repo\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Configure Git ADR cli",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "List config settings",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"git adr config --list\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nrecords-dir = docs/adr\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Get config setting value",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"git adr config records-dir\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Read config file",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \".adr\" with\n\"\"\"\n[adr]\nrecords-dir = another_dir\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr config records-dir\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nrecords-dir = another_dir\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Set config setting: ADR directory",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"git adr config records-dir another_dir\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \".adr\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Unset config settings",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \".adr\" with\n\"\"\"\n[adr]\nrecords-dir = another_dir\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr config records-dir --unset\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".adr\" should not contain\n\"\"\"\nrecords-dir = another_dir\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Generate a table of content in markdown",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Toc command available to `git adr`",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"git adr\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the command output should contain \"toc\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Helper for the various names and messages - Git included - adr only repo",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And an initialised git adr only repo",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "an initialised git adr only repo",
+        "simple_template": "an initialised git adr only repo",
+        "regex_to_link_to_step": "^an\\ initialised\\ git\\ adr\\ only\\ repo$",
+        "step_definition_id": 2542
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Commit message for ADR only repos starts with 'feat(adr)'",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a proposed adr file named \"XXXX-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "When I run \"git adr helper commit-message XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nchore(adr): [proposed] XXXX-my-adr-title\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Return commit message for other than proposed adr in an adr only repo",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an accepted adr file named \"0002-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2540
+          },
+          {
+            "step": "When I run \"git adr helper commit-message 0002-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nfeat(adr): [accepted] 0002-my-adr-title\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Helper for the various names and messages - Git included - Any repo type",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And an initialised git adr repo",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "an initialised git adr repo",
+        "simple_template": "an initialised git adr repo",
+        "regex_to_link_to_step": "^an\\ initialised\\ git\\ adr\\ repo$",
+        "step_definition_id": 2541
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Sync ADR filename with its title - untracked files",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"0002-my-adr-title.md\" with:\n\"\"\"\n# My ADR Updated Title\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr helper sync-filename 0002-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"0002-my-adr-title.md\" should not exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"0002-my-adr-updated-title.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"0002-my-adr-updated-title.md\" should be staged",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Sync ADR filename with its title - staged file",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"0002-my-adr-title.md\" with:\n\"\"\"\n# My ADR Updated Title\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I stage the file \"0002-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr helper sync-filename 0002-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"0002-my-adr-title.md\" should not exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"0002-my-adr-updated-title.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"0002-my-adr-updated-title.md\" should be staged",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Sync ADR filename with its title - committed file",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"0002-my-adr-title.md\" with:\n\"\"\"\n# My ADR Updated Title\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I stage the file \"0002-my-adr-title.md\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I commit the staged files with message \"foo bar\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr helper sync-filename 0002-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"0002-my-adr-title.md\" should not exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"0002-my-adr-updated-title.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"0002-my-adr-updated-title.md\" should be staged",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No sync if filename already correct",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an accepted adr file named \"0002-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2540
+          },
+          {
+            "step": "When I run \"git adr helper sync-filename 0002-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"0002-my-adr-title.md\" should not be staged",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Return commit message fail on wrong filename format",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a proposed adr file named \"XXXXX-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "When I run \"git adr helper commit-message XXXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with\n\"\"\"\n  PyadrAdrFilenameIncorrectError\n  XXXXX-my-adr-title.md\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the command output should contain\n\"\"\"\n(status to verify against: 'proposed')\nADR(s)'s filename follow the format 'XXXX-<adr-title-in-slug-format>.md', but:\n  => 'XXXXX-my-adr-title.md' does not start with 'XXXX-'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Return commit message fail on unsynched filename title",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"XXXX-my-adr-title.md\" with:\n\"\"\"\n# My ADR Updated Title\n\n* Status: proposed\n* Date: 2020-03-26\n\n## Context and Problem Statement\n[..]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr helper commit-message XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with\n\"\"\"\n  PyadrAdrFilenameIncorrectError\n  XXXX-my-adr-title.md\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the command output should contain\n\"\"\"\n(status to verify against: 'proposed')\nADR(s)'s filename follow the format 'XXXX-<adr-title-in-slug-format>.md', but:\n  => 'XXXX-my-adr-title.md' does not have the correct title slug ('my-adr-updated-title').\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Return branch title",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a proposed adr file named \"XXXX-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "When I run \"git adr helper branch-title XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\npropose-my-adr-title\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Return branch title fail on unsynched filename title",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"XXXX-my-adr-title.md\" with:\n\"\"\"\n# My ADR Updated Title\n\n* Status: proposed\n* Date: 2020-03-26\n\n## Context and Problem Statement\n[..]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr helper branch-title XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with\n\"\"\"\n  PyadrAdrFilenameIncorrectError\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Fail on branch option if ADR status not valid (propose, deprecate, supersede)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an accepted adr file named \"0001-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2540
+          },
+          {
+            "step": "When I run \"git adr helper branch-title 0001-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with\n\"\"\"\n  PyadrStatusIncompatibleWithReviewRequestError\n  ADR: '0001-my-adr-title.md'; status: 'accepted'.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the command output should contain\n\"\"\"\nCan only create review request branches for ADR statuses: ['proposed', 'deprecated', 'superseding'].\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Helper for the various names and messages - Git included - project repo",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And an initialised git adr repo",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "an initialised git adr repo",
+        "simple_template": "an initialised git adr repo",
+        "regex_to_link_to_step": "^an\\ initialised\\ git\\ adr\\ repo$",
+        "step_definition_id": 2541
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Return commit message for proposed adr",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a proposed adr file named \"XXXX-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2539
+          },
+          {
+            "step": "When I run \"git adr helper commit-message XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nchore(adr): [proposed] XXXX-my-adr-title\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Return commit message for other than proposed adr",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an accepted adr file named \"0002-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2540
+          },
+          {
+            "step": "When I run \"git adr helper commit-message 0002-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\ndocs(adr): [accepted] 0002-my-adr-title\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Initialise a git ADR repository",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Fail when an ADR repo directory already exists",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a directory named \"docs/adr\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr init\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Fail when a git repo has not been initialised",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"git adr init\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\nNo Git repository found in directory '{__WORKDIR__}/'. Please initialise a Git repository before running command.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Create and commit initial ADR files on empty git repo",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty git repo with \"main\" as initial branch",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr init\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nFiles committed to branch 'main' with commit message\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the command output should contain\n\"\"\"\nGit repo empty. Will commit files to 'main'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there should be 1 commit in \"main\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the head commit message should be\n\"\"\"\ndocs(adr): initialise adr repository\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 3 files should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/template.md\" should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/0000-record-architecture-decisions.md\" should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/0001-use-markdown-architectural-decision-records.md\" should be committed in the last commit",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Initialise for ADR only repo",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty git repo with \"main\" as initial branch",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr init --adr-only-repo\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the head commit message should be\n\"\"\"\nfeat(adr): initialise adr repository\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Create and commit initial ADR files on a non-empty git repo",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a starting git repo with \"main\" as initial branch",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr init\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nFiles committed to branch 'adr-init-repo' with commit message\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the branch \"adr-init-repo\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the head should be at branch \"adr-init-repo\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And there should be 1 commit between head and the branch \"main\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Fail when index dirty",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a starting git repo with \"main\" as initial branch",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"foo\" with\n\"\"\"\nbar\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I add the file \"foo\" to the git index",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr init\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with\n\"\"\"\nVerifying Git index is empty...\n... files staged in Git index. Clean before running command.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Fail when init branch exists",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty git repo with \"main\" as initial branch",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"foo\" with\n\"\"\"\nbar\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I add the file \"foo\" to the git index",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I commit the git index with message \"foo bar\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I create the branch \"adr-init-repo\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr init\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with\n\"\"\"\nVerifying branch 'adr-init-repo' does not exist...\n... branch 'adr-init-repo' already exists. Clean before running command.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Create a new ADR - Git included",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Create a new ADR in an standard repo",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an initialised git adr repo",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2541
+          },
+          {
+            "step": "When I run \"git adr new My ADR Title\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/XXXX-my-adr-title.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Propose a new ADR (same as create, different command name)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an initialised git adr repo",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2541
+          },
+          {
+            "step": "When I run \"git adr propose My ADR Title\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/XXXX-my-adr-title.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Create feature branch and stage new ADR file (no commit)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an initialised git adr repo",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2541
+          },
+          {
+            "step": "When I run \"git adr new My ADR Title -v\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nStaging 'docs/adr/XXXX-my-adr-title.md'...\n... done.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the branch \"adr-propose-my-adr-title\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the head should be at branch \"adr-propose-my-adr-title\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the branch \"adr-propose-my-adr-title\" should be at the same level as branch \"main\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/XXXX-my-adr-title.md\" should be staged",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Fail when no title is given",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"git adr new\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\nNot enough arguments (missing: \"words\").\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Fail when no ADR repo directory",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a directory named \"docs/adr/\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr new My ADR Title\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\nNo Git repository found in directory '{__WORKDIR__}/'. Please initialise a Git repository before running command.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Fail when no main branch",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty git repo with \"main\" as initial branch",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a directory named \"docs/adr/\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr new My ADR Title\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\nVerifying branch 'main' exists...\n... branch 'main' does not exist. Correct before running command.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Fail when index dirty",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an initialised git adr repo",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2541
+          },
+          {
+            "step": "And a file named \"foo\" with\n\"\"\"\nbar\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I add the file \"foo\" to the git index",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr new My ADR Title\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with\n\"\"\"\nVerifying Git index is empty...\n... files staged in Git index. Clean before running command.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Fail when feature branch already exists",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an initialised git adr repo",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2541
+          },
+          {
+            "step": "And I create the branch \"adr-propose-my-adr-title\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr new My ADR Title\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with\n\"\"\"\nVerifying branch 'adr-propose-my-adr-title' does not exist...\n... branch 'adr-propose-my-adr-title' already exists. Clean before running command.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Git ADR - Check ADRs well formed before allowing to merge",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And an initialised git adr repo",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "an initialised git adr repo",
+        "simple_template": "an initialised git adr repo",
+        "regex_to_link_to_step": "^an\\ initialised\\ git\\ adr\\ repo$",
+        "step_definition_id": 2541
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Check all ADR file names are slugs of the ADR title",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"docs/adr/0002-an-adr.md\" with:\n\"\"\"\n# A different ADR Title\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0003-another-adr.md\" with:\n\"\"\"\n# Yet another different ADR title\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0004-a-last-adr.md\" with:\n\"\"\"\n# A last ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr pre-merge-checks\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\n(status to verify against: '<any status with an id>')\nADR(s)'s filename follow the format '[0-9][0-9][0-9][0-9]-<adr-title-in-slug-format>.md', but:\n  => 'docs/adr/0002-an-adr.md' does not have the correct title slug ('a-different-adr-title').\n  => 'docs/adr/0003-another-adr.md' does not have the correct title slug ('yet-another-different-adr-title').\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check all ADR file names have '[0-9][0-9][0-9][0-9]' followed by '-'",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"docs/adr/XXXX-an-adr.md\" with:\n\"\"\"\n# An ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/000X-another-adr.md\" with:\n\"\"\"\n# Another ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/000-yet-another-adr.md\" with:\n\"\"\"\n# Yet another ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/00023-a-last-adr.md\" with:\n\"\"\"\n# A last ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr pre-merge-checks\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\n(status to verify against: '<any status with an id>')\nADR(s)'s filename follow the format '[0-9][0-9][0-9][0-9]-<adr-title-in-slug-format>.md', but:\n  => 'docs/adr/000-yet-another-adr.md' does not start with '[0-9][0-9][0-9][0-9]-'.\n  => 'docs/adr/00023-a-last-adr.md' does not start with '[0-9][0-9][0-9][0-9]-'.\n  => 'docs/adr/000X-another-adr.md' does not start with '[0-9][0-9][0-9][0-9]-'.\n  => 'docs/adr/XXXX-an-adr.md' does not start with '[0-9][0-9][0-9][0-9]-'.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check all ADR files have a status other than 'proposed'",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"docs/adr/0002-an-adr.md\" with:\n\"\"\"\n# An ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0003-another-adr.md\" with:\n\"\"\"\n# Another ADR\n\n* Status: proposed\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr pre-merge-checks\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\nADR(s) must not have their status set to 'proposed', but:\n  => 'docs/adr/0003-another-adr.md' has status 'proposed'.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check all ADR files have a unique number",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"docs/adr/0002-an-adr.md\" with:\n\"\"\"\n# An ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0002-another-adr.md\" with:\n\"\"\"\n# Another ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0002-a-last-adr.md\" with:\n\"\"\"\n# A last ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0003-more-adr.md\" with:\n\"\"\"\n# More ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0003-yet-more-adr.md\" with:\n\"\"\"\n# Yet more ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr pre-merge-checks\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\nADRs must have a unique number, but the following files have the same number:\n  => ['docs/adr/0002-a-last-adr.md', 'docs/adr/0002-an-adr.md', 'docs/adr/0002-another-adr.md'].\n  => ['docs/adr/0003-more-adr.md', 'docs/adr/0003-yet-more-adr.md'].\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check all ADR files have a title followed by a status and a date",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"docs/adr/0002-an-adr.md\" with:\n\"\"\"\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr pre-merge-checks\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with\n\"\"\"\nADR must be of format:\n>>>>>\n# Title\n\n* Status: a_status\n[..]\n* Date: YYYY-MM-DD\n[..]\n<<<<<\nbut the following files where not:\n  => 'docs/adr/0002-an-adr.md'.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Pass checks when all conditions are filled",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"docs/adr/0002-an-adr.md\" with:\n\"\"\"\n# An ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0003-another-adr.md\" with:\n\"\"\"\n# Another ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0004-a-last-adr.md\" with:\n\"\"\"\n# A last ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"git adr pre-merge-checks\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nAll checks passed.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Accept or reject proposed ADR",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Increment ID for first accepted (same code for rejected, no need to duplicate test) ADR",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty file named \"docs/adr/0000-record-architecture-decisions.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given a file named \"docs/adr/XXXX-my-adr-title.md\" with:\n\"\"\"\n# My ADR Title\n\n* Status: proposed\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr accept docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/XXXX-my-adr-title.md\" should not exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/0001-my-adr-title.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Increment ID for subsequent accepted (same code for rejected, no need to duplicate test) ADR",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty file named \"docs/adr/0001-a-first-adr.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/XXXX-my-adr-title.md\" with:\n\"\"\"\n# My ADR Title\n\n* Status: proposed\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr accept docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/XXXX-my-adr-title.md\" should not exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/0002-my-adr-title.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Ensure filename corresponds to title of accepted (same code for rejected, no need to duplicate test) ADR",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty file named \"docs/adr/0001-my-first-adr.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/XXXX-my-adr-title.md\" with:\n\"\"\"\n# My ADR Updated Title\n\n* Status: proposed\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr accept docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/XXXX-my-adr-title.md\" should not exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/0002-my-adr-updated-title.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Update Status and Date for accepted ADR",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty file named \"docs/adr/0000-record-architecture-decisions.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/XXXX-my-adr-title.md\" with:\n\"\"\"\n# My ADR Title\n\n* Status: proposed\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr accept docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/0001-my-adr-title.md\" should contain:\n\"\"\"\n# My ADR Title\n\n* Status: accepted\n* Date: {__TODAY_YYYY_MM_DD__}\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Update Status and Date for rejected ADR",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty file named \"docs/adr/0000-record-architecture-decisions.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given a file named \"docs/adr/XXXX-my-adr-title.md\" with:\n\"\"\"\n# My ADR Title\n\n* Status: proposed\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr reject docs/adr/XXXX-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/XXXX-my-adr-title.md\" should not exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/0001-my-adr-title.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/0001-my-adr-title.md\" should contain:\n\"\"\"\n# My ADR Title\n\n* Status: rejected\n* Date: {__TODAY_YYYY_MM_DD__}\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Generate index when approving if requested",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an accepted adr file named \"docs/adr/0000-record-architecture-decisions.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2540
+          },
+          {
+            "step": "Given a file named \"docs/adr/XXXX-my-adr-title.md\" with:\n\"\"\"\n# My ADR Title\n\n* Status: proposed\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr accept docs/adr/XXXX-my-adr-title.md --toc\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with:\n\"\"\"\nMarkdown table of content generated in 'docs/adr/index.md'\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/index.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Generate index whe rejecting if requested",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an accepted adr file named \"docs/adr/0000-record-architecture-decisions.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2540
+          },
+          {
+            "step": "Given a file named \"docs/adr/XXXX-my-adr-title.md\" with:\n\"\"\"\n# My ADR Title\n\n* Status: proposed\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr reject docs/adr/XXXX-my-adr-title.md --toc\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with:\n\"\"\"\nMarkdown table of content generated in 'docs/adr/index.md'\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/index.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check ADRs well formed",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Check all ADR file names are slugs of the ADR title",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"docs/adr/0002-an-adr.md\" with:\n\"\"\"\n# A different ADR Title\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0003-another-adr.md\" with:\n\"\"\"\n# Yet another different ADR title\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0004-a-last-adr.md\" with:\n\"\"\"\n# A last ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr check-adr-repo\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\n(status to verify against: '<any status with an id>')\nADR(s)'s filename follow the format '[0-9][0-9][0-9][0-9]-<adr-title-in-slug-format>.md', but:\n  => 'docs/adr/0002-an-adr.md' does not have the correct title slug ('a-different-adr-title').\n  => 'docs/adr/0003-another-adr.md' does not have the correct title slug ('yet-another-different-adr-title').\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check all ADR file names have '[0-9][0-9][0-9][0-9]' followed by '-'",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"docs/adr/XXXX-an-adr.md\" with:\n\"\"\"\n# An ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/000X-another-adr.md\" with:\n\"\"\"\n# Another ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/000-yet-another-adr.md\" with:\n\"\"\"\n# Yet another ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/00023-a-last-adr.md\" with:\n\"\"\"\n# A last ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr check-adr-repo\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\n(status to verify against: '<any status with an id>')\nADR(s)'s filename follow the format '[0-9][0-9][0-9][0-9]-<adr-title-in-slug-format>.md', but:\n  => 'docs/adr/000-yet-another-adr.md' does not start with '[0-9][0-9][0-9][0-9]-'.\n  => 'docs/adr/00023-a-last-adr.md' does not start with '[0-9][0-9][0-9][0-9]-'.\n  => 'docs/adr/000X-another-adr.md' does not start with '[0-9][0-9][0-9][0-9]-'.\n  => 'docs/adr/XXXX-an-adr.md' does not start with '[0-9][0-9][0-9][0-9]-'.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check all ADR files have a unique number",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"docs/adr/0002-an-adr.md\" with:\n\"\"\"\n# An ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0002-another-adr.md\" with:\n\"\"\"\n# Another ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0002-a-last-adr.md\" with:\n\"\"\"\n# A last ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0003-more-adr.md\" with:\n\"\"\"\n# More ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0003-yet-more-adr.md\" with:\n\"\"\"\n# Yet more ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr check-adr-repo\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\nADRs must have a unique number, but the following files have the same number:\n  => ['docs/adr/0002-a-last-adr.md', 'docs/adr/0002-an-adr.md', 'docs/adr/0002-another-adr.md'].\n  => ['docs/adr/0003-more-adr.md', 'docs/adr/0003-yet-more-adr.md'].\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check all ADR files have a title followed by a status and a date",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"docs/adr/0002-an-adr.md\" with:\n\"\"\"\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr check-adr-repo\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with\n\"\"\"\nADR must be of format:\n>>>>>\n# Title\n\n* Status: a_status\n[..]\n* Date: YYYY-MM-DD\n[..]\n<<<<<\nbut the following files where not:\n  => 'docs/adr/0002-an-adr.md'.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Pass checks when all conditions are filled",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"docs/adr/0002-an-adr.md\" with:\n\"\"\"\n# An ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0003-another-adr.md\" with:\n\"\"\"\n# Another ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0004-yet-another-adr.md\" with:\n\"\"\"\n# Yet Another ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0005-a-last-adr.md\" with:\n\"\"\"\n# A last ADR\n\n* Status: proposed\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr check-adr-repo\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nAll checks passed.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "`no-proposed` option - Check all ADR files have a status other than 'proposed'",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"docs/adr/0002-an-adr.md\" with:\n\"\"\"\n# An ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0003-another-adr.md\" with:\n\"\"\"\n# Another ADR\n\n* Status: proposed\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr check-adr-repo --no-proposed\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\nADR(s) must not have their status set to 'proposed', but:\n  => 'docs/adr/0003-another-adr.md' has status 'proposed'.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Configure ADR cli",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "List config settings",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"pyadr config --list\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nrecords-dir = docs/adr\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Get config setting value",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"pyadr config records-dir\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nrecords-dir = docs/adr\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Read config file",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \".adr\" with\n\"\"\"\n[adr]\nrecords-dir = another_dir\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr config records-dir\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nrecords-dir = another_dir\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Write to config file when setting config setting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file named \".adr\" does not exist",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr config records-dir another_dir\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \".adr\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".adr\" should contain\n\"\"\"\n[adr]\nrecords-dir = another_dir\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Set config setting: ADR directory",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"pyadr config records-dir another_dir\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nConfigured 'records-dir' to 'another_dir'\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \".adr\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".adr\" should contain\n\"\"\"\n[adr]\nrecords-dir = another_dir\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Unset config settings",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \".adr\" with\n\"\"\"\n[adr]\nrecords-dir = another_dir\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr config records-dir --unset\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nConfig setting 'records-dir' unset.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".adr\" should not contain\n\"\"\"\nrecords-dir = another_dir\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Generate a table of content in markdown",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Generate a table of content in markdown - all statuses have adr",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a new working directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0001-an-accepted-adr.md\" with:\n\"\"\"\n# An accepted ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0002-a-rejected-adr.md\" with:\n\"\"\"\n# A rejected ADR\n\n* Status: rejected\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0003-a-superseded-adr.md\" with:\n\"\"\"\n# A superseded ADR\n\n* Status: superseded by [ADR-0001](0001-an-accepted-adr.md)\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0004-a-deprecated-adr.md\" with:\n\"\"\"\n# A deprecated ADR\n\n* Status: deprecated\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0005-an-adr-with-a-non-standard-status.md\" with:\n\"\"\"\n# An ADR with a non-standard status\n\n* Status: foo\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr toc\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with:\n\"\"\"\nMarkdown table of content generated in 'docs/adr/index.md'\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/index.md\" should contain:\n\"\"\"\n# Architecture Decision Records\n\n## Accepted Records\n\n* [0001 - An accepted ADR](0001-an-accepted-adr.md)\n\n## Rejected Records\n\n* [0002 - A rejected ADR](0002-a-rejected-adr.md)\n\n## Superseded Records\n\n* [0003 - A superseded ADR](0003-a-superseded-adr.md): superseded by [ADR-0001](0001-an-accepted-adr.md)\n\n## Deprecated Records\n\n* [0004 - A deprecated ADR](0004-a-deprecated-adr.md)\n\n## Records with non-standard statuses\n\n### Status `foo`\n\n* [0005 - An ADR with a non-standard status](0005-an-adr-with-a-non-standard-status.md)\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Generate a table of content in markdown - some statuses don't have adr",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a new working directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0001-an-adr.md\" with:\n\"\"\"\n# An ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0002-another-adr.md\" with:\n\"\"\"\n# Another ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr toc\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/index.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/index.md\" should contain:\n\"\"\"\n# Architecture Decision Records\n\n## Accepted Records\n\n* [0001 - An ADR](0001-an-adr.md)\n* [0002 - Another ADR](0002-another-adr.md)\n\n## Rejected Records\n\n* None\n\n## Superseded Records\n\n* None\n\n## Deprecated Records\n\n* None\n\n## Records with non-standard statuses\n\n* None\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Do not include proposed ADRs in table of content",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a new working directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/0001-an-adr.md\" with:\n\"\"\"\n# An ADR\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docs/adr/XXXX-another-adr.md\" with:\n\"\"\"\n# Another ADR\n\n* Status: proposed\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\n[..]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr toc\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/index.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/index.md\" should contain:\n\"\"\"\n# Architecture Decision Records\n\n## Accepted Records\n\n* [0001 - An ADR](0001-an-adr.md)\n\n## Rejected Records\n\n* None\n\n## Superseded Records\n\n* None\n\n## Deprecated Records\n\n* None\n\n## Records with non-standard statuses\n\n* None\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Helper for the various names and messages",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Fail when adr format incorrect",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty file named \"foo-bar-file\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr helper slug foo-bar-file\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\n  PyadrAdrTitleNotFoundError\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Return title slug",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an accepted adr file named \"0001-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2540
+          },
+          {
+            "step": "When I run \"pyadr helper slug 0001-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nmy-adr-title\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Return title in lowercase",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an accepted adr file named \"0001-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2540
+          },
+          {
+            "step": "When I run \"pyadr helper lowercase 0001-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nmy adr title\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Sync ADR filename with its title",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"0001-my-adr-title.md\" with:\n\"\"\"\n# My ADR Updated Title\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n\nContext and problem statement.\n\n## Decision Outcome\n\nDecision outcome.\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr helper sync-filename 0001-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nFile renamed to '0001-my-adr-updated-title.md'.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"0001-my-adr-title.md\" should not exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"0001-my-adr-updated-title.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Fail before sync filename if initial filename format not suitable",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"001-my-adr-title.md\" with:\n\"\"\"\n# My ADR Title\n\n* Status: accepted\n* Date: 2020-03-26\n\n## Context and Problem Statement\n[..]\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr helper sync-filename 001-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with\n\"\"\"\n  PyadrAdrFilenameFormatError\n  001-my-adr-title.md\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the command output should contain\n\"\"\"\n(status to verify against: 'accepted')\nADR(s)'s filename follow the format '[0-9][0-9][0-9][0-9]-*.md'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No sync if filename already correct",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an accepted adr file named \"0001-my-adr-title.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 2540
+          },
+          {
+            "step": "When I run \"pyadr helper sync-filename 0001-my-adr-title.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with\n\"\"\"\nFile name already up-to-date.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Initialise an ADR repository",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Fail when a repo already exists",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a directory named \"docs/adr\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr init\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\nDirectory '{__WORKDIR__}/docs/adr/' already exists. You can use '--force' option to erase.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Force init the repo and succeed with a warning message",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a directory named \"docs/adr\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an empty file named \"docs/adr/to-be-erased\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an empty file named \"docs/to-be-kept\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a directory named \"docs/dir-to-be-kept\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr init -f\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with:\n\"\"\"\nDirectory '{__WORKDIR__}/docs/adr/' already exists. Used '--force' option => Erasing...\n... erased.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/to-be-erased\" should not exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/to-be-kept\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the directory \"docs/dir-to-be-kept\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Succeed with a success message",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"pyadr init\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with:\n\"\"\"\nADR repository successfully created at '{__WORKDIR__}/docs/adr/'.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Create the repo directory",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"pyadr init\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the directory \"docs/adr\" exists",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Copy the MADR template to the repo and succeed with a success message (when using verbose)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"pyadr init -v\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with:\n\"\"\"\nCopying MADR template to 'docs/adr/template.md'...\n... done.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/template.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/template.md\" should contain:\n\"\"\"\n# [short title of solved problem and solution]\n\n* Status: [proposed | rejected | accepted | deprecated | ... | superseded by [ADR-0005](0005-example.md)]\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Create the ADR to record architecture decisions and succeed with a success message (when using verbose)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"pyadr init -v\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with:\n\"\"\"\nCreating ADR 'docs/adr/0000-record-architecture-decisions.md'...\n... done.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/0000-record-architecture-decisions.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/0000-record-architecture-decisions.md\" should contain:\n\"\"\"\n# Record architecture decisions\n\n* Status: accepted\n* Date: {__TODAY_YYYY_MM_DD__}\n\n## Context\n\nWe need to record the architectural decisions made on Opinionated Digital Center.\n\n## Decision\n\nWe will use Architecture Decision Records, as [described by Michael Nygard](http://thinkrelevance.com/blog/2011/11/15/documenting-architecture-decisions).\n\n## Consequences\n\nSee Michael Nygard's article, linked above.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Create the ADR to use MADR and succeed with a success message (when using verbose)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"pyadr init -v\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with:\n\"\"\"\nCreating ADR 'docs/adr/0001-use-markdown-architectural-decision-records.md'...\n... done.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/0001-use-markdown-architectural-decision-records.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/0001-use-markdown-architectural-decision-records.md\" should contain:\n\"\"\"\n# Use Markdown Architectural Decision Records\n\nAdapted from\n[MADR's similar decision record](https://github.com/adr/madr/blob/2.1.2/docs/adr/0000-use-markdown-architectural-decision-records.md).\n\n* Status: accepted\n* Date: {__TODAY_YYYY_MM_DD__}\n\n## Context and Problem Statement\n\nWe want to record architectural decisions made in this project.\nWhich format and structure should these records follow?\n\n## Considered Options\n\n* [MADR](https://adr.github.io/madr/) 2.1.2 - The Markdown Architectural Decision Records\n* [Michael Nygard's template](http://thinkrelevance.com/blog/2011/11/15/documenting-architecture-decisions) - The first incarnation of the term \"ADR\"\n* [Sustainable Architectural Decisions](https://www.infoq.com/articles/sustainable-architectural-design-decisions) - The Y-Statements\n* Other templates listed at <https://github.com/joelparkerhenderson/architecture_decision_record>\n* Formless - No conventions for file format and structure\n\n## Decision Outcome\n\nChosen option: \"MADR 2.1.2\", because\n\n* Implicit assumptions should be made explicit.\n  Design documentation is important to enable people understanding the decisions later on.\n  See also [A rational design process: How and why to fake it](https://doi.org/10.1109/TSE.1986.6312940).\n* The MADR format is lean and fits our development style.\n* The MADR structure is comprehensible and facilitates usage & maintenance.\n* The MADR project is vivid.\n* Version 2.1.2 is the latest one available when starting to document ADRs.\n\n### Positive Consequences\n\nThe ADR are more structured. See especially:\n* [MADR-0002 - Do not use numbers in headings](https://github.com/adr/madr/blob/2.1.2/docs/adr/0002-do-not-use-numbers-in-headings.md).\n* [MADR-0005 - Use (unique number and) dashes in filenames](https://github.com/adr/madr/blob/2.1.2/docs/adr/0005-use-dashes-in-filenames.md).\n* [MADR-0010 - Support categories (in form of subfolders with local ids)](https://github.com/adr/madr/blob/2.1.2/docs/adr/0010-support-categories.md).\n* See [full set of MADR ADRs](https://github.com/adr/madr/blob/2.1.2/docs/adr).\n\n### Negative Consequences\n\n* Learning curve will be slightly longer.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Initialise an ADR repository",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Fail when a repo already exists - records-dir config option set",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \".adr\" with\n\"\"\"\n[adr]\nrecords-dir = another_adr_dir\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a directory named \"another_adr_dir\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr init\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Create the repo directory - records-dir config option set",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \".adr\" with\n\"\"\"\n[adr]\nrecords-dir = another_adr_dir\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr init\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the directory \"another_adr_dir\" exists",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"another_adr_dir/template.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"another_adr_dir/0000-record-architecture-decisions.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"another_adr_dir/0001-use-markdown-architectural-decision-records.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Create a new ADR",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Fail when no title is given",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"pyadr new\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\nNot enough arguments (missing: \"words\").\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Fail when no ADR repo directory",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run \"pyadr new My ADR Title\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with:\n\"\"\"\nDirectory 'docs/adr/' does not exist. Initialise your ADR repo first.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Create a new ADR and succeed with a success message (when using verbose)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a directory named \"docs/adr/\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr new My ADR Title -v\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass with:\n\"\"\"\nCreating ADR 'docs/adr/XXXX-my-adr-title.md'...\n... done.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/XXXX-my-adr-title.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/XXXX-my-adr-title.md\" should contain:\n\"\"\"\n# My ADR Title\n\n* Status: proposed\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"docs/adr/XXXX-my-adr-title.md\" should contain:\n\"\"\"\n* Date: {__TODAY_YYYY_MM_DD__}\n\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Propose a new ADR (same as create, different command name)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a directory named \"docs/adr/\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr propose My ADR Title\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should pass",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docs/adr/XXXX-my-adr-title.md\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Verify ADR repo state before accepting/rejecting proposed ADR",
+    "background": [
+      {
+        "step": "Given a new working directory",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a new working directory",
+        "simple_template": "a new working directory",
+        "regex_to_link_to_step": "^a\\ new\\ working\\ directory$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Fail when no existing numbered ADR in repository",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty file named \"docs/adr/XXXX-an-adr.md\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run \"pyadr accept docs/adr/XXXX-an-adr.md\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it should fail with\n\"\"\"\nThere should be at least one initial accepted/rejected ADR (usually 'docs/adr/0000-record-architecture-decisions.md').\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  }
+]

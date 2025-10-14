@@ -1,0 +1,849 @@
+[
+  {
+    "feature": "Alternative styles",
+    "background": [
+      {
+        "step": "Given git remote is \"https://github.com/doge/wow\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "git remote is \"https://github.com/doge/wow\"",
+        "simple_template": "git remote is \"https://github.com/doge/wow\"",
+        "regex_to_link_to_step": "^git\\ remote\\ is\\ (.+?)$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "One with everything",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge --style flat /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Build Status](http://img.shields.io/travis/doge/wow.svg?style=flat)](https://travis-ci.org/doge/wow)\n[![Dependency Status](http://img.shields.io/gemnasium/doge/wow.svg?style=flat)](https://gemnasium.com/doge/wow)\n[![Coverage Status](http://img.shields.io/coveralls/doge/wow.svg?style=flat)](https://coveralls.io/r/doge/wow)\n[![Code Climate](http://img.shields.io/codeclimate/github/doge/wow.svg?style=flat)](https://codeclimate.com/github/doge/wow)\n[![Gem Version](http://img.shields.io/gem/v/suchgem.svg?style=flat)](https://rubygems.org/gems/suchgem)\n[![License](http://img.shields.io/:license-mit-blue.svg?style=flat)](http://doge.mit-license.org)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Invalid style choice",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `badger badge --style fluffy /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nInvalid style choice 'fluffy'\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the exit status should be 3",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Badge robot",
+    "background": [
+      {
+        "step": "Given git remote is \"https://github.com/doge/wow\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "git remote is \"https://github.com/doge/wow\"",
+        "simple_template": "git remote is \"https://github.com/doge/wow\"",
+        "regex_to_link_to_step": "^git\\ remote\\ is\\ (.+?)$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "One with everything",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Build Status](http://img.shields.io/travis/doge/wow.svg?style=flat-square)](https://travis-ci.org/doge/wow)\n[![Dependency Status](http://img.shields.io/gemnasium/doge/wow.svg?style=flat-square)](https://gemnasium.com/doge/wow)\n[![Coverage Status](http://img.shields.io/coveralls/doge/wow.svg?style=flat-square)](https://coveralls.io/r/doge/wow)\n[![Code Climate](http://img.shields.io/codeclimate/github/doge/wow.svg?style=flat-square)](https://codeclimate.com/github/doge/wow)\n[![Gem Version](http://img.shields.io/gem/v/suchgem.svg?style=flat-square)](https://rubygems.org/gems/suchgem)\n[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\n[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\n[![Badges](http://img.shields.io/:badges-7/7-ff6799.svg?style=flat-square)](https://github.com/badges/badgerbadgerbadger)\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Handle a non-git-repo gracefully",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `badger badge /tmp`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nRun this from inside a git repo\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the exit status should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Handle a git repo without a github remote",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `badger badge /tmp/not_wow`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nThis repo does not appear to have a github remote\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the exit status should be 2",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Get a sensible version string",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger -v`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nbadger version\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Dependency CI support",
+    "background": [
+      {
+        "step": "Given git remote is \"https://github.com/doge/wow\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "git remote is \"https://github.com/doge/wow\"",
+        "simple_template": "git remote is \"https://github.com/doge/wow\"",
+        "regex_to_link_to_step": "^git\\ remote\\ is\\ (.+?)$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Get a Dep CI badge",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge --dci /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Build Status](http://img.shields.io/travis/doge/wow.svg?style=flat-square)](https://travis-ci.org/doge/wow)\n[![Dependency Status](http://img.shields.io/gemnasium/doge/wow.svg?style=flat-square)](https://gemnasium.com/doge/wow)\n[![Dependency CI](http://dependencyci.com/github/doge/wow/badge?style=flat-square)](http://dependencyci.com/github/doge/wow)\n[![Coverage Status](http://img.shields.io/coveralls/doge/wow.svg?style=flat-square)](https://coveralls.io/r/doge/wow)\n[![Code Climate](http://img.shields.io/codeclimate/github/doge/wow.svg?style=flat-square)](https://codeclimate.com/github/doge/wow)\n[![Gem Version](http://img.shields.io/gem/v/suchgem.svg?style=flat-square)](https://rubygems.org/gems/suchgem)\n[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Heroku remote",
+    "background": [
+      {
+        "step": "Given git remote \"heroku\" points to \"git@heroku.com:doge.git\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "git remote \"heroku\" points to \"git@heroku.com:doge.git\"",
+        "simple_template": "git remote \"heroku\" points to \"git@heroku.com:doge.git\"",
+        "regex_to_link_to_step": "^git\\ remote\\ (.+?)\\ points\\ to\\ (.+?)$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Handle a git repo with only a Heroku remote",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nThis repo does not appear to have a github remote\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the exit status should be 2",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Get license badges",
+    "background": [
+      {
+        "step": "Given git remote is \"https://github.com/doge/wow.git\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "git remote is \"https://github.com/doge/wow.git\"",
+        "simple_template": "git remote is \"https://github.com/doge/wow.git\"",
+        "regex_to_link_to_step": "^git\\ remote\\ is\\ (.+?)$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Generate MIT license",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\nApache\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\n![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Generate Apache license",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n![License](http://img.shields.io/:license-apache-blue.svg?style=flat-square)](http://www.apache.org/licenses/LICENSE-2.0.html)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\nGPL\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Generate GPL2 license",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n![License](http://img.shields.io/:license-gpl2-blue.svg?style=flat-square)](http://www.gnu.org/licenses/gpl-2.0.html)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\nMIT\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Generate GPL3 license",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n![License](http://img.shields.io/:license-gpl3-blue.svg?style=flat-square)](http://www.gnu.org/licenses/gpl-3.0.html)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Attempt to generate an unknown license type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should not contain:\n\"\"\"\nLicense\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Heroku remote",
+    "background": [
+      {
+        "step": "Given git remote \"heroku\" points to \"git@heroku.com:doge.git\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "git remote \"heroku\" points to \"git@heroku.com:doge.git\"",
+        "simple_template": "git remote \"heroku\" points to \"git@heroku.com:doge.git\"",
+        "regex_to_link_to_step": "^git\\ remote\\ (.+?)\\ points\\ to\\ (.+?)$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And git remote \"origin\" points to \"git@github.com:doge/wow.git\"",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "git remote \"origin\" points to \"git@github.com:doge/wow.git\"",
+        "simple_template": "git remote \"origin\" points to \"git@github.com:doge/wow.git\"",
+        "regex_to_link_to_step": "^git\\ remote\\ (.+?)\\ points\\ to\\ (.+?)$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "One with everything",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Build Status](http://img.shields.io/travis/doge/wow.svg?style=flat-square)](https://travis-ci.org/doge/wow)\n[![Dependency Status](http://img.shields.io/gemnasium/doge/wow.svg?style=flat-square)](https://gemnasium.com/doge/wow)\n[![Coverage Status](http://img.shields.io/coveralls/doge/wow.svg?style=flat-square)](https://coveralls.io/r/doge/wow)\n[![Code Climate](http://img.shields.io/codeclimate/github/doge/wow.svg?style=flat-square)](https://codeclimate.com/github/doge/wow)\n[![Gem Version](http://img.shields.io/gem/v/suchgem.svg?style=flat-square)](https://rubygems.org/gems/suchgem)\n[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Badge robot",
+    "background": [
+      {
+        "step": "Given git remote is \"https://github.com/doge/wow\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "git remote is \"https://github.com/doge/wow\"",
+        "simple_template": "git remote is \"https://github.com/doge/wow\"",
+        "regex_to_link_to_step": "^git\\ remote\\ is\\ (.+?)$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "One with everything",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo --png `",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Build Status](http://img.shields.io/travis/doge/wow.png?style=flat-square)](https://travis-ci.org/doge/wow)\n[![Dependency Status](http://img.shields.io/gemnasium/doge/wow.png?style=flat-square)](https://gemnasium.com/doge/wow)\n[![Coverage Status](http://img.shields.io/coveralls/doge/wow.png?style=flat-square)](https://coveralls.io/r/doge/wow)\n[![Code Climate](http://img.shields.io/codeclimate/github/doge/wow.png?style=flat-square)](https://codeclimate.com/github/doge/wow)\n[![Gem Version](http://img.shields.io/gem/v/suchgem.png?style=flat-square)](https://rubygems.org/gems/suchgem)\n[![License](http://img.shields.io/:license-mit-blue.png?style=flat-square)](http://doge.mit-license.org)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Github issues and PRs",
+    "background": [
+      {
+        "step": "Given git remote is \"https://github.com/doge/wow\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "git remote is \"https://github.com/doge/wow\"",
+        "simple_template": "git remote is \"https://github.com/doge/wow\"",
+        "regex_to_link_to_step": "^git\\ remote\\ is\\ (.+?)$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "One with everything",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge --pulls /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Build Status](http://img.shields.io/travis/doge/wow.svg?style=flat-square)](https://travis-ci.org/doge/wow)\n[![Dependency Status](http://img.shields.io/gemnasium/doge/wow.svg?style=flat-square)](https://gemnasium.com/doge/wow)\n[![Coverage Status](http://img.shields.io/coveralls/doge/wow.svg?style=flat-square)](https://coveralls.io/r/doge/wow)\n[![Code Climate](http://img.shields.io/codeclimate/github/doge/wow.svg?style=flat-square)](https://codeclimate.com/github/doge/wow)\n[![Github Issues](http://githubbadges.herokuapp.com/doge/wow/issues.svg?style=flat-square)](https://github.com/doge/wow/issues)\n[![Pending Pull-Requests](http://githubbadges.herokuapp.com/doge/wow/pulls.svg?style=flat-square)](https://github.com/doge/wow/pulls)\n[![Gem Version](http://img.shields.io/gem/v/suchgem.svg?style=flat-square)](https://rubygems.org/gems/suchgem)\n[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Badge robot",
+    "background": [
+      {
+        "step": "Given git remote \"something\" points to \"https://github.com/doge/wow\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "git remote \"something\" points to \"https://github.com/doge/wow\"",
+        "simple_template": "git remote \"something\" points to \"https://github.com/doge/wow\"",
+        "regex_to_link_to_step": "^git\\ remote\\ (.+?)\\ points\\ to\\ (.+?)$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "One with everything",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Build Status](http://img.shields.io/travis/doge/wow.svg?style=flat-square)](https://travis-ci.org/doge/wow)\n[![Dependency Status](http://img.shields.io/gemnasium/doge/wow.svg?style=flat-square)](https://gemnasium.com/doge/wow)\n[![Coverage Status](http://img.shields.io/coveralls/doge/wow.svg?style=flat-square)](https://coveralls.io/r/doge/wow)\n[![Code Climate](http://img.shields.io/codeclimate/github/doge/wow.svg?style=flat-square)](https://codeclimate.com/github/doge/wow)\n[![Gem Version](http://img.shields.io/gem/v/suchgem.svg?style=flat-square)](https://rubygems.org/gems/suchgem)\n[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Get rubygems badge",
+    "background": [
+      {
+        "step": "Given git remote is \"https://github.com/doge/wow.git\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "git remote is \"https://github.com/doge/wow.git\"",
+        "simple_template": "git remote is \"https://github.com/doge/wow.git\"",
+        "regex_to_link_to_step": "^git\\ remote\\ is\\ (.+?)$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Get rubygems badge",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Gem Version](http://img.shields.io/gem/v/suchgem.svg?style=flat-square)](https://rubygems.org/gems/suchgem)\n[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Get multiple licenses",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Gem Version](http://img.shields.io/gem/v/suchgem.svg?style=flat-square)](https://rubygems.org/gems/suchgem)\n[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n[![License](http://img.shields.io/:license-apache-blue.svg?style=flat-square)](http://www.apache.org/licenses/LICENSE-2.0.html)\n[![License](http://img.shields.io/:license-gpl3-blue.svg?style=flat-square)](http://www.gnu.org/licenses/gpl-3.0.html)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Handle a gemspec *without* a license",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Gem Version](http://img.shields.io/gem/v/suchgem.svg?style=flat-square)](https://rubygems.org/gems/suchgem)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\nLicense\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Handle a gemspec with 's' not 'spec'",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Gem Version](http://img.shields.io/gem/v/suchgem.svg?style=flat-square)](https://rubygems.org/gems/suchgem)\n[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Get service badges",
+    "background": [
+      {
+        "step": "Given git remote is \"https://github.com/doge/wow.git\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "git remote is \"https://github.com/doge/wow.git\"",
+        "simple_template": "git remote is \"https://github.com/doge/wow.git\"",
+        "regex_to_link_to_step": "^git\\ remote\\ is\\ (.+?)$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Generate travis badge",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Build Status](http://img.shields.io/travis/doge/wow.svg?style=flat-square)](https://travis-ci.org/doge/wow)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\n[![Coverage Status](http://img.shields.io/coveralls/doge/wow.svg?style=flat-square)](https://coveralls.io/r/doge/wow)\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\n[![Dependency Status](http://img.shields.io/gemnasium/doge/wow.svg?style=flat-square)](https://gemnasium.com/doge/wow)\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\n[![Gem Version](http://img.shields.io/gem/v/suchgem.svg?style=flat-square)](https://rubygems.org/gems/suchgem)\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Generate gemnasium badge",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Dependency Status](http://img.shields.io/gemnasium/doge/wow.svg?style=flat-square)](https://gemnasium.com/doge/wow)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Generate coveralls badge",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Dependency Status](http://img.shields.io/gemnasium/doge/wow.svg?style=flat-square)](https://gemnasium.com/doge/wow)\n[![Coverage Status](http://img.shields.io/coveralls/doge/wow.svg?style=flat-square)](https://coveralls.io/r/doge/wow)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\n[![Build Status](http://img.shields.io/travis/doge/wow.svg?style=flat-square)](https://travis-ci.org/doge/wow)\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Generate codeclimate badge",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Code Climate](http://img.shields.io/codeclimate/github/doge/wow.svg?style=flat-square)](https://codeclimate.com/github/doge/wow)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Github issues and PRs",
+    "background": [
+      {
+        "step": "Given git remote is \"https://github.com/doge/wow\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "git remote is \"https://github.com/doge/wow\"",
+        "simple_template": "git remote is \"https://github.com/doge/wow\"",
+        "regex_to_link_to_step": "^git\\ remote\\ is\\ (.+?)$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Include 'size' badge",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge --size /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Build Status](http://img.shields.io/travis/doge/wow.svg?style=flat-square)](https://travis-ci.org/doge/wow)\n[![Dependency Status](http://img.shields.io/gemnasium/doge/wow.svg?style=flat-square)](https://gemnasium.com/doge/wow)\n[![Coverage Status](http://img.shields.io/coveralls/doge/wow.svg?style=flat-square)](https://coveralls.io/r/doge/wow)\n[![Code Climate](http://img.shields.io/codeclimate/github/doge/wow.svg?style=flat-square)](https://codeclimate.com/github/doge/wow)\n[![Repo Size](http://reposs.herokuapp.com/?path=doge/wow?style=flat-square)](https://github.com/doge/wow)\n[![Gem Version](http://img.shields.io/gem/v/suchgem.svg?style=flat-square)](https://rubygems.org/gems/suchgem)\n[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Badge robot",
+    "background": [
+      {
+        "step": "Given git remote is \"git@github.com:doge/wow.git\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "git remote is \"git@github.com:doge/wow.git\"",
+        "simple_template": "git remote is \"git@github.com:doge/wow.git\"",
+        "regex_to_link_to_step": "^git\\ remote\\ is\\ (.+?)$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "One with everything",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I successfully run `badger badge /tmp/wow_repo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n[![Build Status](http://img.shields.io/travis/doge/wow.svg?style=flat-square)](https://travis-ci.org/doge/wow)\n[![Dependency Status](http://img.shields.io/gemnasium/doge/wow.svg?style=flat-square)](https://gemnasium.com/doge/wow)\n[![Coverage Status](http://img.shields.io/coveralls/doge/wow.svg?style=flat-square)](https://coveralls.io/r/doge/wow)\n[![Code Climate](http://img.shields.io/codeclimate/github/doge/wow.svg?style=flat-square)](https://codeclimate.com/github/doge/wow)\n[![Gem Version](http://img.shields.io/gem/v/suchgem.svg?style=flat-square)](https://rubygems.org/gems/suchgem)\n[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\n[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://doge.mit-license.org)\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "handle a non-git-repo gracefully",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `badger badge /tmp`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nRun this from inside a git repo\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the exit status should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "handle a git repo without a github remote",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `badger badge /tmp/not_wow`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nThis repo does not appear to have a github remote\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the exit status should be 2",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,646 @@
+[
+  {
+    "step_definition_id": 336,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^the World is$/, function(source, callback) {\n    try {\n      world = new Function('return ' + source + ';');\n      world = world();\n      return callback();\n    } catch (e) {\n      return callback.fail(e);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 33,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 337,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^the System is$/, function(source, callback) {\n    try {\n      system = Finitio.system('@import finitio/data\\n\\n' + source, world);\n      if (system.Main) { type = system.Main.trueOne(); }\n      return callback();\n    } catch (e) {\n      error = e;\n      return callback.fail(e);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 43,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 338,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^the type under test is (.*?)$/, function(typeName, callback) {\n    type = system.resolve(typeName);\n    return callback();\n  });\n\n  // Language\n\n  this.Then(/^it compiles fine$/, function(callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 54,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 339,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^it compiles fine$/, function(callback) {\n    if (!(system instanceof System)) {\n      callback.fail(`${system} is not an finitio system`);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 61,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 340,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^it compiles to a tuple type$/, function(callback) {\n    if (!(system instanceof System)) {\n      callback.fail(`${system} is not an finitio system`);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 68,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 341,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^it compiles to a relation type$/, function(callback) {\n    if (!(system instanceof System)) {\n      callback.fail(`${system} is not an finitio system`);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 78,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 342,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^it compiles to a sub type of (.*?)$/, function(parent, callback) {\n    if (!(system instanceof System)) {\n      callback.fail(`${system} is not an finitio system`);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 88,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 343,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^it includes a type named (.*?)$/, function(name, callback) {\n    try {\n      should(system.resolve(name)).be.an.instanceof(Finitio.Type);\n    } catch (e) {\n      error = e;\n      callback.fail(e);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 99,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 344,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^it does not include a type named (.*?)$/, function(name, callback) {\n    try {\n      system.resolve(name);\n      return callback.fail(new Error('Expected a system fetch failure'));\n    } catch (e) {\n      error = e;\n      return callback();\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 109,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 345,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^`(.*?)` and `(.*?)` are mandatory$/, function(a1, a2, callback) {\n    if (type.heading === undefined) {\n      callback.fail(`Heading based type expected, got \\`${type}\\``);\n    } else if (type.heading.getAttr(a1) === undefined) {\n      callback.fail(`\\`${a1}\\` attribute expected, got \\`${type.heading.toName()}\\``);\n    } else if (type.heading.getAttr(a2) === undefined) {\n      callback.fail(`\\`${a2}\\` attribute expected, got \\`${type.heading.toName()}\\``);\n    } else {\n      should(type.heading.getAttr(a1).required).be.true;\n      should(type.heading.getAttr(a2).required).be.true;\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 119,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 346,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^`(.*?)` is mandatory, but `(.*?)` is optional$/, function(a1, a2, callback) {\n    if (type.heading === undefined) {\n      callback.fail(`Heading based type expected, got \\`${type}\\``);\n    } else if (type.heading.getAttr(a1) === undefined) {\n      callback.fail(`\\`${a1}\\` attribute expected, got \\`${type.heading.toName()}\\``);\n    } else if (type.heading.getAttr(a2) === undefined) {\n      callback.fail(`\\`${a2}\\` attribute expected, got \\`${type.heading.toName()}\\``);\n    } else {\n      should(type.heading.getAttr(a1).required).be.true;\n      should(type.heading.getAttr(a2).required).be.false;\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 133,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 347,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^`(.*?)` is mandatory$/, function(a1, callback) {\n    if (type.heading === undefined) {\n      callback.fail(`Heading based type expected, got \\`${type}\\``);\n    } else if (type.heading.getAttr(a1) === undefined) {\n      callback.fail(`\\`${a1}\\` attribute expected, got \\`${type.heading.toName()}\\``);\n    } else {\n      should(type.heading.getAttr(a1).required).be.true;\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 147,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 348,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^it allows extra attributes$/, function(callback) {\n    if (type.heading === undefined) {\n      callback.fail(`Heading based type expected, got \\`${type}\\``);\n    } else {\n      should(type.heading.allowExtra()).be.true;\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 158,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 349,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^it allows extra attributes of type (.*)$/, function(name, callback) {\n    if (type.heading === undefined) {\n      callback.fail(`Heading based type expected, got \\`${type}\\``);\n    } else {\n      const extraType = system.resolve(name);\n      should(type.heading.allowExtra(extraType)).be.true;\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 167,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 350,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^it does not allow extra attributes$/, function(callback) {\n    if (type.heading === undefined) {\n      callback.fail(`Heading based type expected, got \\`${type}\\``);\n    } else {\n      should(type.heading.allowExtra()).be.false;\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 177,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 351,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^metadata at (.*) should be as follows$/, function(path, table, callback) {\n    should(table.hashes().length).equal(1);\n    const expected = table.hashes()[0];\n    const victim = system.fetchPath(path);\n    if (!_.isEqual(victim.metadata, expected)) {\n      return callback.fail(`Expected ${JSON.stringify(expected)}, got ${victim.metadata}`);\n    } else {\n      return callback();\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 186,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 352,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^(.*?) is (not )?a super type of (.*?)$/, function(source, neg, target, callback) {\n    try {\n      let left;\n      const s = system.resolve(source);\n      const t = system.resolve(target);\n      neg = ((left = (neg != null)) != null ? left : { true : false });\n      const isIt = s.isSuperTypeOf(t);\n      if (isIt === neg) {\n        callback.fail(`Expected ${source}${(neg ? ' not' : '')} to be a super type of ${target}`);\n      }\n    } catch (e) {\n      error = e;\n      callback.fail(e);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 199,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 353,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I dress JSON's '(.*?)'$/, function(jsonValue, callback) {\n    try {\n      error = null;\n      const json = JSON.parse(jsonValue);\n      result = type.dress(json);\n    } catch (e) {\n      error = e;\n      result = e;\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 218,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 354,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I dress JSON's '(.*?)' with (.*?)$/, function(jsonValue, typename, callback) {\n    try {\n      error = null;\n      const json = JSON.parse(jsonValue);\n      result = system.resolve(typename).dress(json);\n    } catch (e) {\n      error = e;\n      result = e;\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 231,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 355,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I dress the following JSON document:$/, function(doc, callback) {\n    try {\n      error = null;\n      const json = JSON.parse(doc);\n      result = system.dress(json);\n    } catch (e) {\n      error = e;\n      result = e;\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 244,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 356,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I dress the following JSON document with (.*?):$/, function(type, doc, callback) {\n    try {\n      error = null;\n      const json = JSON.parse(doc);\n      result = system.resolve(type).dress(json);\n    } catch (e) {\n      error = e;\n      result = e;\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 257,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 357,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I validate the following JSON data against (.*?)$/, function(type, json, callback) {\n    type = system.resolve(type);\n\n    try {\n      error = null;\n      json = JSON.parse(json);\n      result = types.dress(json);\n    } catch (e) {\n      error = e;\n      result = e;\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 270,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 358,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I undress JSON's '(.*?)' from (.*?) to (.*?)$/, function(json, from, to, callback) {\n    try {\n      error = null;\n      from = system.resolve(from);\n      to = system.resolve(to);\n      json = JSON.parse(json);\n      const value = from.dress(json);\n      result = from.undress(value, to);\n    } catch (e) {\n      error = e;\n      result = e;\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 287,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 359,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I undress the result from (.*?) to (.*?)$/, function(from, to, callback) {\n    try {\n      error = null;\n      from = system.resolve(from);\n      to = system.resolve(to);\n      result = from.undress(result, to);\n    } catch (e) {\n      error = e;\n      result = e;\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 303,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 360,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^it should be a success$/, function(callback) {\n    if (error != null) { callback.fail(error); }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 319,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 361,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the result should be a Tuple representation$/, function(callback) {\n    if (error != null) { callback.fail(error); }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 324,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 362,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^its '(.*)' attribute should be a String representation$/, function(attr, callback) {\n    if (error != null) { callback.fail(error); }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 333,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 363,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^its '(.*)' attribute should be a Date representation$/, function(attr, callback) {\n    if (error != null) { callback.fail(error); }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 342,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 364,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^its '(.*)' attribute should be a Time representation$/, function(attr, callback) {\n    if (error != null) { callback.fail(error); }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 351,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 365,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the result should be a representation for Nil$/, function(callback) {\n    if (error != null) {\n      return callback.fail(error);\n    } else {\n      if (result !== null) {\n        callback.fail(`${result} is not a representation for Nil`);\n      }\n      return callback();\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 360,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 366,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the result should be a representation for (.*?)$/, function(type,callback) {\n    if (error != null) {\n      return callback.fail(error);\n    } else {\n      if (!system.resolve(type).include(result)) {\n        callback.fail(`${result} is not a representation for ${type}`);\n      }\n      return callback();\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 371,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 367,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^it should be a TypeError$/, function(callback) {\n    if (!(result instanceof TypeError)) {\n      callback.fail(`TypeError expected, got \\`${result}\\` (${result.constructor.name})`);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 382,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 368,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^it should be a UndressError$/, function(callback) {\n    if (!(result instanceof Error)) {\n      callback.fail(`UndressError expected, got \\`${result}\\` (${result.constructor.name})`);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 389,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 369,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^it should be a TypeError as:$/, function(table, callback) {\n    if (!(result instanceof TypeError)) {\n      callback.fail(result);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 396,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 370,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^its root cause should be:$/, function(table, callback) {\n    if (result instanceof TypeError) {\n      const rc = result.rootCause;\n      const object = table.hashes()[0];\n      for (const k in object) {\n        const v = object[k];\n        if (rc[k] !== v) {\n          callback.fail(`TypeError#${k}: \\`${v}\\` expected, got \\`${rc[k]}\\``);\n          return;\n        }\n      }\n      return callback();\n    } else {\n      return callback.fail(new Error('Type error expected'));\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 412,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 371,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the result should be the integer (\\d+)$/, function(expected, callback) {\n    if (result !== parseInt(expected)) {\n      callback.fail(`${result} <> ${expected}`);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 429,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 372,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the result should be the Boolean true$/, function(callback) {\n    if (result !== true) {\n      callback.fail(`${result} <> true`);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 436,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 373,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the result should be the Boolean false$/, function(callback) {\n    if (result !== false) {\n      callback.fail(`${result} <> false`);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 443,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 374,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the result should be the real (\\d+\\.\\d+)$/, function(expected, callback) {\n    if (result !== parseFloat(expected)) {\n      callback.fail(`${result} <> ${expected}`);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 450,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 375,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the result should be the string '(.*)'$/, function(expected, callback) {\n    if (result !== expected) {\n      callback.fail(`${result} <> ${expected}`);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 457,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 376,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the result should be the 13st of March 2014$/, function(callback) {\n    const expected = new Date('2014-03-13');\n    if ((!(result instanceof Date)) || (result.toISOString() !== expected.toISOString())) {\n      callback.fail(`${result} <> 13st of March 2014`);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 464,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 377,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the result should be the 13st of March 2014 at 08:30$/, function(callback) {\n    const expected = new Date('2014-03-13T08:30:00');\n    if ((!(result instanceof Date)) || (result.toISOString() !== expected.toISOString())) {\n      callback.fail(`${result} <> 13st of March 2014 at 08:30`);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 472,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 378,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the result should not have a '(.*?)' attribute$/, function(name, callback) {\n    if (error != null) {\n      callback.fail(error);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 480,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 379,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^the grammar rule is (.*?)$/, function(rulename, callback) {\n    this.grammarRule = rulename;\n    return callback();\n  });\n\n  this.Given(/^the source is$/, function(src, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 492,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 380,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^the source is$/, function(src, callback) {\n    this.parsing_source = src;\n    return callback();\n  });\n\n  this.Then(/^it evaluates to a (.*)$/, function(type, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 497,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 381,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^it evaluates to a (.*)$/, function(type, callback) {\n\n    const t = system.resolve(type);\n    const r = Parser.parse(this.parsing_source, { startRule: this.grammarRule });",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 502,
+    "file_info": {
+      "path": "features/step_definitions/steps.js",
+      "directory": "features/step_definitions",
+      "filename": "steps.js",
+      "extension": ".js"
+    }
+  }
+]

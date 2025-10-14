@@ -1,0 +1,818 @@
+[
+  {
+    "feature": "Authenticate with email and password",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "authentication failed",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given local api at 'http://localhost:8080'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When post \"/authenticate\" with '{\"email\":\"some@email\",\"password\":\"somepassword\"}'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return status 401",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Authenticate user using username and password",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "empty email",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When authenticate with email \"\" and password \"any\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Bad Request Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "empty password",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When authenticate with email \"any\" and password \"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Bad Request Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "invalid credential",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given invalid credential",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When authenticate with email \"any\" and password \"any\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Unauthorized Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "user to auth response mapping",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given User JSON '{\"id\":\"any-id\",\"email\":\"any@email\",\"name\":\"Any Name\"}'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When authenticate with email \"any\" and password \"any\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return token having id of \"any-id\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Fido2Authenticate user using hardware security key",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "register challenge request with empty email",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When requestRegister with email \"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Bad Request Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "register challenge request with any email",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When requestRegister with email \"any@email\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return attestationoption having challenge not null and attestation is direct",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "register attestation validation request with invalid attestation",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given WebAuthNUser JSON '{\"id\":\"any-id\",\"email\":\"any@email\",\"challenge\":\"a challenge\"}'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When register with attestation '{\"rawI\": \"invalid attestation\"}'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Unauthorized Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "register attestation validation request with valid attestation",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given WebAuthNUser JSON '{\"id\":\"any-id\",\"email\":\"any@email\",\"challenge\":\"a challenge\"}'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When register with attestation '{\"rawId\":\"L8GNuxJcM8D0QLtS0AQ4EI0bYltqoo18JlzEDv2c/o+M4GoAYWg9o0xjEv8hKptpmPOILlQO8hQypIOUilsxNA==\",\"response\":{\"attestationObject\":\"o2NmbXRmcGFja2VkZ2F0dFN0bXSjY2FsZyZjc2lnWEgwRgIhAOQgWzmGZJ4HJyQfphIWjxc5/hp5KHubrDRAYrrD7N4PAiEAsz1U/BZC2EtJzvbYJz/3Wkupz4vHtcnrlUn2mG/VB4FjeDVjgVkCwTCCAr0wggGloAMCAQICBAsFzVMwDQYJKoZIhvcNAQELBQAwLjEsMCoGA1UEAxMjWXViaWNvIFUyRiBSb290IENBIFNlcmlhbCA0NTcyMDA2MzEwIBcNMTQwODAxMDAwMDAwWhgPMjA1MDA5MDQwMDAwMDBaMG4xCzAJBgNVBAYTAlNFMRIwEAYDVQQKDAlZdWJpY28gQUIxIjAgBgNVBAsMGUF1dGhlbnRpY2F0b3IgQXR0ZXN0YXRpb24xJzAlBgNVBAMMHll1YmljbyBVMkYgRUUgU2VyaWFsIDE4NDkyOTYxOTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABCEab7G1iSXLCsEYX3wq46i0iBAUebEe//VV4H2XUb0rF2olLe5Z7OOFmSBbs+oov4/X/H2nXAVCcq5IWOWR/FqjbDBqMCIGCSsGAQQBgsQKAgQVMS4zLjYuMS40LjEuNDE0ODIuMS4xMBMGCysGAQQBguUcAgEBBAQDAgQwMCEGCysGAQQBguUcAQEEBBIEEBSaICGO9kEzlriB+NW38fUwDAYDVR0TAQH/BAIwADANBgkqhkiG9w0BAQsFAAOCAQEAPv6j3z0q4HJXj34E0N1aS2jbAa/oYy4YtOC4c0MYkRlsGEvrwdUzoj13i7EECMG5qkFOdXaFWwk2lxizSK9c72ywMIZy1h+4vZuGoQqmgs6MLU7wkO1QVBj+U9TOHmJ6KPNyAwlY0I/6WRvEGIDhjooM7RqFgH+QlnFBegtFMhWzjcFHKiRJdkC06Gv+xPFUY5uFuOiAFJY2JDg1WQEr/Id8C0TsfaeU0gZUsprcHbpcUHvwym3zUrzN3nQNLqfhCCSizjlPkE0dmUFeOnxFtf4oepvL3GmOi9zVtHmKXO013oo1CQIKFLcmv785p0QHnLmPW53KCbfD67y9oq9pA2hhdXRoRGF0YVjESZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2NFAAAAAxSaICGO9kEzlriB+NW38fUAQC/BjbsSXDPA9EC7UtAEOBCNG2JbaqKNfCZcxA79nP6PjOBqAGFoPaNMYxL/ISqbaZjziC5UDvIUMqSDlIpbMTSlAQIDJiABIVggkRqBNswIwIuBDwLzp5EKyVAyessnYWXS4Hz6GSakw+8iWCAc1KoTCccBqzI3VqWzOWFkZWAmmWRa/2wefnIz3hlgSQ==\",\"getAuthenticatorData\":{},\"getPublicKey\":{},\"getPublicKeyAlgorithm\":{},\"getTransports\":{},\"clientDataJSON\":\"eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiMUgyUlM1N05zSWVnMGtqYkRrRUlvamQ5ZkwydFNSRk95Z3gzcmJZSEtaOCIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MSIsImNyb3NzT3JpZ2luIjpmYWxzZX0=\"},\"getClientExtensionResults\":{},\"id\":\"L8GNuxJcM8D0QLtS0AQ4EI0bYltqoo18JlzEDv2c_o-M4GoAYWg9o0xjEv8hKptpmPOILlQO8hQypIOUilsxNA\",\"type\":\"public-key\"}'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return true",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "login request with empty email",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given WebAuthNUser JSON '{\"id\":\"any-id\",\"email\":\"any@email\",\"challenge\":\"a challenge\"}'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When login with email \"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Bad Request Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "login request with any user with valid key",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given WebAuthNUser JSON '{\"email\":\"any@email\",\"challenge\":\"prior challenge\",\"key\":{\"fmt\":\"packed\",\"publicKey\":\"BKkFhmqKhNi0UHYSahvfO1KekEPhZWjC4pN1hYknr6g9pE5SJ5CYjquGmeNtbhAunw4lSTghCZs6Ul0/aiaWAaE=\",\"counter\":1,\"credID\":\"Y668QqUn6nriHCUAXv990v8VhZbAOsMzYWx1PphMnlx1do6Fj0RIUoi9bPz7P7PYnBdC4ZhJvHpGpwXzEqRXMA==\"}}'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When login with email \"any@email\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return assertionOptions having different challenge than \"prior challenge\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "login assertion validation request with invalid attestation",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given WebAuthNUser JSON '{\"email\":\"any@email\",\"challenge\":\"prior challenge\"}'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When loginChallenge with assertion '{\"rawI\": \"invalid attestation\"}'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Unauthorized Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "login assertion validation request with valid attestation",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given WebAuthNUser JSON '{\"id\": \"anyid\", \"email\":\"any@email\",\"challenge\":\"prior challenge\",\"key\":{\"fmt\":\"packed\",\"publicKey\":\"BKkFhmqKhNi0UHYSahvfO1KekEPhZWjC4pN1hYknr6g9pE5SJ5CYjquGmeNtbhAunw4lSTghCZs6Ul0/aiaWAaE=\",\"counter\":1,\"credID\":\"Y668QqUn6nriHCUAXv990v8VhZbAOsMzYWx1PphMnlx1do6Fj0RIUoi9bPz7P7PYnBdC4ZhJvHpGpwXzEqRXMA==\"}}'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When loginChallenge with assertion '{\"rawId\":\"Y668QqUn6nriHCUAXv990v8VhZbAOsMzYWx1PphMnlx1do6Fj0RIUoi9bPz7P7PYnBdC4ZhJvHpGpwXzEqRXMA==\",\"response\":{\"authenticatorData\":\"SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2MFAAAABg==\",\"signature\":\"MEUCIEODSt6P2MpgBnCQW+Fr/utVt6gmR9EY1l3aqlraTuB0AiEAuEk+yJsmuTiiFX7airIjKA5glpSCKHmGFDE6SGz1h9A=\",\"userHandle\":null,\"clientDataJSON\":\"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUU5oVXZKWXJsNk9QU1ZVbzcxSXlIeHlQQlpmNkdUb05hWUhMdXJfUkJESSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MSIsImNyb3NzT3JpZ2luIjpmYWxzZX0=\"},\"getClientExtensionResults\":{},\"id\":\"Y668QqUn6nriHCUAXv990v8VhZbAOsMzYWx1PphMnlx1do6Fj0RIUoi9bPz7P7PYnBdC4ZhJvHpGpwXzEqRXMA\",\"type\":\"public-key\"}'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return valid token",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Authenticate user using token",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "empty token",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When resolve token \"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Forbidden Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "invalid token",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When resolve token \"anything\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Forbidden Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "valid token of not existing user",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given valid token",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "But token could not be resolved to a user",
+            "original_keyword": "But",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When resolve token \"anything\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Forbidden Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "valid token of existing merchant",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given valid token",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And token resolved to an existing user",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When resolve token \"anything\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return the matching user",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Authenticate with email and password",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "authentication failed",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given local api at 'http://localhost:8080'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When post \"/authenticate\" with '{\"email\":\"some@email\",\"password\":\"somepassword\"}'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return status 401",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Authenticate user using username and password",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "empty email",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When authenticate with email \"\" and password \"any\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Bad Request Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "empty password",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When authenticate with email \"any\" and password \"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Bad Request Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "invalid credential",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given invalid credential",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When authenticate with email \"any\" and password \"any\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Unauthorized Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "user to auth response mapping",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given User JSON '{\"id\":\"any-id\",\"email\":\"any@email\",\"name\":\"Any Name\"}'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When authenticate with email \"any\" and password \"any\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return token having id of \"any-id\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Fido2Authenticate user using hardware security key",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "register challenge request with empty email",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When requestRegister with email \"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Bad Request Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "register challenge request with any email",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When requestRegister with email \"any@email\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return attestationoption having challenge not null and attestation is direct",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "register attestation validation request with invalid attestation",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given WebAuthNUser JSON '{\"id\":\"any-id\",\"email\":\"any@email\",\"challenge\":\"a challenge\"}'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When register with attestation '{\"rawI\": \"invalid attestation\"}'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Unauthorized Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "register attestation validation request with valid attestation",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given WebAuthNUser JSON '{\"id\":\"any-id\",\"email\":\"any@email\",\"challenge\":\"a challenge\"}'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When register with attestation '{\"rawId\":\"L8GNuxJcM8D0QLtS0AQ4EI0bYltqoo18JlzEDv2c/o+M4GoAYWg9o0xjEv8hKptpmPOILlQO8hQypIOUilsxNA==\",\"response\":{\"attestationObject\":\"o2NmbXRmcGFja2VkZ2F0dFN0bXSjY2FsZyZjc2lnWEgwRgIhAOQgWzmGZJ4HJyQfphIWjxc5/hp5KHubrDRAYrrD7N4PAiEAsz1U/BZC2EtJzvbYJz/3Wkupz4vHtcnrlUn2mG/VB4FjeDVjgVkCwTCCAr0wggGloAMCAQICBAsFzVMwDQYJKoZIhvcNAQELBQAwLjEsMCoGA1UEAxMjWXViaWNvIFUyRiBSb290IENBIFNlcmlhbCA0NTcyMDA2MzEwIBcNMTQwODAxMDAwMDAwWhgPMjA1MDA5MDQwMDAwMDBaMG4xCzAJBgNVBAYTAlNFMRIwEAYDVQQKDAlZdWJpY28gQUIxIjAgBgNVBAsMGUF1dGhlbnRpY2F0b3IgQXR0ZXN0YXRpb24xJzAlBgNVBAMMHll1YmljbyBVMkYgRUUgU2VyaWFsIDE4NDkyOTYxOTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABCEab7G1iSXLCsEYX3wq46i0iBAUebEe//VV4H2XUb0rF2olLe5Z7OOFmSBbs+oov4/X/H2nXAVCcq5IWOWR/FqjbDBqMCIGCSsGAQQBgsQKAgQVMS4zLjYuMS40LjEuNDE0ODIuMS4xMBMGCysGAQQBguUcAgEBBAQDAgQwMCEGCysGAQQBguUcAQEEBBIEEBSaICGO9kEzlriB+NW38fUwDAYDVR0TAQH/BAIwADANBgkqhkiG9w0BAQsFAAOCAQEAPv6j3z0q4HJXj34E0N1aS2jbAa/oYy4YtOC4c0MYkRlsGEvrwdUzoj13i7EECMG5qkFOdXaFWwk2lxizSK9c72ywMIZy1h+4vZuGoQqmgs6MLU7wkO1QVBj+U9TOHmJ6KPNyAwlY0I/6WRvEGIDhjooM7RqFgH+QlnFBegtFMhWzjcFHKiRJdkC06Gv+xPFUY5uFuOiAFJY2JDg1WQEr/Id8C0TsfaeU0gZUsprcHbpcUHvwym3zUrzN3nQNLqfhCCSizjlPkE0dmUFeOnxFtf4oepvL3GmOi9zVtHmKXO013oo1CQIKFLcmv785p0QHnLmPW53KCbfD67y9oq9pA2hhdXRoRGF0YVjESZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2NFAAAAAxSaICGO9kEzlriB+NW38fUAQC/BjbsSXDPA9EC7UtAEOBCNG2JbaqKNfCZcxA79nP6PjOBqAGFoPaNMYxL/ISqbaZjziC5UDvIUMqSDlIpbMTSlAQIDJiABIVggkRqBNswIwIuBDwLzp5EKyVAyessnYWXS4Hz6GSakw+8iWCAc1KoTCccBqzI3VqWzOWFkZWAmmWRa/2wefnIz3hlgSQ==\",\"getAuthenticatorData\":{},\"getPublicKey\":{},\"getPublicKeyAlgorithm\":{},\"getTransports\":{},\"clientDataJSON\":\"eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiMUgyUlM1N05zSWVnMGtqYkRrRUlvamQ5ZkwydFNSRk95Z3gzcmJZSEtaOCIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MSIsImNyb3NzT3JpZ2luIjpmYWxzZX0=\"},\"getClientExtensionResults\":{},\"id\":\"L8GNuxJcM8D0QLtS0AQ4EI0bYltqoo18JlzEDv2c_o-M4GoAYWg9o0xjEv8hKptpmPOILlQO8hQypIOUilsxNA\",\"type\":\"public-key\"}'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return true",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "login request with empty email",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given WebAuthNUser JSON '{\"id\":\"any-id\",\"email\":\"any@email\",\"challenge\":\"a challenge\"}'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When login with email \"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Bad Request Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "login request with any user with valid key",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given WebAuthNUser JSON '{\"email\":\"any@email\",\"challenge\":\"prior challenge\",\"key\":{\"fmt\":\"packed\",\"publicKey\":\"BKkFhmqKhNi0UHYSahvfO1KekEPhZWjC4pN1hYknr6g9pE5SJ5CYjquGmeNtbhAunw4lSTghCZs6Ul0/aiaWAaE=\",\"counter\":1,\"credID\":\"Y668QqUn6nriHCUAXv990v8VhZbAOsMzYWx1PphMnlx1do6Fj0RIUoi9bPz7P7PYnBdC4ZhJvHpGpwXzEqRXMA==\"}}'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When login with email \"any@email\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return assertionOptions having different challenge than \"prior challenge\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "login assertion validation request with invalid attestation",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given WebAuthNUser JSON '{\"email\":\"any@email\",\"challenge\":\"prior challenge\"}'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When loginChallenge with assertion '{\"rawI\": \"invalid attestation\"}'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Unauthorized Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "login assertion validation request with valid attestation",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given WebAuthNUser JSON '{\"id\": \"anyid\", \"email\":\"any@email\",\"challenge\":\"prior challenge\",\"key\":{\"fmt\":\"packed\",\"publicKey\":\"BKkFhmqKhNi0UHYSahvfO1KekEPhZWjC4pN1hYknr6g9pE5SJ5CYjquGmeNtbhAunw4lSTghCZs6Ul0/aiaWAaE=\",\"counter\":1,\"credID\":\"Y668QqUn6nriHCUAXv990v8VhZbAOsMzYWx1PphMnlx1do6Fj0RIUoi9bPz7P7PYnBdC4ZhJvHpGpwXzEqRXMA==\"}}'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When loginChallenge with assertion '{\"rawId\":\"Y668QqUn6nriHCUAXv990v8VhZbAOsMzYWx1PphMnlx1do6Fj0RIUoi9bPz7P7PYnBdC4ZhJvHpGpwXzEqRXMA==\",\"response\":{\"authenticatorData\":\"SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2MFAAAABg==\",\"signature\":\"MEUCIEODSt6P2MpgBnCQW+Fr/utVt6gmR9EY1l3aqlraTuB0AiEAuEk+yJsmuTiiFX7airIjKA5glpSCKHmGFDE6SGz1h9A=\",\"userHandle\":null,\"clientDataJSON\":\"eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUU5oVXZKWXJsNk9QU1ZVbzcxSXlIeHlQQlpmNkdUb05hWUhMdXJfUkJESSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MSIsImNyb3NzT3JpZ2luIjpmYWxzZX0=\"},\"getClientExtensionResults\":{},\"id\":\"Y668QqUn6nriHCUAXv990v8VhZbAOsMzYWx1PphMnlx1do6Fj0RIUoi9bPz7P7PYnBdC4ZhJvHpGpwXzEqRXMA\",\"type\":\"public-key\"}'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return valid token",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Authenticate user using token",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "empty token",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When resolve token \"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Forbidden Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "invalid token",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When resolve token \"anything\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Forbidden Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "valid token of not existing user",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given valid token",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "But token could not be resolved to a user",
+            "original_keyword": "But",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When resolve token \"anything\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return Forbidden Problem",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "valid token of existing merchant",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given valid token",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And token resolved to an existing user",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When resolve token \"anything\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then return the matching user",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  }
+]

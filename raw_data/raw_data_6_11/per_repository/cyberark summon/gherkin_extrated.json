@@ -1,0 +1,496 @@
+{
+    "gherkin_extracted_per_repo": {
+        "ghrkin_extrated_id": 11,
+        "gherkin_extrated": [
+            {
+                "feature": "envfile",
+                "background": [],
+                "scenarios": [
+                    {
+                        "scenario_name": "Running an env-consuming command",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nDB_PASSWORD: !var very/secret/db-password\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"secrets.yml\" with:\n\"\"\"\nDB_PASSWORD: !var very/secret/db-password\n\"\"\"",
+                                "simple_template": "a file named \"secrets.yml\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": 91
+                            },
+                            {
+                                "step": "And a secret \"very/secret/db-password\" with \"notSoSecret\"",
+                                "original_keyword": "And",
+                                "keyword": "Given",
+                                "template": "a secret \"very/secret/db-password\" with \"notSoSecret\"",
+                                "simple_template": "a secret \"very/secret/db-password\" with \"notSoSecret\"",
+                                "regex_to_link_to_step": "^a\\ secret\\ (.+?)\\ with\\ (.+?)$",
+                                "step_definition_id": 92
+                            },
+                            {
+                                "step": "When I successfully run `summon -p ./provider cat @SUMMONENVFILE`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I successfully run `summon -p ./provider cat @SUMMONENVFILE`",
+                                "simple_template": "I successfully run `summon -p ./provider cat @SUMMONENVFILE`",
+                                "regex_to_link_to_step": "^I\\ successfully\\ run\\ `summon\\ \\-p\\ \\./provider\\ cat\\ @SUMMONENVFILE`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain exactly \"DB_PASSWORD=notSoSecret\\n\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain exactly \"DB_PASSWORD=notSoSecret\\n\"",
+                                "simple_template": "the output should contain exactly \"DB_PASSWORD=notSoSecret\\n\"",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ exactly\\ (.+?)$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    }
+                ]
+            },
+            {
+                "feature": "fetching secrets",
+                "background": [],
+                "scenarios": [
+                    {
+                        "scenario_name": "Fetching a database password",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nDB_PASSWORD: !var very/secret/db-password\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"secrets.yml\" with:\n\"\"\"\nDB_PASSWORD: !var very/secret/db-password\n\"\"\"",
+                                "simple_template": "a file named \"secrets.yml\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": 91
+                            },
+                            {
+                                "step": "And a secret \"very/secret/db-password\" with \"notSoSecret\"",
+                                "original_keyword": "And",
+                                "keyword": "Given",
+                                "template": "a secret \"very/secret/db-password\" with \"notSoSecret\"",
+                                "simple_template": "a secret \"very/secret/db-password\" with \"notSoSecret\"",
+                                "regex_to_link_to_step": "^a\\ secret\\ (.+?)\\ with\\ (.+?)$",
+                                "step_definition_id": 92
+                            },
+                            {
+                                "step": "When I successfully run `summon -p ./provider env`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I successfully run `summon -p ./provider env`",
+                                "simple_template": "I successfully run `summon -p ./provider env`",
+                                "regex_to_link_to_step": "^I\\ successfully\\ run\\ `summon\\ \\-p\\ \\./provider\\ env`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain \"DB_PASSWORD=notSoSecret\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain \"DB_PASSWORD=notSoSecret\"",
+                                "simple_template": "the output should contain \"DB_PASSWORD=notSoSecret\"",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ (.+?)$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    },
+                    {
+                        "scenario_name": "Fetching a database username and non existent password",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nDB_USERNAME: !var very/secret/db-username\nDB_PASSWORD: !var very/secret/db-password-non-existent\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"secrets.yml\" with:\n\"\"\"\nDB_USERNAME: !var very/secret/db-username\nDB_PASSWORD: !var very/secret/db-password-non-existent\n\"\"\"",
+                                "simple_template": "a file named \"secrets.yml\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": 91
+                            },
+                            {
+                                "step": "And a secret \"very/secret/db-username\" with \"secretUsername\"",
+                                "original_keyword": "And",
+                                "keyword": "Given",
+                                "template": "a secret \"very/secret/db-username\" with \"secretUsername\"",
+                                "simple_template": "a secret \"very/secret/db-username\" with \"secretUsername\"",
+                                "regex_to_link_to_step": "^a\\ secret\\ (.+?)\\ with\\ (.+?)$",
+                                "step_definition_id": 92
+                            },
+                            {
+                                "step": "And a non-existent secret \"very/secret/db-password-non-existent\"",
+                                "original_keyword": "And",
+                                "keyword": "Given",
+                                "template": "a non-existent secret \"very/secret/db-password-non-existent\"",
+                                "simple_template": "a non-existent secret \"very/secret/db-password-non-existent\"",
+                                "regex_to_link_to_step": "^a\\ non\\-existent\\ secret\\ (.+?)$",
+                                "step_definition_id": 98
+                            },
+                            {
+                                "step": "When I run `summon -p ./provider env`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I run `summon -p ./provider env`",
+                                "simple_template": "I run `summon -p ./provider env`",
+                                "regex_to_link_to_step": "^I\\ run\\ `summon\\ \\-p\\ \\./provider\\ env`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain \"Error fetching variable DB_PASSWORD\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain \"Error fetching variable DB_PASSWORD\"",
+                                "simple_template": "the output should contain \"Error fetching variable DB_PASSWORD\"",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ (.+?)$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    }
+                ]
+            },
+            {
+                "feature": "literals",
+                "background": [],
+                "scenarios": [
+                    {
+                        "scenario_name": "setting an application name",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nAPPLICATION_NAME: test-app\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"secrets.yml\" with:\n\"\"\"\nAPPLICATION_NAME: test-app\n\"\"\"",
+                                "simple_template": "a file named \"secrets.yml\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": 91
+                            },
+                            {
+                                "step": "When I successfully run `summon -p ./provider env`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I successfully run `summon -p ./provider env`",
+                                "simple_template": "I successfully run `summon -p ./provider env`",
+                                "regex_to_link_to_step": "^I\\ successfully\\ run\\ `summon\\ \\-p\\ \\./provider\\ env`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain \"APPLICATION_NAME=test-app\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain \"APPLICATION_NAME=test-app\"",
+                                "simple_template": "the output should contain \"APPLICATION_NAME=test-app\"",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ (.+?)$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    }
+                ]
+            },
+            {
+                "feature": "substitution",
+                "background": [],
+                "scenarios": [
+                    {
+                        "scenario_name": "Choosing secrets based on environment",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nDB_PASSWORD: !var env/$ENVIRONMENT/db-password\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"secrets.yml\" with:\n\"\"\"\nDB_PASSWORD: !var env/$ENVIRONMENT/db-password\n\"\"\"",
+                                "simple_template": "a file named \"secrets.yml\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": 91
+                            },
+                            {
+                                "step": "And a secret \"env/production/db-password\" with \"notSoSecret\"",
+                                "original_keyword": "And",
+                                "keyword": "Given",
+                                "template": "a secret \"env/production/db-password\" with \"notSoSecret\"",
+                                "simple_template": "a secret \"env/production/db-password\" with \"notSoSecret\"",
+                                "regex_to_link_to_step": "^a\\ secret\\ (.+?)\\ with\\ (.+?)$",
+                                "step_definition_id": 92
+                            },
+                            {
+                                "step": "And other secrets don't exist",
+                                "original_keyword": "And",
+                                "keyword": "Given",
+                                "template": "other secrets don't exist",
+                                "simple_template": "other secrets don't exist",
+                                "regex_to_link_to_step": "^other\\ secrets\\ don't\\ exist$",
+                                "step_definition_id": 96
+                            },
+                            {
+                                "step": "When I successfully run `summon -D ENVIRONMENT=production -p ./provider env`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I successfully run `summon -D ENVIRONMENT=production -p ./provider env`",
+                                "simple_template": "I successfully run `summon -D ENVIRONMENT=production -p ./provider env`",
+                                "regex_to_link_to_step": "^I\\ successfully\\ run\\ `summon\\ \\-D\\ ENVIRONMENT=production\\ \\-p\\ \\./provider\\ env`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain \"DB_PASSWORD=notSoSecret\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain \"DB_PASSWORD=notSoSecret\"",
+                                "simple_template": "the output should contain \"DB_PASSWORD=notSoSecret\"",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ (.+?)$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    },
+                    {
+                        "scenario_name": "Storing a deployement parameter in a variable",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nRAILS_ENV: $ENV\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"secrets.yml\" with:\n\"\"\"\nRAILS_ENV: $ENV\n\"\"\"",
+                                "simple_template": "a file named \"secrets.yml\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": 91
+                            },
+                            {
+                                "step": "When I successfully run `summon -D ENV=production -p ./provider env`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I successfully run `summon -D ENV=production -p ./provider env`",
+                                "simple_template": "I successfully run `summon -D ENV=production -p ./provider env`",
+                                "regex_to_link_to_step": "^I\\ successfully\\ run\\ `summon\\ \\-D\\ ENV=production\\ \\-p\\ \\./provider\\ env`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain \"RAILS_ENV=production\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain \"RAILS_ENV=production\"",
+                                "simple_template": "the output should contain \"RAILS_ENV=production\"",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ (.+?)$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    },
+                    {
+                        "scenario_name": "Quoting literal dollars",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nPROFIT: $$ $$ $$\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"secrets.yml\" with:\n\"\"\"\nPROFIT: $$ $$ $$\n\"\"\"",
+                                "simple_template": "a file named \"secrets.yml\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": 91
+                            },
+                            {
+                                "step": "When I successfully run `summon -p ./provider env`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I successfully run `summon -p ./provider env`",
+                                "simple_template": "I successfully run `summon -p ./provider env`",
+                                "regex_to_link_to_step": "^I\\ successfully\\ run\\ `summon\\ \\-p\\ \\./provider\\ env`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain \"PROFIT=$ $ $\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain \"PROFIT=$ $ $\"",
+                                "simple_template": "the output should contain \"PROFIT=$ $ $\"",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ (.+?)$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    },
+                    {
+                        "scenario_name": "Unrecognized variables",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nRAILS_ENV: $ENVIRONMENT\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"secrets.yml\" with:\n\"\"\"\nRAILS_ENV: $ENVIRONMENT\n\"\"\"",
+                                "simple_template": "a file named \"secrets.yml\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": 91
+                            },
+                            {
+                                "step": "When I run `summon -D ENV=production -p ./provider env`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I run `summon -D ENV=production -p ./provider env`",
+                                "simple_template": "I run `summon -D ENV=production -p ./provider env`",
+                                "regex_to_link_to_step": "^I\\ run\\ `summon\\ \\-D\\ ENV=production\\ \\-p\\ \\./provider\\ env`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the exit status should not be 0",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the exit status should not be 0",
+                                "simple_template": "the exit status should not be 0",
+                                "regex_to_link_to_step": "^the\\ exit\\ status\\ should\\ not\\ be\\ 0$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    },
+                    {
+                        "scenario_name": "Weird variable contents",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nMY_DEFINE: $DEFINE\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"secrets.yml\" with:\n\"\"\"\nMY_DEFINE: $DEFINE\n\"\"\"",
+                                "simple_template": "a file named \"secrets.yml\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": 91
+                            },
+                            {
+                                "step": "When I successfully run `summon -D DEFINE=foo=bar -p ./provider env`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I successfully run `summon -D DEFINE=foo=bar -p ./provider env`",
+                                "simple_template": "I successfully run `summon -D DEFINE=foo=bar -p ./provider env`",
+                                "regex_to_link_to_step": "^I\\ successfully\\ run\\ `summon\\ \\-D\\ DEFINE=foo=bar\\ \\-p\\ \\./provider\\ env`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain \"MY_DEFINE=foo=bar\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain \"MY_DEFINE=foo=bar\"",
+                                "simple_template": "the output should contain \"MY_DEFINE=foo=bar\"",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ (.+?)$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    },
+                    {
+                        "scenario_name": "Weird names",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nWHAT_IS_$ENV: $ENV\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"secrets.yml\" with:\n\"\"\"\nWHAT_IS_$ENV: $ENV\n\"\"\"",
+                                "simple_template": "a file named \"secrets.yml\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": 91
+                            },
+                            {
+                                "step": "When I successfully run `summon -D ENV=world -p ./provider env`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I successfully run `summon -D ENV=world -p ./provider env`",
+                                "simple_template": "I successfully run `summon -D ENV=world -p ./provider env`",
+                                "regex_to_link_to_step": "^I\\ successfully\\ run\\ `summon\\ \\-D\\ ENV=world\\ \\-p\\ \\./provider\\ env`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain \"WHAT_IS_$ENV=world\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain \"WHAT_IS_$ENV=world\"",
+                                "simple_template": "the output should contain \"WHAT_IS_$ENV=world\"",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain\\ (.+?)$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    }
+                ]
+            },
+            {
+                "feature": "temporary files",
+                "background": [],
+                "scenarios": [
+                    {
+                        "scenario_name": "storing a public certificate as a literal in secrets.yml",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nGITHUB_CERTIFICATE: !file |\n  -----BEGIN CERTIFICATE-----\n  MIIF4DCCBMigAwIBAgIQDACTENIG2+M3VTWAEY3chzANBgkqhkiG9w0BAQsFADB1\n  [...]\n  XX4C2NesiZcLYbc2n7B9O+63M2k=\n  -----END CERTIFICATE-----\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"secrets.yml\" with:\n\"\"\"\nGITHUB_CERTIFICATE: !file |\n  -----BEGIN CERTIFICATE-----\n  MIIF4DCCBMigAwIBAgIQDACTENIG2+M3VTWAEY3chzANBgkqhkiG9w0BAQsFADB1\n  [...]\n  XX4C2NesiZcLYbc2n7B9O+63M2k=\n  -----END CERTIFICATE-----\n\"\"\"",
+                                "simple_template": "a file named \"secrets.yml\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": 91
+                            },
+                            {
+                                "step": "When I successfully run `summon -p ./provider sh -c 'cat $GITHUB_CERTIFICATE'`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I successfully run `summon -p ./provider sh -c 'cat $GITHUB_CERTIFICATE'`",
+                                "simple_template": "I successfully run `summon -p ./provider sh -c 'cat $GITHUB_CERTIFICATE'`",
+                                "regex_to_link_to_step": "^I\\ successfully\\ run\\ `summon\\ \\-p\\ \\./provider\\ sh\\ \\-c\\ (.+?)`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain:\n\"\"\"\n-----BEGIN CERTIFICATE-----\nMIIF4DCCBMigAwIBAgIQDACTENIG2+M3VTWAEY3chzANBgkqhkiG9w0BAQsFADB1\n[...]\nXX4C2NesiZcLYbc2n7B9O+63M2k=\n-----END CERTIFICATE-----\n\"\"\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain:\n\"\"\"\n-----BEGIN CERTIFICATE-----\nMIIF4DCCBMigAwIBAgIQDACTENIG2+M3VTWAEY3chzANBgkqhkiG9w0BAQsFADB1\n[...]\nXX4C2NesiZcLYbc2n7B9O+63M2k=\n-----END CERTIFICATE-----\n\"\"\"",
+                                "simple_template": "the output should contain:",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain:$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    },
+                    {
+                        "scenario_name": "using a private key from the secret store",
+                        "steps": [
+                            {
+                                "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nPRIVATE_KEY: !file:var app/production/private-key\n\"\"\"",
+                                "original_keyword": "Given",
+                                "keyword": "Given",
+                                "template": "a file named \"secrets.yml\" with:\n\"\"\"\nPRIVATE_KEY: !file:var app/production/private-key\n\"\"\"",
+                                "simple_template": "a file named \"secrets.yml\" with:",
+                                "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+                                "step_definition_id": 91
+                            },
+                            {
+                                "step": "And a secret \"app/production/private-key\" with:\n\"\"\"\n-----BEGIN RSA PRIVATE KEY-----\nMGMCAQACEQDVXDbwF2wjP5YDqtiNgpjFAgMBAAECECO12Hgc43uOhav8FFKGPyEC\nCQDyFyg5bf6PzQIJAOGeeNvh6YTZAgkAn0Heo1EZ2q0CCAXJe84gCE5ZAgkAt00H\nLezhFX0=\n-----END RSA PRIVATE KEY-----\n\"\"\"",
+                                "original_keyword": "And",
+                                "keyword": "Given",
+                                "template": "a secret \"app/production/private-key\" with:\n\"\"\"\n-----BEGIN RSA PRIVATE KEY-----\nMGMCAQACEQDVXDbwF2wjP5YDqtiNgpjFAgMBAAECECO12Hgc43uOhav8FFKGPyEC\nCQDyFyg5bf6PzQIJAOGeeNvh6YTZAgkAn0Heo1EZ2q0CCAXJe84gCE5ZAgkAt00H\nLezhFX0=\n-----END RSA PRIVATE KEY-----\n\"\"\"",
+                                "simple_template": "a secret \"app/production/private-key\" with:",
+                                "regex_to_link_to_step": "^a\\ secret\\ (.+?)\\ with:$",
+                                "step_definition_id": 94
+                            },
+                            {
+                                "step": "When I successfully run `summon -p ./provider sh -c 'cat $PRIVATE_KEY'`",
+                                "original_keyword": "When",
+                                "keyword": "When",
+                                "template": "I successfully run `summon -p ./provider sh -c 'cat $PRIVATE_KEY'`",
+                                "simple_template": "I successfully run `summon -p ./provider sh -c 'cat $PRIVATE_KEY'`",
+                                "regex_to_link_to_step": "^I\\ successfully\\ run\\ `summon\\ \\-p\\ \\./provider\\ sh\\ \\-c\\ (.+?)`$",
+                                "step_definition_id": -1
+                            },
+                            {
+                                "step": "Then the output should contain:\n\"\"\"\n-----BEGIN RSA PRIVATE KEY-----\nMGMCAQACEQDVXDbwF2wjP5YDqtiNgpjFAgMBAAECECO12Hgc43uOhav8FFKGPyEC\nCQDyFyg5bf6PzQIJAOGeeNvh6YTZAgkAn0Heo1EZ2q0CCAXJe84gCE5ZAgkAt00H\nLezhFX0=\n-----END RSA PRIVATE KEY-----\n\"\"\"",
+                                "original_keyword": "Then",
+                                "keyword": "Then",
+                                "template": "the output should contain:\n\"\"\"\n-----BEGIN RSA PRIVATE KEY-----\nMGMCAQACEQDVXDbwF2wjP5YDqtiNgpjFAgMBAAECECO12Hgc43uOhav8FFKGPyEC\nCQDyFyg5bf6PzQIJAOGeeNvh6YTZAgkAn0Heo1EZ2q0CCAXJe84gCE5ZAgkAt00H\nLezhFX0=\n-----END RSA PRIVATE KEY-----\n\"\"\"",
+                                "simple_template": "the output should contain:",
+                                "regex_to_link_to_step": "^the\\ output\\ should\\ contain:$",
+                                "step_definition_id": -1
+                            }
+                        ],
+                        "examples": []
+                    }
+                ]
+            }
+        ]
+    }
+}

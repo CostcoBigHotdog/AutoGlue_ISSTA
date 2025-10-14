@@ -1,0 +1,3577 @@
+[
+  {
+    "feature": "Check the size of autoloaded options",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Verify check description",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --fields=name,description`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | description |\n| autoload-options-size | Warns when autoloaded options size exceeds threshold of 900 kb. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Autoloaded options are less than 900 kb",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check autoload-options-size --fields=name,status`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status |\n| autoload-options-size | success |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check autoload-options-size --fields=message`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should contain:\n\"\"\"\nis less than threshold (900kb)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Autoloaded options are greater than 900 kb",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a explode-options.php file:\n\"\"\"\n<?php\n$value = str_pad( '9', 15000, '9' );\nfor( $i = 0; $i < 75; $i++ ) {\n  update_option( 'foobar' . $i, $value );\n}\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp eval-file explode-options.php`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check autoload-options-size --fields=name,status`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status |\n| autoload-options-size | warning |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check autoload-options-size --fields=message`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should contain:\n\"\"\"\nexceeds threshold (900kb)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Custom configuration",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a custom.yml file:\n\"\"\"\nautoload-options-size:\n  class: WP_CLI\\Doctor\\Check\\Autoload_Options_Size\n  options:\n    threshold_kb: 800\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check autoload-options-size --fields=message --config=custom.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should contain:\n\"\"\"\nis less than threshold (800kb)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check if wp_cache_flush() function is used inside wp-content directory",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Detect wp_cache_flush()",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a wp-content/mu-plugins/plugin.php file:\n\"\"\"\n<?php\nwp_cache_flush();\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check cache-flush`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should contain:\n\"\"\"\ncache-flush\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDOUT should contain:\n\"\"\"\nwarning\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDOUT should contain:\n\"\"\"\nUse of wp_cache_flush() detected\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDOUT should contain:\n\"\"\"\nmu-plugins/plugin.php\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check the values of defined constants",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Verify check description",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --fields=name,description`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | description |\n| constant-savequeries-falsy | Confirms expected state of the SAVEQUERIES constant. |\n| constant-wp-debug-falsy | Confirms expected state of the WP_DEBUG constant. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "WP_DEBUG is defined to false",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a wp-debug-true.php file:\n\"\"\"\n<?php\ndefine( 'WP_DEBUG', true );\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check constant-wp-debug-falsy`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| constant-wp-debug-falsy | success | Constant 'WP_DEBUG' is defined falsy. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check constant-wp-debug-falsy --require=wp-debug-true.php`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| constant-wp-debug-falsy | error | Constant 'WP_DEBUG' is defined 'true' but expected to be falsy. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "SAVEQUERIES is defined to falsy",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a savequeries-false.php file:\n\"\"\"\n<?php\ndefine( 'SAVEQUERIES', false );\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a savequeries-true.php file:\n\"\"\"\n<?php\ndefine( 'SAVEQUERIES', true );\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check constant-savequeries-falsy`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| constant-savequeries-falsy | success | Constant 'SAVEQUERIES' is undefined. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check constant-savequeries-falsy --require=savequeries-false.php`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| constant-savequeries-falsy | success | Constant 'SAVEQUERIES' is defined falsy. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check constant-savequeries-falsy --require=savequeries-true.php`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| constant-savequeries-falsy | error | Constant 'SAVEQUERIES' is defined 'true' but expected to be falsy. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Expected constant is defined",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nconstant-db-host-defined:\n  class: WP_CLI\\Doctor\\Check\\Constant_Definition\n  options:\n    constant: DB_HOST\n    defined: true\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check constant-db-host-defined --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| constant-db-host-defined | success | Constant 'DB_HOST' is defined. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Expected constant is missing",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nconstant-foobar-true:\n  class: WP_CLI\\Doctor\\Check\\Constant_Definition\n  options:\n    constant: FOOBAR\n    value: true\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check constant-foobar-true --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| constant-foobar-true | error | Constant 'FOOBAR' is undefined but expected to be 'true'. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Expected constant is defined as the correct value",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nconstant-foobar-true:\n  class: WP_CLI\\Doctor\\Check\\Constant_Definition\n  options:\n    constant: FOOBAR\n    value: true\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a wp-content/mu-plugins/constant.php file:\n\"\"\"\n<?php\ndefine( 'FOOBAR', true );\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check constant-foobar-true --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| constant-foobar-true | success | Constant 'FOOBAR' is defined 'true'. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check whether WordPress is up to date",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Verify check description",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --fields=name,description`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | description |\n| core-update | Errors when new WordPress minor release is available; warns for major release. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "WordPress is up to date",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a setup.php file:\n\"\"\"\n<?php\nglobal $wp_version;\n\n$obj = new stdClass;\n$obj->updates = [];\n$obj->last_checked = strtotime( '1 January 2099' );\n$obj->version_checked = $wp_version;\n$obj->translations = [];\nset_site_transient( 'update_core', $obj );\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp eval-file setup.php`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check core-update`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| core-update | success | WordPress is at the latest version. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "WordPress has a new minor version but no new major version",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp theme delete --all --force`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp theme install twentytwelve --activate`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `(curl -s https://api.wordpress.org/core/version-check/1.7/ | jq -r \".offers[0].new_bundled\" | cut -d '.' -f 1,2)`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then save STDOUT as {LATEST_WP_VERSION}",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp core download --version={LATEST_WP_VERSION} --force`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should contain:\n\"\"\"\nSuccess: WordPress downloaded.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check core-update`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| core-update | error | Updating to WordPress' newest minor version is strongly recommended. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "WordPress has a new major version but no new minor version",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp theme delete --all --force`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp theme install twentytwelve --activate`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp core download --version=4.1.30 --force`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp core update --minor`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should contain:\n\"\"\"\nSuccess: WordPress updated successfully.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 0",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check core-update`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| core-update | warning | A new major version of WordPress is available for update. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 0",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check whether WordPress core verifies against its checksums",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Verify check description",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --fields=name,description`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | description |\n| core-verify-checksums | Verifies WordPress files against published checksums; errors on failure. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "WordPress verifies against checksums",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check core-verify-checksums`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| core-verify-checksums | success | WordPress verifies against its checksums. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "WordPress doesn't verify against checksums",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `sed -i.bak s/WordPress/Wordpress/g readme.html`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDERR should be empty",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check core-verify-checksums`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| core-verify-checksums | error | WordPress doesn't verify against its checksums. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check total number of cron entries",
+    "background": [
+      {
+        "step": "Given a WP install",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a WP install",
+        "simple_template": "a WP install",
+        "regex_to_link_to_step": "^a\\ WP\\ install$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Verify check description",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `wp doctor list --fields=name,description`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | description |\n| cron-count | Errors when there's an excess of 50 total cron jobs registered. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Cron check is healthy against a normal WordPress install",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `wp doctor check cron-count`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| cron-count | success | Total number of cron jobs is within normal operating expectations. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Cron check errors with excess total crons",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a wp-content/mu-plugins/plugin.php file:\n\"\"\"\n<?php\nfor ( $i=0; $i < 55; $i++ ) {\n    // WP Cron doesn't permit registering two at the same time\n    // so we need to distribute these crons against a spread of time\n    wp_schedule_event( time() + ( $i * 3 ), 'hourly', 'too_many_crons_hook' );\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check cron-count`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| cron-count | error | Total number of cron jobs exceeds expected threshold. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check for excess duplicate cron entries",
+    "background": [
+      {
+        "step": "Given a WP install",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a WP install",
+        "simple_template": "a WP install",
+        "regex_to_link_to_step": "^a\\ WP\\ install$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a wp-debug.php file:\n\"\"\"\n<?php\ndefine( 'WP_DEBUG', true );\n\"\"\"",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a wp-debug.php file:\n\"\"\"\n<?php\ndefine( 'WP_DEBUG', true );\n\"\"\"",
+        "simple_template": "a wp-debug.php file:",
+        "regex_to_link_to_step": "^a\\ wp\\-debug\\.php\\ file:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a wp-cli.yml file:\n\"\"\"\nrequire:\n  - wp-debug.php\n\"\"\"",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a wp-cli.yml file:\n\"\"\"\nrequire:\n  - wp-debug.php\n\"\"\"",
+        "simple_template": "a wp-cli.yml file:",
+        "regex_to_link_to_step": "^a\\ wp\\-cli\\.yml\\ file:$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Verify check description",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `wp doctor list --fields=name,description`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | description |\n| cron-duplicates | Errors when there's an excess of 10 duplicate cron jobs registered. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Cron check is healthy against a normal WordPress install",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `wp doctor check cron-duplicates`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| cron-duplicates | success | All cron job counts are within normal operating expectations. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should be empty",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Cron check errors with excess duplicate crons",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a wp-content/mu-plugins/plugin.php file:\n\"\"\"\n<?php\nfor ( $i=0; $i < 55; $i++ ) {\n    // WP Cron doesn't permit registering two at the same time\n    // so we need to distribute these crons against a spread of time\n    wp_schedule_event( time() + ( $i * 3 ), 'hourly', 'too_many_crons_hook' );\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check cron-duplicates`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| cron-duplicates | error | Detected 10 or more of the same cron job. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check files in a WordPress install",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Verify check description",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --fields=name,description`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | description |\n| file-eval | Checks files on the filesystem for regex pattern `eval\\(.*base64_decode\\(.*`. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check for use of eval(base64_decode()) in files",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check file-eval`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| file-eval | success | All 'php' files passed check for 'eval\\(.*base64_decode\\(.*'. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given a wp-content/plugins/exploited.php file:\n\"\"\"\n<?php\n// Plugin Name: Example Plugin\n\neval( base64_decode( $_POST ) );\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check file-eval`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| file-eval | error | 1 'php' file failed check for 'eval\\(.*base64_decode\\(.*'. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check for the use of sessions",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nfile-sessions:\n  check: File_Contents\n  options:\n    regex: .*(session_start|\\$_SESSION).*\n    only_wp_content: true\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check file-sessions --config=config.yml --format=json`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be JSON containing:\n\"\"\"\n[{\"name\":\"file-sessions\",\"status\":\"success\",\"message\":\"All 'php' files passed check for '.*(session_start|\\\\$_SESSION).*'.\"}]\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given a wp-content/mu-plugins/sessions1.php file:\n\"\"\"\n<?php\nsession_start();\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a wp-content/mu-plugins/sessions2.php file:\n\"\"\"\n<?php\necho '';\n$_SESSION['foo'] = 'bar';\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check file-sessions --config=config.yml --format=json`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be JSON containing:\n\"\"\"\n[{\"name\":\"file-sessions\",\"status\":\"error\",\"message\":\"2 'php' files failed check for '.*(session_start|\\\\$_SESSION).*'.\"}]\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should be empty",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check for use of $_SERVER['SERVER_NAME'] in wp-config.php",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nfile-server-name-wp-config:\n  check: File_Contents\n  options:\n    regex: define\\(.+WP_(HOME|SITEURL).+\\$_SERVER.+SERVER_NAME\n    path: wp-config.php\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a wp-content/mu-plugins/ignored-define.php file:\n\"\"\"\n<?php\n@define( 'WP_SITEURL', $_SERVER['SERVER_NAME'] );\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check file-server-name-wp-config --config=config.yml --format=json`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be JSON containing:\n\"\"\"\n[{\"name\":\"file-server-name-wp-config\",\"status\":\"success\",\"message\":\"All 'php' files passed check for 'define\\\\(.+WP_(HOME|SITEURL).+\\\\$_SERVER.+SERVER_NAME'.\"}]\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given a prepend-siteurl.php file:\n\"\"\"\n<?php\n$contents = file_get_contents( dirname( __FILE__ ) . '/wp-config.php' );\n$contents = str_replace( '<?php', '<?php' . PHP_EOL . \"@define( 'WP_SITEURL', \\$_SERVER['SERVER_NAME'] );\", $contents );\nfile_put_contents( dirname( __FILE__ ) . '/wp-config.php', $contents );\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp eval-file prepend-siteurl.php --skip-wordpress`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDERR should be empty",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `cat wp-config.php`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should contain:\n\"\"\"\n<?php\n@define( 'WP_SITEURL', $_SERVER['SERVER_NAME'] );\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check file-server-name-wp-config --config=config.yml --format=json`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be JSON containing:\n\"\"\"\n[{\"name\":\"file-server-name-wp-config\",\"status\":\"error\",\"message\":\"1 'php' file failed check for 'define\\\\(.+WP_(HOME|SITEURL).+\\\\$_SERVER.+SERVER_NAME'.\"}]\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should be empty",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check for the successful use of the exist flag",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nfile-content-exist:\n  check: File_Contents\n  options:\n    regex: .*wp-doctor-exists-test.*\n    only_wp_content: true\n    exists: true\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check file-content-exist --config=config.yml --format=json`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be JSON containing:\n\"\"\"\n[{\"name\":\"file-content-exist\",\"status\":\"error\",\"message\":\"0 'php' files passed check for '.*wp-doctor-exists-test.*'.\"}]\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should be empty",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given a wp-content/mu-plugins/wp-doctor-exist-test.php file:\n\"\"\"\n<?php\n//wp-doctor-exists-test\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check file-content-exist --config=config.yml --format=json`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be JSON containing:\n\"\"\"\n[{\"name\":\"file-content-exist\",\"status\":\"success\",\"message\":\"1 'php' file passed check for '.*wp-doctor-exists-test.*'.\"}]\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check the type of file",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Check that object-cache.php isn't a symlink",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nfile-object-cache-symlink:\n  check: File_Type\n  options:\n    path: wp-content/object-cache.php\n    symlink: false\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check file-object-cache-symlink --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| file-object-cache-symlink | success | All 'php' files passed assertion that symlink is 'false'. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given a wp-content/test.php file:\n\"\"\"\n<?php\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `ln -s wp-content/test.php wp-content/object-cache.php`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check file-object-cache-symlink --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| file-object-cache-symlink | error | 1 'php' file failed assertion that symlink is 'false'. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check that object-cache.php is a symlink",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nfile-object-cache-symlink:\n  check: File_Type\n  options:\n    path: wp-content/object-cache.php\n    symlink: true\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a wp-content/object-cache.php file:\n\"\"\"\n<?php\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check file-object-cache-symlink --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| file-object-cache-symlink | error | 1 'php' file failed assertion that symlink is 'true'. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given a wp-content/test.php file:\n\"\"\"\n<?php\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `rm wp-content/object-cache.php`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `ln -s wp-content/test.php wp-content/object-cache.php`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check file-object-cache-symlink --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| file-object-cache-symlink | success | All 'php' files passed assertion that symlink is 'true'. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check whether languages are up to date",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Verify check description",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --fields=name,description`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | description |\n| language-update | Warns when there are language updates available. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Languages are up to date",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check language-update`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| language-update | success | Languages are up to date. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Two languages have updates available",
+        "examples": [
+          {
+            "original": "4.8",
+            "update": "4.9"
+          },
+          {
+            "original": "4.0.1",
+            "update": "4.2"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And WP files",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a database",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp core download --version=<original> --force`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And wp-config.php",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp core install --url='localhost:8001' --title='Test' --admin_user=wpcli --admin_email=admin@example.com --admin_password=1`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp language core list --fields=language,status,update`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| language | status | update |\n| ar | uninstalled | none |\n| en_CA | uninstalled | none |\n| en_US | active | none |\n| ja | uninstalled | none |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp language core install en_CA ja`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the wp-content/languages/admin-en_CA.po file should exist",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the wp-content/languages/en_CA.po file should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the wp-content/languages/admin-ja.po file should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the wp-content/languages/ja.po file should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDOUT should contain:\n\"\"\"\nSuccess: Installed 2 of 2 languages.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should be empty",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Given I try `wp core download --version=<update> --force`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the return code should be 0",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp core update-db`",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp language core list --fields=language,status,update`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| language | status | update |\n| ar | uninstalled | none |\n| en_CA | installed | available |\n| en_US | active | none |\n| ja | installed | available |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check language-update`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| language-update | warning | 2 languages have updates available. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check the value of a given option",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Verify check description",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --fields=name,description`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | description |\n| option-blog-public | Confirms the expected value of the 'blog_public' option. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check the value of blog_public",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a blog-private.yml file:\n\"\"\"\noption-blog-private:\n  check: Option_Value\n  options:\n    option: blog_public\n    value: 0\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a blog-public.yml file:\n\"\"\"\noption-blog-public:\n  check: Option_Value\n  options:\n    option: blog_public\n    value: 1\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp option update blog_public 1`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should contain:\n\"\"\"\nSuccess:\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check --config=blog-private.yml option-blog-private`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| option-blog-private | error | Site is public but expected to be private. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check --config=blog-public.yml option-blog-public`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| option-blog-public | success | Site is public as expected. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp option update blog_public 0`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should contain:\n\"\"\"\nSuccess:\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check --config=blog-public.yml option-blog-public`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| option-blog-public | error | Site is private but expected to be public. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check --config=blog-private.yml option-blog-private`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| option-blog-private | success | Site is private as expected. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check the value of admin_email",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\noption-admin-email:\n  check: Option_Value\n  options:\n    option: admin_email\n    value: foo@example.org\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check --config=config.yml option-admin-email`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| option-admin-email | error | Option 'admin_email' is 'admin@example.com' but expected to be 'foo@example.org'. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp option update admin_email foo@example.org`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should contain:\n\"\"\"\nSuccess:\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check --config=config.yml option-admin-email`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| option-admin-email | success | Option 'admin_email' is 'foo@example.org' as expected. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check the value_is_not of admin_email",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\noption-admin-email:\n  check: Option_Value\n  options:\n    option: admin_email\n    value_is_not: foo@example.org\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check --config=config.yml option-admin-email`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| option-admin-email | success | Option 'admin_email' is not 'foo@example.org' as expected. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp option update admin_email foo@example.org`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should contain:\n\"\"\"\nSuccess:\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check --config=config.yml option-admin-email`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| option-admin-email | error | Option 'admin_email' is 'foo@example.org' and expected not to be. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Check the value of users_can_register",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\noption-users-can-register:\n  check: Option_Value\n  options:\n    option: users_can_register\n    value: 0\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp option update users_can_register 1`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check --config=config.yml option-users-can-register`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| option-users-can-register | error | Option 'users_can_register' is '1' but expected to be '0'. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp option update users_can_register 0`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should contain:\n\"\"\"\nSuccess:\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check --config=config.yml option-users-can-register`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| option-users-can-register | success | Option 'users_can_register' is '0' as expected. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Error if value and value_is_not are both used",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\noption-users-can-register:\n  check: Option_Value\n  options:\n    option: users_can_register\n    value: 0\n    value_is_not: 1\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check --config=config.yml option-users-can-register`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| option-users-can-register | error | You must use either \"value\" or \"value_is_not\". |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check for presence of .php files in the uploads folder",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Detect PHP files",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a wp-content/uploads/malicious.php file:\n\"\"\"\n<?php some_malicious_code(); ?>\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check php-in-upload`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| php-in-upload | warning | PHP files detected in the Uploads folder. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check whether a high number of plugins are activated",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Verify check description",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --fields=name,description`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | description |\n| plugin-active-count | Warns when there are greater than 80 plugins activated. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Less than threshold plugins are active",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin activate --all`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check plugin-active-count`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| plugin-active-count | success | Number of active plugins (2) is less than threshold (80). |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Greater than threshold plugins are active",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nplugin-active-count:\n  class: WP_CLI\\Doctor\\Check\\Plugin_Active_Count\n  options:\n    threshold_count: 3\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin install debug-bar wp-author-widget`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin activate --all`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check plugin-active-count --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| plugin-active-count | warning | Number of active plugins (4) exceeds threshold (3). |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Include network-enabled plugins in active plugin count",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP multisite installation",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin activate --network --all`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check plugin-active-count`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| plugin-active-count | success | Number of active plugins (2) is less than threshold (80). |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check whether a high percentage of plugins are deactivated",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Verify check description",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --fields=name,description`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | description |\n| plugin-deactivated | Warns when greater than 40% of plugins are deactivated. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "All plugins are activated",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin install debug-bar wp-author-widget`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin activate --all`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check plugin-deactivated`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| plugin-deactivated | success | Less than 40 percent of plugins are deactivated. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Too many plugins are deactivated",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin install debug-bar wp-author-widget`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check plugin-deactivated`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| plugin-deactivated | warning | Greater than 40 percent of plugins are deactivated. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Custom percentage of deactivated plugins",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a custom.yml file:\n\"\"\"\nplugin-deactivated:\n  class: WP_CLI\\Doctor\\Check\\Plugin_Deactivated\n  options:\n    threshold_percentage: 60\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin install debug-bar wp-author-widget`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check plugin-deactivated --config=custom.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| plugin-deactivated | warning | Greater than 60 percent of plugins are deactivated. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Gracefully handle no plugins installed",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin uninstall --all`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check plugin-deactivated`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| plugin-deactivated | success | Less than 40 percent of plugins are deactivated. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Gracefully handle only network-enabled plugins installed and activated",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP multisite installation",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin activate --network --all`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check plugin-deactivated`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| plugin-deactivated | success | Less than 40 percent of plugins are deactivated. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check the status of a plugin",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Verify check description",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nplugin-akismet-active:\n  class: WP_CLI\\Doctor\\Check\\Plugin_Status\n  options:\n    name: akismet\n    status: active\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --fields=name,description --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | description |\n| plugin-akismet-active | Errors if plugin 'akismet' isn't in the expected state 'active'. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Basic usage",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nplugin-akismet-active:\n  class: WP_CLI\\Doctor\\Check\\Plugin_Status\n  options:\n    name: akismet\n    status: active\nplugin-hello-uninstalled:\n  class: WP_CLI\\Doctor\\Check\\Plugin_Status\n  options:\n    name: hello\n    status: uninstalled\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check --all --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| plugin-akismet-active | error | Plugin 'akismet' is 'inactive' but expected to be 'active'. |\n| plugin-hello-uninstalled | error | Plugin 'hello' is 'inactive' but expected to be 'uninstalled'. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 2 checks report 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp plugin activate akismet`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should not be empty",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check --all --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| plugin-akismet-active | success | Plugin 'akismet' is 'active' as expected. |\n| plugin-hello-uninstalled | error | Plugin 'hello' is 'inactive' but expected to be 'uninstalled'. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp plugin delete hello`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should not be empty",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check --all --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| plugin-akismet-active | success | Plugin 'akismet' is 'active' as expected. |\n| plugin-hello-uninstalled | success | Plugin 'hello' is 'uninstalled' as expected. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Invalid status registered",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nplugin-akismet-active-network:\n  class: WP_CLI\\Doctor\\Check\\Plugin_Status\n  options:\n    name: akismet\n    status: active-network\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check plugin-akismet-active-network --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDERR should be:\n\"\"\"\nError: Invalid plugin_status. Should be one of: uninstalled, installed, active.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check whether plugins are up to date",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Verify check description",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --fields=name,description`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | description |\n| plugin-update | Warns when there are plugin updates available. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Plugins are up to date",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin uninstall akismet`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin update --all`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check plugin-update`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| plugin-update | success | Plugins are up to date. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "One plugin has an update available",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin install akismet --version=3.1.10 --force`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check plugin-update`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| plugin-update | warning | 1 plugin has an update available. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Check whether themes are up to date",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Verify check description",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --fields=name,description`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | description |\n| theme-update | Warns when there are theme updates available. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Themes are up to date",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp theme update --all`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check theme-update`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| theme-update | success | Themes are up to date. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "One theme has an update available",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp theme update --all`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp theme install moina --version=1.1.2`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check theme-update`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| theme-update | warning | 1 theme has an update available. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Basic check usage",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Use --spotlight to focus on warnings and errors",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin activate --all`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin update --all`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp theme update --all`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --format=count`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then save STDOUT as {CHECK_COUNT}",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check --all --spotlight`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be:\n\"\"\"\nSuccess: All {CHECK_COUNT} checks report 'success'.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check plugin-deactivated --spotlight`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be:\n\"\"\"\nSuccess: The check reports 'success'.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check --all --spotlight --format=json`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be:\n\"\"\"\n[]\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Filter check results",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin uninstall akismet`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin activate --all`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin update --all`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp theme update --all`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp option update blog_public 0`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a wp-content/uploads/foo.php file:\n\"\"\"\n<?php\n// Simple PHP file.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check option-blog-public php-in-upload --format=csv --fields=name,status`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should contain:\n\"\"\"\nphp-in-upload,warning\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDOUT should contain:\n\"\"\"\noption-blog-public,error\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check option-blog-public php-in-upload --format=csv --fields=name,status --status=error`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should contain:\n\"\"\"\noption-blog-public,error\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDOUT should not contain:\n\"\"\"\nphp-in-upload,warning\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Use --spotlight to view warnings and errors",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp option update blog_public 0`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a wp-content/plugins/foo.php file:\n\"\"\"\n<?php\n// Plugin Name: Foo Plugin\n\nwp_cache_flush();\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check option-blog-public php-in-upload cache-flush --format=csv --fields=name,status`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be:\n\"\"\"\nname,status\ncache-flush,warning\noption-blog-public,error\nphp-in-upload,success\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check php-in-upload plugin-active-count --spotlight`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be:\n\"\"\"\nSuccess: All 2 checks report 'success'.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 0",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check plugin-active-count --spotlight`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be:\n\"\"\"\nSuccess: The check reports 'success'.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 0",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check option-blog-public php-in-upload cache-flush --spotlight --format=csv --fields=name,status`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be:\n\"\"\"\nname,status\ncache-flush,warning\noption-blog-public,error\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor check php-in-upload --spotlight --format=json`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be:\n\"\"\"\n[]\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 0",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Error when no checks nor --all are provided",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDERR should be:\n\"\"\"\nError: Please specify one or more checks, or use --all.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Error when an invalid check is provided.",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\n\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check invalid-check`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDERR should be:\n\"\"\"\nError: Invalid check.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check invalid-check invalid-check2`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDERR should be:\n\"\"\"\nError: Invalid checks.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check --all --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDERR should be:\n\"\"\"\nError: No checks registered.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "List all default checks",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --fields=name`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name |\n| autoload-options-size |\n| core-update |\n| core-verify-checksums |\n| plugin-deactivated |\n| plugin-update |\n| theme-update |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Discard redirects emitted by WordPress",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a wp-content/mu-plugins/redirect.php file:\n\"\"\"\n<?php\nadd_action( 'template_redirect', function(){\n  wp_redirect( 'http://google.com' );\n  exit;\n});\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check autoload-options-size --fields=name,status`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDERR should contain:\n\"\"\"\nWarning: Incomplete check execution. Some code is trying to do a URL redirect. Backtrace:\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDOUT should be a table containing rows:\n| name | status |\n| autoload-options-size | success |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Configure the Doctor",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Error when config file doesn't exist",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor list --config=foo.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDERR should be:\n\"\"\"\nError: Invalid configuration file.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Error when a check class doesn't exist",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nundefined-class:\n  class: Class_Undefined\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check --all --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDERR should be:\n\"\"\"\nError: Class 'Class_Undefined' for check 'undefined-class' doesn't exist. Verify check registration.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Error when a check class doesn't extend our base class",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\ninvalid-class:\n  class: WP_CLI\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check --all --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDERR should be:\n\"\"\"\nError: Class 'WP_CLI' for check 'invalid-class' needs to extend Check base class. Verify check registration.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Error when an invalid check name is provided",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\ncheck space:\n  class: WP_CLI\\Doctor\\Check\\Constant_Definition\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check --all --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDERR should be:\n\"\"\"\nError: Check name 'check space' is invalid. Verify check registration.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Error when a check is missing its 'check' or 'class'",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nconstant-custom:\n  constant: Constant_Definition\n  options:\n    constant: CUSTOM\n    defined: true\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor list --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDERR should be:\n\"\"\"\nError: Check 'constant-custom' is missing 'class' or 'check'. Verify check registration.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Error when a check has been provided an unsupported option",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nconstant-invalid-option:\n  check: Constant_Definition\n  options:\n    constant_name: CUSTOM\n    defined: true\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor list --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDERR should be:\n\"\"\"\nError: Cannot set invalid property 'constant_name'.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Support inheriting another config file",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a first-config.yml file:\n\"\"\"\nconstant-wp-debug:\n  check: Constant_Definition\n  options:\n    constant: WP_DEBUG\n    falsy: true\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a second-config.yml file:\n\"\"\"\n_:\n  inherit: first-config.yml\nconstant-savequeries:\n  check: Constant_Definition\n  options:\n    constant: SAVEQUERIES\n    falsy: true\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --format=count --config=first-config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be:\n\"\"\"\n1\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --format=count --config=second-config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be:\n\"\"\"\n2\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Support inheriting the default doctor.yml",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a first-config.yml file:\n\"\"\"\n_:\n  inherit: default\nconstant-custom:\n  check: Constant_Definition\n  options:\n    constant: CUSTOM\n    defined: true\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --config=first-config.yml --fields=name`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name |\n| constant-custom |\n| constant-savequeries-falsy |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Permit checks to be skipped when inheriting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty directory",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a skipped-checks.yml file:\n\"\"\"\n_:\n  inherit: default\n  skipped_checks:\n    - constant-savequeries-falsy\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --fields=name`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should contain:\n\"\"\"\nconstant-savequeries-falsy\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `wp doctor list --config=skipped-checks.yml --fields=name`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should not contain:\n\"\"\"\nconstant-savequeries-falsy\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Use the 'require' attribute to require an arbitrary path",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nplugin-akismet-valid-api-key:\n  class: Akismet_Valid_API_Key\n  require: akismet-valid-api-key.php\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a akismet-valid-api-key.php file:\n\"\"\"\n<?php\n/**\n * Ensures Akismet is activated with the appropriate credentials.\n */\nclass Akismet_Valid_API_Key extends WP_CLI\\Doctor\\Check {\n\n  public function run() {\n    // If the Akismet isn't activated, bail early.\n    if ( ! class_exists( 'Akismet' ) ) {\n      $this->set_status( 'error' );\n      $this->set_message( \"Akismet doesn't appear to be activated.\" );\n      return;\n    }\n    // Verify that the API exists.\n    $api_key = Akismet::get_api_key();\n    if ( empty( $api_key ) ) {\n      $this->set_status( 'error' );\n      $this->set_message( 'API key is missing.' );\n      return;\n    }\n    // Verify that the API key is valid.\n    $verification = Akismet::verify_key( $api_key );\n    if ( 'failed' === $verification ) {\n      $this->set_status( 'error' );\n      $this->set_message( 'API key verification failed.' );\n      return;\n    }\n    // Everything looks good, so report a success.\n    $this->set_status( 'success' );\n    $this->set_message( 'Akismet is activated with a verified API key.' );\n  }\n\n}\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `wp plugin activate akismet`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check --all --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDOUT should be a table containing rows:\n| name | status | message |\n| plugin-akismet-valid-api-key | error | API key is missing. |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And STDERR should contain:\n\"\"\"\nError: 1 check reports 'error'.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the return code should be 1",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "'require' attribute fails successfully when the file doesn't exist",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a WP install",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a config.yml file:\n\"\"\"\nplugin-akismet-valid-api-key:\n  class: Akismet_Valid_API_Key\n  require: akismet-valid-api-key.php\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I try `wp doctor check --all --config=config.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then STDERR should be:\n\"\"\"\nError: Required file 'akismet-valid-api-key.php' doesn't exist (from 'plugin-akismet-valid-api-key').\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  }
+]

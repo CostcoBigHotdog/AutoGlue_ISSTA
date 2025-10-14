@@ -1,0 +1,2780 @@
+[
+  {
+    "feature": "Collection with Criteria",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "saving a ruby object",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a new collection named 'test'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 882
+          },
+          {
+            "step": "And an object 'movie'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 889
+          },
+          {
+            "step": "When I save the object 'movie'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 892
+          },
+          {
+            "step": "And I query the collection 'test' with the criteria where(:title => 'Gone with the Wind')",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result has 1 documents",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Setting a Connection Manually",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Setting the connection manually",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a new connection to the database \"with_auth\" with user \"test\" and password \"test\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 853
+          },
+          {
+            "step": "And a new collection named 'test'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 882
+          },
+          {
+            "step": "And an object 'movie'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 889
+          },
+          {
+            "step": "When I save the object 'movie'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 892
+          },
+          {
+            "step": "And I query the collection 'test' with the criteria where(:title => 'Gone with the Wind')",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result has 1 documents",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Failing auth with manual connection",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When a new connection to the database \"with_auth\" with user \"test\" and password \"bad\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 853
+          },
+          {
+            "step": "Then a \"Mongo::AuthenticationError\" exception is thrown",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 854
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "DBReferences",
+    "background": [
+      {
+        "step": "Given an empty Character document collection",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "an empty Character document collection",
+        "simple_template": "an empty Character document collection",
+        "regex_to_link_to_step": "^an\\ empty\\ Character\\ document\\ collection$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a Character document named 'Fry' :\n| Name |\n| Philip J. Fry |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Character document named 'Fry' :\n| Name |\n| Philip J. Fry |",
+        "simple_template": "a Character document named 'Fry' :",
+        "regex_to_link_to_step": "^a\\ Character\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And an empty Address document collection",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "an empty Address document collection",
+        "simple_template": "an empty Address document collection",
+        "regex_to_link_to_step": "^an\\ empty\\ Address\\ document\\ collection$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And an Address document named 'office' :\n| City |\n| New New York City |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "an Address document named 'office' :\n| City |\n| New New York City |",
+        "simple_template": "an Address document named 'office' :",
+        "regex_to_link_to_step": "^an\\ Address\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And an Address document named 'old_office' :\n| City |\n| New York City |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "an Address document named 'old_office' :\n| City |\n| New York City |",
+        "simple_template": "an Address document named 'old_office' :",
+        "regex_to_link_to_step": "^an\\ Address\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Automatically dereferences in db_references association",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I save the document 'office'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 862
+          },
+          {
+            "step": "And 'Fry' references 'office' as 'address'",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 849
+          },
+          {
+            "step": "And I save the document 'Fry'",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 862
+          },
+          {
+            "step": "And the document 'Fry' is reloaded",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 874
+          },
+          {
+            "step": "Then 'Fry' refers to 'office' as 'address'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 851
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Embed Hash",
+    "background": [
+      {
+        "step": "Given a class Event",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a class Event",
+        "simple_template": "a class Event",
+        "regex_to_link_to_step": "^a\\ class\\ Event$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Creating a new document",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an Event document named 'event' :\n| Name | Venue | Date |\n| NoSQL Live | John Hancock Conference Center | 2010-03-11 |",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an Address document named 'address' :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I put the 'address' object on key 'office' of the 'addresses' hash of 'event'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 855
+          },
+          {
+            "step": "When I save the document 'event'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 862
+          },
+          {
+            "step": "Then the last return value is true",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the document 'event' roundtrips",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 872
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finders",
+    "background": [
+      {
+        "step": "Given an empty Contact document collection",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "an empty Contact document collection",
+        "simple_template": "an empty Contact document collection",
+        "regex_to_link_to_step": "^an\\ empty\\ Contact\\ document\\ collection$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a Contact document named 'hashrocket' :\n| Name | Type |\n| Hashrocket | company |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'hashrocket' :\n| Name | Type |\n| Hashrocket | company |",
+        "simple_template": "a Contact document named 'hashrocket' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'hashrocket' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| employment |\n| contract work |\n| restaurants |\n| hotels |\n| flights |\n| car rentals |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'hashrocket' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| employment |\n| contract work |\n| restaurants |\n| hotels |\n| flights |\n| car rentals |",
+        "simple_template": "'hashrocket' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Lake Michigan Street | Chicago | IL | 60611 |\n| 1 Main Street | Santiago | Chile |  |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Lake Michigan Street | Chicago | IL | 60611 |\n| 1 Main Street | Santiago | Chile |  |",
+        "simple_template": "'hashrocket' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'hashrocket'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'hashrocket'",
+        "simple_template": "I save the document 'hashrocket'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      },
+      {
+        "step": "And a Contact document named 'rocketeer' :\n| Name |\n| Rocketeer Mike |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'rocketeer' :\n| Name |\n| Rocketeer Mike |",
+        "simple_template": "a Contact document named 'rocketeer' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'rocketeer' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| restaurants |\n| employment |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'rocketeer' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| restaurants |\n| employment |",
+        "simple_template": "'rocketeer' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'rocketeer' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main Street | Atlantic Beach | FL | 32233 |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'rocketeer' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main Street | Atlantic Beach | FL | 32233 |",
+        "simple_template": "'rocketeer' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'rocketeer'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'rocketeer'",
+        "simple_template": "I save the document 'rocketeer'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      },
+      {
+        "step": "And a Contact document named 'contractor' :\n| Name |\n| Contractor Joe |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'contractor' :\n| Name |\n| Contractor Joe |",
+        "simple_template": "a Contact document named 'contractor' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'contractor' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| contract work |\n| flights |\n| car rentals |\n| hotels |\n| restaurants |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'contractor' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| contract work |\n| flights |\n| car rentals |\n| hotels |\n| restaurants |",
+        "simple_template": "'contractor' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'contractor' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main St. | Jacksonville | FL | 32218 |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'contractor' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main St. | Jacksonville | FL | 32218 |",
+        "simple_template": "'contractor' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'contractor'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'contractor'",
+        "simple_template": "I save the document 'contractor'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "All",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with find_all",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result has 3 documents",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Count",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with count",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result was 3 documents",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "First",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with first",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result is the document 'hashrocket'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 912
+          }
+        ]
+      },
+      {
+        "scenario_name": "Last",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with last",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result is the document 'contractor'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 912
+          }
+        ]
+      },
+      {
+        "scenario_name": "Find One",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts to find_one with the id of the 'contractor' document",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result is the document 'contractor'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 912
+          }
+        ]
+      },
+      {
+        "scenario_name": "Find One by Param",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts to find_one with the to_param of the 'contractor' document",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result is the document 'contractor'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 912
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Indexes",
+    "background": [
+      {
+        "step": "Given an empty Contact document collection",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "an empty Contact document collection",
+        "simple_template": "an empty Contact document collection",
+        "regex_to_link_to_step": "^an\\ empty\\ Contact\\ document\\ collection$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a Contact document named 'hashrocket' :\n| Name | Type |\n| Hashrocket | company |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'hashrocket' :\n| Name | Type |\n| Hashrocket | company |",
+        "simple_template": "a Contact document named 'hashrocket' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'hashrocket' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| employment |\n| contract work |\n| restaurants |\n| hotels |\n| flights |\n| car rentals |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'hashrocket' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| employment |\n| contract work |\n| restaurants |\n| hotels |\n| flights |\n| car rentals |",
+        "simple_template": "'hashrocket' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Lake Michigan Street | Chicago | IL | 60611 |\n| 1 Main Street | Santiago | Chile |  |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Lake Michigan Street | Chicago | IL | 60611 |\n| 1 Main Street | Santiago | Chile |  |",
+        "simple_template": "'hashrocket' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'hashrocket'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'hashrocket'",
+        "simple_template": "I save the document 'hashrocket'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Simple index",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I create an index named name on the Contact collection",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then there is an index on name on the Contact collection",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "MongoDoc::Base",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "creating a simple document",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty Address document collection",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a hash named 'hashrocket':\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 890
+          },
+          {
+            "step": "When I create an Address 'address' from the hash 'hashrocket'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then 'address' is not a new record",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 870
+          },
+          {
+            "step": "And the Address collection should have 1 document",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the document 'address' roundtrips",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 872
+          }
+        ]
+      },
+      {
+        "scenario_name": "saving a simple document",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty Address document collection",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an Address document named 'hashrocket' :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I save the document 'hashrocket'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 862
+          },
+          {
+            "step": "Then 'hashrocket' is not a new record",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 870
+          },
+          {
+            "step": "And the Address collection should have 1 document",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the document 'hashrocket' roundtrips",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 872
+          }
+        ]
+      },
+      {
+        "scenario_name": "updating an attribute of a simple document",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty Address document collection",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an Address document named 'hashrocket' :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a hash named 'street':\n| Street |\n| 320 First St N |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 890
+          },
+          {
+            "step": "And I save the document 'hashrocket'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 862
+          },
+          {
+            "step": "When I update the document 'hashrocket' with the hash named 'street'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 865
+          },
+          {
+            "step": "And the document 'hashrocket' roundtrips",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 872
+          },
+          {
+            "step": "Then the attribute 'street' of 'hashrocket' is '320 First St N'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 894
+          }
+        ]
+      },
+      {
+        "scenario_name": "failing to update an attribute of a simple document",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty Address document collection",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an Address document named 'hashrocket' :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a hash named 'street':\n| Street |\n| 320 First St N |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 890
+          },
+          {
+            "step": "And I save the document 'hashrocket'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 862
+          },
+          {
+            "step": "And I set the id on the document 'hashrocket' to 1",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I update the document 'hashrocket' with the hash named 'street'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 865
+          },
+          {
+            "step": "Then the last return value is false",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "saving a has_many document",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty Contact document collection",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a Contact document named 'hashrocket' :\n| Name |\n| Hashrocket |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Main Street | Santiago | Chile |  |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I save the document 'hashrocket'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 862
+          },
+          {
+            "step": "Then 'hashrocket' is not a new record",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 870
+          },
+          {
+            "step": "And the Contact collection should have 1 document",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the document 'hashrocket' roundtrips",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 872
+          }
+        ]
+      },
+      {
+        "scenario_name": "saving from a child document",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty Contact document collection",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a Contact document named 'hashrocket' :\n| Name |\n| Hashrocket |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Main Street | Santiago | Chile |  |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I save the last document",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 863
+          },
+          {
+            "step": "Then 'hashrocket' is not a new record",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 870
+          },
+          {
+            "step": "And the Contact collection should have 1 document",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the document 'hashrocket' roundtrips",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 872
+          }
+        ]
+      },
+      {
+        "scenario_name": "Update attributes from a has_many child document",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty Contact document collection",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a Contact document named 'hashrocket' :\n| Name |\n| Hashrocket |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Main Street | Santiago | Chile |  |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I save the last document",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 863
+          },
+          {
+            "step": "And that @last is named 'chile'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 918
+          },
+          {
+            "step": "And a hash named 'street':\n| Street |\n| 1a Calle |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 890
+          },
+          {
+            "step": "When I update the document 'chile' with the hash named 'street'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 865
+          },
+          {
+            "step": "Then the last return value is true",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the document 'hashrocket' roundtrips",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 872
+          }
+        ]
+      },
+      {
+        "scenario_name": "update attributes from a has_one child document",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty Place document collection",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a Place document named 'hashrocket' :\n| Name |\n| Hashrocket |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 'hashrocket' has one Address as address :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I save the last document",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 863
+          },
+          {
+            "step": "And that @last is named 'address'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 918
+          },
+          {
+            "step": "And a hash named 'street':\n| Street | City |\n| 320 1st St. N. | Jax Bch |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 890
+          },
+          {
+            "step": "When I update the document 'address' with the hash named 'street'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 865
+          },
+          {
+            "step": "Then the Place collection should have 1 document",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the document 'hashrocket' roundtrips",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 872
+          }
+        ]
+      },
+      {
+        "scenario_name": "Class criteria",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty Contact document collection",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a Contact document named 'hashrocket' :\n| Name | Type |\n| Hashrocket | company |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I save the last document",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 863
+          },
+          {
+            "step": "When I query contacts with criteria where('type' => 'company')",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the size of the last return value is 1",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Finder",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty Contact document collection",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a Contact document named 'hashrocket' :\n| Name | Type |\n| Hashrocket | company |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I save the document 'hashrocket'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 862
+          },
+          {
+            "step": "When I find a contact using the id of 'hashrocket'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the size of the last return value is 1",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "New record",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "saving a has_many children document",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty Contact document collection",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a Contact document named 'hashrocket' :\n| Name |\n| Hashrocket |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Main Street | Santiago | Chile |  |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I save the document 'hashrocket'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 862
+          },
+          {
+            "step": "Then the first address of 'hashrocket' is not a new record",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "saving a has_one child document",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty Place document collection",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a Place document named 'hashrocket' :\n| Name |\n| Hashrocket |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 'hashrocket' has one Address as address :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I save the document 'hashrocket'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 862
+          },
+          {
+            "step": "Then the address of 'hashrocket' is not a new record",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "id is roundtripped when saving a has_one child document",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an empty Place document collection",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a Place document named 'hashrocket' :\n| Name |\n| Hashrocket |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And 'hashrocket' has one Address as address :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I save the document 'hashrocket'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 862
+          },
+          {
+            "step": "Then the address of 'hashrocket' roundtrips",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Partial Updates",
+    "background": [
+      {
+        "step": "Given an empty Contact document collection",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "an empty Contact document collection",
+        "simple_template": "an empty Contact document collection",
+        "regex_to_link_to_step": "^an\\ empty\\ Contact\\ document\\ collection$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a Contact document named 'hashrocket' :\n| Name | Type | Note |\n| Hashrocket | company | Premier Rails development shop! |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'hashrocket' :\n| Name | Type | Note |\n| Hashrocket | company | Premier Rails development shop! |",
+        "simple_template": "a Contact document named 'hashrocket' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'hashrocket' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| employment |\n| contract work |\n| restaurants |\n| hotels |\n| flights |\n| car rentals |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'hashrocket' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| employment |\n| contract work |\n| restaurants |\n| hotels |\n| flights |\n| car rentals |",
+        "simple_template": "'hashrocket' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Lake Michigan Street | Chicago | IL | 60611 |\n| 1 Main Street | Santiago | Chile |  |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Lake Michigan Street | Chicago | IL | 60611 |\n| 1 Main Street | Santiago | Chile |  |",
+        "simple_template": "'hashrocket' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'hashrocket'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'hashrocket'",
+        "simple_template": "I save the document 'hashrocket'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      },
+      {
+        "step": "And a Contact document named 'rocketeer' :\n| Name | Note |\n| Rocketeer Mike | Fantastic developer |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'rocketeer' :\n| Name | Note |\n| Rocketeer Mike | Fantastic developer |",
+        "simple_template": "a Contact document named 'rocketeer' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'rocketeer' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| restaurants |\n| employment |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'rocketeer' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| restaurants |\n| employment |",
+        "simple_template": "'rocketeer' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'rocketeer' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main Street | Atlantic Beach | FL | 32233 |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'rocketeer' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main Street | Atlantic Beach | FL | 32233 |",
+        "simple_template": "'rocketeer' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'rocketeer'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'rocketeer'",
+        "simple_template": "I save the document 'rocketeer'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      },
+      {
+        "step": "And a Contact document named 'contractor' :\n| Name | Note |\n| Contractor Joe | Knows MongoDB |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'contractor' :\n| Name | Note |\n| Contractor Joe | Knows MongoDB |",
+        "simple_template": "a Contact document named 'contractor' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'contractor' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| contract work |\n| flights |\n| car rentals |\n| hotels |\n| restaurants |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'contractor' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| contract work |\n| flights |\n| car rentals |\n| hotels |\n| restaurants |",
+        "simple_template": "'contractor' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'contractor' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main St. | Jacksonville | FL | 32218 |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'contractor' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main St. | Jacksonville | FL | 32218 |",
+        "simple_template": "'contractor' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'contractor'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'contractor'",
+        "simple_template": "I save the document 'contractor'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      },
+      {
+        "step": "And an empty Place document collection",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "an empty Place document collection",
+        "simple_template": "an empty Place document collection",
+        "regex_to_link_to_step": "^an\\ empty\\ Place\\ document\\ collection$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a Place document named 'hashrocket_hq' :\n| Name | Type |\n| Hashrocket | company |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Place document named 'hashrocket_hq' :\n| Name | Type |\n| Hashrocket | company |",
+        "simple_template": "a Place document named 'hashrocket_hq' :",
+        "regex_to_link_to_step": "^a\\ Place\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'hashrocket_hq' has one Address as address (identified by 'hq_address'):\n| Street | City | State | Zip Code |\n| 1 Main St. | Jacksonville | FL | 32218 |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'hashrocket_hq' has one Address as address (identified by 'hq_address'):\n| Street | City | State | Zip Code |\n| 1 Main St. | Jacksonville | FL | 32218 |",
+        "simple_template": "'hashrocket_hq' has one Address as address (identified by 'hq_address'):",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ one\\ Address\\ as\\ address\\ \\(identified\\ by\\ (.+?)\\):$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'hashrocket_hq'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'hashrocket_hq'",
+        "simple_template": "I save the document 'hashrocket_hq'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Update",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I update the 'note' for 'contractor' to 'Knows MongoDB and MongoDoc'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 900
+          },
+          {
+            "step": "Then the last return value is true",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the document 'contractor' roundtrips",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 872
+          }
+        ]
+      },
+      {
+        "scenario_name": "Update on a has one",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I update the 'street' for 'hq_address' to '320 1st Street North'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 900
+          },
+          {
+            "step": "Then the last return value is true",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the document 'hashrocket_hq' roundtrips",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 872
+          }
+        ]
+      },
+      {
+        "scenario_name": "Update on a has many",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When 'hq_address' is the first address of 'hashrocket'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I update the 'street' for 'hq_address' to '320 1st Street North'",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 900
+          },
+          {
+            "step": "Then the last return value is true",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the document 'hashrocket' roundtrips",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 872
+          }
+        ]
+      },
+      {
+        "scenario_name": "Failing Update on a has one",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When someone else changes the Address 'address' of 'hashrocket_hq' to\n| Street | City | State | Zip Code |\n| 1 Ocean Blvd. | Jacksonville | FL | 32218 |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I update the 'street' for 'hq_address' to '320 1st Street North'",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 900
+          },
+          {
+            "step": "Then the last return value is false",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the document 'hashrocket_hq' does not roundtrip",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 873
+          }
+        ]
+      },
+      {
+        "scenario_name": "Failing Update on a has many",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When 'hq_address' is the first address of 'hashrocket'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And someone else changes the addresses of 'hashrocket':\n| Street | City | State | Zip Code |\n| 320 1st N, #712 | Jacksonville Beach | FL | 32250 |\n| 1001 Mulligan Street | Chicago | IL | 60611 |\n| 345 Avenida Grande | Santiago | Chile |  |",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I update the 'street' for 'hq_address' to '320 1st Street North'",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 900
+          },
+          {
+            "step": "Then the last return value is false",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the document 'hashrocket' does not roundtrip",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 873
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Polymorphic Collections",
+    "background": [
+      {
+        "step": "Given an empty Person document collection",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "an empty Person document collection",
+        "simple_template": "an empty Person document collection",
+        "regex_to_link_to_step": "^an\\ empty\\ Person\\ document\\ collection$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a Person document named 'Fry' :\n| Name |\n| Philip J. Fry |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Person document named 'Fry' :\n| Name |\n| Philip J. Fry |",
+        "simple_template": "a Person document named 'Fry' :",
+        "regex_to_link_to_step": "^a\\ Person\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a VIP document named 'Leela' :\n| Name | Title |\n| Turanga Leela | Captain |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a VIP document named 'Leela' :\n| Name | Title |\n| Turanga Leela | Captain |",
+        "simple_template": "a VIP document named 'Leela' :",
+        "regex_to_link_to_step": "^a\\ VIP\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Subclassed documents are in the same collection",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I save the document 'Fry'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 862
+          },
+          {
+            "step": "And I save the document 'Leela'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 862
+          },
+          {
+            "step": "When I query people with count",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result is 2 documents",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "References",
+    "background": [
+      {
+        "step": "Given an empty Person document collection",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "an empty Person document collection",
+        "simple_template": "an empty Person document collection",
+        "regex_to_link_to_step": "^an\\ empty\\ Person\\ document\\ collection$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a Person document named 'Fry' :\n| Name |\n| Philip J. Fry |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Person document named 'Fry' :\n| Name |\n| Philip J. Fry |",
+        "simple_template": "a Person document named 'Fry' :",
+        "regex_to_link_to_step": "^a\\ Person\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And an empty Address document collection",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "an empty Address document collection",
+        "simple_template": "an empty Address document collection",
+        "regex_to_link_to_step": "^an\\ empty\\ Address\\ document\\ collection$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And an Address document named 'office' :\n| City |\n| New New York City |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "an Address document named 'office' :\n| City |\n| New New York City |",
+        "simple_template": "an Address document named 'office' :",
+        "regex_to_link_to_step": "^an\\ Address\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And an Address document named 'old_office' :\n| City |\n| New York City |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "an Address document named 'old_office' :\n| City |\n| New York City |",
+        "simple_template": "an Address document named 'old_office' :",
+        "regex_to_link_to_step": "^an\\ Address\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Automatically dereferences in references association",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I save the document 'office'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 862
+          },
+          {
+            "step": "And 'Fry' references 'office' as 'address'",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 849
+          },
+          {
+            "step": "And I save the document 'Fry'",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 862
+          },
+          {
+            "step": "And the document 'Fry' is reloaded",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 874
+          },
+          {
+            "step": "Then 'Fry' refers to 'office' as 'address'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 851
+          }
+        ]
+      },
+      {
+        "scenario_name": "Automatically dereferences in references_many association",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I save the document 'old_office'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 862
+          },
+          {
+            "step": "And 'Fry' references 'old_office' through 'previous_addresses'",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 850
+          },
+          {
+            "step": "And I save the document 'Fry'",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 862
+          },
+          {
+            "step": "And the document 'Fry' is reloaded",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 874
+          },
+          {
+            "step": "Then 'Fry' has 'previous_addresses' that include 'old_office'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 852
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Removing Documents",
+    "background": [
+      {
+        "step": "Given an empty Contact document collection",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "an empty Contact document collection",
+        "simple_template": "an empty Contact document collection",
+        "regex_to_link_to_step": "^an\\ empty\\ Contact\\ document\\ collection$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a Contact document named 'hashrocket' :\n| Name | Type | Note |\n| Hashrocket | company | Premier Rails development shop! |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'hashrocket' :\n| Name | Type | Note |\n| Hashrocket | company | Premier Rails development shop! |",
+        "simple_template": "a Contact document named 'hashrocket' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'hashrocket' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| employment |\n| contract work |\n| restaurants |\n| hotels |\n| flights |\n| car rentals |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'hashrocket' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| employment |\n| contract work |\n| restaurants |\n| hotels |\n| flights |\n| car rentals |",
+        "simple_template": "'hashrocket' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Lake Michigan Street | Chicago | IL | 60611 |\n| 1 Main Street | Santiago | Chile |  |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Lake Michigan Street | Chicago | IL | 60611 |\n| 1 Main Street | Santiago | Chile |  |",
+        "simple_template": "'hashrocket' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'hashrocket'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'hashrocket'",
+        "simple_template": "I save the document 'hashrocket'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      },
+      {
+        "step": "And a Contact document named 'rocketeer' :\n| Name | Note |\n| Rocketeer Mike | Fantastic developer |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'rocketeer' :\n| Name | Note |\n| Rocketeer Mike | Fantastic developer |",
+        "simple_template": "a Contact document named 'rocketeer' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'rocketeer' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| restaurants |\n| employment |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'rocketeer' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| restaurants |\n| employment |",
+        "simple_template": "'rocketeer' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'rocketeer' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main Street | Atlantic Beach | FL | 32233 |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'rocketeer' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main Street | Atlantic Beach | FL | 32233 |",
+        "simple_template": "'rocketeer' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'rocketeer'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'rocketeer'",
+        "simple_template": "I save the document 'rocketeer'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      },
+      {
+        "step": "And a Contact document named 'contractor' :\n| Name | Note |\n| Contractor Joe | Knows MongoDB |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'contractor' :\n| Name | Note |\n| Contractor Joe | Knows MongoDB |",
+        "simple_template": "a Contact document named 'contractor' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'contractor' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| contract work |\n| flights |\n| car rentals |\n| hotels |\n| restaurants |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'contractor' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| contract work |\n| flights |\n| car rentals |\n| hotels |\n| restaurants |",
+        "simple_template": "'contractor' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'contractor' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main St. | Jacksonville | FL | 32218 |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'contractor' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main St. | Jacksonville | FL | 32218 |",
+        "simple_template": "'contractor' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'contractor'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'contractor'",
+        "simple_template": "I save the document 'contractor'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      },
+      {
+        "step": "And a Place document named 'hashrocket_hq' :\n| Name | Type |\n| Hashrocket | company |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Place document named 'hashrocket_hq' :\n| Name | Type |\n| Hashrocket | company |",
+        "simple_template": "a Place document named 'hashrocket_hq' :",
+        "regex_to_link_to_step": "^a\\ Place\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'hashrocket_hq' has one Address as address (identified by 'hq_address'):\n| Street | City | State | Zip Code |\n| 1 Main St. | Jacksonville | FL | 32218 |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'hashrocket_hq' has one Address as address (identified by 'hq_address'):\n| Street | City | State | Zip Code |\n| 1 Main St. | Jacksonville | FL | 32218 |",
+        "simple_template": "'hashrocket_hq' has one Address as address (identified by 'hq_address'):",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ one\\ Address\\ as\\ address\\ \\(identified\\ by\\ (.+?)\\):$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'hashrocket_hq'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'hashrocket_hq'",
+        "simple_template": "I save the document 'hashrocket_hq'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Simple Remove",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the document 'contractor' roundtrips",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 872
+          },
+          {
+            "step": "When I remove 'contractor'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 897
+          },
+          {
+            "step": "Then the document 'contractor' is not found",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 898
+          }
+        ]
+      },
+      {
+        "scenario_name": "Embedded Remove",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When the document 'hashrocket_hq' roundtrips",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 872
+          },
+          {
+            "step": "Then an exception is raised if I remove 'hq_address'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 899
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "saving an object",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "saving simple json",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a new collection named 'test'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 882
+          },
+          {
+            "step": "When I save the json '{\"name\":\"name\"}'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 880
+          },
+          {
+            "step": "Then the collection should have 1 document",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the json '{\"name\":\"name\"}' roundtrips",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 881
+          }
+        ]
+      },
+      {
+        "scenario_name": "saving a ruby object",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a new collection named 'test'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 882
+          },
+          {
+            "step": "And an object 'movie'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 889
+          },
+          {
+            "step": "When I save the object 'movie'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 892
+          },
+          {
+            "step": "Then the collection should have 1 document",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the object 'movie' roundtrips",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 893
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Named Scopes",
+    "background": [
+      {
+        "step": "Given an empty Contact document collection",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "an empty Contact document collection",
+        "simple_template": "an empty Contact document collection",
+        "regex_to_link_to_step": "^an\\ empty\\ Contact\\ document\\ collection$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a Contact document named 'hashrocket' :\n| Name | Type |\n| Hashrocket | company |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'hashrocket' :\n| Name | Type |\n| Hashrocket | company |",
+        "simple_template": "a Contact document named 'hashrocket' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'hashrocket' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| employment |\n| contract work |\n| restaurants |\n| hotels |\n| flights |\n| car rentals |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'hashrocket' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| employment |\n| contract work |\n| restaurants |\n| hotels |\n| flights |\n| car rentals |",
+        "simple_template": "'hashrocket' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Lake Michigan Street | Chicago | IL | 60611 |\n| 1 Main Street | Santiago | Chile |  |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Lake Michigan Street | Chicago | IL | 60611 |\n| 1 Main Street | Santiago | Chile |  |",
+        "simple_template": "'hashrocket' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'hashrocket'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'hashrocket'",
+        "simple_template": "I save the document 'hashrocket'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      },
+      {
+        "step": "And a Contact document named 'rocketeer' :\n| Name |\n| Rocketeer Mike |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'rocketeer' :\n| Name |\n| Rocketeer Mike |",
+        "simple_template": "a Contact document named 'rocketeer' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'rocketeer' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| restaurants |\n| employment |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'rocketeer' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| restaurants |\n| employment |",
+        "simple_template": "'rocketeer' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'rocketeer' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main Street | Atlantic Beach | FL | 32233 |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'rocketeer' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main Street | Atlantic Beach | FL | 32233 |",
+        "simple_template": "'rocketeer' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'rocketeer'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'rocketeer'",
+        "simple_template": "I save the document 'rocketeer'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      },
+      {
+        "step": "And a Contact document named 'contractor' :\n| Name |\n| Contractor Joe |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'contractor' :\n| Name |\n| Contractor Joe |",
+        "simple_template": "a Contact document named 'contractor' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'contractor' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| contract work |\n| flights |\n| car rentals |\n| hotels |\n| restaurants |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'contractor' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| contract work |\n| flights |\n| car rentals |\n| hotels |\n| restaurants |",
+        "simple_template": "'contractor' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'contractor' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main St. | Jacksonville | FL | 32218 |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'contractor' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main St. | Jacksonville | FL | 32218 |",
+        "simple_template": "'contractor' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'contractor'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'contractor'",
+        "simple_template": "I save the document 'contractor'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Simple named scope",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with scope 'rubyists'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result has 3 documents",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Simple chained scope",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with scopes 'rubyists, contract_work'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result has 2 documents",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And one of the query results is the document 'contractor'",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 906
+          }
+        ]
+      },
+      {
+        "scenario_name": "Named scope with lambda",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with lambda scope 'in_state' with parameters 'IL'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result has 1 documents",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And one of the query results is the document 'hashrocket'",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 906
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "String casting",
+    "background": [
+      {
+        "step": "Given a class Event",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a class Event",
+        "simple_template": "a class Event",
+        "regex_to_link_to_step": "^a\\ class\\ Event$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Creating a new document",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I create an Event 'event' with:\n| Name | Venue | Date |\n| NoSQL Live | John Hancock Conference Center | 2010-03-11 |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the object 'event' has an attribute 'date' of type Date",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Timestamps",
+    "background": [
+      {
+        "step": "Given an empty Person document collection",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "an empty Person document collection",
+        "simple_template": "an empty Person document collection",
+        "regex_to_link_to_step": "^an\\ empty\\ Person\\ document\\ collection$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a Person document named 'Fry' :\n| Name |\n| Philip J. Fry |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Person document named 'Fry' :\n| Name |\n| Philip J. Fry |",
+        "simple_template": "a Person document named 'Fry' :",
+        "regex_to_link_to_step": "^a\\ Person\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Creation time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I save the document 'Fry'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 862
+          },
+          {
+            "step": "When the document 'Fry' is reloaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 874
+          },
+          {
+            "step": "Then the field created_at of the document 'Fry' is not nil",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the field updated_at of the document 'Fry' is not nil",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Updated time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I save the document 'Fry'",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 862
+          },
+          {
+            "step": "And I wait 2 seconds",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the document 'Fry' is reloaded",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 874
+          },
+          {
+            "step": "When I update the 'name' for 'Fry' to 'Philip Jay Fry'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 900
+          },
+          {
+            "step": "And the document 'Fry' is reloaded",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 874
+          },
+          {
+            "step": "Then the created_at timestamp is not equal to the updated_at timestamp for the document 'Fry'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 924
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "MongoDoc::Base",
+    "background": [
+      {
+        "step": "Given an empty Contact document collection",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "an empty Contact document collection",
+        "simple_template": "an empty Contact document collection",
+        "regex_to_link_to_step": "^an\\ empty\\ Contact\\ document\\ collection$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a Contact document named 'hashrocket' :\n| Name | Type |\n| Hashrocket | company |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'hashrocket' :\n| Name | Type |\n| Hashrocket | company |",
+        "simple_template": "a Contact document named 'hashrocket' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'hashrocket' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| employment |\n| contract work |\n| restaurants |\n| hotels |\n| flights |\n| car rentals |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'hashrocket' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| employment |\n| contract work |\n| restaurants |\n| hotels |\n| flights |\n| car rentals |",
+        "simple_template": "'hashrocket' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Lake Michigan Street | Chicago | IL | 60611 |\n| 1 Main Street | Santiago | Chile |  |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'hashrocket' has many addresses :\n| Street | City | State | Zip Code |\n| 320 First Street North | Jacksonville Beach | FL | 32250 |\n| 1 Lake Michigan Street | Chicago | IL | 60611 |\n| 1 Main Street | Santiago | Chile |  |",
+        "simple_template": "'hashrocket' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'hashrocket'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'hashrocket'",
+        "simple_template": "I save the document 'hashrocket'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      },
+      {
+        "step": "And a Contact document named 'rocketeer' :\n| Name |\n| Rocketeer Mike |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'rocketeer' :\n| Name |\n| Rocketeer Mike |",
+        "simple_template": "a Contact document named 'rocketeer' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'rocketeer' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| restaurants |\n| employment |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'rocketeer' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| restaurants |\n| employment |",
+        "simple_template": "'rocketeer' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'rocketeer' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main Street | Atlantic Beach | FL | 32233 |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'rocketeer' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main Street | Atlantic Beach | FL | 32233 |",
+        "simple_template": "'rocketeer' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'rocketeer'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'rocketeer'",
+        "simple_template": "I save the document 'rocketeer'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      },
+      {
+        "step": "And a Contact document named 'contractor' :\n| Name |\n| Contractor Joe |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Contact document named 'contractor' :\n| Name |\n| Contractor Joe |",
+        "simple_template": "a Contact document named 'contractor' :",
+        "regex_to_link_to_step": "^a\\ Contact\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'contractor' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| contract work |\n| flights |\n| car rentals |\n| hotels |\n| restaurants |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'contractor' has interests, an array of:\n| Interest |\n| ruby |\n| rails |\n| contract work |\n| flights |\n| car rentals |\n| hotels |\n| restaurants |",
+        "simple_template": "'contractor' has interests, an array of:",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ interests,\\ an\\ array\\ of:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'contractor' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main St. | Jacksonville | FL | 32218 |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'contractor' has many addresses :\n| Street | City | State | Zip Code |\n| 1 Main St. | Jacksonville | FL | 32218 |",
+        "simple_template": "'contractor' has many addresses :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ many\\ addresses\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'contractor'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'contractor'",
+        "simple_template": "I save the document 'contractor'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      },
+      {
+        "step": "And an empty Place document collection",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "an empty Place document collection",
+        "simple_template": "an empty Place document collection",
+        "regex_to_link_to_step": "^an\\ empty\\ Place\\ document\\ collection$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a Place document named 'one_ocean' :\n| Name | Type |\n| One Ocean | hotel |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Place document named 'one_ocean' :\n| Name | Type |\n| One Ocean | hotel |",
+        "simple_template": "a Place document named 'one_ocean' :",
+        "regex_to_link_to_step": "^a\\ Place\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'one_ocean' has one Address as address :\n| Street | City | State | Zip Code |\n| 1 Ocean Street | Atlantic Beach | FL | 32233 |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'one_ocean' has one Address as address :\n| Street | City | State | Zip Code |\n| 1 Ocean Street | Atlantic Beach | FL | 32233 |",
+        "simple_template": "'one_ocean' has one Address as address :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ one\\ Address\\ as\\ address\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'one_ocean'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'one_ocean'",
+        "simple_template": "I save the document 'one_ocean'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      },
+      {
+        "step": "And a Place document named 'sea_horse' :\n| Name | Type |\n| Sea Horse | hotel |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Place document named 'sea_horse' :\n| Name | Type |\n| Sea Horse | hotel |",
+        "simple_template": "a Place document named 'sea_horse' :",
+        "regex_to_link_to_step": "^a\\ Place\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'sea_horse' has one Address as address :\n| Street | City | State | Zip Code |\n| 1401 Atlantic Blvd | Neptune Beach | FL | 32266 |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'sea_horse' has one Address as address :\n| Street | City | State | Zip Code |\n| 1401 Atlantic Blvd | Neptune Beach | FL | 32266 |",
+        "simple_template": "'sea_horse' has one Address as address :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ one\\ Address\\ as\\ address\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'sea_horse'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'sea_horse'",
+        "simple_template": "I save the document 'sea_horse'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      },
+      {
+        "step": "And a Place document named 'jax' :\n| Name | Type |\n| Jacksonville International Airport | airport |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a Place document named 'jax' :\n| Name | Type |\n| Jacksonville International Airport | airport |",
+        "simple_template": "a Place document named 'jax' :",
+        "regex_to_link_to_step": "^a\\ Place\\ document\\ named\\ (.+?)\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And 'jax' has one Address as address :\n| Street | City | State | Zip Code |\n|  | Jacksonville | FL | 32218 |",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "'jax' has one Address as address :\n| Street | City | State | Zip Code |\n|  | Jacksonville | FL | 32218 |",
+        "simple_template": "'jax' has one Address as address :",
+        "regex_to_link_to_step": "^(.+?)\\ has\\ one\\ Address\\ as\\ address\\ :$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I save the document 'jax'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I save the document 'jax'",
+        "simple_template": "I save the document 'jax'",
+        "regex_to_link_to_step": "^I\\ save\\ the\\ document\\ (.+?)$",
+        "step_definition_id": 862
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Counting results",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with criteria all('interests' => ['ruby', 'rails', 'employment'])",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result has 2 documents",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Finding contacts with interests in ruby and rails",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with criteria all('interests' => ['ruby', 'rails', 'employment'])",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then one of the query results is the document 'rocketeer'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 906
+          }
+        ]
+      },
+      {
+        "scenario_name": "Finding contacts with interests in restaurants or hotels",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with criteria in('interests' => ['restaurants', 'hotels'])",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then one of the query results is the document 'contractor'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 906
+          }
+        ]
+      },
+      {
+        "scenario_name": "Aggregating Places",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query places with criteria only('type').where('address.state' => 'FL').aggregate",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result with \"type\" == \"hotel\" has a count of 2",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Excluding places in Neptune Beach",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query places with criteria only('type').where('address.city' => 'Neptune Beach').aggregate",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result with \"type\" == \"hotel\" has a count of 1",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Using extras to limit results",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with criteria all('interests' => ['ruby', 'rails', 'employment']).limit(1)",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the size of the query result is 1",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Finding the first result",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with criteria all('interests' => ['ruby', 'rails', 'employment']).first",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result is equal to the document 'hashrocket'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 905
+          }
+        ]
+      },
+      {
+        "scenario_name": "Grouping places by type",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query places with criteria only('type').where('type' => 'hotel').group",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result with \"type\" == \"hotel\" has the document 'one_ocean'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 908
+          }
+        ]
+      },
+      {
+        "scenario_name": "Selecting contacts with in operator",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with criteria in('interests' => ['ruby', 'rails', 'employment'])",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result has 3 documents",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Selecting a contact with the id operator",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with the 'hashrocket' id",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result has 1 documents",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the query result is the document 'hashrocket'",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 912
+          }
+        ]
+      },
+      {
+        "scenario_name": "Selecting contacts with not in operator",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with criteria not_in('interests' => ['contract work', 'employment'])",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query result has 0 documents",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Ordering contacts",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with criteria in('interests' => ['ruby', 'rails']).order_by([[:name, :asc]]).entries",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the first query result is the document 'contractor'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the last query result is the document 'rocketeer'",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Criteria can be reused",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I query contacts with criteria in('interests' => ['ruby', 'rails']).order_by([[:name, :desc]])",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the first query result is the document 'rocketeer'",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I requery",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 904
+          },
+          {
+            "step": "Then the first query result is the document 'rocketeer'",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Using skip on results",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with criteria all('interests' => ['ruby', 'rails']).skip(1)",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the size of the query result is 2",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Is a criteria blank?",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with criteria all('interests' => ['wii'])",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query is blank",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Is a criteria empty?",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with criteria all('interests' => ['ruby'])",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query is not empty",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Criteria return a new criteria",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I query contacts with criteria all('interests' => ['ruby'])",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I also want a second query with criteria where('addresses.state' => 'HI')",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the query is not empty",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the second query is empty",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  }
+]

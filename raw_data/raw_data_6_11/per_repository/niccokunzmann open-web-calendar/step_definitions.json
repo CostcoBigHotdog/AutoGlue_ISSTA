@@ -1,0 +1,1063 @@
+{
+    "step_definitions_per_repo": {
+        "step_definitions_id": 82,
+        "step_definitions": [
+            {
+                "step_definition_id": 766,
+                "annotation": "@given('we add the calendar \"{calendar_name}\"')",
+                "glue_code": "def step_impl(context, calendar_name):\n    \"\"\"Add a calendar to the url field.\n\n    If there is no ending, .ics is added.\n    \"\"\"\n    if \".\" not in calendar_name:\n        calendar_name += \".ics\"\n    calendar_url = urljoin(context.calendars_url, calendar_name)\n    context.specification[\"url\"].append(calendar_url)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "calendar_name"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 84,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 767,
+                "annotation": "@given('we set the \"{parameter_name}\" parameter to {parameter_value}')",
+                "glue_code": "def step_impl(context, parameter_name, parameter_value):\n    context.specification[parameter_name] = json.loads(parameter_value)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "parameter_name",
+                    "parameter_value"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 96,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 768,
+                "annotation": "@when(\"we look at {date}\")",
+                "glue_code": "def step_impl(context, date):\n    context.specification[\"date\"] = date\n    url = (\n        context.index_page\n        + \"calendar.html?\"\n        + specification_to_query(context.specification)\n    )\n    get_url(context, url)\n    wait_for_calendar_to_load(context)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "date"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 101,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 769,
+                "annotation": "@given(\"we open the url from issue 563\")",
+                "glue_code": "def step_impl(context):\n    url = (\n        \"calendar.html?language=zh_Hans&url=https%3A%2F%2Fwww.calendarlabs.com%2Fica\"\n        \"l-calendar%2Fics%2F46%2FGermany_Holidays.ics&url=%22%3E%3Cimg%20src%3Dx%20o\"\n        \"nerror%3Dscheduler_here.innerText=%27hacked%27%3E\"\n    )\n    get_url(context, context.index_page + url)\n    wait_for_calendar_to_load(context)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 113,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 770,
+                "annotation": "@then(\"we see 1 event\")",
+                "glue_code": "@then(\"we see {count} events\")",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 135,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 771,
+                "annotation": "@then(\"we see {count} events\")",
+                "glue_code": "def step_impl(context, count=1):\n    WebDriverWait(context.browser, WAIT).until(\n        EC.presence_of_element_located((By.XPATH, \"//div[contains(@class, 'event')]\"))\n    )\n    events = context.browser.find_elements(\n        By.XPATH, \"//div[contains(@class, ' event ')]\"\n    )\n    assert len(events) == count, (\n        f\"Expected {count} events but {len(events)} were found: {events!r}\"\n    )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "count"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 136,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 772,
+                "annotation": "@then('we see that event \"{uid}\" has the text \"{text}\"')",
+                "glue_code": "def step_impl(context, uid, text):\n    events = context.browser.find_elements(\n        By.XPATH, f\"//div[contains(@event_id, {uid!r})]\"\n    )\n    assert len(events) == 1, (\n        f\"There should only be one event with UID {uid} but there are {len(events)}.\"\n    )\n    event = events[0]\n    inner_text = re.sub(r\"\\s+\", \" \", event.get_attribute(\"innerText\"))\n    assert inner_text == text, f\"Expected {text!r} but got {inner_text!r}\"\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "uid",
+                    "text"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 149,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 773,
+                "annotation": "@then('we can see the event \"{text}\"')",
+                "glue_code": "def step_impl(context, text):\n    chosen_events = get_events_with_text(context, text)\n    assert len(chosen_events) >= 1, (\n        f\"There should be one event with the text {text} \"\n        f\"but there are none: {chosen_events}\"\n    )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "text"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 170,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 774,
+                "annotation": "@when('we click on the event \"{text}\"')",
+                "glue_code": "def step_impl(context, text):\n    chosen_events = get_events_with_text(context, text)\n    assert len(chosen_events) == 1, (\n        f\"There should only be one event with the text {text} \"\n        f\"but there are {len(chosen_events)}: {chosen_events}\"\n    )\n    event = chosen_events[0]\n    event.click()\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "text"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 179,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 775,
+                "annotation": "@when('we click on a link containing \"{text}\"')",
+                "glue_code": "def step_impl(context, text):\n    xpath = f\"//a[contains(text(), {text!r})]\"\n    # from https://stackoverflow.com/a/27603477/1320237\n    link = WebDriverWait(context.browser, 10).until(\n        EC.element_to_be_clickable((By.XPATH, xpath))\n    )\n    # see also https://stackoverflow.com/a/9678084/1320237\n    link.send_keys(Keys.CONTROL)\n    link.send_keys(Keys.RETURN)\n    link.click()\n    time.sleep(0.1)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "text"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 190,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 776,
+                "annotation": "@when('we click on the link \"{text}\"')",
+                "glue_code": "@when('we click the link \"{text}\"')",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "text"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 204,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 777,
+                "annotation": "@when('we click the link \"{text}\"')",
+                "glue_code": "def step_impl(context, text):\n    links = context.browser.find_elements(By.XPATH, f\"//a[text() = {text!r}]\")\n    assert len(links) == 1, (\n        f\"I should click on the link {text!r} but found {len(links)}.\"\n    )\n    links[0].click()\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "text"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 205,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 778,
+                "annotation": "@when('we click on the first link \"{text}\"')",
+                "glue_code": "@when('we click the first link \"{text}\"')",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "text"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 214,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 779,
+                "annotation": "@when('we click the first link \"{text}\"')",
+                "glue_code": "def step_impl(context, text):\n    links = context.browser.find_elements(By.XPATH, f\"//a[text() = {text!r}]\")\n    assert len(links) >= 1, f\"I should click on the link {text!r} but found none.\"\n    links[0].click()\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "text"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 215,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 780,
+                "annotation": "@then('we cannot find an XPATH \"{xpath}\"')",
+                "glue_code": "def step_impl(context, xpath):\n    with no_time_to_wait_for_elements(context):\n        elements = context.browser.find_elements(By.XPATH, xpath)\n    for element in elements:\n        print(element)\n    assert not elements\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "xpath"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 237,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 781,
+                "annotation": "@then('we cannot see the text \"{text}\"')",
+                "glue_code": "def step_impl(context, text):\n    body = get_body_text(context)\n    index = body.find(text)\n    start = 0 if index < 10 else index - 10\n    end = -1 if index > len(body) else index + 10\n    assert index == -1, (\n        f\"{text!r} is visible but should not be visible: {body[start:end]!r}\"\n    )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "text"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 246,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 782,
+                "annotation": "@then('we can see the text \"{text}\"')",
+                "glue_code": "def step_impl(context, text):\n    end = time.time() + WAIT\n    while time.time() < end:\n        if text in get_body_text(context):\n            return\n        time.sleep(0.01)\n    raise AssertionError(f\"{text!r} is invisible but should be visible\")\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "text"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 257,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 783,
+                "annotation": "@then(\"we can see a {cls}\")",
+                "glue_code": "def step_impl(context, cls):\n    assert context.browser.find_elements(By.CLASS_NAME, cls), (\n        f\"Expected to find elements of class {cls}\"\n    )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "cls"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 267,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 784,
+                "annotation": "@then('we can see an event with UID \"{uid}\" with css class \"{css_class}\"')",
+                "glue_code": "def step_impl(context, uid, css_class):\n    \"\"\"Make sure an event has a certain css class.\"\"\"\n    elements_by_uid = context.browser.find_elements(By.CLASS_NAME, f\"UID-{uid}\")\n    elements_by_class = context.browser.find_elements(By.CLASS_NAME, css_class)\n    found_elements = set(elements_by_uid) & set(elements_by_class)\n    assert found_elements, (\n        f\"Expected at least one event with UID {uid} \"\n        f\"to have the css class {css_class} but none did.\"\n    )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "uid",
+                    "css_class"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 274,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 785,
+                "annotation": "@then(\"we cannot see a {cls}\")",
+                "glue_code": "def step_impl(context, cls):\n    with no_time_to_wait_for_elements(context):\n        assert not context.browser.find_elements(By.CLASS_NAME, cls), (\n            f\"Expected to not find elements of class {cls}\"\n        )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "cls"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 286,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 786,
+                "annotation": "@when(\"we open the about page\")",
+                "glue_code": "def step_impl(context):\n    button = context.browser.find_element(By.ID, \"infoIcon\")\n    button.click()\n    WebDriverWait(context.browser, 10).until(\n        EC.presence_of_element_located((By.ID, \"translate-license\"))\n    )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 294,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 787,
+                "annotation": "@when('we select \"{dropdown_text}\"')",
+                "glue_code": "def step_impl(context, dropdown_text):\n    options = context.browser.find_elements(\n        By.XPATH, f\"//option[contains(text(), {dropdown_text!r})]\"\n    )\n    assert options, f\"Could not find option with text {dropdown_text!r}\"\n    if len(options) != 1:\n        print(\n            f\"Expected one option but found many: \"\n            f\"{', '.join(repr(o.get_attribute('innerText')) for o in options)}\"\n        )\n    option = options[0]\n    option.click()  # see https://stackoverflow.com/a/7972225/1320237\n    wait_for_calendar_to_load(context)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "dropdown_text"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 303,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 788,
+                "annotation": "@when(\"we click on >\")",
+                "glue_code": "def step_impl(context):\n    \"\"\"Move the calendar one section further.\"\"\"\n    click_button(context, By.CLASS_NAME, \"dhx_cal_next_button\")\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 319,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 789,
+                "annotation": "@when(\"we click on <\")",
+                "glue_code": "def step_impl(context):\n    \"\"\"Move the calendar one section further.\"\"\"\n    click_button(context, By.CLASS_NAME, \"dhx_cal_prev_button\")\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 325,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 790,
+                "annotation": "@given(\"we configure the {_id}\")",
+                "glue_code": "def step_impl(context, _id):\n    \"\"\"Visit the configuration page and wait for it to load.\"\"\"\n    global CALLS  # noqa: PLW0603\n    CALLS += 1\n    context.browser.execute_script(\"SELENIUM_IS_LOADING_A_NEW_PAGE_NOW=true\")\n    if _id == \"urls\":\n        assert context.current_recording != \"\", (\n            \"If you want to configure urls, load an api recording first. \"\n            \"Otherwise we might get timeouts.\"\n        )\n    context.browser.delete_all_cookies()\n    spec = context.specification.copy()\n    spec[\"__test_calls\"] = CALLS\n    url = context.index_page + \"?\" + specification_to_query(spec) + \"#configure-\" + _id\n    # with contextlib.suppress(TimeoutException):\n    #     # the reload seems to be needed\n    #     get_url(context, context.index_page + \"?reload=true\")\n    get_url(context, url)\n    if _id != \"is-not-possible\":\n        # see https://stackoverflow.com/a/59130336/1320237\n        WebDriverWait(context.browser, WAIT).until(\n            EC.visibility_of_element_located((By.ID, \"configure-\" + _id))\n        )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "_id"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 343,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 791,
+                "annotation": "@when('we write \"{text}\" into \"{field_id}\"')",
+                "glue_code": "def step_impl(context, text, field_id):\n    \"\"\"Write text into text input.\"\"\"\n    end = time.time() + WAIT\n    while time.time() < end:\n        with contextlib.suppress(StaleElementReferenceException):\n            input_element = context.browser.find_element(By.ID, field_id)\n            with contextlib.suppress(StaleElementReferenceException):\n                input_element.clear()  # see https://stackoverflow.com/a/7809907/1320237\n            try:\n                ActionChains(context.browser).scroll_to_element(\n                    input_element\n                ).send_keys_to_element(input_element, text).send_keys_to_element(\n                    input_element, Keys.SHIFT\n                ).perform()\n            except (WebDriverException, StaleElementReferenceException) as e:\n                print(\"Error\", e)\n                input_element.clear()  # see https://stackoverflow.com/a/7809907/1320237\n                input_element.send_keys(text)\n                # input_element.key_up(Keys.SHIFT)\n            print(\n                f\"Expecting {field_id}.value == {input_element.get_attribute('value')}\"\n            )\n            return\n        time.sleep(0.01)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "text",
+                    "field_id"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 369,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 792,
+                "annotation": "@then('\"{text}\" is written in \"{field_id}\"')",
+                "glue_code": "@then('\"\" is written in \"{field_id}\"')",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "text",
+                    "field_id"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 396,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 793,
+                "annotation": "@then('\"\" is written in \"{field_id}\"')",
+                "glue_code": "def step_impl(context, field_id, text=\"\"):\n    \"\"\"Check that a field has a value.\"\"\"\n    input_element = context.browser.find_element(By.ID, field_id)\n    end = time.time() + WAIT\n    while time.time() < end:\n        actual_text = input_element.get_attribute(\"value\")\n        if actual_text != \"\":\n            break\n        time.sleep(0.01)\n    assert actual_text == text, (\n        f\"Expected {text!r} in {field_id} but got {actual_text!r}.\"\n    )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "field_id"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 397,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 794,
+                "annotation": "@then('\"{text}\" is not written in \"{field_id}\"')",
+                "glue_code": "@then('\"\" is not written in \"{field_id}\"')",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "text",
+                    "field_id"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 412,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 795,
+                "annotation": "@then('\"\" is not written in \"{field_id}\"')",
+                "glue_code": "def step_impl(context, field_id, text=\"\"):\n    \"\"\"Check that a field has not a value.\"\"\"\n    input_element = context.browser.find_element(By.ID, field_id)\n    actual_text = input_element.get_attribute(\"value\")\n    assert actual_text != text, (\n        f\"Expected a different text than {text!r} in {field_id}.\"\n    )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "field_id"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 413,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 796,
+                "annotation": "@when('we write the date {day}/{month}/{year} into \"{field_id}\"')",
+                "glue_code": "def step_impl(context, year, month, day, field_id):\n    \"\"\"Write text into text input.\"\"\"\n    input_element = context.browser.find_element(By.ID, field_id)\n    input_element.clear()  # see https://stackoverflow.com/a/7809907/1320237\n    # construct the text, see https://stackoverflow.com/a/35855868/1320237\n    text = context.browser.execute_script(\n        f\"return (new Date({year}, {month} - 1, {day})).toLocaleDateString()\"\n    )\n    print(\"text =\", repr(text))\n    # For filling inputs and date inputs\n    # see https://stackoverflow.com/a/35127217/1320237\n    # see https://stackoverflow.com/a/39532746/1320237\n    ActionChains(context.browser).move_to_element(input_element).click().send_keys(\n        text\n    ).perform()\n    value = input_element.get_attribute(\"value\")\n    if not value:\n        # this works in Chrome, see https://stackoverflow.com/a/21314269/1320237\n        context.browser.execute_script(\n            f'document.getElementById({field_id!r}).value = \"{year}-{month}-{day}\"'\n        )\n        input_element.send_keys(Keys.CONTROL)\n        value = input_element.get_attribute(\"value\")\n    print(f\"{field_id}.value == {value}\")\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "day",
+                    "month",
+                    "year",
+                    "field_id"
+                ],
+                "variable_count": 4,
+                "line_in_the_file": 423,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 797,
+                "annotation": "@when('we choose \"{choice}\" in \"{select_id}\"')",
+                "glue_code": "def step_impl(context, choice, select_id):\n    \"\"\"Write text into text input.\"\"\"\n    # see https://stackoverflow.com/a/28613320/1320237\n    end = time.time() + WAIT\n    selected = None\n    selected_text = None\n    with contextlib.suppress(StaleElementReferenceException):\n        element = context.browser.find_element(By.ID, select_id)\n        select = Select(element)\n        select.select_by_visible_text(choice)\n    while not selected and time.time() < end:\n        with contextlib.suppress(StaleElementReferenceException):\n            element = context.browser.find_element(By.ID, select_id)\n            select = Select(element)\n            for i, option in enumerate(select.options):\n                text = option.text\n                if choice in text:\n                    select.select_by_index(i)\n                    selected = option\n                    selected_text = text\n                    # break\n            time.sleep(0.01)\n    # while True:\n    #     select.select_by_visible_text(choice)\n    #     if not time.time() < end or not element.get_attribute('value') == \"\":\n    #         break\n    #     time.sleep(0.01)\n    try:\n        print(\n            f\"{select_id} selected {element.get_attribute('value')!r} \"\n            f\"though text {choice!r}, showing \"\n            f\"{select.first_selected_option.text!r} {selected_text!r}\"\n        )\n    except Exception as e:  # noqa: BLE001\n        print(e)\n        print(f\"Error: {select_id}: {selected_text}\")\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "choice",
+                    "select_id"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 450,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 798,
+                "annotation": "@then('\"{attribute}\" is specified as {expected_value}')",
+                "glue_code": "def step_impl(context, attribute, expected_value):\n    \"\"\"Check the JSON value of an attribute.\"\"\"\n    try:\n        expected = json.loads(expected_value)\n    except json.JSONDecodeError as e:\n        raise ValueError(f\"The feature contains invalid JSON: {expected_value}\") from e\n    assert_specification_has_value(context, attribute, expected)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "attribute",
+                    "expected_value"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 508,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 799,
+                "annotation": "@then('\"{attribute}\" is not specified')",
+                "glue_code": "def step_impl(context, attribute):\n    \"\"\"Check the JSON value of an attribute.\"\"\"\n    assert_specification_has_value(context, attribute)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "attribute"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 518,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 800,
+                "annotation": "@when('we click the button \"{text}\"')",
+                "glue_code": "def click_the_button(context, text):\n    \"\"\"Click the only button with this label.\"\"\"\n    selector = (\n        By.XPATH,\n        f\"//input[@type = 'button' and contains(@value, {text!r})]\"\n        \" | \"\n        f\"//button[contains(., {text!r})]\",\n    )\n    print(\"selector\", selector)\n    WebDriverWait(context.browser, WAIT).until(\n        EC.visibility_of_element_located(selector)\n    )\n    buttons = context.browser.find_elements(*selector)\n    assert len(buttons) == 1, (\n        f\"Expected one button with the text {text!r} but got {buttons}.\"\n    )\n    # buttons[0].focus()\n    buttons[0].send_keys(Keys.RETURN)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "text"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 524,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 801,
+                "annotation": "@when('we click on the {tag:S} \"{text}\"')",
+                "glue_code": "def step_impl(context, tag, text):\n    if tag == \"button\":\n        click_the_button(context, text)\n        return\n    # select if inner text element equals the text\n    # see https://stackoverflow.com/a/3655588/1320237\n    elements = context.browser.find_elements(By.XPATH, f\"//{tag}[text()[. = {text!r}]]\")\n    if not elements:\n        elements = context.browser.find_elements(\n            By.XPATH, f\"//{tag}[text()[contains(., {text!r})]]\"\n        )\n    assert len(elements) == 1, (\n        f\"There should only be one {tag} with the text \"\n        f\"{text!r} but there are {len(elements)}.\"\n    )\n    element = elements[0]\n    element.click()\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "tag:S",
+                    "text"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 545,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 802,
+                "annotation": "@when(\"we wait for the loader to disappear\")",
+                "glue_code": "def step_impl(context):\n    \"\"\"Wait for the loader to disappaer.\"\"\"\n    wait_for_calendar_to_load(context)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 565,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 803,
+                "annotation": "@when('we click on the first {tag:S} \"{text}\"')",
+                "glue_code": "def step_impl(context, tag, text):\n    # select if inner text element equals the text\n    # see https://stackoverflow.com/a/3655588/1320237\n    elements = context.browser.find_elements(By.XPATH, f\"//{tag}[text()[. = {text!r}]]\")\n    if not elements:\n        elements = context.browser.find_elements(\n            By.XPATH, f\"//{tag}[text()[contains(., {text!r})]]\"\n        )\n    assert len(elements) >= 1, (\n        f\"There should have at least one {tag} with the text \"\n        f\"{text!r} but there are {len(elements)}.\"\n    )\n    element = elements[0]\n    element.click()\n    # if tag == \"button\":\n    #     element.send_keys(Keys.RETURN)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "tag:S",
+                    "text"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 571,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 804,
+                "annotation": "@then('the checkbox with id \"{eid:S}\" is checked')",
+                "glue_code": "def step_impl(context, eid):\n    \"\"\"Check the checkbox status.\"\"\"\n    end = time.time() + WAIT\n    while time.time() < end:\n        element = context.browser.find_element(By.ID, eid)\n        if element.get_attribute(\"checked\"):\n            break\n        time.sleep(0.01)\n    assert element.get_attribute(\"checked\")\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "eid:S"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 590,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 805,
+                "annotation": "@then('the checkbox with id \"{eid}\" is not checked')",
+                "glue_code": "def step_impl(context, eid):\n    \"\"\"Check the checkbox status.\"\"\"\n    element = context.browser.find_element(By.ID, eid)\n    end = time.time() + WAIT\n    while time.time() < end:\n        if not element.get_attribute(\"checked\"):\n            break\n        time.sleep(0.01)\n    assert not element.get_attribute(\"checked\")\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "eid"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 602,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 806,
+                "annotation": "@when('we click on the {tag_name:S} with id \"{eid}\"')",
+                "glue_code": "def step_impl(context, tag_name, eid):\n    \"\"\"Click on elements with an id.\"\"\"\n    element = context.browser.find_element(By.ID, eid)\n    element.click()\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "tag_name:S",
+                    "eid"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 614,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 807,
+                "annotation": "@then('the link \"{link_text}\" targets \"{link_target}\"')",
+                "glue_code": "def step_impl(context, link_text, link_target):\n    \"\"\"Check the target of a link.\"\"\"\n    assert_tag_with_text_attribute_equals(\n        context, \"a\", link_text, \"target\", link_target\n    )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "link_text",
+                    "link_target"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 624,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 808,
+                "annotation": "@then('the link \"{link_text}\" opens \"{link_href}\"')",
+                "glue_code": "@then('the link \"{link_text}\" opens \"\"')",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "link_text",
+                    "link_href"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 632,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 809,
+                "annotation": "@then('the link \"{link_text}\" opens \"\"')",
+                "glue_code": "def step_impl(context, link_text, link_href=\"\"):\n    \"\"\"Check the href of a link.\"\"\"\n    assert_tag_with_text_attribute_equals(context, \"a\", link_text, \"href\", link_href)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "link_text"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 633,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 810,
+                "annotation": "@then('the link \"{link_text}\" opens nothing')",
+                "glue_code": "def step_impl(context, link_text):\n    \"\"\"Check the href of a link.\"\"\"\n    link_href = context.browser.current_url + \"#\"\n    assert_tag_with_text_attribute_equals(context, \"a\", link_text, \"href\", link_href)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "link_text"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 639,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 811,
+                "annotation": "@then('we download the file \"{file_name}\"')",
+                "glue_code": "def step_impl(context, file_name: str):\n    \"\"\"Check that we downloaded the file.\"\"\"\n    file_check = context.download_directory / (file_name + CHECK)\n    file_expected = context.expected_download_directory / file_name\n    file_downloaded = context.download_directory / file_name\n    previous_test = file_check.read_text() if file_check.exists() else \"\"\n    assert not previous_test, (\n        f\"{file_name} was checked by {previous_test}. Choose another name!\"\n    )\n    # get the step name\n    # see https://stackoverflow.com/a/73913239\n    file_check.write_text(f\"{context.feature}-{context.step_name}\")\n    assert file_expected.exists(), f\"The file we expect should exist!: {file_expected}\"\n    all_files = list(map(str, context.download_directory.iterdir()))\n    for file in all_files[:]:\n        if file.endswith(CHECK):\n            all_files.remove(file)\n            with contextlib.suppress(ValueError):\n                all_files.remove(file[: -len(CHECK)])\n\n    assert file_downloaded.exists(), (\n        f\"The file we downloaded should exist!: {file_name}. \"\n        f\"Instead we have {', '.join(all_files)}\"\n    )\n    l1 = file_downloaded.read_text().splitlines()\n    l2 = file_expected.read_text().splitlines()\n    for line in difflib.unified_diff(\n        l1, l2, fromfile=str(file_downloaded), tofile=str(file_expected)\n    ):\n        print(line)\n    assert l1 == l2, f\"The file {file_name} is not the same as the expected file.\"\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "file_name"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 671,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 812,
+                "annotation": "@given(\"we enable encryption\")",
+                "glue_code": "def step_impl(context):\n    \"\"\"Enable encryption.\n\n    This is disabled after each scenario.\n    \"\"\"\n    context.server.enable_encryption()\n    context.after_scenario.append(context.server.disable_encryption)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 705,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 813,
+                "annotation": "@then(\"we can see the password\")",
+                "glue_code": "def step_impl(context):\n    \"\"\"The password is a text input.\"\"\"\n    element = context.browser.find_element(By.ID, \"encryption-password\")\n    assert element.get_attribute(\"type\") == \"text\"\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 715,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 814,
+                "annotation": "@then(\"we cannot see the password\")",
+                "glue_code": "def step_impl(context):\n    \"\"\"The password is a password input.\"\"\"\n    element = context.browser.find_element(By.ID, \"encryption-password\")\n    assert element.get_attribute(\"type\") == \"password\"\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 722,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 815,
+                "annotation": "@when(\"we reload the page\")",
+                "glue_code": "def refresh(context):\n    \"\"\"Reload the page.\"\"\"\n    # see https://stackoverflow.com/a/52546865/1320237\n    context.browser.refresh()\n    WebDriverWait(context.browser, WAIT).until(\n        EC.presence_of_element_located((By.XPATH, \"//body\"))\n    )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 729,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 816,
+                "annotation": "@given('we load the api recording \"{recording}\"')",
+                "glue_code": "def step_impl(context, recording: str):\n    \"\"\"Load a recording.\"\"\"\n    context.server.start_recorded_api(recording)\n    context.after_scenario.append(context.server.stop_recorded_api)\n    context.current_recording = recording\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "recording"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 739,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 817,
+                "annotation": "@when(\"we click on the menu\")",
+                "glue_code": "def step_impl(context):\n    \"\"\"Click on the burger menu to open or close it.\"\"\"\n    element = context.browser.find_element(By.ID, \"burger-menu-label\")\n    element.click()\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 747,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 818,
+                "annotation": "@then('\"{text}\" has the {css_property} \"{css_value}\"')",
+                "glue_code": "def step_impl(context, text, css_property, css_value):\n    \"\"\"Check the background color of an item.\"\"\"\n    elements = context.browser.find_elements(\n        By.XPATH, f\"//*[contains(text(), {text!r})]\"\n    )\n    assert elements, f\"Cannot find any element with the text {text!r}\"\n    default_skip_to_parent = [\"rgba(0, 0, 0, 0)\"]\n    for i, element in enumerate(elements):\n        # see https://stackoverflow.com/a/15117720/1320237\n        for _ in range(10):\n            # search until body\n            # see https://dev.to/pavel_polivka/determining-the-effective-background-color-17ld\n            element_css_value = element.value_of_css_property(css_property)\n            if element_css_value not in default_skip_to_parent:\n                break\n            print(\"skip to parent\")\n            try:\n                new_element = element.find_element(By.XPATH, \"..\")\n            except JavascriptException as e:\n                # Message: Cyclic object value: [object HTMLDocument]\n                raise AssertionError(\n                    \"Could not find any value for the element or the element is absent.\"\n                ) from e\n            assert new_element != element\n            element = new_element  # noqa: PLW2901\n        element_css_value = normalize_css_value(element_css_value)\n        assert element_css_value == css_value, (\n            f\"Element {i}/{len(elements)} should have css \"\n            f\"{css_property} set to {css_value!r} but the \"\n            f\"value is {element_css_value!r}\"\n        )",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "text",
+                    "css_property",
+                    "css_value"
+                ],
+                "variable_count": 3,
+                "line_in_the_file": 765,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "open_web_calendar/features/steps/browser_steps.py",
+                    "directory": "open_web_calendar/features/steps",
+                    "filename": "browser_steps.py",
+                    "extension": ".py"
+                }
+            }
+        ]
+    }
+}

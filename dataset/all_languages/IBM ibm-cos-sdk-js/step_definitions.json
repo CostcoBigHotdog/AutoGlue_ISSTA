@@ -1,0 +1,1500 @@
+[
+  {
+    "step_definition_id": 4090,
+    "annotation": "  this.Given(",
+    "glue_code": "    if (this.sharedBucket) return callback();\n\n    var bucket = this.sharedBucket = this.uniqueName('aws-sdk-js-shared-integration');\n    this.request('s3', 'createBucket', {Bucket: this.sharedBucket}, function(err) {\n      this.cacheBucketName(this.sharedBucket);\n      if (err) {\n        callback.fail(err);\n      } else {\n        if (err) {\n          return callback(err);\n        }\n        this.s3.waitFor('bucketExists', {Bucket: bucket}, callback);\n      }\n    });",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 13,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4091,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I create a bucket$/, function(callback) {\n    var bucket = this.bucket = this.uniqueName('aws-sdk-js-integration');\n    this.request('s3', 'createBucket', {Bucket: this.bucket}, function(err, data) {\n      if (err) {\n        return callback(err);\n      }\n      this.s3.waitFor('bucketExists', {Bucket: bucket}, callback);\n    });",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 29,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4092,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I delete the bucket$/, function(callback) {\n    this.request('s3', 'deleteBucket', {Bucket: this.bucket}, callback);",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 39,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4093,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the bucket should exist$/, function(next) {\n    this.s3.waitFor('bucketExists', {Bucket: this.bucket}, next);",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 43,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4094,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the bucket should not exist$/, function(callback) {\n    this.s3.waitFor('bucketNotExists', {Bucket: this.bucket}, callback);",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 47,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4095,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I run the \"([^\"]*)\" operation$/, function (operation, callback) {\n    this.request(null, operation, {}, callback, false);",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 53,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4096,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I run the \"([^\"]*)\" operation with params:$/, function (operation, params, callback) {\n    this.request(null, operation, JSON.parse(params), callback, false);\n  });\n\n  this.Then(/^the request should be successful$/, function (callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 57,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4097,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the request should be successful$/, function (callback) {\n    this.assert.ok(!this.error, 'Response was not successful');\n    callback();\n  });\n\n  this.Then(/^the value at \"([^\"]*)\" should be a list$/, function (path, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 61,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4098,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the value at \"([^\"]*)\" should be a list$/, function (path, callback) {\n    var value = jmespath.search(this.data, path);\n    this.assert.ok(Array.isArray(value), 'expected ' + util.inspect(value) + ' to be a list');\n    callback();\n  });\n\n  this.Then(/^the value at \"([^\"]*)\" should be a number$/, function (path, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 66,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4099,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the value at \"([^\"]*)\" should be a number$/, function (path, callback) {\n    var value = jmespath.search(this.data, path);\n    this.assert.ok(typeof value === 'number', 'expected ' + util.inspect(value) + ' to be a number');\n    callback();\n  });\n\n  this.Then(/^the value at \"([^\"]*)\" should be a string$/, function (path, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 72,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4100,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the value at \"([^\"]*)\" should be a string$/, function (path, callback) {\n    var value = jmespath.search(this.data, path);\n    this.assert.ok(typeof value === 'string', 'expected ' + util.inspect(value) + ' to be a string');\n    callback();\n  });\n\n  this.Then(/^the error code should be \"([^\"]*)\"$/, function(code, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 78,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4101,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the error code should be \"([^\"]*)\"$/, function(code, callback) {\n    this.assert.ok(this.error, 'Response does not contain an error');\n    this.assert.equal(this.error.code, code);\n    callback();\n  });\n\n  this.Then(/^the error message should (be|equal|match|contain):$/, function(matcher, message, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 84,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4102,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the error message should (be|equal|match|contain):$/, function(matcher, message, callback) {\n    if (matcher === 'be') matcher = 'equal';\n    if (matcher === 'contain') matcher = 'match';\n    this.assert.ok(this.error, 'Response does not contain an error');\n    this.assert[matcher](this.error.message, message);\n    callback();\n  });\n\n  this.Then(/^the status code should be (\\d+)$/, function(status, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 90,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4103,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the status code should be (\\d+)$/, function(status, callback) {\n    this.assert.equal(this.response.httpResponse.statusCode, parseInt(status));\n    callback();\n  });\n\n  this.Then(/^I should get the error:$/, function(table, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 98,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4104,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^I should get the error:$/, function(table, callback) {\n    var err = table.hashes()[0];\n    this.assert.equal(this.error.code, err.code);\n    this.assert.equal(this.error.message, err.message);\n    callback();\n  });\n\n  this.Given(/^I have a \"([^\"]*)\" service in the \"([^\"]*)\" region$/, function(svc, region, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 103,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4105,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I have a \"([^\"]*)\" service in the \"([^\"]*)\" region$/, function(svc, region, callback) {\n    this.service = new this.AWS[svc]({ region: region });",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 110,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4106,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I paginate the \"([^\"]*)\" operation(?: with limit (\\d+))?(?: and max pages (\\d+))?$/, function(operation, limit, maxPages, callback) {\n    limit = parseInt(limit);\n    if (maxPages) maxPages = parseInt(maxPages);\n\n    var world = this;\n    this.numPages = 0;\n    this.numMarkers = 0;\n    this.operation = operation;\n    this.paginationConfig = this.service.paginationConfig(operation);\n    this.params = this.params || {};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 115,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4107,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^I should get more than one page$/, function(callback) {\n    this.assert.compare(this.numPages, '>', 1);\n    callback();\n  });\n\n  this.Then(/^I should get at least one page$/, function(callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 145,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4108,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^I should get at least one page$/, function(callback) {\n    this.assert.compare(this.numPages, '>=', 1);\n    callback();\n  });\n\n  this.Then(/^I should get (\\d+) pages$/, function(numPages, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 150,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4109,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^I should get (\\d+) pages$/, function(numPages, callback) {\n    this.assert.equal(this.numPages, parseInt(numPages));\n    callback();\n  });\n\n  this.Then(/^I should get numPages - 1 markers$/, function(callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 155,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4110,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^I should get numPages - 1 markers$/, function(callback) {\n    this.assert.equal(this.numMarkers, this.numPages - 1);\n    callback();\n  });\n\n  this.Then(/^the last page should not contain a marker$/, function(callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 160,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4111,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the last page should not contain a marker$/, function(callback) {\n    var marker = this.paginationConfig.outputToken;\n    this.assert.equal(this.data[marker], null);\n    callback();\n  });\n\n\n  this.Then(/^the result at (\\w+) should contain a property (\\w+) with an? (\\w+)$/, function(wrapper, property, type, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 165,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4112,
+    "annotation": "\n\n  this.Then(",
+    "glue_code": "\n  this.Then(/^the result at (\\w+) should contain a property (\\w+) with an? (\\w+)$/, function(wrapper, property, type, callback) {\n    if (type === 'Array' || type === 'Date') {\n      this.assert.equal(this.AWS.util.isType(this.data[wrapper][property], type), true);\n    } else {\n      this.assert.equal(typeof this.data[wrapper][property], type);\n    }\n    callback();\n  });",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 171,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4113,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the result should contain a property (\\w+) with an? (\\w+)$/, function(property, type, callback) {\n    if (type === 'Array' || type === 'Date') {\n      this.assert.equal(this.AWS.util.isType(this.data[property], type), true);\n    } else {\n      this.assert.equal(typeof this.data[property], type);\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 181,
+    "file_info": {
+      "path": "features/extra/hooks.js",
+      "directory": "features/extra",
+      "filename": "hooks.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4127,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I am using the S3 \"([^\"]*)\" region$/, function(region, callback) {\n    this.s3 = new this.AWS.S3({region: region});",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 2,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4128,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I am using the S3 \"([^\"]*)\" region with signatureVersion \"([^\"]*)\"$/, function(region, signatureVersion, callback) {\n    this.s3 = new this.AWS.S3({region: region, signatureVersion: signatureVersion});",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 7,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4129,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I am using the S3 us-east-1 regional endpoint$/, function(callback) {\n    this.s3 = new this.AWS.S3({region: 'us-east-1', s3UsEast1RegionalEndpoint: 'regional'});",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 12,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4130,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I create a bucket with the location constraint \"([^\"]*)\"$/, function(location, callback) {\n    var bucket = this.bucket = this.uniqueName('aws-sdk-js-integration');\n    var params = {\n      Bucket: this.bucket,\n      CreateBucketConfiguration: {\n        LocationConstraint: location\n      }\n    };",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 17,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4131,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the bucket should have a location constraint of \"([^\"]*)\"$/, function(loc, callback) {\n    var self = this;\n    self.s3.getBucketLocation({Bucket: self.bucket}, function(err, data) {\n      if (err) callback.fail(err);\n      self.assert.equal(data.LocationConstraint, loc);\n      callback();\n    });",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 33,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4132,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I put a transition lifecycle configuration on the bucket with prefix \"([^\"]*)\"$/, function(prefix, callback) {\n    var params = {\n      Bucket: this.bucket,\n      LifecycleConfiguration: {\n        Rules: [{\n          Prefix: prefix,\n          Status: 'Enabled',\n          Transition: {Days: 0, StorageClass: 'GLACIER'}\n        }]\n      }\n    };",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 42,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4133,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I get the transition lifecycle configuration on the bucket$/, function(callback) {\n    this.eventually(callback, function(next) {\n      this.request('s3', 'getBucketLifecycle', {Bucket: this.bucket}, next);\n    });",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 56,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4134,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the lifecycle configuration should have transition days of (\\d+)$/, function(days, callback) {\n    this.assert.equal(this.data.Rules[0].Transition.Days, 0);\n    callback();\n  });\n\n  this.Then(/^the lifecycle configuration should have transition storage class of \"([^\"]*)\"$/, function(value, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 62,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4135,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the lifecycle configuration should have transition storage class of \"([^\"]*)\"$/, function(value, callback) {\n    this.assert.equal(this.data.Rules[0].Transition.StorageClass, value);\n    callback();\n  });\n\n  this.When(/^I put a bucket CORS configuration$/, function(callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 67,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4136,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I put a bucket CORS configuration$/, function(callback) {\n    var params = {\n      Bucket: this.bucket,\n      CORSConfiguration: {\n        CORSRules: [{\n          AllowedMethods: ['DELETE', 'POST', 'PUT'],\n          AllowedOrigins: ['http://example.com'],\n          AllowedHeaders: ['*'],\n          ExposeHeaders: ['x-amz-server-side-encryption'],\n          MaxAgeSeconds: 5000\n        }]\n      }\n    };",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 72,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4137,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I get the bucket CORS configuration$/, function(callback) {\n    this.request('s3', 'getBucketCors', {Bucket: this.bucket}, callback);",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 88,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4138,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the AllowedMethods list should inclue \"([^\"]*)\"$/, function(value, callback) {\n    this.assert.equal(this.data.CORSRules[0].AllowedMethods.sort().join(' '), 'DELETE POST PUT');\n    callback();\n  });\n\n  this.Then(/^the AllowedOrigin value should equal \"([^\"]*)\"$/, function(value, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 92,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4139,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the AllowedOrigin value should equal \"([^\"]*)\"$/, function(value, callback) {\n    this.assert.equal(this.data.CORSRules[0].AllowedOrigins[0], value);\n    callback();\n  });\n\n  this.Then(/^the AllowedHeader value should equal \"([^\"]*)\"$/, function(value, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 97,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4140,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the AllowedHeader value should equal \"([^\"]*)\"$/, function(value, callback) {\n    this.assert.equal(this.data.CORSRules[0].AllowedHeaders[0], value);\n    callback();\n  });\n\n  this.Then(/^the ExposeHeader value should equal \"([^\"]*)\"$/, function(value, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 102,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4141,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the ExposeHeader value should equal \"([^\"]*)\"$/, function(value, callback) {\n    this.assert.equal(this.data.CORSRules[0].ExposeHeaders[0], value);\n    callback();\n  });\n\n  this.Then(/^the MaxAgeSeconds value should equal (\\d+)$/, function(value, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 107,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4142,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the MaxAgeSeconds value should equal (\\d+)$/, function(value, callback) {\n    this.assert.equal(this.data.CORSRules[0].MaxAgeSeconds, parseInt(value));\n    callback();\n  });\n\n  this.When(/^I put a bucket tag with key \"([^\"]*)\" and value \"([^\"]*)\"$/, function(key, value, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 112,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4143,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I put a bucket tag with key \"([^\"]*)\" and value \"([^\"]*)\"$/, function(key, value, callback) {\n    var params = {\n      Bucket: this.bucket,\n      Tagging: {\n        TagSet: [\n          {Key: key, Value: value}\n        ]\n      }\n    };",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 117,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4144,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I get the bucket tagging$/, function(callback) {\n    this.request('s3', 'getBucketTagging', {Bucket: this.bucket}, callback);",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 130,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4145,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the first tag in the tag set should have key and value \"([^\"]*)\", \"([^\"]*)\"$/, function(key, value, callback) {\n    this.assert.equal(this.data.TagSet[0].Key, key);\n    this.assert.equal(this.data.TagSet[0].Value, value);\n    callback();\n  });\n\n  this.When(/^I create a bucket with a DNS compatible name that contains a dot$/, function(callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 134,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4146,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I create a bucket with a DNS compatible name that contains a dot$/, function(callback) {\n    var bucket = this.bucket = this.uniqueName('aws-sdk-js.integration');\n    this.request('s3', 'createBucket', {Bucket: this.bucket}, function(err, data) {\n      if (err) {\n        return callback(err);\n      }\n      this.s3.waitFor('bucketExists', {Bucket: bucket}, callback);\n    });",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 140,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4147,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I force path style requests$/, function(callback) {\n    this.s3 = new this.AWS.S3({s3ForcePathStyle: true});",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 150,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4148,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the bucket name should be in the request path$/, function(callback) {\n    var path = this.response.request.httpRequest.path.split('/');\n    this.assert.equal(path[1], this.bucket);\n    callback();\n  });\n\n  this.Then(/^the bucket name should not be in the request host$/, function(callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 155,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4149,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the bucket name should not be in the request host$/, function(callback) {\n    var host = this.response.request.httpRequest.endpoint.host;\n    this.assert.compare(host.indexOf(this.bucket), '<', 0);\n    callback();\n  });\n\n  this.When(/^I put \"([^\"]*)\" to the key \"([^\"]*)\" in the bucket$/, function(data, key, next) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 161,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4150,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I put \"([^\"]*)\" to the key \"([^\"]*)\" in the bucket$/, function(data, key, next) {\n    var params = {Bucket: this.bucket, Key: key, Body: data};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 167,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4151,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^I delete the object \"([^\"]*)\" from the bucket$/, function(key, next) {\n    var params = {Bucket: this.bucket, Key: key};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 172,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4152,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I put a (small|large) buffer to the key \"([^\"]*)\" in the bucket$/, function(size, key, next) {\n    var body = this.createBuffer(size);\n    var params = {Bucket: this.bucket, Key: key, Body: body};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 177,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4153,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the object \"([^\"]*)\" should (not )?exist in the bucket$/, function(key, shouldNotExist, next) {\n    var params = { Bucket: this.bucket, Key: key };",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 183,
+    "file_info": {
+      "path": "features/s3/step_definitions/buckets.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "buckets.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4114,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I use S3 managed upload to upload(?: a| an) (empty|small|large) buffer to the key \"([^\"]*)\"$/, function (size, key, callback) {\n    var self = this;\n    var buffer = self.createBuffer(size);\n    var params = {Bucket: self.sharedBucket, Key: key, Body: buffer};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 2,
+    "file_info": {
+      "path": "features/s3/step_definitions/managed_upload.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "managed_upload.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4115,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I generate the MD5 checksum of a (\\d+MB) buffer$/, function(size, next) {\n    this.uploadBuffer = this.createBuffer(size);\n    this.sentContentMD5 = this.AWS.util.crypto.md5(this.uploadBuffer, 'base64');\n    next();\n  });\n\n  this.Given(/^I use S3 managed upload to upload the buffer to the key \"([^\"]*)\"$/, function (key, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 13,
+    "file_info": {
+      "path": "features/s3/step_definitions/managed_upload.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "managed_upload.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4116,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I use S3 managed upload to upload the buffer to the key \"([^\"]*)\"$/, function (key, callback) {\n    var self = this;\n    var params = {Bucket: self.sharedBucket, Key: key, Body: self.uploadBuffer};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 19,
+    "file_info": {
+      "path": "features/s3/step_definitions/managed_upload.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "managed_upload.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4117,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the multipart upload should succeed$/, function (callback) {\n    this.assert.equal(this.error, null);\n    this.assert.equal(typeof this.data.Location, 'string');\n    callback();\n  });\n\n  this.When(/^I use S3 managed upload to upload(?: a| an) (empty|small|large) stream to the key \"([^\"]*)\"$/, function (size, key, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 29,
+    "file_info": {
+      "path": "features/s3/step_definitions/managed_upload.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "managed_upload.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4118,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I use S3 managed upload to upload(?: a| an) (empty|small|large) stream to the key \"([^\"]*)\"$/, function (size, key, callback) {\n    var fs = require('fs');\n    var self = this;\n    var fileName = self.createFile(size);\n    var params = {Bucket: self.sharedBucket, Key: key, Body: fs.createReadStream(fileName)};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 35,
+    "file_info": {
+      "path": "features/s3/step_definitions/managed_upload.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "managed_upload.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4119,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^I should get progress events$/, function (callback) {\n    this.assert.compare(this.progressEvents.length, '>', 0);\n    callback();\n  });\n\n  this.Then(/^the ContentLength should equal (\\d+)$/, function (val, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 53,
+    "file_info": {
+      "path": "features/s3/step_definitions/managed_upload.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "managed_upload.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4120,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the ContentLength should equal (\\d+)$/, function (val, callback) {\n    this.assert.equal(this.data.ContentLength, val);\n    callback();\n  });\n\n  this.When(/^I use S3 managed upload to upload some (\\d+MB) buffer to the key \"([^\"]*)\"$/, function(size, key, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 58,
+    "file_info": {
+      "path": "features/s3/step_definitions/managed_upload.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "managed_upload.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4121,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I use S3 managed upload to upload some (\\d+MB) buffer to the key \"([^\"]*)\"$/, function(size, key, callback) {\n    var self = this;\n    var params = {\n      Bucket: self.sharedBucket,\n      Key: key,\n      Body: self.createBuffer(size)\n    };",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 63,
+    "file_info": {
+      "path": "features/s3/step_definitions/managed_upload.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "managed_upload.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4122,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I use S3 managed upload to partially upload some (\\d+MB) buffer to the key \"([^\"]*)\"$/, function(size, key, callback) {\n    var self = this;\n    var params = {\n      Bucket: self.sharedBucket,\n      Key: key,\n      Body: self.createBuffer(size)\n    };",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 88,
+    "file_info": {
+      "path": "features/s3/step_definitions/managed_upload.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "managed_upload.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4123,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I abort the upload$/, function(callback) {\n    this.managedUpload.abort();\n    callback();\n  });\n\n  this.Then(/^I receive a \"([^\"]*)\" error$/, function(errName, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 119,
+    "file_info": {
+      "path": "features/s3/step_definitions/managed_upload.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "managed_upload.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4124,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^I receive a \"([^\"]*)\" error$/, function(errName, callback) {\n    this.assert.equal(this.error.name, errName);\n    callback();\n  });\n\n  this.When(/^I resume the upload$/, function(callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 124,
+    "file_info": {
+      "path": "features/s3/step_definitions/managed_upload.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "managed_upload.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4125,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I resume the upload$/, function(callback) {\n    var self = this;\n    self.managedUpload.send(function(err, data) {\n      self.error = err;\n      self.data = data;\n      callback();\n    });",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 129,
+    "file_info": {
+      "path": "features/s3/step_definitions/managed_upload.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "managed_upload.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4126,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^uploadPart should have been called (\\d+) times$/, function(count, callback) {\n    this.assert.equal(this.progressEvents.length, count);\n    callback();\n  });\n};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 138,
+    "file_info": {
+      "path": "features/s3/step_definitions/managed_upload.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "managed_upload.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4054,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I put \"([^\"]*)\" to the(?: invalid)? key \"([^\"]*)\"$/, function(data, key, next) {\n    var params = {Bucket: this.sharedBucket, Key: key, Body: data};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 2,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4055,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I get the object \"([^\"]*)\"$/, function(key, next) {\n    var params = {Bucket: this.sharedBucket, Key: key};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 7,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4056,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I put (?:a |an )(empty|small|large|\\d+KB|\\d+MB) buffer to the key \"([^\"]*)\"$/, function(size, key, next) {\n    var body = this.createBuffer(size);\n    var params = {Bucket: this.sharedBucket, Key: key, Body: body};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 12,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4057,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I put (?:a |an )(empty|small|large) file to the key \"([^\"]*)\"$/, function(size, key, next) {\n    var fs = require('fs');\n    var filename = this.createFile(size, key);\n    var params = {Bucket: this.sharedBucket, Key: key, Body: fs.createReadStream(filename)};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 18,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4058,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I put \"([^\"]*)\" to the key \"([^\"]*)\" with ContentLength (\\d+)$/, function(contents, key, contentLength, next) {\n    var params = {Bucket: this.sharedBucket, Key: key, Body: contents, ContentLength: parseInt(contentLength)};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 25,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4059,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the object \"([^\"]*)\" should contain \"([^\"]*)\"$/, function(key, contents, next) {\n    this.assert.equal(this.data.Body.toString().replace('\\n', ''), contents);\n    next();\n  });\n\n  this.Then(/^the HTTP response should have a content length of (\\d+)$/, function(contentLength, next) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 31,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4060,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the HTTP response should have a content length of (\\d+)$/, function(contentLength, next) {\n    this.assert.equal(this.response.httpResponse.body.length, parseInt(contentLength));\n    next();\n  });\n\n  this.When(/^I copy the object \"([^\"]*)\" to \"([^\"]*)\"$/, function(key1, key2, next) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 36,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4061,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I copy the object \"([^\"]*)\" to \"([^\"]*)\"$/, function(key1, key2, next) {\n    var params = {\n      Bucket: this.sharedBucket, Key: key2, CopySource: '/' + this.sharedBucket + '/' + key1\n    };",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 41,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4062,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I delete the object \"([^\"]*)\"$/, function(key, next) {\n    var params = {Bucket: this.sharedBucket, Key: key};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 48,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4063,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the object \"([^\"]*)\" should (not )?exist$/, function(key, shouldNotExist, next) {\n    var params = { Bucket: this.sharedBucket, Key: key };",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 53,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4064,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I stream key \"([^\"]*)\"$/, function(key, callback) {\n    var params = {Bucket: this.sharedBucket, Key: key};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 67,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4065,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I stream2 key \"([^\"]*)\"$/, function(key, callback) {\n    if (!require('stream').Readable) return callback();\n    var params = {Bucket: this.sharedBucket, Key: key};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 79,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4066,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the streamed data should contain \"([^\"]*)\"$/, function(data, callback) {\n    this.assert.equal(this.result.replace('\\n', ''), data);\n    callback();\n  });\n\n  this.Then(/^the streamed data content length should equal (\\d+)$/, function(length, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 93,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4067,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the streamed data content length should equal (\\d+)$/, function(length, callback) {\n    this.assert.equal(this.result.length, length);\n    callback();\n  });\n\n  this.When(/^I get a pre\\-signed URL to GET the key \"([^\"]*)\"$/, function(key, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 98,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4068,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I get a pre\\-signed URL to GET the key \"([^\"]*)\"$/, function(key, callback) {\n    var world = this;\n    this.s3.getSignedUrl('getObject', {Bucket: this.sharedBucket, Key: key}, function(err, url) {\n      world.signedUrl = url;\n      callback();\n    });",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 103,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4069,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I access the URL via HTTP GET$/, function(callback) {\n    var world = this;\n    this.data = '';\n    require('https').get(this.signedUrl, function (res) {\n      res.on('data', function (chunk) {\n        world.data += chunk.toString();\n      }).on('end', callback);\n    }).on('error', callback.fail);",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 111,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4070,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I get a pre\\-signed URL to PUT the key \"([^\"]*)\"(?: with data \"([^\"]*)\")?$/, function(key, body, callback) {\n    var world = this;\n    var params = {Bucket: this.sharedBucket, Key: key};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 121,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4071,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I access the URL via HTTP PUT with data \"([^\"]*)\"$/, function(body, callback) {\n    var world = this;\n    this.data = '';\n\n    var data = body;\n    var options = require('url').parse(this.signedUrl);\n    options.method = 'PUT';\n    options.headers = {'Content-Length': data.length};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 131,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4072,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(\n    /^I create a presigned form to POST the key \"([^\"]*)\" with the data \"([^\"]*)\"$/,\n    function (key, data, callback) {\n      var world = this;\n      var boundary = this.postBoundary = '----WebKitFormBoundaryLL0mBKIuuLUKr7be';\n      var conditions = [\n          ['content-length-range', data.length - 1, data.length + 1]\n        ],\n        params = {\n          Bucket: this.sharedBucket,\n          Fields: {key: key},\n          Conditions: conditions\n        };\n      this.s3.createPresignedPost(params, function(err, postData) {\n        var body = Object.keys(postData.fields).reduce(function(body, fieldName) {\n          body += '--' + boundary + '\\r\\n';\n          body += 'Content-Disposition: form-data; name=\"' + fieldName + '\"\\r\\n\\r\\n';\n          return body + postData.fields[fieldName] + '\\r\\n';\n        }, '');\n        body += '--' + world.postBoundary + '\\r\\n';\n        body += 'Content-Disposition: form-data; name=\"file\"; filename=\"' + key + '\"\\r\\n';\n        body += 'Content-Type: text/plain\\r\\n\\r\\n';\n        body += data + '\\r\\n';\n        body += '--' + world.postBoundary + '\\r\\n';\n        body += 'Content-Disposition: form-data; name=\"submit\"\\r\\n';\n        body += 'Content-Type: text/plain\\r\\n\\r\\n';\n        body += 'submit\\r\\n';\n        body += '--' + world.postBoundary + '--\\r\\n';\n        world.postBody = body;\n        world.postAction = postData.url;\n        callback();\n      });\n    }",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 147,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4073,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I POST the form$/, function (callback) {\n    var world = this;\n    var options = require('url').parse(this.postAction);\n    options.method = 'POST';\n    options.headers = {\n      'Content-Type': 'multipart/form-data; boundary=' + this.postBoundary,\n      'Content-Length': this.postBody.length\n    };",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 182,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4074,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the HTTP response should equal \"([^\"]*)\"$/, function(data, callback) {\n    this.assert.equal(this.data, data);\n    callback();\n  });\n\n  this.Then(/^the HTTP response should contain \"([^\"]*|)\"$/, function(data, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 199,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4075,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the HTTP response should contain \"([^\"]*|)\"$/, function(data, callback) {\n    this.assert.match(this.data, data);\n    callback();\n  });\n\n  this.Given(/^I setup the listObjects request for the bucket$/, function(callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 204,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4076,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I setup the listObjects request for the bucket$/, function(callback) {\n    this.params = { Bucket: this.sharedBucket };",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 209,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4077,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I put (?:a |an )(empty|small|large|\\d+KB|\\d+MB) buffer to the key \"([^\"]*)\" with progress events$/, function(size, key, callback) {\n    var self = this;\n    var body = self.createBuffer(size);\n    this.progress = [];\n    var req = this.s3.putObject({Bucket: this.sharedBucket, Key: key, Body: body});",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 216,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4078,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^more than (\\d+) \"([^\"]*)\" event should fire$/, function(numEvents, eventName, callback) {\n    this.assert.compare(this.progress.length, '>', numEvents);\n    callback();\n  });\n\n  this.Then(/^the \"([^\"]*)\" value of the progress event should equal (\\d+)MB$/, function(prop, mb, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 225,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4079,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the \"([^\"]*)\" value of the progress event should equal (\\d+)MB$/, function(prop, mb, callback) {\n    this.assert.equal(this.progress[0][prop], mb * 1024 * 1024);\n    callback();\n  });\n\n  this.Then(/^the \"([^\"]*)\" value of the first progress event should be greater than (\\d+) bytes$/, function(prop, bytes, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 230,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4080,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the \"([^\"]*)\" value of the first progress event should be greater than (\\d+) bytes$/, function(prop, bytes, callback) {\n    this.assert.compare(this.progress[0][prop], '>', bytes);\n    callback();\n  });\n\n  this.When(/^I read the key \"([^\"]*)\" with progress events$/, function(key, callback) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 235,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4081,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I read the key \"([^\"]*)\" with progress events$/, function(key, callback) {\n    var self = this;\n    this.progress = [];\n    var req = this.s3.getObject({Bucket: this.sharedBucket, Key: key});",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 240,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4082,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I put \"([^\"]*)\" to the private key \"([^\"]*)\"$/, function(data, key, next) {\n    var params = {Bucket: this.sharedBucket, Key: key, Body: data, ACL: 'private'};",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 248,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4083,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I put \"([^\"]*)\" to the key \"([^\"]*)\" with an AES key$/, function(data, key, next) {\n    var params = {\n      Bucket: this.sharedBucket,\n      Key: key,\n      Body: data,\n      SSECustomerAlgorithm: 'AES256',\n      SSECustomerKey: 'aaaabbbbccccddddaaaabbbbccccdddd'\n    };",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 253,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4084,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I read the object \"([^\"]*)\" with the AES key$/, function(key, next) {\n    var params = {\n      Bucket: this.sharedBucket,\n      Key: key,\n      SSECustomerAlgorithm: 'AES256',\n      SSECustomerKey: 'aaaabbbbccccddddaaaabbbbccccdddd'\n    };",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 264,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4085,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I generate the MD5 checksum of \"([^\"]*)\"$/, function(data, next) {\n    this.sentContentMD5 = this.AWS.util.crypto.md5(data, 'base64');\n    next();\n  });\n\n  this.Then(/^the MD5 checksum of the response data should equal the generated checksum$/, function(next) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 274,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4086,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^the MD5 checksum of the response data should equal the generated checksum$/, function(next) {\n    var receivedContentMD5 = this.AWS.util.crypto.md5(this.data.Body.toString(), 'base64');\n    this.assert.equal(receivedContentMD5, this.sentContentMD5);\n    next();\n  });\n\n  this.Given(/^an empty bucket$/, function(next) {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 279,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4087,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^an empty bucket$/, function(next) {\n    var self = this;\n    var params = { Bucket: this.sharedBucket };",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 285,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4088,
+    "annotation": "\n  this.Given(",
+    "glue_code": "  this.Given(/^I use signatureVersion \"([^\"]*)\"$/, function(signatureVersion, next) {\n    this.s3Slashes = new this.AWS.S3({signatureVersion: signatureVersion});",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 302,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4089,
+    "annotation": "\n  this.When(",
+    "glue_code": "  this.When(/^I put \"([^\"]*)\" to the key \"([^\"]*)\" with bucket suffix \"([^\"]*)\"$/, function(data, key, suffix, next) {\n    var world = this;\n    var params = {\n      Bucket: this.sharedBucket + suffix,\n      Key: key,\n      Body: data\n    };",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 307,
+    "file_info": {
+      "path": "features/s3/step_definitions/objects.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "objects.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4053,
+    "annotation": "\n  this.Then(",
+    "glue_code": "  this.Then(/^I teardown the local proxy server$/, function(callback) {\n    this.service = this.s3 = new this.AWS.S3();\n    this.proxyServer.close(callback);\n  });\n\n  function setupProxyServer() {",
+    "original_keyword": "this.",
+    "keyword": "this.",
+    "line_in_the_file": 14,
+    "file_info": {
+      "path": "features/s3/step_definitions/proxy.js",
+      "directory": "features/s3/step_definitions",
+      "filename": "proxy.js",
+      "extension": ".js"
+    }
+  },
+  {
+    "step_definition_id": 4807,
+    "annotation": "  When a DNS lookup is performed on an endpoint of this type, it returns an “A” record with",
+    "glue_code": "  an IPv4 address and an “AAAA” record with an IPv6 address. In most cases the network stack\n  in the client environment will automatically prefer the AAAA record and make a connection\n  using the IPv6 address. Note, however, that currently on Windows, the IPv4 address will be\n  preferred.\" : \"\"}\neof\n    ctor.docstring = ibm_remove_broken_link_getting_started_sentence(aws_orig_docstring)\n\n    # endpoint attribute\n    endpoint = YARDJS::CodeObjects::PropertyObject.new(service, 'endpoint')\n    endpoint.docstring = <<-eof\n@return [AWS.Endpoint] an Endpoint object representing the endpoint URL\n  for service requests.\neof\n\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 139,
+    "file_info": {
+      "path": "doc-src/templates/api-versions/plugin.rb",
+      "directory": "doc-src/templates/api-versions",
+      "filename": "plugin.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4808,
+    "annotation": "    Given I create something with the service",
+    "glue_code": "    Then the request should be successful\n    And I delete the thing I created\n\n  Scenario: Error handling\n    Given I do something with the service\n    Then the error code should be \"ValidationError\"\n    eof\n  end",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 18,
+    "file_info": {
+      "path": "tasks/lib/cucumber_generator.rb",
+      "directory": "tasks/lib",
+      "filename": "cucumber_generator.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4809,
+    "annotation": "    Then the request should be successful",
+    "glue_code": "    And I delete the thing I created\n\n  Scenario: Error handling\n    Given I do something with the service\n    Then the error code should be \"ValidationError\"\n    eof\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 19,
+    "file_info": {
+      "path": "tasks/lib/cucumber_generator.rb",
+      "directory": "tasks/lib",
+      "filename": "cucumber_generator.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4810,
+    "annotation": "    And I delete the thing I created",
+    "glue_code": "\n  Scenario: Error handling\n    Given I do something with the service\n    Then the error code should be \"ValidationError\"\n    eof\n  end",
+    "original_keyword": "And",
+    "keyword": "Then",
+    "line_in_the_file": 20,
+    "file_info": {
+      "path": "tasks/lib/cucumber_generator.rb",
+      "directory": "tasks/lib",
+      "filename": "cucumber_generator.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4811,
+    "annotation": "    Given I do something with the service",
+    "glue_code": "    Then the error code should be \"ValidationError\"\n    eof\n  end",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 23,
+    "file_info": {
+      "path": "tasks/lib/cucumber_generator.rb",
+      "directory": "tasks/lib",
+      "filename": "cucumber_generator.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4812,
+    "annotation": "    Then the error code should be \"ValidationError\"",
+    "glue_code": "    eof\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 24,
+    "file_info": {
+      "path": "tasks/lib/cucumber_generator.rb",
+      "directory": "tasks/lib",
+      "filename": "cucumber_generator.rb",
+      "extension": ".rb"
+    }
+  }
+]

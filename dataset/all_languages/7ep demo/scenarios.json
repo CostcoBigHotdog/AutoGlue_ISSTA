@@ -1,0 +1,1248 @@
+[
+  {
+    "feature": "A user may login to the system.",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Entering proper credentials authenticates a user to the system.",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given \"adam\" is registered in the system with the password \"LpcVWwRkWSNVH\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 50
+          },
+          {
+            "step": "When when a user authenticates with \"adam\" and \"LpcVWwRkWSNVH\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 53
+          },
+          {
+            "step": "Then The system decides that they are authenticated.",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 51
+          }
+        ]
+      },
+      {
+        "scenario_name": "Entering invalid credentials fails to authenticate a user to the system.",
+        "examples": [
+          {
+            "username": "adam",
+            "password": "lpcvwwrkwsnvh",
+            "note": "the password is correct, but all lower-case"
+          },
+          {
+            "username": "adamee",
+            "password": "LpcVWwRkWSNVH",
+            "note": "we used an incorrect username"
+          },
+          {
+            "username": "adam",
+            "password": "LpcVWwR",
+            "note": "we used a shortened version of the password"
+          },
+          {
+            "username": "ALICE",
+            "password": "LpcVWwRkWSNVH",
+            "note": "the username was made all upper-case"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Given \"adam\" is registered in the system with the password \"LpcVWwRkWSNVH\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 50
+          },
+          {
+            "step": "When when a user authenticates with \"<username>\" and \"<password>\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 53
+          },
+          {
+            "step": "Then The system decides that they are not authenticated, because <note>",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 52
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "A user may register themselves to the system.",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "A user registers themselves to the system with a good password",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a user \"adam\" is not currently registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 54
+          },
+          {
+            "step": "When they register with that username and use the password \"lpcvwwrkwsnvh\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 55
+          },
+          {
+            "step": "Then they become registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 56
+          }
+        ]
+      },
+      {
+        "scenario_name": "A user might try different passwords, but we are making sure they are excellent before we allow it.",
+        "examples": [
+          {
+            "password": "typical_password_123"
+          },
+          {
+            "password": "aaaaaaaaaa"
+          },
+          {
+            "password": "password123"
+          },
+          {
+            "password": "really_totally_long"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Given a user is in the midst of registering for an account",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 62
+          },
+          {
+            "step": "When they try registering with the password <password>",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 63
+          },
+          {
+            "step": "Then the system returns that the password has insufficient entropy",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 64
+          }
+        ]
+      },
+      {
+        "scenario_name": "A user is unable to register due to blatantly bad password",
+        "examples": [
+          {
+            "password": "a",
+            "response": "too short"
+          },
+          {
+            "password": "123",
+            "response": "too short"
+          },
+          {
+            "password": "aaaaa",
+            "response": "too short"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Given a user \"adam\" is not currently registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 54
+          },
+          {
+            "step": "When they enter their username and provide a poor password of <password>",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 60
+          },
+          {
+            "step": "Then they fail to register and the system indicates a response: <response>",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 61
+          }
+        ]
+      },
+      {
+        "scenario_name": "A user is unable to register due to the username already existing",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a username of \"adam\" is registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 57
+          },
+          {
+            "step": "When a user tries to register with that same name",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 58
+          },
+          {
+            "step": "Then the system indicates a failure to register",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 59
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Allow a user to generate a cartesian product from lists",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "happy path - a typical set of lists",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given lists as follows:\n| list |\n| a,b |\n| 1,2,3,4 |\n| e,f |",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 66
+          },
+          {
+            "step": "When we calculate the combinations",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 67
+          },
+          {
+            "step": "Then the resulting combinations should be as follows:\n\"\"\"\n(a, 1, e), (a, 1, f), (a, 2, e), (a, 2, f),\n(a, 3, e), (a, 3, f), (a, 4, e), (a, 4, f),\n(b, 1, e), (b, 1, f), (b, 2, e), (b, 2, f),\n(b, 3, e), (b, 3, f), (b, 4, e), (b, 4, f)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 68
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "calculating the portion of a restaurant check that is alcohol-related",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Ordering a beer with dinner",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a dinner with the following prices in dollars:\n| subtotal | food total | tip | tax |\n| 33.47 | 24.48 | 7 | 3.99 |",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 72
+          },
+          {
+            "step": "When I calculate the alcohol-related portion",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 73
+          },
+          {
+            "step": "Then I get the following results:\n| total food price | total alcohol price | food ratio |\n| 32.52 | 11.94 | 0.7314 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 74
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Librarians may add and delete books",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Can successfully add a book",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a book, \"The DevOps Handbook\", is not currently registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 1
+          },
+          {
+            "step": "When a librarian registers that book",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 2
+          },
+          {
+            "step": "Then the system has the book registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 3
+          }
+        ]
+      },
+      {
+        "scenario_name": "Can successfully remove a book",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a book, \"The DevOps Handbook\", is currently registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 4
+          },
+          {
+            "step": "When a librarian deletes that book",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 5
+          },
+          {
+            "step": "Then the system does not have the book registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 6
+          }
+        ]
+      },
+      {
+        "scenario_name": "Cannot add a book that already exists",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a book, \"The DevOps Handbook\", is currently registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 4
+          },
+          {
+            "step": "When a librarian registers that book",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 2
+          },
+          {
+            "step": "Then the system reports an error indicating that the book is already registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 7
+          }
+        ]
+      },
+      {
+        "scenario_name": "Cannot remove a book that doesn't exist",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a book, \"The DevOps Handbook\", is not currently registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 1
+          },
+          {
+            "step": "When a librarian deletes that book",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 5
+          },
+          {
+            "step": "Then the system reports an error indicating that the book cannot be deleted because it was never registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 8
+          }
+        ]
+      },
+      {
+        "scenario_name": "Can delete a book that is loaned out",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a book, \"The DevOps Handbook\", is currently loaned out",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 40
+          },
+          {
+            "step": "When a librarian deletes that book",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 5
+          },
+          {
+            "step": "Then the system does not have the book registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 6
+          }
+        ]
+      },
+      {
+        "scenario_name": "If a book is deleted, then related loans are as well",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a book, \"The DevOps Handbook\", is loaned out",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 44
+          },
+          {
+            "step": "When a librarian deletes that book",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 5
+          },
+          {
+            "step": "Then the loan is deleted as well",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 43
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Librarians may add and delete borrowers",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Can successfully add a borrower",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a borrower, \"alice\", is not currently registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 9
+          },
+          {
+            "step": "When a librarian registers that borrower",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 10
+          },
+          {
+            "step": "Then the system has the borrower registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 11
+          }
+        ]
+      },
+      {
+        "scenario_name": "Can successfully remove a borrower",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a borrower, \"alice\", is currently registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 12
+          },
+          {
+            "step": "When a librarian deletes that borrower",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 13
+          },
+          {
+            "step": "Then the system does not have the borrower registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 14
+          }
+        ]
+      },
+      {
+        "scenario_name": "Cannot add a borrower that already exists",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a borrower, \"alice\", is currently registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 12
+          },
+          {
+            "step": "When a librarian registers that borrower",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 10
+          },
+          {
+            "step": "Then the system reports an error indicating that the borrower is already registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 37
+          }
+        ]
+      },
+      {
+        "scenario_name": "Cannot remove a borrower that doesn't exist",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a borrower, \"alice\", is not currently registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 9
+          },
+          {
+            "step": "When a librarian deletes that borrower",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 13
+          },
+          {
+            "step": "Then the system reports an error indicating that the borrower cannot be deleted because he or she was never registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 38
+          }
+        ]
+      },
+      {
+        "scenario_name": "Can delete a borrower that has a loan",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a book is currently loaned out to \"alice\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 41
+          },
+          {
+            "step": "When a librarian deletes that borrower",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 13
+          },
+          {
+            "step": "Then the system does not have the borrower registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 14
+          }
+        ]
+      },
+      {
+        "scenario_name": "If a borrower is deleted, then their loan is too",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a book is loaned to \"alice\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 42
+          },
+          {
+            "step": "When a librarian deletes that borrower",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 13
+          },
+          {
+            "step": "Then the loan is deleted as well",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 43
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "A librarian may lend a book from the library",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "A registered patron checks out a book",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a borrower, \"alice\", is registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 75
+          },
+          {
+            "step": "And a book, \"Specification By Example\" is available for borrowing",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 76
+          },
+          {
+            "step": "When they try to check out the book on \"January 31, 2018\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 77
+          },
+          {
+            "step": "Then the system indicates the book is loaned to them on that date",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 78
+          }
+        ]
+      },
+      {
+        "scenario_name": "A non-registered person should not be able to borrow a book",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given an individual, \"bob\", is not registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 81
+          },
+          {
+            "step": "When they try to check out a book, \"BDD in Action\" that is available",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 82
+          },
+          {
+            "step": "Then the system indicates that they are not registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 83
+          }
+        ]
+      },
+      {
+        "scenario_name": "A registered borrower cannot borrow a non-available book",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a borrower, \"alice\", is registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 75
+          },
+          {
+            "step": "And and a book, \"Specification By Example\" is already checked out to \"bob\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 84
+          },
+          {
+            "step": "When they try to check out the book",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 77
+          },
+          {
+            "step": "Then the system indicates that the book is not available",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 85
+          }
+        ]
+      },
+      {
+        "scenario_name": "a borrower can borrow more than one book",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a borrower, \"alice\", has one book, \"The DevOps Handbook\", already borrowed",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 86
+          },
+          {
+            "step": "When they borrow another book",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 87
+          },
+          {
+            "step": "Then they have two books currently borrowed",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 88
+          }
+        ]
+      },
+      {
+        "scenario_name": "a book can only be loaned to one person",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a borrower, \"alice\", has one book, \"The DevOps Handbook\", already borrowed",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 86
+          },
+          {
+            "step": "When another borrower, \"bob\" tries to borrow that book",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 89
+          },
+          {
+            "step": "Then they cannot borrow it because it is already checked out",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 90
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Librarians may list and search books",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Can list all the books",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a library with the following books registered: a, b, c",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 15
+          },
+          {
+            "step": "When a librarian lists all the registered books",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 16
+          },
+          {
+            "step": "Then the whole list of books is returned",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 17
+          }
+        ]
+      },
+      {
+        "scenario_name": "Can search a book by title",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a book, \"The DevOps Handbook\", is currently registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 4
+          },
+          {
+            "step": "When a librarian searches by that title",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 19
+          },
+          {
+            "step": "Then the system returns the book's full data",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Can search a book by id",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a book, \"The DevOps Handbook\", is currently registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 4
+          },
+          {
+            "step": "When a librarian searches by its id",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 20
+          },
+          {
+            "step": "Then the system returns the book's full data",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Should return an empty result if search by id finds nothing",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given no books are registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 21
+          },
+          {
+            "step": "When a librarian searches for a book by id 1",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the system returns an empty result for the book",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 23
+          }
+        ]
+      },
+      {
+        "scenario_name": "Should return an empty result if search by title finds nothing",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given no books are registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 21
+          },
+          {
+            "step": "When a librarian searches for a book by title of \"The DevOps Handbook\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 25
+          },
+          {
+            "step": "Then the system returns an empty result for the book",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 23
+          }
+        ]
+      },
+      {
+        "scenario_name": "Receive an appropriate message if listing all books, but no books in library",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given no books are registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 21
+          },
+          {
+            "step": "When a librarian lists all the registered books",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 16
+          },
+          {
+            "step": "Then the system reports that there are no books in the system",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 26
+          }
+        ]
+      },
+      {
+        "scenario_name": "Can obtain a list of available books",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given some books are checked out",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 45
+          },
+          {
+            "step": "When a librarian lists the available books",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 46
+          },
+          {
+            "step": "Then the system responds with only the available books",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 47
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Librarians may list and search borrowers",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Can list all the borrowers",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a library with the following borrowers registered: a, b, c",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 27
+          },
+          {
+            "step": "When a librarian lists all the registered borrowers",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 28
+          },
+          {
+            "step": "Then the whole list of borrowers is returned",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 18
+          }
+        ]
+      },
+      {
+        "scenario_name": "Can search a borrower by name",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a borrower, \"alice\", is currently registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 12
+          },
+          {
+            "step": "When a librarian searches by that name",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 29
+          },
+          {
+            "step": "Then the system returns the borrower's full data",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Can search a borrower by id",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a borrower, \"alice\", is currently registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 12
+          },
+          {
+            "step": "When a librarian searches by that id",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 39
+          },
+          {
+            "step": "Then the system returns the borrower's full data",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Should return an empty result if search by id finds nothing",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given no borrowers are registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 30
+          },
+          {
+            "step": "When a librarian searches for a borrower by id 1",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the system returns an empty result for the borrower",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 24
+          }
+        ]
+      },
+      {
+        "scenario_name": "Should return an empty result if search by title finds nothing",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given no borrowers are registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 30
+          },
+          {
+            "step": "When a librarian searches for a borrower by name of \"alice\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 33
+          },
+          {
+            "step": "Then the system returns an empty result for the borrower",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 24
+          }
+        ]
+      },
+      {
+        "scenario_name": "Receive an appropriate message if listing all borrowers, but no borrowers in library",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given no borrowers are registered in the system",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 30
+          },
+          {
+            "step": "When a librarian lists all the borrowers",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 35
+          },
+          {
+            "step": "Then the system returns an empty list of borrowers",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 36
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Calculation of Fibonacci numbers",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Calculating some Fibonacci numbers",
+        "examples": [
+          {
+            "nth": "0",
+            "result": "0"
+          },
+          {
+            "nth": "1",
+            "result": "1"
+          },
+          {
+            "nth": "2",
+            "result": "1"
+          },
+          {
+            "nth": "3",
+            "result": "2"
+          },
+          {
+            "nth": "20",
+            "result": "6765"
+          }
+        ],
+        "steps": [
+          {
+            "step": "When I calculate the <nth> Fibonacci number",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 48
+          },
+          {
+            "step": "Then the Fibonacci result is <result>",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 49
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Calculation of Ackermann's function",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "I should be able to calculate a few results per Ackermann's formula",
+        "examples": [
+          {
+            "m": "0",
+            "n": "0",
+            "result": "1"
+          },
+          {
+            "m": "1",
+            "n": "1",
+            "result": "3"
+          },
+          {
+            "m": "1",
+            "n": "2",
+            "result": "4"
+          }
+        ],
+        "steps": [
+          {
+            "step": "When I calculate Ackermann's formula using <m> and <n>",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the Ackermann result is <result>",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 65
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Adding of numbers",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Add two numbers <num1> and <num2>",
+        "examples": [
+          {
+            "num1": "2",
+            "num2": "3",
+            "total": "5"
+          },
+          {
+            "num1": "9",
+            "num2": "6",
+            "total": "15"
+          },
+          {
+            "num1": "2",
+            "num2": "-3",
+            "total": "-1"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Given my website is running and can do math",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 69
+          },
+          {
+            "step": "When I add <num1> to <num2>",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 70
+          },
+          {
+            "step": "Then the result should be <total>",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 71
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "A user may authenticate to the system through the UI",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Registering a new user",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am not registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I register with a valid username and password",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then it indicates I am successfully registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Login with valid user",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am registered as a user",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I login",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the system allows secure access",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "A librarian has a user interface to lend a book",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "A registered patron checks out a book",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a borrower is registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a book is available for borrowing",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When they try to check out the book",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 77
+          },
+          {
+            "step": "Then the system indicates success",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  }
+]

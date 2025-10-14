@@ -1,0 +1,1317 @@
+[
+  {
+    "feature": "Finding log messages after a particular time",
+    "background": [
+      {
+        "step": "Given the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:42 DEBUG MyApp - Focusing application.\n2000-09-07 14:07:43 DEBUG MyApp - Blurring application.\n2000-09-07 14:07:44 WARN  MyApp - Low on Memory.\n2000-09-07 14:07:45 ERROR MyApp - Out of Memory.\n2000-09-07 14:07:46 INFO  MyApp - Exiting application.\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:42 DEBUG MyApp - Focusing application.\n2000-09-07 14:07:43 DEBUG MyApp - Blurring application.\n2000-09-07 14:07:44 WARN  MyApp - Low on Memory.\n2000-09-07 14:07:45 ERROR MyApp - Out of Memory.\n2000-09-07 14:07:46 INFO  MyApp - Exiting application.\n\"\"\"",
+        "simple_template": "the following log:",
+        "regex_to_link_to_step": "^the\\ following\\ log:$",
+        "step_definition_id": 1398
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries after a specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries after the time 2000-09-07 14:07:44",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 2 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Count of entries after and including a specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries after and including the time 2000-09-07 14:07:44",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 3 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Count of entries after a specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries after the time 2000-09-07 14:07:40",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 6 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Particular entry after the specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries after the time 2000-09-07 14:07:41",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect the first entry to be:\n\"\"\"\n2000-09-07 14:07:42 DEBUG MyApp - Focusing application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No entries after the specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries after the time 2000-09-07 14:07:50",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found no log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finding log entries by application",
+    "background": [
+      {
+        "step": "Given the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n\n2000-09-07 14:07:41 INFO  MyApp - Exiting application.\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n\n2000-09-07 14:07:41 INFO  MyApp - Exiting application.\n\"\"\"",
+        "simple_template": "the following log:",
+        "regex_to_link_to_step": "^the\\ following\\ log:$",
+        "step_definition_id": 1398
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries for a specific application",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the application 'MyApp'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1388
+          },
+          {
+            "step": "Then I expect to have found 2 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Particular entry for a specific application",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the application 'MyApp'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1388
+          },
+          {
+            "step": "Then I expect the first entry to be:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect the last entry to be:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Exiting application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No entries for a specific application",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the application 'YourApp'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1388
+          },
+          {
+            "step": "Then I expect to have found no log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finding log messages around a particular time",
+    "background": [
+      {
+        "step": "Given the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:17:43 DEBUG MyApp - Focusing application.\n2000-09-07 14:27:43 DEBUG MyApp - Blurring application.\n2000-09-07 14:37:43 WARN  MyApp - Low on Memory.\n2000-09-07 14:47:43 ERROR MyApp - Out of Memory.\n2000-09-07 14:57:46 INFO  MyApp - Exiting application.\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:17:43 DEBUG MyApp - Focusing application.\n2000-09-07 14:27:43 DEBUG MyApp - Blurring application.\n2000-09-07 14:37:43 WARN  MyApp - Low on Memory.\n2000-09-07 14:47:43 ERROR MyApp - Out of Memory.\n2000-09-07 14:57:46 INFO  MyApp - Exiting application.\n\"\"\"",
+        "simple_template": "the following log:",
+        "regex_to_link_to_step": "^the\\ following\\ log:$",
+        "step_definition_id": 1398
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries for a time span around a specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries 31 minutes around the time 2000-09-07 14:27:43",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 3 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Count of entries for a time span before a specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries 11 minutes before the time 2000-09-07 14:27:43",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 1 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Count of entries for a time span after a specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries 31 minutes after the time 2000-09-07 14:27:43",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 3 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Count of entries for a time span before and including a specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries 11 minutes before and including the time 2000-09-07 14:47:43",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 2 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Count of entries for a time span after and including a specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries 30 minutes after and including the time 2000-09-07 14:17:43",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 4 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finding log messages before a particular time",
+    "background": [
+      {
+        "step": "Given the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:42 DEBUG MyApp - Focusing application.\n2000-09-07 14:07:43 DEBUG MyApp - Blurring application.\n2000-09-07 14:07:44 WARN  MyApp - Low on Memory.\n2000-09-07 14:07:45 ERROR MyApp - Out of Memory.\n2000-09-07 14:07:46 INFO  MyApp - Exiting application.\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:42 DEBUG MyApp - Focusing application.\n2000-09-07 14:07:43 DEBUG MyApp - Blurring application.\n2000-09-07 14:07:44 WARN  MyApp - Low on Memory.\n2000-09-07 14:07:45 ERROR MyApp - Out of Memory.\n2000-09-07 14:07:46 INFO  MyApp - Exiting application.\n\"\"\"",
+        "simple_template": "the following log:",
+        "regex_to_link_to_step": "^the\\ following\\ log:$",
+        "step_definition_id": 1398
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries before a specifed time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries before the time 2000-09-07 14:07:44",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 3 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Count of entries before and including a specifed time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries before and including the time 2000-09-07 14:07:44",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 4 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Particular entry before the specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries before the time 2000-09-07 14:07:43",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect the last entry to be:\n\"\"\"\n2000-09-07 14:07:42 DEBUG MyApp - Focusing application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No entries before the specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries before the time 2000-09-07 14:07:40",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found no log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finding log entries with a custom pattern",
+    "background": [
+      {
+        "step": "Given the following log:\n\"\"\"\n14:07:41 INFO  MyApp#initialize - Entering application.\n14:07:42 DEBUG MyApp#panel - Focusing application.\n14:07:43 DEBUG MyApp#panel - Blurring application.\n14:07:44 WARN  MyApp#allocate - Low on Memory.\n14:07:45 ERROR MyApp#allocate - Out of Memory.\n14:07:46 INFO  MyApp#exit - Exiting application.\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log:\n\"\"\"\n14:07:41 INFO  MyApp#initialize - Entering application.\n14:07:42 DEBUG MyApp#panel - Focusing application.\n14:07:43 DEBUG MyApp#panel - Blurring application.\n14:07:44 WARN  MyApp#allocate - Low on Memory.\n14:07:45 ERROR MyApp#allocate - Out of Memory.\n14:07:46 INFO  MyApp#exit - Exiting application.\n\"\"\"",
+        "simple_template": "the following log:",
+        "regex_to_link_to_step": "^the\\ following\\ log:$",
+        "step_definition_id": 1398
+      },
+      {
+        "step": "And the custom pattern (time,severity,application,method,message):\n\"\"\"\n^(\\d{2}:\\d{2}:\\d{2})\\s*(INFO|DEBUG|WARN|ERROR)\\s*([^#]+)#([^\\s]+)\\s*-\\s*(.+)$\n\"\"\"",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "the custom pattern (time,severity,application,method,message):\n\"\"\"\n^(\\d{2}:\\d{2}:\\d{2})\\s*(INFO|DEBUG|WARN|ERROR)\\s*([^#]+)#([^\\s]+)\\s*-\\s*(.+)$\n\"\"\"",
+        "simple_template": "the custom pattern (time,severity,application,method,message):",
+        "regex_to_link_to_step": "^the\\ custom\\ pattern\\ \\(time,severity,application,method,message\\):$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries at specified log level",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the log severity INFO",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 2 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Particular entry at the specified log level",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the log severity INFO",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect the first entry to be:\n\"\"\"\n14:07:41 INFO  MyApp#initialize - Entering application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I expect the last entry to be:\n\"\"\"\n14:07:46 INFO  MyApp#exit - Exiting application.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No entries at the specified log level",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the log severity SEVERE",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found no log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Find entries at the custom field",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the exact match of custom field method \"allocate\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 2 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect the first entry to be:\n\"\"\"\n14:07:44 WARN  MyApp#allocate - Low on Memory.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I expect the last entry to be:\n\"\"\"\n14:07:45 ERROR MyApp#allocate - Out of Memory.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finding log entries at an exact log level",
+    "background": [
+      {
+        "step": "Given the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:42 DEBUG MyApp - Focusing application.\n2000-09-07 14:07:43 DEBUG MyApp - Blurring application.\n2000-09-07 14:07:44 WARN  MyApp - Low on Memory.\n2000-09-07 14:07:45 ERROR MyApp - Out of Memory.\n2000-09-07 14:07:46 INFO  MyApp - Exiting application.\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:42 DEBUG MyApp - Focusing application.\n2000-09-07 14:07:43 DEBUG MyApp - Blurring application.\n2000-09-07 14:07:44 WARN  MyApp - Low on Memory.\n2000-09-07 14:07:45 ERROR MyApp - Out of Memory.\n2000-09-07 14:07:46 INFO  MyApp - Exiting application.\n\"\"\"",
+        "simple_template": "the following log:",
+        "regex_to_link_to_step": "^the\\ following\\ log:$",
+        "step_definition_id": 1398
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries at specified log level",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the log severity INFO",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 2 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Particular entry at the specified log level",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the log severity INFO",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect the first entry to be:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I expect the last entry to be:\n\"\"\"\n2000-09-07 14:07:46 INFO  MyApp - Exiting application.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No entries at the specified log level",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the log severity SEVERE",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found no log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finding log entries exactly matching a message",
+    "background": [
+      {
+        "step": "Given the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:41 INFO  MyApp - Exiting application.\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:41 INFO  MyApp - Exiting application.\n\"\"\"",
+        "simple_template": "the following log:",
+        "regex_to_link_to_step": "^the\\ following\\ log:$",
+        "step_definition_id": 1398
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries that exactly match the given message",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the exact match of the message \"Entering application.\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1390
+          },
+          {
+            "step": "Then I expect to have found 1 log entry",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Particular entry that exactly matches a given message",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the exact match of the message \"Entering application.\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1390
+          },
+          {
+            "step": "Then I expect the first entry to be:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No entries when no messages exactly match",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the exact match of the message \"Opening application.\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1390
+          },
+          {
+            "step": "Then I expect to have found no log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No entries when even when there is a partial match",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the exact match of the message \"application\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1390
+          },
+          {
+            "step": "Then I expect to have found no log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finding log entries that exactly match multiple fields",
+    "background": [
+      {
+        "step": "Given the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:42 DEBUG MyApp - Focusing application.\n2000-09-07 14:07:43 DEBUG MyApp - Blurring application.\n2000-09-07 14:07:44 WARN  MyApp - Low on Memory.\n2000-09-07 14:07:45 ERROR MyApp - Out of Memory.\n2000-09-07 14:07:46 INFO  MyApp - Exiting application.\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:42 DEBUG MyApp - Focusing application.\n2000-09-07 14:07:43 DEBUG MyApp - Blurring application.\n2000-09-07 14:07:44 WARN  MyApp - Low on Memory.\n2000-09-07 14:07:45 ERROR MyApp - Out of Memory.\n2000-09-07 14:07:46 INFO  MyApp - Exiting application.\n\"\"\"",
+        "simple_template": "the following log:",
+        "regex_to_link_to_step": "^the\\ following\\ log:$",
+        "step_definition_id": 1398
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries that exactly match the application and log level",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for:\n| application | severity |\n| MyApp | DEBUG |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1392
+          },
+          {
+            "step": "Then I expect to have found 2 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Particular entry that exactly match a message and and a log level",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for:\n| Message | severity |\n| Out of Memory. | ERROR |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1392
+          },
+          {
+            "step": "Then I expect to have found 1 log entry",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I expect the first entry to be:\n\"\"\"\n2000-09-07 14:07:45 ERROR MyApp - Out of Memory.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No entries for when looking at a matching time but not exact message",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for:\n| time | message |\n| 2000-09-07 14:07:46 | Focusing application. |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1392
+          },
+          {
+            "step": "Then I expect to have found no log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finding log messages at a particular time",
+    "background": [
+      {
+        "step": "Given the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:42 INFO  MyApp - Exiting application.\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:42 INFO  MyApp - Exiting application.\n\"\"\"",
+        "simple_template": "the following log:",
+        "regex_to_link_to_step": "^the\\ following\\ log:$",
+        "step_definition_id": 1398
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries at the specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the time 2000-09-07 14:07:41",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 1 log entry",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Particular entry at the specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the time 2000-09-07 14:07:41",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect the last entry to be:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No entries at the specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the time 2000-09-07 14:07:40",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found no log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finding log entries in a file",
+    "background": [
+      {
+        "step": "Given the following log file path:\n\"\"\"\nspec/data.log\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log file path:\n\"\"\"\nspec/data.log\n\"\"\"",
+        "simple_template": "the following log file path:",
+        "regex_to_link_to_step": "^the\\ following\\ log\\ file\\ path:$",
+        "step_definition_id": 1397
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries for a specific application",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the application 'MyApp'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1388
+          },
+          {
+            "step": "Then I expect to have found 2 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Particular entry for a specific application",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the application 'MyApp'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1388
+          },
+          {
+            "step": "Then I expect the first entry to be:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect the last entry to be:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Exiting application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No entries for a specific application",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the application 'YourApp'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1388
+          },
+          {
+            "step": "Then I expect to have found no log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finding log entries in a file",
+    "background": [
+      {
+        "step": "Given the following log file object:\n\"\"\"\nspec/data.log\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log file object:\n\"\"\"\nspec/data.log\n\"\"\"",
+        "simple_template": "the following log file object:",
+        "regex_to_link_to_step": "^the\\ following\\ log\\ file\\ object:$",
+        "step_definition_id": 1396
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries for a specific application",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the application 'MyApp'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1388
+          },
+          {
+            "step": "Then I expect to have found 2 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Particular entry for a specific application",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the application 'MyApp'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1388
+          },
+          {
+            "step": "Then I expect the first entry to be:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect the last entry to be:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Exiting application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No entries for a specific application",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for the application 'YourApp'",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1388
+          },
+          {
+            "step": "Then I expect to have found no log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finding log messages using the combined log format",
+    "background": [
+      {
+        "step": "Given the following log, using COMBINED_LOG_FORMAT:\n\"\"\"\n127.0.0.1 - frank [10/Oct/2000:13:55:36 -0700] \"GET /apache_pb.gif HTTP/1.0\" 200 2326 \"http://www.example.com/start.html\" \"Mozilla/4.08 [en] (Win98; I ;Nav)\"\n127.0.0.2 - adam [12/Oct/2000:13:55:36 -0700] \"GET /apache_pb.gif HTTP/1.0\" 200 2326 \"http://www.example.com/start.html\" \"Mozilla/4.08 [en] (Win98; I ;Nav)\"\n127.0.0.3 - larry [13/Oct/2000:13:55:36 -0700] \"GET /apache_pb.gif HTTP/1.0\" 200 2326 \"http://www.example.com/start.html\" \"Mozilla/4.08 [en] (Win98; I ;Nav)\"\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log, using COMBINED_LOG_FORMAT:\n\"\"\"\n127.0.0.1 - frank [10/Oct/2000:13:55:36 -0700] \"GET /apache_pb.gif HTTP/1.0\" 200 2326 \"http://www.example.com/start.html\" \"Mozilla/4.08 [en] (Win98; I ;Nav)\"\n127.0.0.2 - adam [12/Oct/2000:13:55:36 -0700] \"GET /apache_pb.gif HTTP/1.0\" 200 2326 \"http://www.example.com/start.html\" \"Mozilla/4.08 [en] (Win98; I ;Nav)\"\n127.0.0.3 - larry [13/Oct/2000:13:55:36 -0700] \"GET /apache_pb.gif HTTP/1.0\" 200 2326 \"http://www.example.com/start.html\" \"Mozilla/4.08 [en] (Win98; I ;Nav)\"\n\"\"\"",
+        "simple_template": "the following log, using COMBINED_LOG_FORMAT:",
+        "regex_to_link_to_step": "^the\\ following\\ log,\\ using\\ COMBINED_LOG_FORMAT:$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries after a specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries after the time 2000-10-11 11:00:01",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 2 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finding log messages using the common log format",
+    "background": [
+      {
+        "step": "Given the following log, using COMMON_LOG_FORMAT:\n\"\"\"\n127.0.0.1 - frank [10/Oct/2010:13:55:36 -0700] \"GET /apache_pb.gif HTTP/1.0\" 200 2326\n127.0.0.1 - frank [11/Oct/2010:13:56:36 -0700] \"GET /apache_aa.gif HTTP/1.0\" 200 2327\n127.0.0.1 - sue [13/Oct/2010:13:56:37 -0700] \"GET /apache_bb.gif HTTP/1.0\" 200 2328\n127.0.0.1 - larry [14/Oct/2010:13:56:38 -0700] \"GET /apache_cc.gif HTTP/1.0\" 200 2329\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log, using COMMON_LOG_FORMAT:\n\"\"\"\n127.0.0.1 - frank [10/Oct/2010:13:55:36 -0700] \"GET /apache_pb.gif HTTP/1.0\" 200 2326\n127.0.0.1 - frank [11/Oct/2010:13:56:36 -0700] \"GET /apache_aa.gif HTTP/1.0\" 200 2327\n127.0.0.1 - sue [13/Oct/2010:13:56:37 -0700] \"GET /apache_bb.gif HTTP/1.0\" 200 2328\n127.0.0.1 - larry [14/Oct/2010:13:56:38 -0700] \"GET /apache_cc.gif HTTP/1.0\" 200 2329\n\"\"\"",
+        "simple_template": "the following log, using COMMON_LOG_FORMAT:",
+        "regex_to_link_to_step": "^the\\ following\\ log,\\ using\\ COMMON_LOG_FORMAT:$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries after a specified time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries after the time 2010-10-12 13:56:36",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 2 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Count of entries before a COMMON formatted time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries before the time 14/Oct/2010 13:56:37 -0700",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 3 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finding log messages by message",
+    "background": [
+      {
+        "step": "Given the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:41 INFO  MyApp - Exiting application.\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:41 INFO  MyApp - Exiting application.\n\"\"\"",
+        "simple_template": "the following log:",
+        "regex_to_link_to_step": "^the\\ following\\ log:$",
+        "step_definition_id": 1398
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries that partially match a given message",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for matches of the message \"Entering\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1391
+          },
+          {
+            "step": "Then I expect to have found 1 log entry",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Particular entry that partially match a given message",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for matches of the message \"Entering\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1391
+          },
+          {
+            "step": "Then I expect the first entry to be:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Two entries that partially match a given message",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for matches of the message \"application\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1391
+          },
+          {
+            "step": "Then I expect the first entry to be:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect the last entry to be:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Exiting application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No entries when no entries partially match the message",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for matches of the message \"Opening\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1391
+          },
+          {
+            "step": "Then I expect to have found no log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finding log entries that match multiple fields",
+    "background": [
+      {
+        "step": "Given the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:42 DEBUG MyApp - Focusing application.\n2000-09-07 14:07:43 DEBUG MyApp - Blurring application.\n2000-09-07 14:07:44 WARN  MyApp - Low on Memory.\n2000-09-07 14:07:45 ERROR MyApp - Out of Memory.\n2000-09-07 14:07:46 INFO  MyApp - Exiting application.\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:42 DEBUG MyApp - Focusing application.\n2000-09-07 14:07:43 DEBUG MyApp - Blurring application.\n2000-09-07 14:07:44 WARN  MyApp - Low on Memory.\n2000-09-07 14:07:45 ERROR MyApp - Out of Memory.\n2000-09-07 14:07:46 INFO  MyApp - Exiting application.\n\"\"\"",
+        "simple_template": "the following log:",
+        "regex_to_link_to_step": "^the\\ following\\ log:$",
+        "step_definition_id": 1398
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries that partially matches the message and the log level",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for entries like:\n| message | severity |\n| application | INFO|DEBUG |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1393
+          },
+          {
+            "step": "Then I expect to have found 4 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Particular entry that partially matches two message but only one log level",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for entries like:\n| Message | severity |\n| [Mm]emory | ERROR |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1393
+          },
+          {
+            "step": "Then I expect to have found 1 log entry",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I expect the first entry to be:\n\"\"\"\n2000-09-07 14:07:45 ERROR MyApp - Out of Memory.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No entries for when looking at a matching time but no application",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for:\n| time | application |\n| 2000-09-07 14:07:46 | YourApp |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 1392
+          },
+          {
+            "step": "Then I expect to have found no log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Finding log messages within a particular time",
+    "background": [
+      {
+        "step": "Given the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:42 DEBUG MyApp - Focusing application.\n2000-09-07 14:07:43 DEBUG MyApp - Blurring application.\n2000-09-07 14:07:44 WARN  MyApp - Low on Memory.\n2000-09-07 14:07:45 ERROR MyApp - Out of Memory.\n2000-09-07 14:07:46 INFO  MyApp - Exiting application.\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the following log:\n\"\"\"\n2000-09-07 14:07:41 INFO  MyApp - Entering application.\n2000-09-07 14:07:42 DEBUG MyApp - Focusing application.\n2000-09-07 14:07:43 DEBUG MyApp - Blurring application.\n2000-09-07 14:07:44 WARN  MyApp - Low on Memory.\n2000-09-07 14:07:45 ERROR MyApp - Out of Memory.\n2000-09-07 14:07:46 INFO  MyApp - Exiting application.\n\"\"\"",
+        "simple_template": "the following log:",
+        "regex_to_link_to_step": "^the\\ following\\ log:$",
+        "step_definition_id": 1398
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Count of entries between the specified times",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries between the time 2000-09-07 14:07:44 and 2000-09-07 14:07:46",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 1 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Count of entries between and including the specified times",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries between and including the times 2000-09-07 14:07:44 and 2000-09-07 14:07:46",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 3 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Count of entries between the specified times",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries between the time 2000-09-07 14:07:40 and 2000-09-07 14:07:50",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found 6 log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Particular entry between the specified times",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries between the time 2000-09-07 14:07:40 and 2000-09-07 14:07:50",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect the last entry to be:\n\"\"\"\n2000-09-07 14:07:46 INFO  MyApp - Exiting application.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "No entries between the specified times",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When searching the log for all entries between the time 2000-09-07 14:07:50 and 2000-09-07 14:07:55",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I expect to have found no log entries",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  }
+]

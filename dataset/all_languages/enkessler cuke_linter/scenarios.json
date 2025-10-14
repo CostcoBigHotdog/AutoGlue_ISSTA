@@ -1,0 +1,2542 @@
+[
+  {
+    "feature": "Using cuke_linter on the command line",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting features",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the cuke_linter executable is available",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 507
+          },
+          {
+            "step": "When the following command is executed:\n\"\"\"\ncuke_linter\n\"\"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 498
+          },
+          {
+            "step": "Then a linting report will be made for all features",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 484
+          }
+        ]
+      },
+      {
+        "scenario_name": "Accessing command line help",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the cuke_linter executable is available",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 507
+          },
+          {
+            "step": "When the following command is executed:\n\"\"\"\ncuke_linter -h\n\"\"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 498
+          },
+          {
+            "step": "Then the following help is displayed:\n\"\"\"\nUsage: cuke_linter [options]\n    -p, --path PATH                The file path that should be linted. Can be a file or directory.\n                                   This option can be specified multiple times in order to lint\n                                   multiple, unconnected locations.\n    -f, --formatter FORMATTER      The formatter used for generating linting output. This option\n                                   can be specified multiple times in order to use more than one\n                                   formatter. Formatters must be specified using their fully\n                                   qualified class name (e.g CukeLinter::PrettyFormatter). Uses\n                                   the default formatter if none are specified.\n    -o, --out OUT                  The file path to which linting results are output. Can be specified\n                                   multiple times. Specified files are matched to formatters in the\n                                   same order that the formatters are specified. Any formatter without\n                                   a corresponding file path will output to STDOUT instead.\n    -r, --require FILEPATH         A file that will be required before further processing. Likely\n                                   needed when using custom linters or formatters in order to ensure\n                                   that the specified classes have been read into memory. This option\n                                   can be specified multiple times in order to load more than one file.\n    -c, --config FILEPATH          The configuration file that will be used. Will use the default\n                                   configuration file (if present) if this option is not specified.\n    -h, --help                     Display the help that you are reading now.\n    -v, --version                  Display the version of the gem being used.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 493
+          }
+        ]
+      },
+      {
+        "scenario_name": "Checking the version of CukeLinter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the cuke_linter executable is available",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 507
+          },
+          {
+            "step": "When the following command is executed:\n\"\"\"\ncuke_linter -v\n\"\"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 498
+          },
+          {
+            "step": "Then the version of the tool is displayed:\n\"\"\"\n<major>.<minor>.<patch>\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 494
+          }
+        ]
+      },
+      {
+        "scenario_name": "Specifying directories and files to lint",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the following feature file \"some_feature.feature\":\n\"\"\"\nFeature: Some feature\n  Scenario: A scenario\n    When a step\n    Then a step\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature file \"a_directory/with/some_feature.feature\":\n\"\"\"\nFeature: Some feature\n  Scenario: A scenario\n    When a step\n    Then a step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When the following command is executed:\n\"\"\"\ncuke_linter -p <path_to>/some_feature.feature -p <path_to>/a_directory\n\"\"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 498
+          },
+          {
+            "step": "Then the resulting output is the following:\n\"\"\"\nFeatureWithoutDescriptionLinter\n  Feature has no description\n    <path_to>/a_directory/with/some_feature.feature:1\n    <path_to>/some_feature.feature:1\n\n2 issues found\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 485
+          }
+        ]
+      },
+      {
+        "scenario_name": "Loading additional files",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the following file \"some_important_file.rb\":\n\"\"\"\nputs 'I got loaded!'\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When the following command is executed:\n\"\"\"\ncuke_linter -r <path_to>/some_important_file.rb\n\"\"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 498
+          },
+          {
+            "step": "Then the resulting output will include the following:\n\"\"\"\nI got loaded!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 486
+          }
+        ]
+      },
+      {
+        "scenario_name": "Specifying a formatter to use",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the following feature file \"some.feature\":\n\"\"\"\nFeature: This feature will have linted problems\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following file \"my_custom_formatter.rb\":\n\"\"\"\nclass MyCustomFormatter\n  def format(data)\n    puts \"Formatting done by #{self.class}\"\n  end\nend\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When the following command is executed:\n\"\"\"\ncuke_linter -p <path_to>/some.feature -f MyCustomFormatter -r <path_to>/my_custom_formatter.rb\n\"\"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 498
+          },
+          {
+            "step": "Then the resulting output is the following:\n\"\"\"\nFormatting done by MyCustomFormatter\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 485
+          }
+        ]
+      },
+      {
+        "scenario_name": "Redirecting output",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the cuke_linter executable is available",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 507
+          },
+          {
+            "step": "When the following command is executed:\n\"\"\"\ncuke_linter -o <path_to>/my_report.txt\n\"\"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 498
+          },
+          {
+            "step": "Then the linting report will be output to \"<path_to>/my_report.txt\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 495
+          }
+        ]
+      },
+      {
+        "scenario_name": "Redirecting output for specific formatters",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the following feature file \"some.feature\":\n\"\"\"\nFeature: This feature will have linted problems\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following file \"my_custom_formatters.rb\":\n\"\"\"\nclass MyCustomFormatter\n  def format(data)\n    \"Formatting done by #{self.class}\"\n  end\nend\n\nclass MyOtherCustomFormatter\n  def format(data)\n    \"Formatting done by #{self.class}\"\n  end\nend\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When the following command is executed:\n\"\"\"\ncuke_linter -p <path_to>/some.feature -f MyCustomFormatter -f MyOtherCustomFormatter -o <path_to>/my_report.txt  -r <path_to>/my_custom_formatters.rb\n\"\"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 498
+          },
+          {
+            "step": "Then the resulting output is the following:\n\"\"\"\nFormatting done by MyOtherCustomFormatter\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 485
+          },
+          {
+            "step": "And the file \"<path_to>/my_report.txt\" contains:\n\"\"\"\nFormatting done by MyCustomFormatter\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 496
+          }
+        ]
+      },
+      {
+        "scenario_name": "Specifying a configuration file",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the following feature file \"has_no_scenarios.feature\":\n\"\"\"\nFeature: Has no scenarios\n  Not a single one\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following configuration file \"my_config.file\":\n\"\"\"\nFeatureWithoutScenariosLinter:\n  Enabled: false\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When the following command is executed:\n\"\"\"\ncuke_linter -p <path_to>/has_no_scenarios.feature -c <path_to>/my_config.file\n\"\"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 498
+          },
+          {
+            "step": "Then the resulting output is the following:\n\"\"\"\n0 issues found\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 485
+          }
+        ]
+      },
+      {
+        "scenario_name": "Interpreting exit codes",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When the executable finds no linting problems",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 504
+          },
+          {
+            "step": "Then the exit code is \"0\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 497
+          },
+          {
+            "step": "When the executable finds linting problems",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 505
+          },
+          {
+            "step": "Then the exit code is \"1\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 497
+          },
+          {
+            "step": "When the executable has a problem",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 506
+          },
+          {
+            "step": "Then the exit code is \"2\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 497
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Configuration of linters",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Disabling a linter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter registered as \"AlwaysFindsAProblem\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 552
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nAlwaysFindsAProblem:\n  Enabled: false\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature: Something in which a problem could exist\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is used",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the feature is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then no error is reported",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 491
+          }
+        ]
+      },
+      {
+        "scenario_name": "Setting a common configuration for all linters",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter registered as \"AlwaysFindsAProblem\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 552
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nAllLinters:\n  Enabled: false\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature: Something in which a problem could exist\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is used",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the feature is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then no error is reported",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 491
+          }
+        ]
+      },
+      {
+        "scenario_name": "Overriding a common configuration",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter registered as \"AlwaysFindsAProblem\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 552
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nAllLinters:\n  Enabled: false\n\nAlwaysFindsAProblem:\n  Enabled: true\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature: Something in which a problem could exist\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is used",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the feature is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Locally scoping linters",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Enabling/disabling a linter within a feature file",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the default linters are being used",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 559
+          },
+          {
+            "step": "And a feature file model based on the following text:\n\"\"\"\n# The comma is optional when listing linters. The following two lines are equivalent (although the second line is redundant in this case).\n# cuke_linter:disable CukeLinter::TestWithNoNameLinter, CukeLinter::FeatureWithoutDescriptionLinter\n# cuke_linter:disable CukeLinter::TestWithNoNameLinter CukeLinter::FeatureWithoutDescriptionLinter\n\nFeature: Feature with no description\n\n  # cuke_linter:disable CukeLinter::ElementWithTooManyTagsLinter\n  @tag_1 @tag_2 @tag_3 @tag_4 @tag_5 @tag_one_too_many\n  Scenario:\n    This scenario has no name and too many tags\n\n    Given a step\n    When a step\n    Then a step\n  # cuke_linter:enable CukeLinter::ElementWithTooManyTagsLinter\n\n  @tag_1 @tag_2 @tag_3 @tag_4 @tag_5 @tag_one_too_many\n  Scenario:\n    This scenario also has no name and too many tags\n\n    Given a step\n    When a step\n    Then a step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 560
+          },
+          {
+            "step": "When the feature is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the following problems are reported:\n| linter | problem | location |\n| ElementWithTooManyTagsLinter | Scenario has too many tags. 6 tags found (max 5). | <path_to_file>:18 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following problems are not reported:\n| linter | problem | location |\n| FeatureWithoutDescriptionLinter | Feature has no description | <path_to_file>:5 |\n| TestWithNoNameLinter | Test does not have a name. | <path_to_file>:9 |\n| TestWithNoNameLinter | Test does not have a name. | <path_to_file>:18 |\n| ElementWithTooManyTagsLinter | Scenario has too many tags. 6 tags found (max 5). | <path_to_file>:9 |",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Using a configuration",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Providing a configuration directly",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter registered as \"SomeLinter\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 552
+          },
+          {
+            "step": "When the following code is used:\n\"\"\"\nCukeLinter.load_configuration(config: { 'SomeLinter' => { 'Enabled' => false } })\n\"\"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 502
+          },
+          {
+            "step": "Then the linter \"SomeLinter\" is no longer registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 492
+          }
+        ]
+      },
+      {
+        "scenario_name": "Loading a configuration from a file",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter registered as \"SomeLinter\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 552
+          },
+          {
+            "step": "And the following configuration file \"my_config.file\":\n\"\"\"\nSomeLinter:\n  Enabled: false\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When the following code is used:\n\"\"\"\nCukeLinter.load_configuration(config_file_path: '<path_to>/my_config.file')\n\"\"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 502
+          },
+          {
+            "step": "Then the linter \"SomeLinter\" is no longer registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 492
+          }
+        ]
+      },
+      {
+        "scenario_name": "Using the default configuration file",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a directory \"test_directory\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 553
+          },
+          {
+            "step": "And the following configuration file \"test_directory/.cuke_linter\":\n\"\"\"\nSomeLinter:\n  Enabled: false\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a linter registered as \"SomeLinter\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 552
+          },
+          {
+            "step": "When \"test_directory\" is the current directory",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 503
+          },
+          {
+            "step": "And the following code is used:\n\"\"\"\nCukeLinter.load_configuration\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 502
+          },
+          {
+            "step": "Then the linter \"SomeLinter\" is no longer registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 492
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Custom linters",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Creating a custom linter object",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the following custom linter object:\n\"\"\"\ncustom_name    = 'MyCustomLinter'\ncustom_message = 'My custom message'\ncustom_rule    = lambda do |model|\n                   # Your logic here, return true for a problem and false for not problem\n                   true\n                 end\n\n@linter = CukeLinter::Linter.new(name: custom_name,\n                                 message: custom_message,\n                                 rule: custom_rule)\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 555
+          },
+          {
+            "step": "And a model to lint",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 556
+          },
+          {
+            "step": "When the model is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| MyCustomLinter | My custom message | <path_to_file>:<model_line_number> |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Creating a custom linter class",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the following custom linter class:\n\"\"\"\nclass MyCustomLinter < CukeLinter::Linter\n\n  def name\n    'MyCustomLinter'\n  end\n\n  def message\n    'My custom message'\n  end\n\n  def rule(model)\n    # Your logic here, return true for a problem and false for not problem\n    true\n  end\n\nend\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 557
+          },
+          {
+            "step": "And the following code is used:\n\"\"\"\n@linter = MyCustomLinter.new\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 502
+          },
+          {
+            "step": "And a model to lint",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 556
+          },
+          {
+            "step": "When the model is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| MyCustomLinter | My custom message | <path_to_file>:<model_line_number> |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Default Linters",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Using the default linters",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given no other linters have been registered or unregistered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 513
+          },
+          {
+            "step": "Then the following linters are registered by default\n| BackgroundDoesMoreThanSetupLinter |\n| ElementWithCommonTagsLinter |\n| ElementWithDuplicateTagsLinter |\n| ElementWithTooManyTagsLinter |\n| ExampleWithoutNameLinter |\n| FeatureFileWithInvalidNameLinter |\n| FeatureFileWithMismatchedNameLinter |\n| FeatureWithTooManyDifferentTagsLinter |\n| FeatureWithoutDescriptionLinter |\n| FeatureWithoutNameLinter |\n| FeatureWithoutScenariosLinter |\n| OutlineWithSingleExampleRowLinter |\n| SingleTestBackgroundLinter |\n| StepWithEndPeriodLinter |\n| StepWithTooManyCharactersLinter |\n| TestShouldUseBackgroundLinter |\n| TestWithActionStepAsFinalStepLinter |\n| TestWithBadNameLinter |\n| TestWithNoActionStepLinter |\n| TestWithNoNameLinter |\n| TestWithNoVerificationStepLinter |\n| TestWithSetupStepAfterActionStepLinter |\n| TestWithSetupStepAfterVerificationStepLinter |\n| TestWithSetupStepAsFinalStepLinter |\n| TestWithTooManyStepsLinter |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Registering new linters",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given no linters are currently registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 554
+          },
+          {
+            "step": "When the following code is used:\n\"\"\"\nlinter_object = <code_to_generate_a_new_linter_instance>\n\nCukeLinter.register_linter(linter: linter_object,  name: 'MyNewLinter')\n\"\"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 502
+          },
+          {
+            "step": "Then the following linters are registered\n| MyNewLinter |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 489
+          }
+        ]
+      },
+      {
+        "scenario_name": "Unregistering existing linters",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter registered as \"SomeLinter\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 552
+          },
+          {
+            "step": "When the following code is used:\n\"\"\"\nlinter_object = <code_to_generate_a_new_linter_instance>\n\nCukeLinter.unregister_linter('SomeLinter')\n\"\"\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 502
+          },
+          {
+            "step": "Then the linter \"SomeLinter\" is no longer registered",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 492
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Pretty formatter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Formatting linter data",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the following linter data:\n| linter name | problem | location |\n| SomeLinter | Some problem | path/to/the_file:1 |\n| SomeOtherLinter | Some other problem | path/to/the_file:33 |\n| SomeOtherLinter | Some other problem | path/to/the_file:101 |\n| SomeOtherLinter | Yet another problem | path/to/the_file:55 |",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 508
+          },
+          {
+            "step": "When it is formatted by the \"pretty\" formatter",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": 499
+          },
+          {
+            "step": "Then the resulting output is the following:\n\"\"\"\nSomeLinter\n  Some problem\n    path/to/the_file:1\nSomeOtherLinter\n  Some other problem\n    path/to/the_file:33\n    path/to/the_file:101\n  Yet another problem\n    path/to/the_file:55\n\n4 issues found\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 485
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Background does more than setup linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting backgrounds with action steps",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for backgrounds that do more than setup",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 520
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Background:\n    Given some setup\n    When some action\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| BackgroundDoesMoreThanSetupLinter | Background has non-setup steps | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Linting backgrounds with verification steps",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for backgrounds that do more than setup",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 520
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Background:\n    Given some setup\n    Then some verification\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| BackgroundDoesMoreThanSetupLinter | Background has non-setup steps | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Linting backgrounds with only setup steps",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for backgrounds that do more than setup",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 520
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Background:\n    Given some setup\n    And some more setup\n    * this is also setup\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then no error is reported",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 491
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration of keywords for different dialect",
+        "examples": [
+          {
+            "step": "Quando this is an action in pt dialect"
+          },
+          {
+            "step": "Então this is a validation in pt dialect"
+          },
+          {
+            "step": "Entao this is also a validation in pt dialect"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Given a linter for backgrounds that do more than setup has been registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 531
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nBackgroundDoesMoreThanSetupLinter:\n  Given:\n    - Dado\n  When:\n    - Quando\n  Then:\n    - Então\n    - Entao\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\n# language:pt\nFuncionalidade: Feature name\n\n  Contexto: A Background in pt dialect\n    Dado some setup in pt dialect\n    <step>\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is loaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| BackgroundDoesMoreThanSetupLinter | Background has non-setup steps | <path_to_file>:4 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Element with common tags linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for elements with common tags",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 546
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  @same_tag\n  Scenario:\n    * a step\n\n  @same_tag\n  Scenario:\n    * a step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| ElementWithCommonTagsLinter | All tests in Feature have tag '@same_tag'. Move tag to Feature level. | <path_to_file>:1 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Element with duplicate tags linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for elements with duplicate tags",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 529
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  @same_tag @a_different_tag @same_tag\n  Scenario:\n    * a step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| ElementWithDuplicateTagsLinter | Scenario has duplicate tag '@same_tag'. | <path_to_file>:4 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration of indirect tag inclusion (turned off)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for elements with duplicate tags has been registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 529
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nElementWithDuplicateTagsLinter:\n  IncludeInheritedTags: false\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\n@same_tag\nFeature:\n\n  @same_tag\n  Scenario:\n    * a step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is loaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then no error is reported",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 491
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration of indirect tag inclusion (turned on)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for elements with duplicate tags has been registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 529
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nElementWithDuplicateTagsLinter:\n  IncludeInheritedTags: true\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\n@same_tag\nFeature:\n\n  @same_tag\n  Scenario:\n    * a step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is loaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| ElementWithDuplicateTagsLinter | Scenario has duplicate tag '@same_tag'. | <path_to_file>:5 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Element with too many tags linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for elements with too many tags",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 526
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\n@this_tag_not_counted\nFeature:\n\n  @tag_1 @tag_2 @tag_3 @tag_4 @tag_5 @tag_one_too_many\n  Scenario:\n    * a step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| ElementWithTooManyTagsLinter | Scenario has too many tags. 6 tags found (max 5). | <path_to_file>:5 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration of tag count threshold",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for elements with too many tags has been registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 528
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nElementWithTooManyTagsLinter:\n  TagCountThreshold: 3\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  @tag_1 @tag_2 @tag_3 @tag_one_too_many\n  Scenario:\n    * a step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is loaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| ElementWithTooManyTagsLinter | Scenario has too many tags. 4 tags found (max 3). | <path_to_file>:4 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration of indirect tag count",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for elements with too many tags has been registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 528
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nElementWithTooManyTagsLinter:\n  CountInheritedTags: true\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\n@this_tag_is_also_counted\nFeature:\n\n  @tag_1 @tag_2 @tag_3 @tag_4 @tag_one_too_many\n  Scenario:\n    * a step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is loaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| ElementWithTooManyTagsLinter | Scenario has too many tags. 6 tags found (max 5). | <path_to_file>:5 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Example without name linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for examples without names",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 514
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario Outline:\n    * a step\n\n  Examples: Happy paths!\n    | param |\n    | value |\n\n  # Unknown paths :(\n  Examples:\n    | param |\n    | value |\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| ExampleWithoutNameLinter | Example grouping has no name | <path_to_file>:11 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration",
+        "examples": [],
+        "steps": []
+      }
+    ]
+  },
+  {
+    "feature": "Feature file with invalid name linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [
+          {
+            "name": "Lint"
+          },
+          {
+            "name": "lintMe"
+          },
+          {
+            "name": "lint me"
+          },
+          {
+            "name": "lint-me"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Given a feature file model named \"<name>.feature\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 561
+          },
+          {
+            "step": "And a linter for features with invalid file names",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 511
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| FeatureFileWithInvalidNameLinter | Feature files should be snake_cased. | <path_to_file> |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Feature file with mismatched name linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting files with mismatched names",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a feature file model based on the file \"some_name\" with the following text:\n\"\"\"\nFeature: Some different name\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 562
+          },
+          {
+            "step": "And a linter for features with mismatched file names",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 512
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| FeatureFileWithMismatchedNameLinter | Feature file name does not match feature name. | <path_to_file> |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Linting files with matching names",
+        "examples": [
+          {
+            "file name": "name_with_underscores",
+            "feature name": "Name with_underscores"
+          },
+          {
+            "file name": "name with spaces",
+            "feature name": "Name with spaces"
+          },
+          {
+            "file name": "NameWithCaps",
+            "feature name": "Name with Caps"
+          },
+          {
+            "file name": "name-with-hyphens",
+            "feature name": "Name with-hyphens"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Given a feature file model based on the file \"<file name>\" with the following text:\n\"\"\"\nFeature: <feature name>\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 562
+          },
+          {
+            "step": "And a linter for features with mismatched file names",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 512
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then no error is reported",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 491
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Feature with too many different tags linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for features with too many different tags",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 527
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\n# Total tag count doesn't matter. The count of unique tags is what matters.\n@tag_A @tag_A @tag_A @tag_A\nFeature:\n\n  @tag_B @tag_C\n  Scenario:\n    * a step\n\n  @tag_D @tag_E @tag_F @tag_G\n  Scenario:\n    * a step\n\n  @tag_H @tag_I @tag_J\n  Scenario:\n    * a step\n\n  @K\n  Scenario:\n    * a step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| FeatureWithTooManyDifferentTagsLinter | Feature contains too many different tags. 11 tags found (max 10). | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration of tag count threshold",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for features with too many different tags has been registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 549
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nFeatureWithTooManyDifferentTagsLinter:\n  TagCountThreshold: 2\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\n@tag_A @tag_B @tag_C\nFeature:\n\n  Scenario:\n    * a step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is loaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| FeatureWithTooManyDifferentTagsLinter | Feature contains too many different tags. 3 tags found (max 2). | <path_to_file>:2 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Feature without description linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for features without a description",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 538
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature: Features must have a description\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| FeatureWithoutDescriptionLinter | Feature has no description | <path_to_file>:1 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Feature without name linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for features without a name",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 525
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n  This feature does not have a name\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| FeatureWithoutNameLinter | Feature does not have a name. | <path_to_file>:1 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Feature without scenarios linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting (Bad)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for features without scenarios",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 510
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| FeatureWithoutScenariosLinter | Feature has no scenarios | <path_to_file>:1 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Linting (Good)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for features without scenarios",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 510
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n  Scenario:\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then no error is reported",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 491
+          }
+        ]
+      },
+      {
+        "scenario_name": "Linting (Good, with Rules)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for features without scenarios",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 510
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n  Rule:\n    Scenario:\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then no error is reported",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 491
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Outline with single example row linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for outlines with only one example row",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 515
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario Outline:\n    * a step\n  Examples:\n    | param |\n    | value |\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| OutlineWithSingleExampleRowLinter | Outline has only one example row | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Single test background linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for backgrounds applied to only one test",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 519
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Background:\n    * a step\n\n  Scenario:\n    * a step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| SingleTestBackgroundLinter | Background used with only one test | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Test step with too many characters",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for test steps with too many characters",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 521
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario:\n    * tea exists and teapots exist and so do cups and saucers and there might be milk in the milk jug together with sugar cubes\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| StepWithTooManyCharactersLinter | Step is too long. 121 characters found (max 80) | <path_to_file>:4 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration of step count threshold",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for test steps with too many characters has been registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 547
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nStepWithTooManyCharactersLinter:\n  StepLengthThreshold: 55\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario:\n    Given that a rose by any other name would still smell as sweet\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is loaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the feature is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| StepWithTooManyCharactersLinter | Step is too long. 56 characters found (max 55) | <path_to_file>:4 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Step that ends with a period linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for steps the end with a period",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 518
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario:\n    * an okay step\n    * a bad step.\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| StepWithEndPeriodLinter | Step ends with a period | <path_to_file>:5 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Scenario name with too many characters",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linter",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for test names with too many characters",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 522
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario: tea exists and teapots exist and so do cups and saucers and there might be milk in the milk jug together with sugar cubes\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestNameWithTooManyCharactersLinter | Scenario name is too long. 121 characters found (max 80) | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration of test name count threshold",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for test names with too many characters has been registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 548
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nTestNameWithTooManyCharactersLinter:\n  TestNameLengthThreshold: 30\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario: This scenario name is way too long so it would be better to shorten it somehow, please do so\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is loaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the feature is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestNameWithTooManyCharactersLinter | Scenario name is too long. 92 characters found (max 30) | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Test should use background linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests that should use a background",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 540
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario:\n    * a common step\n    * a different step\n\n  Scenario:\n    * a common step\n    * a more different step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestShouldUseBackgroundLinter | Test shares steps with all other tests in feature. Use a background. | <path_to_file>:3 |\n| TestShouldUseBackgroundLinter | Test shares steps with all other tests in feature. Use a background. | <path_to_file>:7 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Test with action step as final step linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests with an action step as the final step",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 532
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario: Action as final step\n    When the last step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithActionStepAsFinalStepLinter | Test has 'When' as the final step. | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration of keywords for different dialect",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests with an action step as the final step has been registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 532
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nTestWithActionStepAsFinalStepLinter:\n  Given:\n    - Dado\n  When:\n    - Quando\n    - '*'\n  Then:\n    - Então\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\n# language:pt\nFuncionalidade: Feature name\n\n  Cenário: scenario name\n    Quando this is an action in pt dialect\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is loaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithActionStepAsFinalStepLinter | Test has 'When' as the final step. | <path_to_file>:4 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Tests with bad names are reported",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Flag a test with a bad name",
+        "examples": [
+          {
+            "example_word": "test"
+          },
+          {
+            "example_word": "verify"
+          },
+          {
+            "example_word": "check"
+          }
+        ],
+        "steps": [
+          {
+            "step": "Given a linter for tests with bad names",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 516
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature: Bad scenario names\n\n  Scenario: <example_word> scenario name\n    This scenario uses a bad name\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithBadNameLinter | \"Test\", \"Verify\" and \"Check\" should not be used in scenario names. | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Test with no action step linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests with no action step",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 523
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario:\n    Given some setup step\n    Then that's the end of the test\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithNoActionStepLinter | Test does not have a 'When' step. | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration of keywords for different dialect",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests with no action step has been registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 533
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nTestWithNoActionStepLinter:\n  Given:\n    - Dado\n  When:\n    - Quando\n  Then:\n    - Então\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\n# language:pt\nFuncionalidade: Feature name\n\n  Cenário: scenario name\n    Dado some setup in pt dialect\n    Então this is an validation in pt dialect\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is loaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithNoActionStepLinter | Test does not have a 'When' step. | <path_to_file>:4 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration",
+        "examples": [],
+        "steps": []
+      }
+    ]
+  },
+  {
+    "feature": "Test with no name linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests with no name",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 539
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario:\n    This scenario has no name\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithNoNameLinter | Test does not have a name. | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Test with no verification step linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests with no verification step",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 524
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario:\n    Given some setup step\n    When an action is taken\n    And that's the end of the test\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithNoVerificationStepLinter | Test does not have a 'Then' step. | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration of keywords for different dialect",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests with no verification step has been registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 534
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nTestWithNoVerificationStepLinter:\n  Given:\n    - Dado\n  When:\n    - Quando\n  Then:\n    - Então\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\n# language:pt\nFuncionalidade: Feature name\n\n  Cenário: scenario name\n    Dado some setup in pt dialect\n    Quando this is an action in pt dialect\n    E this is and AND in pt dialect\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is loaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithNoVerificationStepLinter | Test does not have a 'Then' step. | <path_to_file>:4 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration",
+        "examples": [],
+        "steps": []
+      }
+    ]
+  },
+  {
+    "feature": "Test with setup step after action step linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests with a setup step after an action step",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 535
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario:\n    When action step\n    Given an out of place setup step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithSetupStepAfterActionStepLinter | Test has 'Given' step after 'When' step. | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration of keywords for different dialect",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests with a setup step after an action step has been registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 535
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nTestWithSetupStepAfterActionStepLinter:\n  Given:\n    - Dado\n    - Dadas\n  When:\n    - Quando\n  Then:\n    - Então\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\n# language:pt\nFuncionalidade: Feature name\n\n  Cenário: scenario name\n    Quando this is an action in pt dialect\n    Dado some setup in pt dialect\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is loaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithSetupStepAfterActionStepLinter | Test has 'Given' step after 'When' step. | <path_to_file>:4 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration",
+        "examples": [],
+        "steps": []
+      }
+    ]
+  },
+  {
+    "feature": "Test with setup step after verification step linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests with a setup step after a verification step",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 536
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario:\n    Then verification step\n    Given an out of place setup step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithSetupStepAfterVerificationStepLinter | Test has 'Given' step after 'Then' step. | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration of keywords for different dialect",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests with a setup step after a verification step has been registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 536
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nTestWithSetupStepAfterVerificationStepLinter:\n  Given:\n    - Dado\n    - Dadas\n  When:\n    - Quando\n  Then:\n    - Então\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\n# language:pt\nFuncionalidade: Feature name\n\n  Cenário: scenario name\n    Então this is an validation in pt dialect\n    Dado some setup in pt dialect\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is loaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithSetupStepAfterVerificationStepLinter | Test has 'Given' step after 'Then' step. | <path_to_file>:4 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration",
+        "examples": [],
+        "steps": []
+      }
+    ]
+  },
+  {
+    "feature": "Test with setup step as final step linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests with a setup step as the final step",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 537
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario:\n    Given the last step\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithSetupStepAsFinalStepLinter | Test has 'Given' as the final step. | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration of keywords for different dialect",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests with a setup step as the final step has been registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 537
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nTestWithSetupStepAsFinalStepLinter:\n  Given:\n    - Dado\n    - Dadas\n  When:\n    - Quando\n  Then:\n    - Então\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\n# language:pt\nFuncionalidade: Feature name\n\n  Cenário: scenario name\n    Dado some setup in pt dialect\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is loaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And it is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithSetupStepAsFinalStepLinter | Test has 'Given' as the final step. | <path_to_file>:4 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Test with too many steps linter",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Linting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests with too many steps",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 517
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario:\n    * step 1\n    * step 2\n    * step 3\n    * step 4\n    * step 5\n    * step 6\n    * step 7\n    * step 8\n    * step 9\n    * step 10\n    * step one too many...\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When it is linted",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithTooManyStepsLinter | Test has too many steps. 11 steps found (max 10). | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration of step count threshold",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a linter for tests with too many steps has been registered",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 530
+          },
+          {
+            "step": "And the following configuration file:\n\"\"\"\nTestWithTooManyStepsLinter:\n  StepThreshold: 3\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the following feature:\n\"\"\"\nFeature:\n\n  Scenario:\n    * step 1\n    * step 2\n    * step 3\n    * step one too many...\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 509
+          },
+          {
+            "step": "When the configuration file is loaded",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the feature is linted",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then an error is reported:\n| linter | problem | location |\n| TestWithTooManyStepsLinter | Test has too many steps. 4 steps found (max 3). | <path_to_file>:3 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 487
+          }
+        ]
+      },
+      {
+        "scenario_name": "Configuration",
+        "examples": [],
+        "steps": []
+      }
+    ]
+  }
+]

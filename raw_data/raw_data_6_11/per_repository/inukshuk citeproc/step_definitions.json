@@ -1,0 +1,223 @@
+{
+    "step_definitions_per_repo": {
+        "step_definitions_id": 119,
+        "step_definitions": [
+            {
+                "step_definition_id": 325,
+                "annotation": "Given(/^the following style:$/) do |string|",
+                "glue_code": "  @style = CSL::Style.parse!(string)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 1,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/processor.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "processor.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 326,
+                "annotation": "\nGiven(/^the following input:$/) do |string|",
+                "glue_code": "Given(/^the following input:$/) do |string|\n  @input = JSON.parse(string)\n  expect(@input).not_to be_nil\n\n  processor.import @input\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 4,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/processor.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "processor.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 327,
+                "annotation": "\nGiven(/^the following abbreviations:$/) do |string|",
+                "glue_code": "Given(/^the following abbreviations:$/) do |string|\n  processor.abbreviations = JSON.parse(string)\n  expect(processor.abbreviations[:default]).not_to be_empty\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Given",
+                "keyword": "Given",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 11,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/processor.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "processor.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 328,
+                "annotation": "\nWhen(/^I render the entire bibliography$/) do",
+                "glue_code": "When(/^I render the entire bibliography$/) do\n  @bibliography = processor.bibliography\n  expect(@bibliography.errors).to eq([])\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 16,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/processor.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "processor.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 329,
+                "annotation": "\nWhen(/^I render the following bibliography selection:$/) do |string|",
+                "glue_code": "When(/^I render the following bibliography selection:$/) do |string|\n  selection = JSON.parse(string)\n  expect(selection).not_to be_nil\n\n  @bibliography = processor.bibliography(selection)\n  expect(@bibliography.errors).to eq([])\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 21,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/processor.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "processor.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 330,
+                "annotation": "\nThen(/^the bibliography should be:$/) do |string|",
+                "glue_code": "Then(/^the bibliography should be:$/) do |string|\n  string.gsub!(/\\n\\s*/m, '') # strip newlines\n  expect(@bibliography.join).to eq(string)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 29,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/processor.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "processor.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 331,
+                "annotation": "\nWhen(/^I cite the following items:$/) do |string|",
+                "glue_code": "When(/^I cite the following items:$/) do |string|\n  @results = JSON.parse(string).map do |item|\n    processor.process(item)\n  end",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 34,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/processor.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "processor.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 332,
+                "annotation": "\nWhen(/^I cite all items$/) do",
+                "glue_code": "When(/^I cite all items$/) do\n  @result = processor.process @input.map { |i| { 'id' => i['id'] } }\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "When",
+                "keyword": "When",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 40,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/processor.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "processor.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 333,
+                "annotation": "\nThen(/^the bibliography's options should match:$/) do |table|",
+                "glue_code": "Then(/^the bibliography's options should match:$/) do |table|\n  headers = table.headers.map(&:to_sym)\n  expected = table.rows[0]\n\n  expect(@bibliography.options.values_at(*headers)).to eq(expected)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 44,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/processor.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "processor.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 334,
+                "annotation": "\nThen(/^the results should be:$/) do |table|",
+                "glue_code": "Then(/^the results should be:$/) do |table|\n  expect(@results).to eq(table.raw.map(&:first))\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 51,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/processor.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "processor.rb",
+                    "extension": ".rb"
+                }
+            },
+            {
+                "step_definition_id": 335,
+                "annotation": "\nThen(/^the result should be:$/) do |string|",
+                "glue_code": "Then(/^the result should be:$/) do |string|\n  expect(@result).to eq(string)\nend",
+                "glue_code_by_parser": "",
+                "original_keyword": "Then",
+                "keyword": "Then",
+                "variables": [
+                    "$/)"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 55,
+                "regex_to_get_glue_code": "^\\s*@?\\s*(Given|When|Then|And|But).*$",
+                "file_info": {
+                    "path": "features/step_definitions/processor.rb",
+                    "directory": "features/step_definitions",
+                    "filename": "processor.rb",
+                    "extension": ".rb"
+                }
+            }
+        ]
+    }
+}

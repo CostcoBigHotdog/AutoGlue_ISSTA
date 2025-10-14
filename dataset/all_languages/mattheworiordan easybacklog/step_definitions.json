@@ -1,0 +1,1906 @@
+[
+  {
+    "step_definition_id": 4157,
+    "annotation": "Given /^an account called \"([^\\\"]+)\" is set up for \"([^\\\"]+)\"(?:| who should have (account admin|read only|read only and status update|full access|no) rights)$/ do |account_name, user_name, rights|",
+    "glue_code": "  user = User.find_by_name(user_name)\n  raise \"User #{user_name} does not exist.\" if user.blank?\n  account_user_options = {\n    :user => user,\n    :account => FactoryGirl.create(:account, :with_no_defaults_set, :name => account_name)\n  }\n  case rights\n    when 'account admin'\n      account_user_options.merge! :admin => true\n    when 'read only'\n      account_user_options.merge! :privilege => 'read'\n    when 'read only and status update'\n      account_user_options.merge! :privilege => 'readstatus'\n    when 'full access'\n      account_user_options.merge! :privilege => 'full'\n    when 'no'\n      account_user_options.merge! :privilege => 'none'\n  end",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 1,
+    "file_info": {
+      "path": "features/step_definitions/account_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "account_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4158,
+    "annotation": "\nGiven /^a user named \"([^\\\"]+)\" is created (?:with (read only|read only and status update|full access|no) rights )?and assigned to account \"([^\\\"]+)\"$/ do |user_name, rights, account_name|",
+    "glue_code": "Given /^a user named \"([^\\\"]+)\" is created (?:with (read only|read only and status update|full access|no) rights )?and assigned to account \"([^\\\"]+)\"$/ do |user_name, rights, account_name|\n  account = Account.find_by_name(account_name)\n  raise \"Account #{account_name} does not exist.\" if account.blank?\n  account_user_type = case rights\n    when 'read only'\n      :account_user_with_read_rights\n    when 'read only and status updates'\n      :account_user_with_read_status_rights\n    when 'full access'\n      :account_user_with_full_rights\n    when 'no'\n      :account_user_with_no_rights\n    else\n      :account_user\n  end",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 23,
+    "file_info": {
+      "path": "features/step_definitions/account_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "account_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4154,
+    "annotation": "Given /^a user named \"([^\\\"]+)\" is registered$/ do |name|",
+    "glue_code": "  FactoryGirl.create(:user, :name => name, :email => \"#{name.gsub(/ /,'')}@acme.com\", :password => 'password', :password_confirmation => 'password')\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 1,
+    "file_info": {
+      "path": "features/step_definitions/authentication_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "authentication_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4155,
+    "annotation": "\nGiven /^(?:|I )am signed in as \"([^\\\"]+)\"$/ do |user_name|",
+    "glue_code": "Given /^(?:|I )am signed in as \"([^\\\"]+)\"$/ do |user_name|\n  step %{I am on the home page}\n  step %{I follow \"Log in\"}\n  step %{I fill in \"Email\" with \"#{user_name.gsub(/ /,'')}@acme.com\"}\n  step %{I fill in \"Password\" with \"password\"}\n  step %{I press \"Log in\"}\n  step %{I should see the notice \"Signed in successfully.\"}\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 4,
+    "file_info": {
+      "path": "features/step_definitions/authentication_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "authentication_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4156,
+    "annotation": "\nWhen /^(?:|I )sign out$/ do",
+    "glue_code": "When /^(?:|I )sign out$/ do\n  supports_javascript = page.evaluate_script('true') rescue false\n  if supports_javascript\n    step %{I click on the \"user account dropdown\" within \"top nav\"}\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 13,
+    "file_info": {
+      "path": "features/step_definitions/authentication_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "authentication_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4217,
+    "annotation": "\nGiven /^a standard backlog named \"([^\\\"]+)\" is set up for \"([^\\\"]+)\"$/ do |backlog_name, account_name|",
+    "glue_code": "Given /^a standard backlog named \"([^\\\"]+)\" is set up for \"([^\\\"]+)\"$/ do |backlog_name, account_name|\n  account = Account.find_by_name(account_name)\n  raise \"Account #{account_name} does not exist.\" if account.blank?\n\n  backlog = FactoryGirl.create(:backlog, :account => account, :name => backlog_name)\n  (1..2).each do |index|\n    theme = FactoryGirl.create(:theme, :backlog => backlog, :name => \"Theme #{index}\")\n    (1..3).each { |ac| FactoryGirl.create(:acceptance_criterion, :story => FactoryGirl.create(:story, :theme => theme) ) }\n  end",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 4,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4218,
+    "annotation": "\nGiven /^a backlog named \"([^\\\"]+)\" with (\\d+) themes? (?:and (\\d+) stor(?:y|ies) in each theme )?is set up for \"([^\\\"]+)\"$/ do |backlog_name, theme_quantity, story_quantity, account_name|",
+    "glue_code": "Given /^a backlog named \"([^\\\"]+)\" with (\\d+) themes? (?:and (\\d+) stor(?:y|ies) in each theme )?is set up for \"([^\\\"]+)\"$/ do |backlog_name, theme_quantity, story_quantity, account_name|\n  account = Account.find_by_name(account_name)\n  raise \"Account #{account_name} does not exist.\" if account.blank?\n\n  backlog = FactoryGirl.create(:backlog, :account => account, :name => backlog_name)\n  theme_quantity.to_i.times do |index|\n    theme = FactoryGirl.create(:theme, :backlog => backlog, :name => \"Theme #{index+1}\")\n    unless story_quantity.blank?\n      story_quantity.to_i.times do |story_index|\n        FactoryGirl.create(:story, :theme => theme, :as_a => \"Story #{story_index+1}\", :score_50 => nil, :score_90 => nil)\n      end",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 15,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4219,
+    "annotation": "\nGiven /^(?:|I )create a theme named \"([^\"]+)\"$/ do |name|",
+    "glue_code": "Given /^(?:|I )create a theme named \"([^\"]+)\"$/ do |name|\n  step %{I click the element \".new-theme:contains('Add theme')\"}\n  # pause for new theme to be created and cursor to move into the correct place\n  step %{I wait for 0.25 seconds}\n  step %{I change the current editable text to \"#{name}\"}\n  step %{I tab forwards and wait for AJAX to update}\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 30,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4220,
+    "annotation": "\nGiven /^the following themes are created:$/ do |table|",
+    "glue_code": "Given /^the following themes are created:$/ do |table|\n  table.raw.each do |row|\n    theme_name = row[0]\n    step %{I create a theme named \"#{theme_name}\"}\n  end",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 38,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4221,
+    "annotation": "\nGiven /^(?:|I )create a story with as set to \"([^\"]+)\" in the ([\\w\\d]+) theme$/ do |as_value, position|",
+    "glue_code": "Given /^(?:|I )create a story with as set to \"([^\"]+)\" in the ([\\w\\d]+) theme$/ do |as_value, position|\n  step %{the focus is on the \"#{position} theme's add story button\"}\n  step %{I press enter and wait for AJAX}\n  step %{I change the current editable text to \"#{as_value}\"}\n  step %{I tab forwards and wait for AJAX}\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 45,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4222,
+    "annotation": "\nGiven /^the following stories are created in the ([\\w\\d]+) theme:$/ do |position, table|",
+    "glue_code": "Given /^the following stories are created in the ([\\w\\d]+) theme:$/ do |position, table|\n  table.raw.each do |row|\n    as_value = row[0]\n    step %{I create a story with as set to \"#{as_value}\" in the #{position} theme}\n  end",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 52,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4223,
+    "annotation": "\nGiven /^a snapshot called \"([^\"]+)\" exists for backlog \"([^\"]+)\"$/ do |snapshot_name, backlog_name|",
+    "glue_code": "Given /^a snapshot called \"([^\"]+)\" exists for backlog \"([^\"]+)\"$/ do |snapshot_name, backlog_name|\n  backlog = Backlog.find_by_name(backlog_name)\n  backlog.create_snapshot(snapshot_name)\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 59,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4224,
+    "annotation": "\nGiven /^a backlog named \"([^\"]*)\" assigned to company \"([^\"]*)\" for account \"([^\"]*)\" is set up$/ do |backlog_name, company_name, account_name|",
+    "glue_code": "Given /^a backlog named \"([^\"]*)\" assigned to company \"([^\"]*)\" for account \"([^\"]*)\" is set up$/ do |backlog_name, company_name, account_name|\n  account = Account.find_by_name(account_name)\n  raise \"Account #{account_name} does not exist.\" if account.blank?\n\n  company = account.create_company(company_name)\n\n  backlog = FactoryGirl.create(:backlog, :account => account, :name => backlog_name, :company => company)\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 64,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4225,
+    "annotation": "\nGiven /^(an example backlog for testing|the example backlog) is set up for (?:the |)account \"([^\"]*)\"$/ do |which_example, account_name|",
+    "glue_code": "Given /^(an example backlog for testing|the example backlog) is set up for (?:the |)account \"([^\"]*)\"$/ do |which_example, account_name|\n  account = Account.find_by_name(account_name)\n  raise \"Account #{account_name} does not exist.\" if account.blank?\n  user = account.users.first\n  file = which_example =~ /an example backlog for testing/ ? 'cucumber_example_backlog_with_sprints' : 'new_account_backlog'\n  example_data = XMLObject.new(Rails.root.join(\"db/samples/#{file}.xml\"))\n  backlog_builder = Creators::BacklogCreator.new\n  backlog_builder.create example_data, account, user\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 73,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4226,
+    "annotation": "\nWhen /^(?:|I )change the current editable text to \"([^\"]*)\"$/ do |text|",
+    "glue_code": "When /^(?:|I )change the current editable text to \"([^\"]*)\"$/ do |text|\n  page.evaluate_script(\"$('form input[name=value]:focus, form textarea[name=value]:focus').length\").should > 0\n  page.execute_script %{$('form input[name=value]:focus, form textarea[name=value]:focus').attr('value','#{text}')}\n  # trigger key down as elements such as auto-complete need this event fired\n  page.execute_script %{$('form input[name=value]:focus, form textarea[name=value]:focus').simulate('keydown')}\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 87,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4227,
+    "annotation": "\nWhen /^(?:|I )change the editable text \"([^\"]+)\" within (?:|tag |the )\"([^\"]+)\" to \"([^\"]*)\"$/ do |text, tag, new_text|",
+    "glue_code": "When /^(?:|I )change the editable text \"([^\"]+)\" within (?:|tag |the )\"([^\"]+)\" to \"([^\"]*)\"$/ do |text, tag, new_text|\n  tag = selector_to(tag)\n  # we should be editing a field, let's double check it exists\n  page.evaluate_script(%{$('#{tag}:contains(#{text})').length}).should > 0\n  # click on the div to bring up the input field\n  step %{I click the element \"#{tag}:contains(#{text})\"}\n  sleep 0.25\n  step %{I change the current editable text to \"#{new_text}\"}\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 94,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4228,
+    "annotation": "\nThen /^the editable text value should be \"([^\"]*)\"$/ do |text|",
+    "glue_code": "Then /^the editable text value should be \"([^\"]*)\"$/ do |text|\n  page.evaluate_script(%{ $('form input[name=value]:focus, form textarea[name=value]:focus').val(); }).should == text\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 104,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4229,
+    "annotation": "\nThen /^I should see the following auto\\-complete options:$/ do |expected_table|",
+    "glue_code": "Then /^I should see the following auto\\-complete options:$/ do |expected_table|\n  actual_table = table(find('.ui-autocomplete').all('li.ui-menu-item').map { |row| [row.find('a').text] })\n  expected_table.diff!(actual_table)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 108,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4230,
+    "annotation": "\nThen /^I should not see an auto\\-complete option$/ do",
+    "glue_code": "Then /^I should not see an auto\\-complete option$/ do\n  step %{the element \"ul.ui-autocomplete\" should not be visible}\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 113,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4231,
+    "annotation": "\nWhen /^(?:|I )tab (forwards|backwards)(?:| (\\d+) times?)$/ do |forward_or_back, quantity|",
+    "glue_code": "When /^(?:|I )tab (forwards|backwards)(?:| (\\d+) times?)$/ do |forward_or_back, quantity|\n  quantity ||= 1\n  quantity.to_i.times do\n    shiftKey = forward_or_back == \"forwards\" ? 'false' : 'true'\n    page.execute_script \"$(':focus').simulate('keydown', { keyCode: $.simulate.VK_TAB, shiftKey: #{shiftKey} })\"\n    sleep 0.3 # 0.25s for an editable text field to be change back after losing focus\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 121,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4232,
+    "annotation": "\nWhen /^(?:|I )tab (forwards|backwards) and wait for AJAX(?:| to update)$/ do |forward_or_back|",
+    "glue_code": "When /^(?:|I )tab (forwards|backwards) and wait for AJAX(?:| to update)$/ do |forward_or_back|\n  step %{I tab #{forward_or_back}}\n  sleep 0.75\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 130,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4233,
+    "annotation": "\nWhen /^(?:|I )press enter$/ do",
+    "glue_code": "When /^(?:|I )press enter$/ do\n  page.execute_script page.execute_script \"$(':focus').simulate('keydown', { keyCode: $.simulate.VK_ENTER })\"\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 135,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4234,
+    "annotation": "\nWhen /^(?:|I )press escape$/ do",
+    "glue_code": "When /^(?:|I )press escape$/ do\n  page.execute_script page.execute_script \"$(':focus').simulate('keydown', { keyCode: $.simulate.VK_ESC })\"\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 139,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4235,
+    "annotation": "\nWhen /^(?:|I )press enter and wait for AJAX(?:| to update)$/ do",
+    "glue_code": "When /^(?:|I )press enter and wait for AJAX(?:| to update)$/ do\n  step %{I press enter}\n  sleep 0.75\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 143,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4236,
+    "annotation": "\nWhen /^(?:|I )press the (down|up|right|left) arrow$/ do |direction|",
+    "glue_code": "When /^(?:|I )press the (down|up|right|left) arrow$/ do |direction|\n  direction = \"VK_#{direction.upcase}\"\n  page.execute_script page.execute_script \"$(':focus').simulate('keydown', { keyCode: $.simulate.#{direction} })\"\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 148,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4237,
+    "annotation": "Then /^the focussed element should have the text \"([^\"]*)\"$/ do |text|",
+    "glue_code": "  # ensure we have not incorrectly focussed on the body meaning it will contain the text anyway\n  page.evaluate_script(%{$(':focus').is('body, header')}).should be_false\n  page.evaluate_script(%{$(':focus').is(':contains(\"#{text}\")')}).should be_true\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 159,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4238,
+    "annotation": "\nThen /^the focussed element should (?:have a parent|be an?|be the) \"([^\"]*)\"$/ do |selector|",
+    "glue_code": "Then /^the focussed element should (?:have a parent|be an?|be the) \"([^\"]*)\"$/ do |selector|\n  selector = selector_to(selector)\n  page.evaluate_script(%{ $(':focus').parents('#{selector}').length }).should > 0\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 164,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4239,
+    "annotation": "\nThen /^the focussed element should be an editable text field$/ do",
+    "glue_code": "Then /^the focussed element should be an editable text field$/ do\n  page.evaluate_script(%{$(':focus').is('input[name=value],textarea[name=value]')}).should be_true\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 169,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4240,
+    "annotation": "\nGiven /^the focus is on the \"([^\"]*)\"$/ do |selector|",
+    "glue_code": "Given /^the focus is on the \"([^\"]*)\"$/ do |selector|\n  selector = selector_to(selector)\n  page.evaluate_script(%{ $('#{selector}').length }).should > 0\n  page.execute_script(%{\n    if ($('#{selector}').is('a,button,input,textarea,select')) {\n      $(':focus').blur();\n      $('#{selector}').focus();\n    } else {\n      // could be editable text so we need to click for it to get focus\n      if (!$('#{selector}').has('input[name=value], textarea[name=value]')) {\n        $(':focus').blur();\n        $('#{selector}').click();\n      } else {\n        // editable field already visible, just ensure it has focus\n        $('#{selector}').find('input[name=value], textarea[name=value]').focus();\n      }\n    }\n  })\n  sleep 0.1 # allow for editable text to appear if appropriate\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 173,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4241,
+    "annotation": "Then /^the \"([^\"]+)\" should (not )?allow the values \"([^\"]+)\"$/ do |field, negation, values|",
+    "glue_code": "  values.split(',').each do |val|\n    step %{I click on the \"#{field}\"}\n    step %{I change the current editable text to \"#{val}\"}\n    step %{I tab forwards and wait for AJAX}\n    if negation.present?\n      step %{I should see the error \"Score\"}\n      step %{I should not see \"#{val}\" within the \"#{field}\"}\n    else\n      step %{I should see \"#{val}\" within the \"#{field}\"}\n    end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 197,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4242,
+    "annotation": "\nThen /^the \"([^\"]+)\" should (|not )be editable to this user$/ do |field, negation|",
+    "glue_code": "Then /^the \"([^\"]+)\" should (|not )be editable to this user$/ do |field, negation|\n  step %{I click on the \"#{field}\"}\n  if negation == 'not '\n    step %{I should see the warning \"You do not have permission to edit\"}\n  else\n    step %{the focussed element should be an editable text field}\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 210,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4243,
+    "annotation": "\nWhen /^I drag theme \"([^\"]+)\" (down|up) by (\\d+) positions?$/ do |theme_name, direction, positions|",
+    "glue_code": "When /^I drag theme \"([^\"]+)\" (down|up) by (\\d+) positions?$/ do |theme_name, direction, positions|\n  move_by = direction == 'up' ? -positions.to_i - 1: positions.to_i\n  page.evaluate_script(%{ $('ul.themes li.theme:has(.theme-data .name .data:contains(\"#{theme_name}\"))').length }).should > 0\n  page.execute_script %{\n    var elem = $('ul.themes li.theme:has(.theme-data .name .data:contains(\"#{theme_name}\"))');\n    var themeListContainer = elem.parents('ul.themes:first');\n    var elemPosition = elem.index();\n    var moveAfterElem = $(themeListContainer).find('li.theme:eq(' + (elemPosition + #{move_by}) + ')');\n    jQuery(moveAfterElem).after(elem);\n    themeListContainer.data('orderChangedEvent')();\n  }\n  # page.execute_script \"$('ul.themes li.theme').css('height','');\" # restore\n  sleep 0.1\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 223,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4244,
+    "annotation": "\nThen /^(?:|the )theme \"([^\"]+)\" should be in position (\\d+)$/ do |theme_name, position|",
+    "glue_code": "Then /^(?:|the )theme \"([^\"]+)\" should be in position (\\d+)$/ do |theme_name, position|\n  page.evaluate_script(%{$('ul.themes li.theme:has(.theme-data .name .data:contains(\"#{theme_name}\"))').attr('id') ===\n    $('ul.themes li.theme:nth-child(#{position})').attr('id')}).should be_true\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 238,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4245,
+    "annotation": "\nWhen /^I drag story with as equal to \"([^\"]+)\"(?:| within the (.* theme)) (down|up) by (\\d+) positions?$/ do |story_as, theme, direction, positions|",
+    "glue_code": "When /^I drag story with as equal to \"([^\"]+)\"(?:| within the (.* theme)) (down|up) by (\\d+) positions?$/ do |story_as, theme, direction, positions|\n  move_by = direction == 'up' ? -positions.to_i : positions.to_i\n  theme = selector_to(theme) if theme\n  page.evaluate_script(%{ $('ul.themes #{theme} li.story:has(\".user-story .as-a .data:contains(#{story_as})\")').length }).should > 0\n  page.execute_script %{\n    $('ul.themes #{theme} li.story:has(\".user-story .as-a .data:contains(#{story_as})\")').\n      simulateDragSortable({ move: #{move_by}, listItem: '.story', placeHolder: '.target-order-highlight' });\n  } # old drag used handle: '.move-story a'\n  sleep 0.1\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 243,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4246,
+    "annotation": "\nWhen /^I drag story with as equal to \"([^\"]+)\" to the (.+) theme position (\\d+)?$/ do |story_as, theme_position, position|",
+    "glue_code": "When /^I drag story with as equal to \"([^\"]+)\" to the (.+) theme position (\\d+)?$/ do |story_as, theme_position, position|\n  page.evaluate_script(%{ $('ul.stories li.story:has(\".user-story .as-a .data:contains(#{story_as})\")').length }).should > 0\n  theme_position = selector_to(\"#{theme_position} theme's stories\")\n  page.evaluate_script(%{ $('#{theme_position}').length }).should > 0\n  page.execute_script %{\n    $('li.story:has(\".user-story .as-a .data:contains(#{story_as})\")').\n      simulateDragSortable({ move: #{position.to_i - 1}, listItem: '.story', placeHolder: '.target-order-highlight', dropOn: '#{theme_position}' });\n  }\n  sleep 0.5\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 254,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4247,
+    "annotation": "\nThen /^(?:|the )story with (as|code) equal to \"([^\"]+)\" should (be in position (\\d+)|not be visible)$/ do |target_field, story_as, visibility, position|",
+    "glue_code": "Then /^(?:|the )story with (as|code) equal to \"([^\"]+)\" should (be in position (\\d+)|not be visible)$/ do |target_field, story_as, visibility, position|\n  target = target_field == 'as' ? '.user-story .as-a' : '.unique-id'\n  target = %{li.story:visible:has(\"#{target} .data:contains(#{story_as})\")}\n  if visibility == 'not be visible'\n    page.evaluate_script(%{$('#{target}').length}).should == 0\n  else\n    page.evaluate_script(%{$('#{target}').attr('id') ===\n      $('li.story:visible:eq(#{position.to_i-1})').attr('id')}).should be_true\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 265,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4248,
+    "annotation": "\nThen /^story with as equal to \"([^\"]*)\" should(| not) be in theme \"([^\"]*)\"$/ do |story_as, negation, theme_name|",
+    "glue_code": "Then /^story with as equal to \"([^\"]*)\" should(| not) be in theme \"([^\"]*)\"$/ do |story_as, negation, theme_name|\n  theme_scope = \"li.theme:has(.name .data:contains(#{theme_name}))\"\n  story_selector = \"li.story:has(.as-a .data:contains(#{story_as}))\"\n  matching = page.evaluate_script(\"$('#{theme_scope} #{story_selector}').length\")\n  if (negation == ' not')\n    matching.should == 0\n  else\n    matching.should > 0\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 276,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4249,
+    "annotation": "\nWhen /^I drag acceptance criterion \"([^\"]+)\" (down|up) by (\\d+) positions?$/ do |criterion, direction, positions|",
+    "glue_code": "When /^I drag acceptance criterion \"([^\"]+)\" (down|up) by (\\d+) positions?$/ do |criterion, direction, positions|\n  move_by = direction == 'up' ? -positions.to_i : positions.to_i\n  page.evaluate_script(\" $('ul.acceptance-criteria li.criterion:has(.data:contains(#{criterion}))').length \").should > 0\n  page.execute_script %{\n    $('ul.acceptance-criteria li.criterion:has(.data:contains(#{criterion}))').\n      simulateDragSortable({ move: #{move_by}, handle: '.index', listItem: '.criterion', placeHolder: '.target-order-highlight' });\n  }\n  sleep 0.1\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 287,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4250,
+    "annotation": "\nThen /^(?:|the )acceptance criterion \"([^\"]+)\" should be in position (\\d+)$/ do |criterion, position|",
+    "glue_code": "Then /^(?:|the )acceptance criterion \"([^\"]+)\" should be in position (\\d+)$/ do |criterion, position|\n  page.evaluate_script(%{$('li.criterion:has(.data:contains(#{criterion}))').attr('id') ===\n    $('li.criterion:nth-child(#{position})').attr('id')}).should be_true\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 297,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4251,
+    "annotation": "Then /^the story with as equal to \"([^\"]*)\" should be (red|green)$/ do |as_value, colour|",
+    "glue_code": "  color = colour == 'red' ? 'rgb(255, 0, 0)' : 'rgb(0, 255, 0)'\n  page.evaluate_script(\"$('li.story:has(.user-story .as-a .data:contains(#{as_value})) .background-color-indicator').css('backgroundColor')\").should == color\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 306,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4252,
+    "annotation": "Then /^the \"([^\"]*)\" tab should be selected$/ do |tab|",
+    "glue_code": "  selector = selector_to(\"#{tab} backlog tab\")\n  page.evaluate_script(\"$('#{selector}').length\").should >= 1\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 313,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4253,
+    "annotation": "When /^I (re-number|delete|reorder|assign stories to a sprint|move to a backlog)(?:| for) the (.*) theme$/ do |action, index|",
+    "glue_code": "  step %{I click \"action menu icon of the #{index} theme\"}\n  step %{I click \"#{action} of the #{index} theme\"}\n  # allow enough time for event to propagate and dialog to appear\n  sleep 0.1\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 322,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4254,
+    "annotation": "\nWhen /^I (expand|collapse) the (.*) theme$/ do |action, position|",
+    "glue_code": "When /^I (expand|collapse) the (.*) theme$/ do |action, position|\n  step %{I click \"#{action} of the #{position} theme\"}\n  sleep 1\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 328,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4255,
+    "annotation": "When /^I (move|delete|duplicate|assign to a sprint) the (.*) story(| within the .*)$/ do |action, index, within|",
+    "glue_code": "  step %{I click \"#{index} story's action menu icon#{within}\"}\n  step %{I click \"#{index} story's #{action}#{within}\"}\n  # allow enough time for event to propagate and dialog to appear\n  sleep 0.1\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 335,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4256,
+    "annotation": "\nWhen /^the (.* story)(| within the .* theme) should (not be assigned to a sprint|be assigned to sprint (\\d+))/ do |story_path, theme_info, negation, sprint_iteration|",
+    "glue_code": "When /^the (.* story)(| within the .* theme) should (not be assigned to a sprint|be assigned to sprint (\\d+))/ do |story_path, theme_info, negation, sprint_iteration|\n  story_selector = selector_to(\"#{story_path}'s sprint tab#{theme_info}\")\n  if negation == 'not be assigned to a sprint'\n    script = %{$('#{story_selector}').length == 0}\n  else\n    script = %{$('#{story_selector} a[href=\"##{sprint_iteration}\"]').length > 0}\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 344,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4257,
+    "annotation": "\nThen /^I should see (\\d+) sprint stor(?:y|ies) within the (assigned|unassigned) sprint stories$/ do |sprint_story_count, area|",
+    "glue_code": "Then /^I should see (\\d+) sprint stor(?:y|ies) within the (assigned|unassigned) sprint stories$/ do |sprint_story_count, area|\n  target = if area == 'unassigned'\n    '.unassigned-stories-container'\n  else\n    '.stories-container'\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 357,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4258,
+    "annotation": "\nWhen /^I click move on the (\\w+) (assigned|unassigned) sprint story$/ do |index, area|",
+    "glue_code": "When /^I click move on the (\\w+) (assigned|unassigned) sprint story$/ do |index, area|\n  target = if area == 'unassigned'\n    '.unassigned-stories-container'\n  else\n    '.stories-container'\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 366,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4259,
+    "annotation": "Then /^reload the backlog JSON from the server$/ do",
+    "glue_code": "  page.execute_script \"App.Collections.Backlogs.at(0).fetch();\"\n  sleep 2.5\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 382,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4260,
+    "annotation": "\nThen /^the server should return theme JSON as follows:$/ do |table|",
+    "glue_code": "Then /^the server should return theme JSON as follows:$/ do |table|\n  step %{reload the backlog JSON from the server}\n  step %{wait for 1 second}\n  columns = table.column_names.map { |d| \"'#{d}'\"}.join(',')\n  data = page.evaluate_script <<-JS\n    (function() {\n      var themes = App.Collections.Backlogs.at(0).Themes().sortBy(function(e) { return e.get('position') });\n      var columns = [#{columns}];\n      var data = [columns];\n      _(themes).each(function(theme) {\n        data.push(_(columns).map(function(key) { return theme.get(key) }));\n      });\n      return data;\n    })();\n  JS\n  table.diff!(data)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 386,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4261,
+    "annotation": "\nThen /^the server should return story JSON as follows:$/ do |table|",
+    "glue_code": "Then /^the server should return story JSON as follows:$/ do |table|\n  step %{reload the backlog JSON from the server}\n  step %{wait for 1 second}\n  columns = table.column_names.map { |d| \"'#{d}'\"}.join(',')\n  data = page.evaluate_script <<-JS\n    (function() {\n      var columns = [#{columns}];\n      var data = [columns];\n      var themes = App.Collections.Backlogs.at(0).Themes().sortBy(function(e) { return e.get('position') });\n      _(themes).each(function(theme) {\n        var stories = theme.Stories().sortBy(function(e) { return e.get('position') });\n        _(stories).each(function(story) {\n          data.push(_(columns).map(function(key) { return story.get(key) ? story.get(key) + '' : '' }));\n        });\n      });\n      return data;\n    })();\n  JS\n  table.diff!(data)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 404,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4262,
+    "annotation": "\nThen /^the server should return acceptance criteria JSON as follows:$/ do |table|",
+    "glue_code": "Then /^the server should return acceptance criteria JSON as follows:$/ do |table|\n  step %{reload the backlog JSON from the server}\n  step %{wait for 1 second}\n  columns = table.column_names.map { |d| \"'#{d}'\"}.join(',')\n  data = page.evaluate_script <<-JS\n    (function() {\n      var columns = [#{columns}];\n      var data = [columns];\n      var themes = App.Collections.Backlogs.at(0).Themes().sortBy(function(e) { return e.get('position') });\n      _(themes).each(function(theme) {\n        var stories = theme.Stories().sortBy(function(e) { return e.get('position') });\n        _(stories).each(function(story) {\n          var acceptanceCriteria = story.AcceptanceCriteria().sortBy(function(e) { return e.get('position') });\n          _(acceptanceCriteria).each(function(criterion) {\n            data.push(_(columns).map(function(key) { return criterion.get(key) ? criterion.get(key) + '' : '' }));\n          });\n        });\n      });\n      return data;\n    })();\n  JS\n  table.diff!(data)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 425,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4263,
+    "annotation": "\nThen /^the actual completed velocity in the stats JSON for backlog \"([^\"]+)\" should be (\\d+) for sprint (\\d+)$/ do |backlog_name, points, sprint|",
+    "glue_code": "Then /^the actual completed velocity in the stats JSON for backlog \"([^\"]+)\" should be (\\d+) for sprint (\\d+)$/ do |backlog_name, points, sprint|\n  backlog = Backlog.find_by_name(backlog_name)\n  data = page.evaluate_script <<-JS\n    (function() {\n      var json;\n      $.ajaxSetup({async:false});\n      $.get('/accounts/#{backlog.account.id}/backlogs/#{backlog.id}/stats', {}, function(data) {\n        json = data;\n      }, 'json');\n      return json;\n    })();\n  JS\n  data['burn_down']['actual'][sprint.to_i]['completed'].should == points.to_i\n  data['burn_up']['actual'][sprint.to_i-1]['completed'].should == points.to_i\n  data['velocity_completed'][sprint.to_i-1]['completed'].should == points.to_i\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 449,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4264,
+    "annotation": "Then /^(?:I |)should( not|) see \"([^\"]+)\" within row (\\d+), column (\\d+) of the ([\\w\\d]+) table$/ do |negation, text, row, column, table_position|",
+    "glue_code": "  table_selector = string_quantity_to_numeric_pseudo_selector(table_position)\n  selector = \"table:#{table_selector} tr:nth-child(#{row}) td:nth-child(#{column}), table:#{table_selector} tr:nth-child(#{row}) th:nth-child(#{column})\"\n  unless negation == ' not' && !page.has_selector?(selector) # if cell does not exist, then content does not exist so negative test is fine\n    step %{I should#{negation} see the text \"#{text}\" within \"#{selector}\"}\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 469,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4265,
+    "annotation": "Then /^(?:I |)should( not|) see \"([^\"]+)\" within row (\\d+), cell (\\d+) of the ([\\w\\d]+) worksheet$/ do |negation, text, row, cell, worksheet_position|",
+    "glue_code": "  table_selector = string_quantity_to_numeric(worksheet_position)\n  selector = \"worksheet:eq(#{table_selector}) table row:eq(#{row}) cell:eq(#{cell})\"\n  unless negation == ' not' && !page.has_selector?(selector) # if cell does not exist, then content does not exist so negative test is fine\n    step %{I should#{negation} see the text \"#{text}\" within \"#{selector}\"}\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 479,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4266,
+    "annotation": "When /^I follow the PDF link \"([^\"]+)\"$/ do |label|",
+    "glue_code": "  click_link(label)\n  # code from http://upstre.am/blog/2009/02/testing-pdfs-with-cucumber-and-rails/\n  temp_pdf = Tempfile.new('pdf')\n  temp_pdf << page.source.force_encoding('UTF-8')\n  temp_pdf.close\n  pdf_text = PDF::PdfToText.new(temp_pdf.path)\n  page.driver.response.instance_variable_set('@body', [pdf_text.get_text])\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 489,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4267,
+    "annotation": "When /^I change the scoring rule for this backlog to \"([^\"]+)\"$/ do |scoring_rule|",
+    "glue_code": "  step %{I follow \"Settings\"}\n  step %{I choose \"#{scoring_rule}\"}\n  step %{I press \"Update backlog settings\"}\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 501,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4268,
+    "annotation": "Then /^I should see (?:|the text )\"([^\"]+)\" within the visible guider$/ do |text|",
+    "glue_code": "  with_scope(\".guider\") do\n    page.should have_content(text)\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 509,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4269,
+    "annotation": "\nThen /^I should not see a visible guider$/ do",
+    "glue_code": "Then /^I should not see a visible guider$/ do\n  page.should have_no_selector('.guider')\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 514,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4270,
+    "annotation": "\n\nThen /^I press the (close button|next button|cross) within the visible guider$/ do |button|",
+    "glue_code": "\nThen /^I press the (close button|next button|cross) within the visible guider$/ do |button|\n  button_path = case button\n  when 'close button'\n    \"a:contains('Close')\"\n  when 'next button'\n    \"a:contains('Next')\"\n  when 'cross'\n    'div.x_button'\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 518,
+    "file_info": {
+      "path": "features/step_definitions/backlog_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "backlog_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4289,
+    "annotation": "Then /^the (first|second|third|fourth|fifth|\\d+(?:th|st|nd|rd)) welcome feature should be selected$/ do |position|",
+    "glue_code": "  position = string_quantity_to_numeric(position)\n  # check nav is selected\n  page.evaluate_script(\"$('.feature-nav ul li:nth-child(#{position})').is('.selected')\").should be_true\n  # now check that correct card is visible, first 2 children are not cards\n  page.evaluate_script(\"$('.dual-cards .card:nth-child(#{position+2})').is('.visible');\").should be_true\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 1,
+    "file_info": {
+      "path": "features/step_definitions/beta_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "beta_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4159,
+    "annotation": "Given /^\"([^\\\"]+)\" is given (read only|read only and status update|full access|no) rights for (company|backlog) \"([^\\\"]+)\"$/ do |user_name, rights, company_or_backlog, company_or_backlog_name|",
+    "glue_code": "  object_class = if company_or_backlog == 'company'\n    Company\n  else\n    Backlog\n  end",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 1,
+    "file_info": {
+      "path": "features/step_definitions/company_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "company_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4164,
+    "annotation": "\nGiven /^(?:a clear email queue|no emails have been sent)$/ do",
+    "glue_code": "Given /^(?:a clear email queue|no emails have been sent)$/ do\n  reset_mailer\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 42,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4165,
+    "annotation": "\nThen /^(?:I|they|\"([^\"]*?)\") should receive (an|no|\\d+) emails?$/ do |address, amount|",
+    "glue_code": "Then /^(?:I|they|\"([^\"]*?)\") should receive (an|no|\\d+) emails?$/ do |address, amount|\n  unread_emails_for(address).size.should == parse_email_count(amount)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 50,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4166,
+    "annotation": "\nThen /^(?:I|they|\"([^\"]*?)\") should have (an|no|\\d+) emails?$/ do |address, amount|",
+    "glue_code": "Then /^(?:I|they|\"([^\"]*?)\") should have (an|no|\\d+) emails?$/ do |address, amount|\n  mailbox_for(address).size.should == parse_email_count(amount)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 54,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4167,
+    "annotation": "\nThen /^(?:I|they|\"([^\"]*?)\") should receive (an|no|\\d+) emails? with subject \"([^\"]*?)\"$/ do |address, amount, subject|",
+    "glue_code": "Then /^(?:I|they|\"([^\"]*?)\") should receive (an|no|\\d+) emails? with subject \"([^\"]*?)\"$/ do |address, amount, subject|\n  unread_emails_for(address).select { |m| m.subject =~ Regexp.new(Regexp.escape(subject)) }.size.should == parse_email_count(amount)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 58,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4168,
+    "annotation": "\nThen /^(?:I|they|\"([^\"]*?)\") should receive (an|no|\\d+) emails? with subject \\/([^\"]*?)\\/$/ do |address, amount, subject|",
+    "glue_code": "Then /^(?:I|they|\"([^\"]*?)\") should receive (an|no|\\d+) emails? with subject \\/([^\"]*?)\\/$/ do |address, amount, subject|\n  unread_emails_for(address).select { |m| m.subject =~ Regexp.new(subject) }.size.should == parse_email_count(amount)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 62,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4169,
+    "annotation": "\nThen /^(?:I|they|\"([^\"]*?)\") should receive an email with the following body:$/ do |address, expected_body|",
+    "glue_code": "Then /^(?:I|they|\"([^\"]*?)\") should receive an email with the following body:$/ do |address, expected_body|\n  open_email(address, :with_text => expected_body)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 66,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4170,
+    "annotation": "When /^(?:I|they|\"([^\"]*?)\") opens? the email$/ do |address|",
+    "glue_code": "  open_email(address)\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 76,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4171,
+    "annotation": "\nWhen /^(?:I|they|\"([^\"]*?)\") opens? the email with subject \"([^\"]*?)\"$/ do |address, subject|",
+    "glue_code": "When /^(?:I|they|\"([^\"]*?)\") opens? the email with subject \"([^\"]*?)\"$/ do |address, subject|\n  open_email(address, :with_subject => subject)\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 79,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4172,
+    "annotation": "\nWhen /^(?:I|they|\"([^\"]*?)\") opens? the email with subject \\/([^\"]*?)\\/$/ do |address, subject|",
+    "glue_code": "When /^(?:I|they|\"([^\"]*?)\") opens? the email with subject \\/([^\"]*?)\\/$/ do |address, subject|\n  open_email(address, :with_subject => Regexp.new(subject))\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 83,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4173,
+    "annotation": "\nWhen /^(?:I|they|\"([^\"]*?)\") opens? the email with text \"([^\"]*?)\"$/ do |address, text|",
+    "glue_code": "When /^(?:I|they|\"([^\"]*?)\") opens? the email with text \"([^\"]*?)\"$/ do |address, text|\n  open_email(address, :with_text => text)\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 87,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4174,
+    "annotation": "\nWhen /^(?:I|they|\"([^\"]*?)\") opens? the email with text \\/([^\"]*?)\\/$/ do |address, text|",
+    "glue_code": "When /^(?:I|they|\"([^\"]*?)\") opens? the email with text \\/([^\"]*?)\\/$/ do |address, text|\n  open_email(address, :with_text => Regexp.new(text))\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 91,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4175,
+    "annotation": "\nThen /^(?:I|they) should see \"([^\"]*?)\" in the email subject$/ do |text|",
+    "glue_code": "Then /^(?:I|they) should see \"([^\"]*?)\" in the email subject$/ do |text|\n  current_email.should have_subject(text)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 99,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4176,
+    "annotation": "\nThen /^(?:I|they) should see \\/([^\"]*?)\\/ in the email subject$/ do |text|",
+    "glue_code": "Then /^(?:I|they) should see \\/([^\"]*?)\\/ in the email subject$/ do |text|\n  current_email.should have_subject(Regexp.new(text))\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 103,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4177,
+    "annotation": "\nThen /^(?:I|they) should see \"([^\"]*?)\" in the email body$/ do |text|",
+    "glue_code": "Then /^(?:I|they) should see \"([^\"]*?)\" in the email body$/ do |text|\n  current_email.default_part_body.to_s.should include(text)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 107,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4178,
+    "annotation": "\nThen /^(?:I|they) should see \\/([^\"]*?)\\/ in the email body$/ do |text|",
+    "glue_code": "Then /^(?:I|they) should see \\/([^\"]*?)\\/ in the email body$/ do |text|\n  current_email.default_part_body.to_s.should =~ Regexp.new(text)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 111,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4179,
+    "annotation": "\nThen /^(?:I|they) should see the email delivered from \"([^\"]*?)\"$/ do |text|",
+    "glue_code": "Then /^(?:I|they) should see the email delivered from \"([^\"]*?)\"$/ do |text|\n  current_email.should be_delivered_from(text)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 115,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4180,
+    "annotation": "\nThen /^(?:I|they) should see \"([^\\\"]*)\" in the email \"([^\"]*?)\" header$/ do |text, name|",
+    "glue_code": "Then /^(?:I|they) should see \"([^\\\"]*)\" in the email \"([^\"]*?)\" header$/ do |text, name|\n  current_email.should have_header(name, text)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 119,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4181,
+    "annotation": "\nThen /^(?:I|they) should see \\/([^\\\"]*)\\/ in the email \"([^\"]*?)\" header$/ do |text, name|",
+    "glue_code": "Then /^(?:I|they) should see \\/([^\\\"]*)\\/ in the email \"([^\"]*?)\" header$/ do |text, name|\n  current_email.should have_header(name, Regexp.new(text))\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 123,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4182,
+    "annotation": "\nThen /^I should see it is a multi\\-part email$/ do",
+    "glue_code": "Then /^I should see it is a multi\\-part email$/ do\n    current_email.should be_multipart\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 127,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4183,
+    "annotation": "\nThen /^(?:I|they) should see \"([^\"]*?)\" in the email html part body$/ do |text|",
+    "glue_code": "Then /^(?:I|they) should see \"([^\"]*?)\" in the email html part body$/ do |text|\n    current_email.html_part.body.to_s.should include(text)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 131,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4184,
+    "annotation": "\nThen /^(?:I|they) should see \"([^\"]*?)\" in the email text part body$/ do |text|",
+    "glue_code": "Then /^(?:I|they) should see \"([^\"]*?)\" in the email text part body$/ do |text|\n    current_email.text_part.body.to_s.should include(text)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 135,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4185,
+    "annotation": "\nThen /^(?:I|they) should see (an|no|\\d+) attachments? with the email$/ do |amount|",
+    "glue_code": "Then /^(?:I|they) should see (an|no|\\d+) attachments? with the email$/ do |amount|\n  current_email_attachments.size.should == parse_email_count(amount)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 143,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4186,
+    "annotation": "\nThen /^there should be (an|no|\\d+) attachments? named \"([^\"]*?)\"$/ do |amount, filename|",
+    "glue_code": "Then /^there should be (an|no|\\d+) attachments? named \"([^\"]*?)\"$/ do |amount, filename|\n  current_email_attachments.select { |a| a.filename == filename }.size.should == parse_email_count(amount)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 147,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4187,
+    "annotation": "\nThen /^attachment (\\d+) should be named \"([^\"]*?)\"$/ do |index, filename|",
+    "glue_code": "Then /^attachment (\\d+) should be named \"([^\"]*?)\"$/ do |index, filename|\n  current_email_attachments[(index.to_i - 1)].filename.should == filename\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 151,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4188,
+    "annotation": "\nThen /^there should be (an|no|\\d+) attachments? of type \"([^\"]*?)\"$/ do |amount, content_type|",
+    "glue_code": "Then /^there should be (an|no|\\d+) attachments? of type \"([^\"]*?)\"$/ do |amount, content_type|\n  current_email_attachments.select { |a| a.content_type.include?(content_type) }.size.should == parse_email_count(amount)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 155,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4189,
+    "annotation": "\nThen /^attachment (\\d+) should be of type \"([^\"]*?)\"$/ do |index, content_type|",
+    "glue_code": "Then /^attachment (\\d+) should be of type \"([^\"]*?)\"$/ do |index, content_type|\n  current_email_attachments[(index.to_i - 1)].content_type.should include(content_type)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 159,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4190,
+    "annotation": "\nThen /^all attachments should not be blank$/ do",
+    "glue_code": "Then /^all attachments should not be blank$/ do\n  current_email_attachments.each do |attachment|\n    attachment.read.size.should_not == 0\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 163,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4191,
+    "annotation": "\nThen /^show me a list of email attachments$/ do",
+    "glue_code": "Then /^show me a list of email attachments$/ do\n  EmailSpec::EmailViewer::save_and_open_email_attachments_list(current_email)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 169,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4192,
+    "annotation": "\nWhen /^(?:I|they) follow \"([^\"]*?)\" in the email$/ do |link|",
+    "glue_code": "When /^(?:I|they) follow \"([^\"]*?)\" in the email$/ do |link|\n  visit_in_email(link)\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 177,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4193,
+    "annotation": "\nWhen /^(?:I|they) click the first link in the email$/ do",
+    "glue_code": "When /^(?:I|they) click the first link in the email$/ do\n  click_first_link_in_email\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 181,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4194,
+    "annotation": "\nThen /^save and open current email$/ do",
+    "glue_code": "Then /^save and open current email$/ do\n  EmailSpec::EmailViewer::save_and_open_email(current_email)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 191,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4195,
+    "annotation": "\nThen /^save and open all text emails$/ do",
+    "glue_code": "Then /^save and open all text emails$/ do\n  EmailSpec::EmailViewer::save_and_open_all_text_emails\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 195,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4196,
+    "annotation": "\nThen /^save and open all html emails$/ do",
+    "glue_code": "Then /^save and open all html emails$/ do\n  EmailSpec::EmailViewer::save_and_open_all_html_emails\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 199,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4197,
+    "annotation": "\nThen /^save and open all raw emails$/ do",
+    "glue_code": "Then /^save and open all raw emails$/ do\n  EmailSpec::EmailViewer::save_and_open_all_raw_emails\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 203,
+    "file_info": {
+      "path": "features/step_definitions/email_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "email_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4198,
+    "annotation": "Given /^the database has the necessary lookup tables$/ do",
+    "glue_code": "  FactoryGirl.create(:locale, :name => 'American English', :code => 'en-US', :position => 5)\n  FactoryGirl.create(:locale, :name => 'British English', :code => 'en-GB', :position => 10)\n  FactoryGirl.create(:locale, :name => 'France French ', :code => 'fr', :position => 10)\n  FactoryGirl.create(:sprint_story_status, :status => 'To do', :code => SprintStoryStatus::DEFAULT_CODE)\n  FactoryGirl.create(:sprint_story_status, :status => 'Accepted', :code => SprintStoryStatus::ACCEPTED)\n  FactoryGirl.create(:sprint_story_status, :status => 'In progress', :code => SprintStoryStatus::IN_PROGRESS)\n  FactoryGirl.create(:sprint_story_status, :status => 'Completd', :code => SprintStoryStatus::COMPLETED)\n  FactoryGirl.create(:scoring_rule_fib)\n  FactoryGirl.create(:scoring_rule_modified_fib)\n  FactoryGirl.create(:scoring_rule_any)\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 1,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4199,
+    "annotation": "\nThen /^(?:|I )should see the page title \"([^\\\"]+)\"$/ do |title|",
+    "glue_code": "Then /^(?:|I )should see the page title \"([^\\\"]+)\"$/ do |title|\n  # sleep 0.2 unless page.has_css?(\"head title\") # https://github.com/thoughtbot/capybara-webkit/issues/36\n  page.title.should match(title)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 13,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4200,
+    "annotation": "\nThen /^(?:|I )should (|not )see the following error messages:$/ do |negation, error_messages|",
+    "glue_code": "Then /^(?:|I )should (|not )see the following error messages:$/ do |negation, error_messages|\n  error_messages.raw.flatten.each do |error_message|\n    failed = false\n    passed = false\n    all(:css, \".form_errors\").each do |content|\n      if negation.strip == \"not\"\n        failed = true if content.has_content?(error_message)\n      else\n        passed = true if content.has_content?(error_message)\n      end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 18,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4201,
+    "annotation": "\nThen /^(?:|I )should (|not )see the (notice|alert|error|warning) \"([^\"]+)\"$/ do |negation, notice_alert, message|",
+    "glue_code": "Then /^(?:|I )should (|not )see the (notice|alert|error|warning) \"([^\"]+)\"$/ do |negation, notice_alert, message|\n  notice_alert = 'error' if notice_alert == 'alert' # errors and alerts are stored in the same .error class\n  selector = \"#alert-space .#{notice_alert}\"\n  unless negation.strip == \"not\" && page.has_no_selector?(selector) # if notice not shown at all allow this to pass if in the negative\n    within(selector) do |content|\n      if negation.strip == \"not\"\n        page.should_not have_content(message)\n      else\n        page.should have_content(message)\n      end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 37,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4202,
+    "annotation": "\nThen /^\"([^\"]*)\"(?: within \"([^\"]+)\")? should be selected for (?:the )?\"([^\"]+)\"$/ do |value, selector, field|",
+    "glue_code": "Then /^\"([^\"]*)\"(?: within \"([^\"]+)\")? should be selected for (?:the )?\"([^\"]+)\"$/ do |value, selector, field|\n  supports_javascript = page.evaluate_script('true') rescue false\n  if (supports_javascript)\n    scope = selector_to(selector)\n    field = selector_to(field)\n    page.evaluate_script(\"$('#{scope} #{field} option:contains(#{value}):selected').length\").should > 0\n  else\n    # found this method to be less reliable than JQuery :selected as unless selected is explicitly defined\n    #  for the option, this XPath returns not selected\n    with_scope(selector_to(selector)) do\n      field = find_field(selector_to(field))\n      field.find(:xpath, \".//option[@selected][text() = '#{value}']\").should be_present\n    end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 51,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4203,
+    "annotation": "\nThen /^\"([^\"]*)\" should be an option for (?:the )?\"([^\"]+)\"$/ do |value, field|",
+    "glue_code": "Then /^\"([^\"]*)\" should be an option for (?:the )?\"([^\"]+)\"$/ do |value, field|\n  field = selector_to(field)\n  page.evaluate_script(\"$('#{field} option:contains(#{value})').length\").should > 0\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 67,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4204,
+    "annotation": "When /^(?:|I )(click|hover over) (?:|the element |on |on the |the )\"([^\"]+)\"(?: within (?:|the )\"([^\"]+)\")?$/ do |action, selector, scope|",
+    "glue_code": "  action = (action == 'click' ? '.mousedown().click()' : '.mouseover()')\n  selector = selector_to(selector)\n  scope = scope.blank? ? '' : \"#{selector_to(scope)} \"\n  page.execute_script \"$(':focus').blur()\"\n  sleep 0.25\n  page.evaluate_script(\"$('#{scope}#{selector.gsub(/'/,'\"')}').length\").should > 0\n  page.execute_script \"$('#{scope}#{selector.gsub(/'/,'\"')}')#{action}\"\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 74,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4205,
+    "annotation": "\nWhen /^(?:|I )I blur the focus|the focus is blurred$/ do",
+    "glue_code": "When /^(?:|I )I blur the focus|the focus is blurred$/ do\n  page.execute_script \"$(':focus').blur()\"\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 83,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4206,
+    "annotation": "\nWhen /^(?:|I )fill in \"([^\"]+)\" using Javascript with \"([^\"]+)\"$/ do |selector, value|",
+    "glue_code": "When /^(?:|I )fill in \"([^\"]+)\" using Javascript with \"([^\"]+)\"$/ do |selector, value|\n  page.evaluate_script(\"$('#{selector_to(selector)}').length\").should > 0\n  page.execute_script \"$('#{selector_to(selector)}').val('#{value}').keyup().blur();\"\n  sleep 0.25\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 87,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4207,
+    "annotation": "\nWhen /^(?:|I )(|un)check the (first|second|third|fourth|fifth|\\d+(?:th|st|nd|rd)) checkbox$/ do |negation, position|",
+    "glue_code": "When /^(?:|I )(|un)check the (first|second|third|fourth|fifth|\\d+(?:th|st|nd|rd)) checkbox$/ do |negation, position|\n  position = string_quantity_to_numeric(position) - 1\n  page.evaluate_script(\"$($('input[type=checkbox]')[#{position}]).length\").should > 0\n  checked = page.evaluate_script(\"$($('input[type=checkbox]')[#{position}]).attr('checked')\")\n  if checked != (negation == 'un') # don't do anything if already checked\n    page.execute_script \"$($('input[type=checkbox]')[#{position}]).click()\"\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 93,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4208,
+    "annotation": "\nThen /^the (first|second|third|fourth|fifth|\\d+(?:th|st|nd|rd)) (checkbox|toggle box) should be (|un)checked$/ do |position, element_type, negation|",
+    "glue_code": "Then /^the (first|second|third|fourth|fifth|\\d+(?:th|st|nd|rd)) (checkbox|toggle box) should be (|un)checked$/ do |position, element_type, negation|\n  position = string_quantity_to_numeric(position) - 1\n  if element_type == 'checkbox'\n    page.evaluate_script(\"$($('input[type=checkbox]')[#{position}]).attr('checked') + ''\").should == (negation == 'un' ? 'undefined' : 'checked')\n  else\n    page.evaluate_script(\"$($('.toggle-switch')[#{position}]).is('.checked')\").should == (negation == 'un' ? false : true)\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 102,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4209,
+    "annotation": "\nThen /^(?:|I )there should be (\\d+) (?:|elements matching )\"([^\"]+)\"(?:| elements)$/ do |quantity, selector|",
+    "glue_code": "Then /^(?:|I )there should be (\\d+) (?:|elements matching )\"([^\"]+)\"(?:| elements)$/ do |quantity, selector|\n  selector = selector_to(selector)\n  page.evaluate_script(\"$('#{selector.gsub(/'/,'\"')}').length\").to_i.should == quantity.to_i\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 111,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4210,
+    "annotation": "\nThen /^within (?:|the )\"([^\"]*)\" there should (|not )be a clickable element with the text \"([^\"]*)\"$/ do |selector, negation, text|",
+    "glue_code": "Then /^within (?:|the )\"([^\"]*)\" there should (|not )be a clickable element with the text \"([^\"]*)\"$/ do |selector, negation, text|\n  selector = selector_to(selector)\n  jquery_selector = %{$('#{selector}').find('input[value=\"#{text}\"],button:contains(\"#{text}\"),a:contains(\"#{text}\")').length}\n  if negation == 'not '\n    page.evaluate_script(jquery_selector).should == 0\n  else\n    page.evaluate_script(jquery_selector).should > 0\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 116,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4211,
+    "annotation": "\nThen /^(?:a |the )(?:|element )\"([^\"]+)\" should (|not )be visible$/ do |selector, negation|",
+    "glue_code": "Then /^(?:a |the )(?:|element )\"([^\"]+)\" should (|not )be visible$/ do |selector, negation|\n  selector = selector_to(selector)\n  page.evaluate_script(\"$('#{selector}').is(':visible')\").should (negation.strip == \"not\" ? be_false : be_true)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 126,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4212,
+    "annotation": "\nThen /^(?:the |)\"([^\"]+)\" should (|not )be disabled$/ do |field_selector, negation|",
+    "glue_code": "Then /^(?:the |)\"([^\"]+)\" should (|not )be disabled$/ do |field_selector, negation|\n  selector = selector_to(field_selector)\n  if negation == 'not '\n    all_enabled = page.evaluate_script <<-JS\n      (function() {\n        var allEnabled = true;\n        $('#{field_selector}').each(function(index, elem) { if ($(elem).attr('disabled')) { allEnabled = false; } });\n        return allEnabled;\n      })();\n    JS\n    all_enabled.should == true\n  else\n    all_disabled = page.evaluate_script <<-JS\n      (function() {\n        var allDisabled = true;\n        $('#{field_selector}').each(function(index, elem) { if (!$(elem).attr('disabled')) { allDisabled = false; } });\n        return allDisabled;\n      })();\n    JS\n    all_disabled.should == true\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 131,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4213,
+    "annotation": "\nThen /^I should see the following data in column (\\d+) of \"([^\"]+)\" table:$/ do |data_column, table_path, expected_table|",
+    "glue_code": "Then /^I should see the following data in column (\\d+) of \"([^\"]+)\" table:$/ do |data_column, table_path, expected_table|\n  table_path = selector_to(table_path)\n  actual_table = find(table_path).all('tr').map do |row|\n    row.all(\"th:nth-child(#{data_column}),td:nth-child(#{data_column})\").map do |cell|\n      text = cell.text.strip\n      text = text.gsub(cell.find('select,input').text.strip, '') if cell.has_css?('select,input') # strip out any text from form elements\n      text\n    end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 154,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4214,
+    "annotation": "\nWhen /^(?:|I )wait (?:|for (?:|AJAX for ))(\\d+(?:|\\.\\d+)) seconds?$/ do |time|",
+    "glue_code": "When /^(?:|I )wait (?:|for (?:|AJAX for ))(\\d+(?:|\\.\\d+)) seconds?$/ do |time|\n  sleep time.to_f\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 169,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4215,
+    "annotation": "\nThen /^(?:|I )start (?:the debugger|debugging)$/ do",
+    "glue_code": "Then /^(?:|I )start (?:the debugger|debugging)$/ do\n  debugger\n  page\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 173,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4216,
+    "annotation": "\nWhen /^(?:|I )wait for AJAX requests?$/ do",
+    "glue_code": "When /^(?:|I )wait for AJAX requests?$/ do\n  wait_for_ajax\n  sleep 0.5\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 178,
+    "file_info": {
+      "path": "features/step_definitions/shared_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "shared_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4271,
+    "annotation": "\nGiven /^(?:|I )am on (.+)$/ do |page_name|",
+    "glue_code": "Given /^(?:|I )am on (.+)$/ do |page_name|\n  visit path_to(page_name)\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 18,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4272,
+    "annotation": "\nWhen /^(?:|I )go to (.+)$/ do |page_name|",
+    "glue_code": "When /^(?:|I )go to (.+)$/ do |page_name|\n  visit path_to(page_name)\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 22,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4273,
+    "annotation": "\nWhen /^(?:|I )follow \"([^\"]*)\"(?: within \"([^\"]*)\")?$/ do |link, selector|",
+    "glue_code": "When /^(?:|I )follow \"([^\"]*)\"(?: within \"([^\"]*)\")?$/ do |link, selector|\n  with_scope(selector_to(selector)) do\n    click_link(link, match: :first)\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 26,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4274,
+    "annotation": "\nWhen /^(?:|I )fill in \"([^\"]*)\" with \"([^\"]*)\"(?: within \"([^\"]*)\")?$/ do |field, value, selector|",
+    "glue_code": "When /^(?:|I )fill in \"([^\"]*)\" with \"([^\"]*)\"(?: within \"([^\"]*)\")?$/ do |field, value, selector|\n  with_scope(selector) do\n    fill_in(field, :with => value, match: :first)\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 32,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4275,
+    "annotation": "\nWhen /^(?:|I )fill in \"([^\"]*)\" for \"([^\"]*)\"(?: within \"([^\"]*)\")?$/ do |value, field, selector|",
+    "glue_code": "When /^(?:|I )fill in \"([^\"]*)\" for \"([^\"]*)\"(?: within \"([^\"]*)\")?$/ do |value, field, selector|\n  with_scope(selector) do\n    fill_in(field, :with => value)\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 38,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4276,
+    "annotation": "When /^(?:|I )fill in the following(?: within \"([^\"]*)\")?:$/ do |selector, fields|",
+    "glue_code": "  with_scope(selector) do\n    fields.rows_hash.each do |name, value|\n      When %{I fill in \"#{name}\" with \"#{value}\"}\n    end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 56,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4277,
+    "annotation": "      When %{I fill in \"#{name}\" with \"#{value}\"}",
+    "glue_code": "    end\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 59,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4278,
+    "annotation": "\nWhen /^(?:|I )check \"([^\"]*)\"(?: within \"([^\"]*)\")?$/ do |field, selector|",
+    "glue_code": "When /^(?:|I )check \"([^\"]*)\"(?: within \"([^\"]*)\")?$/ do |field, selector|\n  with_scope(selector) do\n    check(field)\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 63,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4279,
+    "annotation": "\nWhen /^(?:|I )uncheck \"([^\"]*)\"(?: within \"([^\"]*)\")?$/ do |field, selector|",
+    "glue_code": "When /^(?:|I )uncheck \"([^\"]*)\"(?: within \"([^\"]*)\")?$/ do |field, selector|\n  with_scope(selector) do\n    uncheck(field)\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 69,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4280,
+    "annotation": "\nWhen /^(?:|I )choose \"([^\"]*)\"(?: within \"([^\"]*)\")?$/ do |field, selector|",
+    "glue_code": "When /^(?:|I )choose \"([^\"]*)\"(?: within \"([^\"]*)\")?$/ do |field, selector|\n  with_scope(selector) do\n    choose(field)\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 75,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4281,
+    "annotation": "\nWhen /^(?:|I )attach the file \"([^\"]*)\" to \"([^\"]*)\"(?: within \"([^\"]*)\")?$/ do |path, field, selector|",
+    "glue_code": "When /^(?:|I )attach the file \"([^\"]*)\" to \"([^\"]*)\"(?: within \"([^\"]*)\")?$/ do |path, field, selector|\n  with_scope(selector) do\n    attach_file(field, path)\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 81,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4282,
+    "annotation": "\nThen /^(?:|I )should see JSON:$/ do |expected_json|",
+    "glue_code": "Then /^(?:|I )should see JSON:$/ do |expected_json|\n  require 'json'\n  expected = JSON.pretty_generate(JSON.parse(expected_json))\n  actual   = JSON.pretty_generate(JSON.parse(response.body))\n  expected.should == actual\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 87,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4283,
+    "annotation": "\nThen /^the \"([^\"]*)\" (disabled )?field(?: within \"([^\"]*)\")? should (|not )(contain \"([^\"]*)\"|be empty)$/ do |field, disabled, selector, negation, check_for_empty, value|",
+    "glue_code": "Then /^the \"([^\"]*)\" (disabled )?field(?: within \"([^\"]*)\")? should (|not )(contain \"([^\"]*)\"|be empty)$/ do |field, disabled, selector, negation, check_for_empty, value|\n  with_scope(selector) do\n    field = find_field(field, disabled: disabled.try(:strip) == 'disabled')\n    field_value = (field.tag_name == 'textarea') ? field.text : field.value\n    if negation == 'not '\n      if check_for_empty == 'be empty'\n        field_value.should_not == \"\"\n      else\n        field_value.should_not =~ /#{value}/\n      end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 94,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4284,
+    "annotation": "\nThen /^the \"([^\"]*)\" checkbox(?: within \"([^\"]*)\")? should be checked$/ do |label, selector|",
+    "glue_code": "Then /^the \"([^\"]*)\" checkbox(?: within \"([^\"]*)\")? should be checked$/ do |label, selector|\n  with_scope(selector) do\n    field_checked = find_field(label)['checked']\n    if field_checked.respond_to? :should\n      field_checked.should be_true\n    else\n      assert field_checked\n    end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 114,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4285,
+    "annotation": "\nThen /^the \"([^\"]*)\" checkbox(?: within \"([^\"]*)\")? should not be checked$/ do |label, selector|",
+    "glue_code": "Then /^the \"([^\"]*)\" checkbox(?: within \"([^\"]*)\")? should not be checked$/ do |label, selector|\n  with_scope(selector) do\n    field_checked = find_field(label)['checked']\n    if field_checked.respond_to? :should\n      field_checked.should be_false\n    else\n      assert !field_checked\n    end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 125,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4286,
+    "annotation": "\nThen /^(?:|I )should be on (.+)$/ do |page_name|",
+    "glue_code": "Then /^(?:|I )should be on (.+)$/ do |page_name|\n  current_path = URI.parse(current_url).path\n  if current_path.respond_to? :should\n    current_path.should == path_to(page_name)\n  else\n    assert_equal path_to(page_name), current_path\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 136,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4287,
+    "annotation": "\nThen /^(?:|I )should have the following query string:$/ do |expected_pairs|",
+    "glue_code": "Then /^(?:|I )should have the following query string:$/ do |expected_pairs|\n  query = URI.parse(current_url).query\n  actual_params = query ? CGI.parse(query) : {}\n  expected_params = {}\n  expected_pairs.rows_hash.each_pair{|k,v| expected_params[k] = v.split(',')}\n\n  if actual_params.respond_to? :should\n    actual_params.should == expected_params\n  else\n    assert_equal expected_params, actual_params\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 145,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4288,
+    "annotation": "\nThen /^show me the page$/ do",
+    "glue_code": "Then /^show me the page$/ do\n  save_and_open_page\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 158,
+    "file_info": {
+      "path": "features/step_definitions/web_steps.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4160,
+    "annotation": "When /^(?:|I )press \"([^\"]*)\"(?: within (?:|the )\"([^\"]*)\")?$/ do |button, selector|",
+    "glue_code": "  selector_css = selector_to(selector)\n  sleep 0.2 if selector_css.present? && !page.has_css?(selector_css) # https://github.com/thoughtbot/capybara-webkit/issues/36\n  with_scope(selector_css) do\n    click_button(selector_to(button, :dont_translate_to_css=>true))\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 1,
+    "file_info": {
+      "path": "features/step_definitions/web_steps_extra.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps_extra.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4161,
+    "annotation": "\nThen /^I should (|not )see (?:|the text )\"([^\"]+)\"(?:| within (?:|the |a )\"([^\"]+)\")$/ do |negation, text, selector|",
+    "glue_code": "Then /^I should (|not )see (?:|the text )\"([^\"]+)\"(?:| within (?:|the |a )\"([^\"]+)\")$/ do |negation, text, selector|\n  with_scope(selector_to(selector)) do |content|\n    if negation.strip == \"not\"\n      page.should_not have_content(text)\n    else\n      page.should have_content(text)\n    end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 8,
+    "file_info": {
+      "path": "features/step_definitions/web_steps_extra.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps_extra.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4162,
+    "annotation": "\nWhen /^(?:|I )select \"([^\"]*)\" from \"([^\"]*)\"(?: within \"([^\\\"]*)\")?$/ do |value, field, selector|",
+    "glue_code": "When /^(?:|I )select \"([^\"]*)\" from \"([^\"]*)\"(?: within \"([^\\\"]*)\")?$/ do |value, field, selector|\n  supports_javascript = page.evaluate_script('true') rescue false\n  if (supports_javascript)\n    scope = selector_to(selector)\n    field = selector_to(field)\n    field = \"select#{field}\" unless field =~ /^select/i\n    page.evaluate_script(\"$('#{scope} #{field}').find('option:contains(#{value})').length\").should > 0\n    page.execute_script \"$('#{scope} #{field}').find('option:contains(#{value})').attr('selected',true).end().change()\"\n  else\n    # found this method to be less reliable than JQuery as the event fired for on('change') was null\n    with_scope(selector_to(selector)) do\n      select(value, :from => selector_to(field, :dont_translate_to_css=>true))\n    end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 18,
+    "file_info": {
+      "path": "features/step_definitions/web_steps_extra.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps_extra.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 4163,
+    "annotation": "\nThen /take a snapshot(| and show me the page)/ do |show_me|",
+    "glue_code": "Then /take a snapshot(| and show me the page)/ do |show_me|\n  page.driver.render Rails.root.join(\"tmp/capybara/#{Time.now.strftime('%Y-%m-%d-%H-%M-%S')}.png\") if page.driver.respond_to?(:render)\n  step %{show me the page} if !show_me.blank?\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 34,
+    "file_info": {
+      "path": "features/step_definitions/web_steps_extra.rb",
+      "directory": "features/step_definitions",
+      "filename": "web_steps_extra.rb",
+      "extension": ".rb"
+    }
+  }
+]

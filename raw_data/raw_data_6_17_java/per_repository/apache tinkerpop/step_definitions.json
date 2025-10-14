@@ -1,0 +1,526 @@
+{
+    "step_definitions_per_repo": {
+        "step_definitions_id": 0,
+        "step_definitions": [
+            {
+                "step_definition_id": 1161,
+                "annotation": "@given(\"the {graph_name:w} graph\")",
+                "glue_code": "def choose_graph(step, graph_name):\n    step.context.ignore = False\n    tagset = [tag.name for tag in step.all_tags]\n    if not step.context.ignore:\n        step.context.ignore = \"AllowNullPropertyValues\" in tagset\n    if not step.context.ignore:\n        step.context.ignore = \"StepSubgraph\" in tagset\n    if not step.context.ignore:\n        step.context.ignore = \"StepTree\" in tagset\n\n    # TINKERPOP-3055\n    if not step.context.ignore:\n        step.context.ignore = \"WithReservedKeysVerificationStrategy\" in tagset\n\n    if (step.context.ignore):\n        return\n\n    step.context.graph_name = graph_name\n    step.context.g = traversal().with_(step.context.remote_conn[graph_name]).with_('language', 'gremlin-lang')\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "graph_name:w"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 76,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gremlin-python/src/main/python/radish/feature_steps.py",
+                    "directory": "gremlin-python/src/main/python/radish",
+                    "filename": "feature_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 1162,
+                "annotation": "@given(\"the graph initializer of\")",
+                "glue_code": "def initialize_graph(step):\n    if (step.context.ignore):\n        return\n\n    t = step.context.traversals.pop(0)(g=step.context.g)\n\n    # just be sure that the traversal returns something to prove that it worked to some degree. probably\n    # is overkill to try to assert the complete success of this init operation. presumably the test\n    # suite would fail elsewhere if this didn't work which would help identify a problem.\n    result = t.to_list()\n    assert len(result) > 0\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 98,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gremlin-python/src/main/python/radish/feature_steps.py",
+                    "directory": "gremlin-python/src/main/python/radish",
+                    "filename": "feature_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 1163,
+                "annotation": "@given(\"an unsupported test\")",
+                "glue_code": "def unsupported_scenario(step):\n    # this is a do nothing step as the test can't be supported for whatever reason\n    return\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 112,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gremlin-python/src/main/python/radish/feature_steps.py",
+                    "directory": "gremlin-python/src/main/python/radish",
+                    "filename": "feature_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 1164,
+                "annotation": "@given(\"using the parameter {param_name:w} defined as {param:QuotedString}\")",
+                "glue_code": "def add_parameter(step, param_name, param):\n    if (step.context.ignore):\n        return\n\n    if not hasattr(step.context, \"traversal_params\"):\n        step.context.traversal_params = {}\n\n    step.context.traversal_params[param_name] = _convert(param.replace('\\\\\"', '\"'), step.context)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "param_name:w",
+                    "param:QuotedString"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 118,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gremlin-python/src/main/python/radish/feature_steps.py",
+                    "directory": "gremlin-python/src/main/python/radish",
+                    "filename": "feature_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 1165,
+                "annotation": "@given(\"the traversal of\")",
+                "glue_code": "def translate_traversal(step):\n    if step.context.ignore == False:\n        step.context.ignore = step.text in ignores\n    if step.context.ignore:\n        return\n\n    p = {}\n    if hasattr(step.context, \"traversal_params\"):\n        # user flag \"parameterize\", when set to 'true' will use GValue to parameterize parameters instead of flattening them out into string\n        if world.config.user_data.get(\"parameterize\"):\n            for k, v in step.context.traversal_params.items():\n                p[k] = GValue(k, v)\n        else:\n            p = step.context.traversal_params\n\n    localg = step.context.g.with_('language', 'gremlin-lang')\n    tagset = [tag.name for tag in step.all_tags]\n    if \"GraphComputerOnly\" in tagset:\n        localg = step.context.g.with_('language', 'gremlin-lang').with_computer()\n    p['g'] = localg\n    step.context.traversal = step.context.traversals.pop(0)(**p)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 129,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gremlin-python/src/main/python/radish/feature_steps.py",
+                    "directory": "gremlin-python/src/main/python/radish",
+                    "filename": "feature_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 1166,
+                "annotation": "@when(\"iterated to list\")",
+                "glue_code": "def iterate_the_traversal(step):\n    if step.context.ignore:\n        return\n\n    try:\n        step.context.result = list(map(lambda x: _convert_results(x), step.context.traversal.to_list()))\n        step.context.failed = False\n        step.context.failed_message = ''\n    except Exception as e:\n        step.context.failed = True\n        step.context.failed_message = getattr(e, 'message', repr(e))\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 153,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gremlin-python/src/main/python/radish/feature_steps.py",
+                    "directory": "gremlin-python/src/main/python/radish",
+                    "filename": "feature_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 1167,
+                "annotation": "@when(\"iterated next\")",
+                "glue_code": "def next_the_traversal(step):\n    if step.context.ignore:\n        return\n\n    try:\n        step.context.result = list(map(lambda x: _convert_results(x), step.context.traversal.next()))\n        step.context.failed = False\n        step.context.failed_message = ''\n    except Exception as e:\n        step.context.failed = True\n        step.context.failed_message = getattr(e, 'message', repr(e))\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 167,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gremlin-python/src/main/python/radish/feature_steps.py",
+                    "directory": "gremlin-python/src/main/python/radish",
+                    "filename": "feature_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 1168,
+                "annotation": "@then(\"the traversal will raise an error\")",
+                "glue_code": "def raise_an_error(step):\n    if (step.context.ignore):\n        return\n\n    assert_that(step.context.failed, equal_to(True))\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 181,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gremlin-python/src/main/python/radish/feature_steps.py",
+                    "directory": "gremlin-python/src/main/python/radish",
+                    "filename": "feature_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 1169,
+                "annotation": "@then(\"the traversal will raise an error with message {comparison:w} text of {expected_message:QuotedString}\")",
+                "glue_code": "def raise_an_error_with_message(step, comparison, expected_message):\n    if (step.context.ignore):\n        return\n\n    assert_that(step.context.failed, equal_to(True))\n\n    if comparison == \"containing\":\n        assert_that(step.context.failed_message.upper(), contains_string(expected_message.upper()))\n    elif comparison == \"ending\":\n        assert_that(step.context.failed_message.upper(), ends_with(expected_message.upper()))\n    elif comparison == \"starting\":\n        assert_that(step.context.failed_message.upper(), starts_with(expected_message.upper()))\n    else:\n        raise ValueError(\"unknown comparison '\" + comparison + \"'- must be: containing, ending or starting\")\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "comparison:w",
+                    "expected_message:QuotedString"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 189,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gremlin-python/src/main/python/radish/feature_steps.py",
+                    "directory": "gremlin-python/src/main/python/radish",
+                    "filename": "feature_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 1170,
+                "annotation": "@then(\"the result should be {characterized_as:w}\")",
+                "glue_code": "def assert_result(step, characterized_as):\n    if step.context.ignore:\n        return\n\n    assert_that(step.context.failed, equal_to(False), step.context.failed_message)\n\n    if characterized_as == \"empty\":  # no results\n        assert_that(len(step.context.result), equal_to(0))\n    elif characterized_as == \"ordered\":  # results asserted in the order of the data table\n        _table_assertion(step.table, step.context.result, step.context, True)\n    elif characterized_as == \"unordered\":  # results asserted in any order\n        _table_assertion(step.table, step.context.result, step.context, False)\n    elif characterized_as == \"of\":  # results may be of any of the specified items in the data table\n        _any_assertion(step.table, step.context.result, step.context)\n    else:\n        raise ValueError(\"unknown data characterization of \" + characterized_as)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "characterized_as:w"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 206,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gremlin-python/src/main/python/radish/feature_steps.py",
+                    "directory": "gremlin-python/src/main/python/radish",
+                    "filename": "feature_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 1171,
+                "annotation": "@then(\"the graph should return {count:d} for count of {traversal_string:QuotedString}\")",
+                "glue_code": "def assert_side_effects(step, count, traversal_string):\n    if step.context.ignore:\n        return\n\n    assert_that(step.context.failed, equal_to(False), step.context.failed_message)\n\n    p = step.context.traversal_params if hasattr(step.context, \"traversal_params\") else {}\n    p['g'] = step.context.g\n    t = step.context.traversals.pop(0)(**p)\n\n    assert_that(t.count().next(), equal_to(count))\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "count:d",
+                    "traversal_string:QuotedString"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 225,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gremlin-python/src/main/python/radish/feature_steps.py",
+                    "directory": "gremlin-python/src/main/python/radish",
+                    "filename": "feature_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 1172,
+                "annotation": "@then(\"the result should have a count of {count:d}\")",
+                "glue_code": "def assert_count(step, count):\n    if step.context.ignore:\n        return\n\n    assert_that(step.context.failed, equal_to(False), step.context.failed_message)\n\n    assert_that(len(list(step.context.result)), equal_to(count))\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "count:d"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 239,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gremlin-python/src/main/python/radish/feature_steps.py",
+                    "directory": "gremlin-python/src/main/python/radish",
+                    "filename": "feature_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 1173,
+                "annotation": "@then(\"nothing should happen because\")",
+                "glue_code": "def nothing_happening(step):\n    return\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 249,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "gremlin-python/src/main/python/radish/feature_steps.py",
+                    "directory": "gremlin-python/src/main/python/radish",
+                    "filename": "feature_steps.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 2981,
+                "annotation": "\nGiven(",
+                "glue_code": "Given(/^the (.+) graph$/, function (graphName) {\n  // if the scenario is ignored then skip the test\n  if (ignoredScenarios[this.scenario]) {\n    return 'skipped';\n  }",
+                "glue_code_by_parser": "",
+                "original_keyword": "",
+                "keyword": "",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 100,
+                "regex_to_get_glue_code": "^\\s*@?(this\\.)?\\s*(Given|When|Then|And|But)\\s*\\(",
+                "file_info": {
+                    "path": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber/feature-steps.js",
+                    "directory": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber",
+                    "filename": "feature-steps.js",
+                    "extension": ".js"
+                }
+            },
+            {
+                "step_definition_id": 2982,
+                "annotation": "\nGiven(",
+                "glue_code": "Given('the graph initializer of', function (traversalText) {\n  const p = Object.assign({}, this.parameters);",
+                "glue_code_by_parser": "",
+                "original_keyword": "",
+                "keyword": "",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 118,
+                "regex_to_get_glue_code": "^\\s*@?(this\\.)?\\s*(Given|When|Then|And|But)\\s*\\(",
+                "file_info": {
+                    "path": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber/feature-steps.js",
+                    "directory": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber",
+                    "filename": "feature-steps.js",
+                    "extension": ".js"
+                }
+            },
+            {
+                "step_definition_id": 2983,
+                "annotation": "\nGiven(",
+                "glue_code": "Given('an unsupported test', () => {});\n\nGiven('the traversal of', function (traversalText) {\n  const p = Object.assign({}, this.parameters);\n  p.g = this.g;\n  this.traversal = gremlin[this.scenario].shift()(p);\n});",
+                "glue_code_by_parser": "",
+                "original_keyword": "",
+                "keyword": "",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 125,
+                "regex_to_get_glue_code": "^\\s*@?(this\\.)?\\s*(Given|When|Then|And|But)\\s*\\(",
+                "file_info": {
+                    "path": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber/feature-steps.js",
+                    "directory": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber",
+                    "filename": "feature-steps.js",
+                    "extension": ".js"
+                }
+            },
+            {
+                "step_definition_id": 2984,
+                "annotation": "\nGiven(",
+                "glue_code": "Given('the traversal of', function (traversalText) {\n  const p = Object.assign({}, this.parameters);",
+                "glue_code_by_parser": "",
+                "original_keyword": "",
+                "keyword": "",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 127,
+                "regex_to_get_glue_code": "^\\s*@?(this\\.)?\\s*(Given|When|Then|And|But)\\s*\\(",
+                "file_info": {
+                    "path": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber/feature-steps.js",
+                    "directory": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber",
+                    "filename": "feature-steps.js",
+                    "extension": ".js"
+                }
+            },
+            {
+                "step_definition_id": 2985,
+                "annotation": "\nGiven(",
+                "glue_code": "Given(/^using the parameter (.+) defined as \"(.+)\"$/, function (paramName, stringValue) {\n  // Remove escaped chars\n  stringValue = stringValue.replace(/\\\\\"/g, '\"');\n  let p = Promise.resolve();\n  if (this.graphName === 'empty') {\n    p = this.loadEmptyGraphData();\n  }",
+                "glue_code_by_parser": "",
+                "original_keyword": "",
+                "keyword": "",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 133,
+                "regex_to_get_glue_code": "^\\s*@?(this\\.)?\\s*(Given|When|Then|And|But)\\s*\\(",
+                "file_info": {
+                    "path": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber/feature-steps.js",
+                    "directory": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber",
+                    "filename": "feature-steps.js",
+                    "extension": ".js"
+                }
+            },
+            {
+                "step_definition_id": 2986,
+                "annotation": "\nWhen(",
+                "glue_code": "When('iterated to list', function () {\n  return this.traversal.toList().then(list => this.result = removeProperties(list)).catch(err => this.result = err);\n});\n\nWhen('iterated next', function () {",
+                "glue_code_by_parser": "",
+                "original_keyword": "",
+                "keyword": "",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 166,
+                "regex_to_get_glue_code": "^\\s*@?(this\\.)?\\s*(Given|When|Then|And|But)\\s*\\(",
+                "file_info": {
+                    "path": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber/feature-steps.js",
+                    "directory": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber",
+                    "filename": "feature-steps.js",
+                    "extension": ".js"
+                }
+            },
+            {
+                "step_definition_id": 2987,
+                "annotation": "\nWhen(",
+                "glue_code": "When('iterated next', function () {\n  return this.traversal.next().then(it => {\n    // for Path compare using the objects array\n    this.result = removeProperties(it.value instanceof Path ? it.value.objects : it.value )\n  }).catch(err => this.result = err);",
+                "glue_code_by_parser": "",
+                "original_keyword": "",
+                "keyword": "",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 170,
+                "regex_to_get_glue_code": "^\\s*@?(this\\.)?\\s*(Given|When|Then|And|But)\\s*\\(",
+                "file_info": {
+                    "path": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber/feature-steps.js",
+                    "directory": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber",
+                    "filename": "feature-steps.js",
+                    "extension": ".js"
+                }
+            },
+            {
+                "step_definition_id": 2988,
+                "annotation": "\nThen(",
+                "glue_code": "Then('the traversal will raise an error', function() {\n  expect(this.result).to.be.a.instanceof(Error);\n});\n\nThen(/^the traversal will raise an error with message (\\w+) text of \"(.+)\"$/, function(comparison, expectedMessage) {",
+                "glue_code_by_parser": "",
+                "original_keyword": "",
+                "keyword": "",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 177,
+                "regex_to_get_glue_code": "^\\s*@?(this\\.)?\\s*(Given|When|Then|And|But)\\s*\\(",
+                "file_info": {
+                    "path": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber/feature-steps.js",
+                    "directory": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber",
+                    "filename": "feature-steps.js",
+                    "extension": ".js"
+                }
+            },
+            {
+                "step_definition_id": 2989,
+                "annotation": "\nThen(",
+                "glue_code": "Then(/^the traversal will raise an error with message (\\w+) text of \"(.+)\"$/, function(comparison, expectedMessage) {\n  expect(this.result).to.be.a.instanceof(Error);\n  if (comparison === \"containing\") {\n    expect(this.result.message.toUpperCase()).to.contain(expectedMessage.toUpperCase())\n  } else if (comparison === \"starting\") {\n    expect(this.result.message.toUpperCase()).to.startWith(expectedMessage.toUpperCase())\n  } else if (comparison === \"ending\") {\n    expect(this.result.message.toUpperCase()).to.endWith(expectedMessage.toUpperCase())\n  } else {\n    throw new Error('unknown comparison \\'' + comparison + '\\'- must be: containing, ending or starting');\n  }",
+                "glue_code_by_parser": "",
+                "original_keyword": "",
+                "keyword": "",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 181,
+                "regex_to_get_glue_code": "^\\s*@?(this\\.)?\\s*(Given|When|Then|And|But)\\s*\\(",
+                "file_info": {
+                    "path": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber/feature-steps.js",
+                    "directory": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber",
+                    "filename": "feature-steps.js",
+                    "extension": ".js"
+                }
+            },
+            {
+                "step_definition_id": 2990,
+                "annotation": "\nThen(",
+                "glue_code": "Then(/^the result should be (\\w+)$/, function assertResult(characterizedAs, resultTable) {\n  if (this.result instanceof Error) {\n    console.error('Error encountered:', this.result.message, this.result.stack);\n  }",
+                "glue_code_by_parser": "",
+                "original_keyword": "",
+                "keyword": "",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 194,
+                "regex_to_get_glue_code": "^\\s*@?(this\\.)?\\s*(Given|When|Then|And|But)\\s*\\(",
+                "file_info": {
+                    "path": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber/feature-steps.js",
+                    "directory": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber",
+                    "filename": "feature-steps.js",
+                    "extension": ".js"
+                }
+            },
+            {
+                "step_definition_id": 2991,
+                "annotation": "\nThen(",
+                "glue_code": "Then('the result should be a subgraph with the following', _ => {\n  // subgraph is not supported yet in javascript\n});\n\nThen('the result should be a tree with a structure of', _ => {",
+                "glue_code_by_parser": "",
+                "original_keyword": "",
+                "keyword": "",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 222,
+                "regex_to_get_glue_code": "^\\s*@?(this\\.)?\\s*(Given|When|Then|And|But)\\s*\\(",
+                "file_info": {
+                    "path": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber/feature-steps.js",
+                    "directory": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber",
+                    "filename": "feature-steps.js",
+                    "extension": ".js"
+                }
+            },
+            {
+                "step_definition_id": 2992,
+                "annotation": "\nThen(",
+                "glue_code": "Then('the result should be a tree with a structure of', _ => {\n  // tree is not supported yet in javascript\n});\n\nThen(/^the graph should return (\\d+) for count of \"(.+)\"$/, function (stringCount, traversalText) {",
+                "glue_code_by_parser": "",
+                "original_keyword": "",
+                "keyword": "",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 226,
+                "regex_to_get_glue_code": "^\\s*@?(this\\.)?\\s*(Given|When|Then|And|But)\\s*\\(",
+                "file_info": {
+                    "path": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber/feature-steps.js",
+                    "directory": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber",
+                    "filename": "feature-steps.js",
+                    "extension": ".js"
+                }
+            },
+            {
+                "step_definition_id": 2993,
+                "annotation": "\nThen(",
+                "glue_code": "Then(/^the graph should return (\\d+) for count of \"(.+)\"$/, function (stringCount, traversalText) {\n  expect(this.result).to.not.be.a.instanceof(Error);\n\n  const p = Object.assign({}, this.parameters);",
+                "glue_code_by_parser": "",
+                "original_keyword": "",
+                "keyword": "",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 230,
+                "regex_to_get_glue_code": "^\\s*@?(this\\.)?\\s*(Given|When|Then|And|But)\\s*\\(",
+                "file_info": {
+                    "path": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber/feature-steps.js",
+                    "directory": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber",
+                    "filename": "feature-steps.js",
+                    "extension": ".js"
+                }
+            },
+            {
+                "step_definition_id": 2994,
+                "annotation": "\nThen(",
+                "glue_code": "Then(/^the result should have a count of (\\d+)$/, function (stringCount) {\n  expect(this.result).to.not.be.a.instanceof(Error);\n\n  const expected = parseInt(stringCount, 10);\n  if (!Array.isArray(this.result)) {\n    let count = 0;\n    if (this.result instanceof Map) {\n      count = this.result.size;\n    }\n    else if (typeof this.result === 'object') {\n      count = Object.keys(this.result).length;\n    }\n    else {\n      throw new Error('result not supported: ' + inspect(this.result));\n    }\n    expect(count).to.be.equal(expected);\n    return;\n  }",
+                "glue_code_by_parser": "",
+                "original_keyword": "",
+                "keyword": "",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 241,
+                "regex_to_get_glue_code": "^\\s*@?(this\\.)?\\s*(Given|When|Then|And|But)\\s*\\(",
+                "file_info": {
+                    "path": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber/feature-steps.js",
+                    "directory": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber",
+                    "filename": "feature-steps.js",
+                    "extension": ".js"
+                }
+            },
+            {
+                "step_definition_id": 2995,
+                "annotation": "\nThen(",
+                "glue_code": "Then('nothing should happen because', _ => {});\n\nfunction getSandbox(g, parameters) {\n  const sandbox = {\n    g: g,\n    __: __,\n    Barrier: barrier,\n    Cardinality: cardinality,\n    Column: column,\n    Direction: {\n      BOTH: direction.both,\n      IN: direction.in,\n      OUT: direction.out,\n      from_: direction.in,\n      to: direction.out,\n    },\n    Order: order,\n    P: P,\n    TextP: TextP,\n    IO: IO,\n    Pick: pick,\n    Pop: pop,\n    Scope: scope,\n    Operator: operator,\n    T: t,\n    toLong: toLong,\n    WithOptions: withOptions\n  };\n  // Pass the parameter to the sandbox\n  Object.keys(parameters).forEach(paramName => sandbox[paramName] = parameters[paramName]);\n  return sandbox;\n}",
+                "glue_code_by_parser": "",
+                "original_keyword": "",
+                "keyword": "",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 262,
+                "regex_to_get_glue_code": "^\\s*@?(this\\.)?\\s*(Given|When|Then|And|But)\\s*\\(",
+                "file_info": {
+                    "path": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber/feature-steps.js",
+                    "directory": "gremlin-javascript/src/main/javascript/gremlin-javascript/test/cucumber",
+                    "filename": "feature-steps.js",
+                    "extension": ".js"
+                }
+            }
+        ]
+    }
+}

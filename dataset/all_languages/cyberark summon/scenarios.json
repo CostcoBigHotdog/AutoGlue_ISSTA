@@ -1,0 +1,362 @@
+[
+  {
+    "feature": "envfile",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Running an env-consuming command",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nDB_PASSWORD: !var very/secret/db-password\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 91
+          },
+          {
+            "step": "And a secret \"very/secret/db-password\" with \"notSoSecret\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 92
+          },
+          {
+            "step": "When I successfully run `summon -p ./provider cat @SUMMONENVFILE`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain exactly \"DB_PASSWORD=notSoSecret\\n\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "fetching secrets",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Fetching a database password",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nDB_PASSWORD: !var very/secret/db-password\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 91
+          },
+          {
+            "step": "And a secret \"very/secret/db-password\" with \"notSoSecret\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 92
+          },
+          {
+            "step": "When I successfully run `summon -p ./provider env`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain \"DB_PASSWORD=notSoSecret\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Fetching a database username and non existent password",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nDB_USERNAME: !var very/secret/db-username\nDB_PASSWORD: !var very/secret/db-password-non-existent\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 91
+          },
+          {
+            "step": "And a secret \"very/secret/db-username\" with \"secretUsername\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 92
+          },
+          {
+            "step": "And a non-existent secret \"very/secret/db-password-non-existent\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 98
+          },
+          {
+            "step": "When I run `summon -p ./provider env`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain \"Error fetching variable DB_PASSWORD\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "literals",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "setting an application name",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nAPPLICATION_NAME: test-app\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 91
+          },
+          {
+            "step": "When I successfully run `summon -p ./provider env`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain \"APPLICATION_NAME=test-app\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "substitution",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Choosing secrets based on environment",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nDB_PASSWORD: !var env/$ENVIRONMENT/db-password\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 91
+          },
+          {
+            "step": "And a secret \"env/production/db-password\" with \"notSoSecret\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 92
+          },
+          {
+            "step": "And other secrets don't exist",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 96
+          },
+          {
+            "step": "When I successfully run `summon -D ENVIRONMENT=production -p ./provider env`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain \"DB_PASSWORD=notSoSecret\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Storing a deployement parameter in a variable",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nRAILS_ENV: $ENV\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 91
+          },
+          {
+            "step": "When I successfully run `summon -D ENV=production -p ./provider env`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain \"RAILS_ENV=production\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Quoting literal dollars",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nPROFIT: $$ $$ $$\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 91
+          },
+          {
+            "step": "When I successfully run `summon -p ./provider env`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain \"PROFIT=$ $ $\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Unrecognized variables",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nRAILS_ENV: $ENVIRONMENT\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 91
+          },
+          {
+            "step": "When I run `summon -D ENV=production -p ./provider env`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the exit status should not be 0",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Weird variable contents",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nMY_DEFINE: $DEFINE\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 91
+          },
+          {
+            "step": "When I successfully run `summon -D DEFINE=foo=bar -p ./provider env`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain \"MY_DEFINE=foo=bar\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Weird names",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nWHAT_IS_$ENV: $ENV\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 91
+          },
+          {
+            "step": "When I successfully run `summon -D ENV=world -p ./provider env`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain \"WHAT_IS_$ENV=world\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "temporary files",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "storing a public certificate as a literal in secrets.yml",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nGITHUB_CERTIFICATE: !file |\n  -----BEGIN CERTIFICATE-----\n  MIIF4DCCBMigAwIBAgIQDACTENIG2+M3VTWAEY3chzANBgkqhkiG9w0BAQsFADB1\n  [...]\n  XX4C2NesiZcLYbc2n7B9O+63M2k=\n  -----END CERTIFICATE-----\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 91
+          },
+          {
+            "step": "When I successfully run `summon -p ./provider sh -c 'cat $GITHUB_CERTIFICATE'`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n-----BEGIN CERTIFICATE-----\nMIIF4DCCBMigAwIBAgIQDACTENIG2+M3VTWAEY3chzANBgkqhkiG9w0BAQsFADB1\n[...]\nXX4C2NesiZcLYbc2n7B9O+63M2k=\n-----END CERTIFICATE-----\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "using a private key from the secret store",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"secrets.yml\" with:\n\"\"\"\nPRIVATE_KEY: !file:var app/production/private-key\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": 91
+          },
+          {
+            "step": "And a secret \"app/production/private-key\" with:\n\"\"\"\n-----BEGIN RSA PRIVATE KEY-----\nMGMCAQACEQDVXDbwF2wjP5YDqtiNgpjFAgMBAAECECO12Hgc43uOhav8FFKGPyEC\nCQDyFyg5bf6PzQIJAOGeeNvh6YTZAgkAn0Heo1EZ2q0CCAXJe84gCE5ZAgkAt00H\nLezhFX0=\n-----END RSA PRIVATE KEY-----\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": 94
+          },
+          {
+            "step": "When I successfully run `summon -p ./provider sh -c 'cat $PRIVATE_KEY'`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n-----BEGIN RSA PRIVATE KEY-----\nMGMCAQACEQDVXDbwF2wjP5YDqtiNgpjFAgMBAAECECO12Hgc43uOhav8FFKGPyEC\nCQDyFyg5bf6PzQIJAOGeeNvh6YTZAgkAn0Heo1EZ2q0CCAXJe84gCE5ZAgkAt00H\nLezhFX0=\n-----END RSA PRIVATE KEY-----\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  }
+]

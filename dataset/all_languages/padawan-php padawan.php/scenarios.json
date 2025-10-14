@@ -1,0 +1,1574 @@
+[
+  {
+    "feature": "Processing constructor assignments",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Getting properties list",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeClass\n{\n    public function __construct(SomeClass $a)\n    {\n        $this->prop = $a;\n\n    }\n\n    private $prop;\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$this->\" on the 8 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| prop | SomeClass |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Processing phpdoc",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Get properties list from classdoc",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\n/**\n * @property SomeClass $stdProp\n * @property-read string $roProp\n * @property-write string $woProp\n * @property bool $boolProp\n * @property int $intProp\n * @property int|bool|null $mixedProp\n */\nclass SomeClass\n{\n    public function __construct(SomeClass $a)\n    {\n        $this->prop = $a;\n\n    }\n\n    private $prop;\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$this->\" on the 16 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| boolProp | bool |\n| intProp | int |\n| mixedProp | int |\n| prop | SomeClass |\n| roProp | string |\n| stdProp | SomeClass |\n| woProp | string |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Class Scope",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Getting all methods and properties for $this",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeClass\n{\n    public function method1()\n    {\n\n    }\n    public function method2()\n    {\n\n    }\n    private function somePrivateMethod()\n    {\n\n    }\n    private $someDep;\n    public $someApi;\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$this->\" on the 7 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name |\n| method1 |\n| method2 |\n| someApi |\n| someDep |\n| somePrivateMethod |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Accessing only public methods and properties out of class",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeClass\n{\n    public function method3()\n    {\n\n    }\n    public function method4()\n    {\n\n    }\n    private function somePrivateMethod()\n    {\n\n    }\n    private $someDep;\n    public $someApi;\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$a = new SomeClass;\" on the 20 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I type \"$a->\" on the 21 line",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name |\n| method3 |\n| method4 |\n| someApi |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Accessing only public methods and properties for return",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeOtherClass\n{\n    public function methodOfOtherClass()\n    {\n\n    }\n    public function otherMethodOfOtherClass()\n    {\n\n    }\n    private function privateMethodOfOtherClass()\n    {\n\n    }\n    public $aPublicProperty;\n}\nclass SomeClass\n{\n    /**\n     * @return SomeOtherClass\n     */\n    public function method1()\n    {\n\n    }\n    public function method2()\n    {\n\n    }\n    private function somePrivateMethod()\n    {\n\n    }\n    private $someDep;\n    public $someApi;\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$a = new SomeClass;\" on the 39 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I type \"$a->method1()->\" on the 40 line",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name |\n| aPublicProperty |\n| methodOfOtherClass |\n| otherMethodOfOtherClass |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting all methods and properties for $this with @return $this",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeClass\n{\n    /**\n     * @return $this\n     */\n    public function method1()\n    {\n\n    }\n    public function method2()\n    {\n\n    }\n    private function somePrivateMethod()\n    {\n\n    }\n    private $someDep;\n    public $someApi;\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$this->method1()->\" on the 18 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name |\n| method1 |\n| method2 |\n| someApi |\n| someDep |\n| somePrivateMethod |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Accessing only public methods and properties for return $this",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeOtherClass\n{\n    public function methodOfOtherClass()\n    {\n\n    }\n    public function otherMethodOfOtherClass()\n    {\n\n    }\n    private function privateMethodOfOtherClass()\n    {\n\n\n    }\n    public $aPublicProperty;\n}\nclass SomeClass\n{\n    /**\n     * @return $this\n     */\n    public function method1()\n    {\n\n    }\n    public function method2()\n    {\n\n    }\n    private function somePrivateMethod()\n    {\n\n    }\n    private $someDep;\n    public $someApi;\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$a = new SomeClass;\" on the 15 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I type \"$a->method1()->\" on the 16 line",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name |\n| method1 |\n| method2 |\n| someApi |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting all static methods and properties by :: with @return static",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeClass\n{\n    /**\n     * @return static\n     */\n    public static function staticMethod()\n    {\n\n    }\n    private static function somePrivateStaticMethod()\n    {\n\n    }\n    public function method()\n    {\n\n    }\n    private function somePrivateMethod()\n    {\n\n    }\n    private static $someStaticDep;\n    public static $someStaticApi;\n    private $someDep;\n    public $someApi;\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"static::staticMethod()::\" on the 18 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name |\n| class |\n| somePrivateStaticMethod |\n| $someStaticApi |\n| $someStaticDep |\n| staticMethod |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting all non-static methods and properties by -> with @return static",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeClass\n{\n    /**\n     * @return static\n     */\n    public static function staticMethod()\n    {\n\n    }\n    private static function somePrivateStaticMethod()\n    {\n\n    }\n    public function method()\n    {\n\n    }\n    private function somePrivateMethod()\n    {\n\n    }\n    private static $someStaticDep;\n    public static $someStaticApi;\n    private $someDep;\n    public $someApi;\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"static::staticMethod()->\" on the 18 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name |\n| method |\n| someApi |\n| someDep |\n| somePrivateMethod |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Accessing only public static methods and properties",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeClass\n{\n    public static function staticMethod()\n    {\n\n    }\n    private static function somePrivateStaticMethod()\n    {\n\n    }\n    public function method()\n    {\n\n    }\n    private function somePrivateMethod()\n    {\n\n    }\n    private static $someStaticDep;\n    public static $someStaticApi;\n    private $someDep;\n    public $someApi;\n}\n\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"SomeClass::\" on the 26 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name |\n| class |\n| $someStaticApi |\n| staticMethod |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Accessing only public/protected methods and properties for parent",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeOtherClass\n{\n    public function publicApi()\n    {\n\n    }\n    protected function protectedMethod()\n    {\n\n    }\n    private function privateMethod()\n    {\n\n    }\n    public static function publicStaticApi()\n    {\n\n    }\n    protected static function protectedStaticMethod()\n    {\n\n    }\n    private static function privateStaticMethod()\n    {\n\n    }\n    public $aPublicProperty;\n    protected $aProtectedProperty;\n    private $aPrivateProperty;\n    public $aPublicStaticProperty;\n    protected $aProtectedStaticProperty;\n    private $aPrivateStaticProperty;\n}\n\nclass SomeClass extends SomeOtherClass\n{\n    public function method()\n    {\n\n    }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"parent::\" on the 41 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name |\n| class |\n| protectedMethod |\n| protectedStaticMethod |\n| publicApi |\n| publicStaticApi |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Completion in closure",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Getting closure argument",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\n$a = function (Test1 $test1, Test2 $test2) {\n\n};\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 4 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test1 | Test1 |\n| test2 | Test2 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting closure uses",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\n$test1 = new Test1();\n$test2 = new Test2();\n$test3 = [1,2,3,4];\n$a = function () use ($test1, $test2, &$test3) {\n\n};\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 7 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test1 | Test1 |\n| test2 | Test2 |\n| test3 | array |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting closure uses",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\n$test1 = new Test1();\n$test2 = new Test2();\n$test3 = [1,2,3,4];\n$a = function (Argument1 $arg1, Argument2 $arg2) use ($test1, $test2, &$test3) {\n\n};\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 7 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| arg1 | Argument1 |\n| arg2 | Argument2 |\n| test1 | Test1 |\n| test2 | Test2 |\n| test3 | array |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting closure argument in class method",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass Test1 {\n    public function foo() {\n        $a = function (Test1 $test1, Test2 $test2) {\n\n        };\n    }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 6 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| this | Test1 |\n| test1 | Test1 |\n| test2 | Test2 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting closure uses in class method",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass Test1 {\n    public function foo() {\n        $test1 = new Test1();\n        $test2 = new Test2();\n        $test3 = [1,2,3,4];\n        $a = function (Test1 $test1, Test2 $test2) use ($test1, $test2, &$test3) {\n\n        };\n    }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 9 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| this | Test1 |\n| test1 | Test1 |\n| test2 | Test2 |\n| test3 | array |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting closure uses in class method",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass Test1 {\n    public function foo() {\n        $test1 = new Test1();\n        $test2 = new Test2();\n        $test3 = [1,2,3,4];\n        $a = function (Argument1 $arg1, Argument2 $arg2) use ($test1, $test2, &$test3) {\n\n        };\n    }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 9 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| this | Test1 |\n| arg1 | Argument1 |\n| arg2 | Argument2 |\n| test1 | Test1 |\n| test2 | Test2 |\n| test3 | array |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting static closure argument in class method",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass Test1 {\n    public function foo() {\n        $a = static function (Test1 $test1, Test2 $test2) {\n\n        };\n    }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 6 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test1 | Test1 |\n| test2 | Test2 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting static closure uses in class method",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass Test1 {\n    public function foo() {\n        $test1 = new Test1();\n        $test2 = new Test2();\n        $test3 = [1,2,3,4];\n        $a = static function (Test1 $test1, Test2 $test2) use ($test1, $test2, &$test3) {\n\n        };\n    }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 9 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test1 | Test1 |\n| test2 | Test2 |\n| test3 | array |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting static closure uses in class method",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass Test1 {\n    public function foo() {\n        $test1 = new Test1();\n        $test2 = new Test2();\n        $test3 = [1,2,3,4];\n        $a = static function (Argument1 $arg1, Argument2 $arg2) use ($test1, $test2, &$test3) {\n\n        };\n    }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 9 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| arg1 | Argument1 |\n| arg2 | Argument2 |\n| test1 | Test1 |\n| test2 | Test2 |\n| test3 | array |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Names Completion",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Getting all global functions with prefix",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nfunction padawan_test_1(){}\nfunction padawan_test_2(){}\nfunction n_padawan_test_3(){}\nfunction padawan_other(){}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"padawan_test\" on the 7 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Menu |\n| padawan_test_1 |\n| padawan_test_2 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting core functions with prefix",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nfunction array_pop_custom(){}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"array_pop\" on the 4 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Menu |\n| array_pop_custom |\n| array_pop |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting core functions with prefix after assignment",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nfunction array_pop_custom(){}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$someVar = array_pop\" on the 4 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Menu |\n| array_pop_custom |\n| array_pop |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting all classes with prefix by extends",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeClass\n{\n}\n\nclass SomeOtherClass {}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \" extends SomeO\" on the 3 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Menu |\n| SomeOtherClass |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting all interfaces with prefix by implements",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeClass\n{\n}\n\ninterface SomeInterface {}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \" implements SomeI\" on the 3 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Menu |\n| SomeInterface |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting all classes with prefix by new",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeClass {}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"new Some\" on the 4 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Menu |\n| SomeClass |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting all namespaces with prefix by namespace",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nnamespace Test\\Test1\n{\n    class SomeClass {}\n}\n\nnamespace Test\\Test2 {}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"namespace Test\" on the 9 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Menu |\n| Test\\Test1 |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting all namespaces with prefix by use",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nnamespace Test\\Test1\n{\n    class SomeClass {}\n}\n\nnamespace Test\\Test2 {}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"use Test\" on the 9 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Menu |\n| Test\\Test1\\SomeClass |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Namespace Completion",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Getting namespaced completions inside of it",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nnamespace Test\\Test1;\n\nclass SomeClass\n{\n    /**\n     * @return SomeClass[]\n     */\n    public static function test()\n    {\n        return [];\n    }\n}\n\n$test = SomeClass::test();\n\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 17 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test | Test\\Test1\\SomeClass[] |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting namespaced completions out of it",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nnamespace Test\\Test1\n{\n    class SomeClass\n    {\n        /**\n         * @return SomeClass[]\n         */\n        public static function test()\n        {\n            return [];\n        }\n    }\n}\n\nnamespace\n{\n    use Test\\Test1;\n\n    $test = SomeClass::test();\n\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 22 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test | Test\\Test1\\SomeClass[] |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting namespaced completions from alias",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nnamespace Test\\Test1\n{\n    class SomeClass\n    {\n        public static function test()\n        {\n            return [];\n        }\n    }\n}\n\nnamespace\n{\n    use Test\\Test1 as Test2;\n\n    /** @var Test2\\SomeClass[] */\n    $test = [];\n\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 20 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test | Test\\Test1\\SomeClass[] |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting unqualified-namespaced completions",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nnamespace Test\\Test1\n{\n    class SomeClass\n    {\n        public static function test()\n        {\n            return [];\n        }\n    }\n}\n\nnamespace\n{\n    use Test as Test2;\n\n    /** @var Test2\\Test1\\SomeClass[] */\n    $test = [];\n\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 20 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test | Test\\Test1\\SomeClass[] |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Parameters Completion",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Getting native parameter list from function",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nfunction padawan_test($test1, string $test2, DateTime ...$test3)\n{\n\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 5 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test1 |  |\n| test2 | string |\n| test3 | DateTime[] |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting phpdoc parameter list from function",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\n/**\n * @param resource $test1\n * @param string $test2\n * @param DateTime[] $test3\n */\nfunction padawan_test($test1, $test2, ...$test3)\n{\n\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 10 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test1 | resource |\n| test2 | string |\n| test3 | DateTime[] |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting native parameter list from class method",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeClass\n{\n    public function test(SomeClass $test1, array $test2)\n    {\n\n    }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 7 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| this | SomeClass |\n| test1 | SomeClass |\n| test2 | array |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting phpdoc parameter list from class method",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeClass\n{\n    /**\n     * @param SomeClass $test1\n     * @param SomeClass[][] $test2\n     */\n    public function test(SomeClass $test1, $test2)\n    {\n\n    }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 11 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| this | SomeClass |\n| test1 | SomeClass |\n| test2 | SomeClass[][] |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Return Type Completion",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Getting native return type from function call",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nfunction padawan_test(): array {}\n$test = padawan_test();\n\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 5 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test | array |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting phpdoc return type from function call",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\n/**\n * @return string[][]\n */\nfunction padawan_test() {}\n$test = padawan_test();\n\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 8 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test | string[][] |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting native return type from class method call",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeClass\n{\n    public function test(): array\n    {\n        $test = $this->test();\n\n    }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 8 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| this | SomeClass |\n| test | array |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting phpdoc return type from class method call",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\nclass SomeClass\n{\n    /**\n     * @return SomeClass[]\n     */\n    public function test()\n    {\n        $test = $this->test();\n\n    }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 11 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| this | SomeClass |\n| test | SomeClass[] |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Variables Completion",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Getting all variables from the result of cast",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\n$test1 = (array)0;\n$test2 = (bool)0;\n$test3 = (double)0;\n$test4 = (int)0;\n$test5 = (object)0;\n$test6 = (string)0;\n\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 9 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test1 | array |\n| test2 | bool |\n| test3 | float |\n| test4 | int |\n| test5 | object |\n| test6 | string |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting all variables from the result of literal values",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\n$test1 = array();\n$test2 = [];\n$test3 = true;\n$test4 = false;\n$test5 = 0.0;\n$test6 = 0;\n$test7 = '';\n$test8 = \"{$test7}\";\n$test9 = `ls -a`;\n\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 12 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test1 | array |\n| test2 | array |\n| test3 | bool |\n| test4 | bool |\n| test5 | float |\n| test6 | int |\n| test7 | string |\n| test8 | string |\n| test9 | string |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting all variables from the result of operators",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\n$test1 = !!0;\n$test2 = isset($test1);\n$test3 = empty($test1);\n$test4 = print '';\n\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 7 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test1 | bool |\n| test2 | bool |\n| test3 | bool |\n| test4 | int |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting all variables from the result of magic constants",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\n$test1 = __LINE__;\n$test2 = __FILE__;\n$test3 = __DIR__;\n$test4 = __FUNCTION__;\n$test5 = __CLASS__;\n$test6 = __TRAIT__;\n$test7 = __METHOD__;\n$test8 = __NAMESPACE__;\n\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 11 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test1 | int |\n| test2 | string |\n| test3 | string |\n| test4 | string |\n| test5 | string |\n| test6 | string |\n| test7 | string |\n| test8 | string |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting all variables from the language structures",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\n$test1;\n$test2 = new DateTime();\n$test3 = clone $test2;\n$test4 = $test2;\n$test5 = $test3;\nunset($test4, $test5);\n\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 9 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test1 |  |\n| test2 | DateTime |\n| test3 | DateTime |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting global variables inside a function",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\n$test = [];\n\nfunction padawan_test() {\n\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"global $\" on the 6 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test | array |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting global/static variables inside a function",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\n$test1 = [];\n$test2 = [];\n$test3 = [];\n\nfunction padawan_test() {\n    global $test1, $test2;\n    static $test4 = 0;\n\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 10 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test1 | array |\n| test2 | array |\n| test4 | int |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting a variable inside a list expression",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\n/** @var string[] */\n$test1 = [];\n\nlist($test2, $test3) = $test1;\n[$test4, $test5] = $test1;\n\n/** @var string[][] */\n$test6 = [];\n\nlist($test7, , list($test8)) = $test6;\n[$test9, , [$test10]] = $test6;\n\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 14 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test1 | string[] |\n| test2 | string |\n| test3 | string |\n| test4 | string |\n| test5 | string |\n| test6 | string[][] |\n| test7 | string[] |\n| test8 | string |\n| test9 | string[] |\n| test10 | string |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting a variable inside a foreach statement",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\n/** @var string[][] */\n$test1 = [];\n\nforeach ($test1 as $test2) {\n    foreach ($test2 as list($test3, $test4)) {\n\n    }\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 8 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| test1 | string[][] |\n| test2 | string[] |\n| test3 | string |\n| test4 | string |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Getting a variable inside a catch statement",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there is a file with:\n\"\"\"\n<?php\n\ntry {\n    throw new RuntimeException();\n} catch (LogicException $e) {\n} catch (RuntimeException $e) {\n\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I type \"$\" on the 7 line",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I ask for completion",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I should get:\n| Name | Signature |\n| e | RuntimeException |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  }
+]

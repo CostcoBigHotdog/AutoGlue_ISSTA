@@ -1,0 +1,1829 @@
+[
+  {
+    "feature": "Add Service Commands",
+    "background": [
+      {
+        "step": "Given the test environment is setup",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the test environment is setup",
+        "simple_template": "the test environment is setup",
+        "regex_to_link_to_step": "^the\\ test\\ environment\\ is\\ setup$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am using a darwin OS",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am using a darwin OS",
+        "simple_template": "I am using a darwin OS",
+        "regex_to_link_to_step": "^I\\ am\\ using\\ a\\ darwin\\ OS$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And picobox has been installed",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "picobox has been installed",
+        "simple_template": "picobox has been installed",
+        "regex_to_link_to_step": "^picobox\\ has\\ been\\ installed$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am in a project directory called 'test'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am in a project directory called 'test'",
+        "simple_template": "I am in a project directory called 'test'",
+        "regex_to_link_to_step": "^I\\ am\\ in\\ a\\ project\\ directory\\ called\\ (.+?)$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I run `picobox init rails`",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I run `picobox init rails`",
+        "simple_template": "I run `picobox init rails`",
+        "regex_to_link_to_step": "^I\\ run\\ `picobox\\ init\\ rails`$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Adding service",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox service add postgres`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Adding postgres service\n      modify  .+test\\/docker-compose.yml\n        info  hostname 'postgres' is visible to other services\n        info  postgres user and password are 'picobox'\n  Service postgres added\n  Picobox starting \\[:spinner\\]\n  Picobox started!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docker-compose.yml\" should match:\n\"\"\"\nversion: '2'\nvolumes:\n  db-data:\n    external: false\n  bundle-data:\n    external: false\nservices:\n  dev:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes:\n    - \".:/var/www:cached\"\n    volumes_from:\n    - bundle\n    environment:\n      RAILS_ENV: development\n    hostname: picobox\n    ports:\n    - 80:3000\n    - 3000:3000\n    links:\n    - postgres\n  test:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes:\n    - \".:/var/www:cached\"\n    volumes_from:\n    - bundle\n    environment:\n      RAILS_ENV: test\n    hostname: picobox_test\n    links:\n    - postgres\n  webpack:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes_from:\n    - bundle\n    volumes:\n    - \".:/var/www:cached\"\n    environment:\n      RAILS_ENV: development\n    hostname: picobox\n    ports:\n    - 8080:8080\n  bundle:\n    image: busybox\n    volumes:\n    - bundle-data:/usr/local/bundle:cached\n  postgres:\n    image: postgres:9.4\n    volumes:\n    - db-data:/var/lib/postgresql/data\n    environment:\n      POSTGRES_USER: picobox\n      POSTGRES_PASSWORD: picobox\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Adding multiple services",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox service add postgres memcached redis`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Adding postgres service\n      modify  .+test\\/docker-compose.yml\n        info  hostname 'postgres' is visible to other services\n        info  postgres user and password are 'picobox'\n  Service postgres added\n  Adding memcached service\n      modify  .+test\\/docker-compose.yml\n        info  hostname 'memcached' is visible to other services\n  Service memcached added\n  Adding redis service\n      modify  .+test\\/docker-compose.yml\n        info  hostname 'redis' is visible to other services\n  Service redis added\n  Picobox starting \\[:spinner\\]\n  Picobox started!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docker-compose.yml\" should match:\n\"\"\"\nversion: '2'\nvolumes:\n  db-data:\n    external: false\n  bundle-data:\n    external: false\nservices:\n  dev:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes:\n    - \".:/var/www:cached\"\n    volumes_from:\n    - bundle\n    environment:\n      RAILS_ENV: development\n    hostname: picobox\n    ports:\n    - 80:3000\n    - 3000:3000\n    links:\n    - postgres\n    - memcached\n    - redis\n  test:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes:\n    - \".:/var/www:cached\"\n    volumes_from:\n    - bundle\n    environment:\n      RAILS_ENV: test\n    hostname: picobox_test\n    links:\n    - postgres\n  webpack:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes_from:\n    - bundle\n    volumes:\n    - \".:/var/www:cached\"\n    environment:\n      RAILS_ENV: development\n    hostname: picobox\n    ports:\n    - 8080:8080\n  bundle:\n    image: busybox\n    volumes:\n    - bundle-data:/usr/local/bundle:cached\n  postgres:\n    image: postgres:9.4\n    volumes:\n    - db-data:/var/lib/postgresql/data\n    environment:\n      POSTGRES_USER: picobox\n      POSTGRES_PASSWORD: picobox\n  memcached:\n    image: sameersbn/memcached:latest\n    environment:\n      CACHE_SIZE: '64'\n  redis:\n    image: redis\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Adding same service multiple times",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox service add postgres`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox service add postgres`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the file named \"docker-compose.yml\" should match:\n\"\"\"\nversion: '2'\nvolumes:\n  db-data:\n    external: false\n  bundle-data:\n    external: false\nservices:\n  dev:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes:\n    - \".:/var/www:cached\"\n    volumes_from:\n    - bundle\n    environment:\n      RAILS_ENV: development\n    hostname: picobox\n    ports:\n    - 80:3000\n    - 3000:3000\n    links:\n    - postgres\n  test:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes:\n    - \".:/var/www:cached\"\n    volumes_from:\n    - bundle\n    environment:\n      RAILS_ENV: test\n    hostname: picobox_test\n    links:\n    - postgres\n  webpack:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes_from:\n    - bundle\n    volumes:\n    - \".:/var/www:cached\"\n    environment:\n      RAILS_ENV: development\n    hostname: picobox\n    ports:\n    - 8080:8080\n  bundle:\n    image: busybox\n    volumes:\n    - bundle-data:/usr/local/bundle:cached\n  postgres:\n    image: postgres:9.4\n    volumes:\n    - db-data:/var/lib/postgresql/data\n    environment:\n      POSTGRES_USER: picobox\n      POSTGRES_PASSWORD: picobox\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Adding multiple services with an undefined service",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox service add postgres geek redis`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Adding postgres service\n      modify  .+test\\/docker-compose.yml\n        info  hostname 'postgres' is visible to other services\n        info  postgres user and password are 'picobox'\n  Service postgres added\n  Adding geek service\n       error  geek service is not available...yet\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Adding service in project sub-directory",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a directory named \"lib\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I cd to \"lib\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox service add postgres`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Adding postgres service\n      modify  .+test\\/docker-compose.yml\n        info  hostname 'postgres' is visible to other services\n        info  postgres user and password are 'picobox'\n  Service postgres added\n  Picobox starting \\[:spinner\\]\n  Picobox started!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Adding unknown service",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox service add geek`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Adding geek service\n       error  geek service is not available...yet\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Adding service with missing docker_compose.yml",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \"docker-compose.yml\" does not exist",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox service add postgres`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Adding postgres service\n       error  could not open .+test\\/docker-compose.yml\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Adding service with only dev service (no test service)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the project is uninitialized",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `picobox init ruby`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox service add postgres`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `picobox service add redis`",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docker-compose.yml\" should match:\n\"\"\"\n---\nversion: '2'\nvolumes:\n  db-data:\n    external: false\n  bundle-data:\n    external: false\nservices:\n  dev:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes:\n    - \".:/var/www:cached\"\n    volumes_from:\n    - bundle\n    hostname: picobox\n    links:\n    - postgres\n    - redis\n  bundle:\n    image: busybox\n    volumes:\n    - bundle-data:/usr/local/bundle:cached\n  postgres:\n    image: postgres:9.4\n    volumes:\n    - db-data:/var/lib/postgresql/data\n    environment:\n      POSTGRES_USER: picobox\n      POSTGRES_PASSWORD: picobox\n  redis:\n    image: redis\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Adding service that has no post_install instructions",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox service add redis`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Adding redis service\n      modify  .+test\\/docker-compose.yml\n        info  hostname 'redis' is visible to other services\n  Service redis added\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "CLI Commands",
+    "background": [
+      {
+        "step": "Given the test environment is setup",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the test environment is setup",
+        "simple_template": "the test environment is setup",
+        "regex_to_link_to_step": "^the\\ test\\ environment\\ is\\ setup$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am using a darwin OS",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am using a darwin OS",
+        "simple_template": "I am using a darwin OS",
+        "regex_to_link_to_step": "^I\\ am\\ using\\ a\\ darwin\\ OS$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And picobox has been installed",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "picobox has been installed",
+        "simple_template": "picobox has been installed",
+        "regex_to_link_to_step": "^picobox\\ has\\ been\\ installed$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Picobox has a version",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox version`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain \"0.3.4\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox lists boxes",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox boxes`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Available boxes:\n    rails\n    ruby\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox lists services",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox service list`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Available services:\n    memcached\n    postgres\n    redis\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Init Commands",
+    "background": [
+      {
+        "step": "Given the test environment is setup",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the test environment is setup",
+        "simple_template": "the test environment is setup",
+        "regex_to_link_to_step": "^the\\ test\\ environment\\ is\\ setup$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am using a darwin OS",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am using a darwin OS",
+        "simple_template": "I am using a darwin OS",
+        "regex_to_link_to_step": "^I\\ am\\ using\\ a\\ darwin\\ OS$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And picobox has been installed",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "picobox has been installed",
+        "simple_template": "picobox has been installed",
+        "regex_to_link_to_step": "^picobox\\ has\\ been\\ installed$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am in a project directory called 'test'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am in a project directory called 'test'",
+        "simple_template": "I am in a project directory called 'test'",
+        "regex_to_link_to_step": "^I\\ am\\ in\\ a\\ project\\ directory\\ called\\ (.+?)$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Picobox init with rails box",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox init rails`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Initializing Project\n      create .+test\\/.picobox\n      create .+test\\/.picobox/project.ini\n  Project Initialized\n  Adding rails box\n      create .+test\\/.picobox/start\n       chmod .+test\\/.picobox/start\n      create .+test\\/docker-compose.yml\n      create .+test\\/Dockerfile\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a directory named \".picobox\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \".picobox/start\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \".picobox/start\" should have permissions \"0777\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"docker-compose.yml\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"Dockerfile\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \".picobox/project.ini\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox init without box",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox init`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain \"ERROR:\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox init with unknown box",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox init nerd`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Initializing Project\n      create .+test\\/.picobox\n      create .+test\\/.picobox/project.ini\n  Project Initialized\n  Adding nerd box\n       error  Nerd boxes are not available...yet\n  Available boxes:\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Install feature",
+    "background": [
+      {
+        "step": "Given the test environment is setup",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the test environment is setup",
+        "simple_template": "the test environment is setup",
+        "regex_to_link_to_step": "^the\\ test\\ environment\\ is\\ setup$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am using a darwin OS",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am using a darwin OS",
+        "simple_template": "I am using a darwin OS",
+        "regex_to_link_to_step": "^I\\ am\\ using\\ a\\ darwin\\ OS$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And picobox can be installed",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "picobox can be installed",
+        "simple_template": "picobox can be installed",
+        "regex_to_link_to_step": "^picobox\\ can\\ be\\ installed$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Picobox can be installed",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox install`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\nINSTALL PICOBOX\n-------------------------------\n  Docker version test! present\n  Setting up Config\n      create .+aruba\\/.picobox\n      create .+aruba\\/.picobox/picobox.ini\n  Updating packages \\[:spinner\\]\n  Packages updated!\n  Setting up Shell\n   identical .+aruba\\/.picobox/packages/shell/extensions.bash\n      append .+aruba\\/.profile\n  Install Complete\n-------------------------------\n\nYou should reload open shells to pick up shell changes\n\n     opening  new shell\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then a directory named \".picobox\" should exist",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a directory named \".picobox/packages\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \".picobox/packages/shell/extensions.bash\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \".picobox/picobox.ini\" should exist",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \".picobox/picobox.ini\" should contain \"version =\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \".picobox/picobox.ini\" should contain \"last_update =\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \".profile\" should match:\n\"\"\"\nsource .+aruba\\/.picobox/packages/shell/extensions.bash\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox on unsupported OS",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am using an unsupported OS",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `picobox install`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  .+ is not yet supported\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox on unsupported shell",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am using an unsupported shell",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `picobox install`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\nINSTALL PICOBOX\n-------------------------------\n  Docker version test! present\n  Setting up Config\n      create .+aruba\\/.picobox\n      create .+aruba\\/.picobox/picobox.ini\n  Updating packages \\[:spinner\\]\n  Packages updated!\n  Setting up Shell\n       error  shell not supported .+\n\nYou can file a request at: https://github.com/surzycki/picobox\nand we'll get right on it!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox on unsupported shell switch to supported shell",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I am using an unsupported shell",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `picobox install`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I am using 'bash' shell",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox install`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\nINSTALL PICOBOX\n-------------------------------\n  Docker version test! present\n  Setting up Config\n  Setting up Shell\n   identical .+aruba\\/.picobox/packages/shell/extensions.bash\n      append .+aruba\\/.profile\n  Install Complete\n-------------------------------\n\nYou should reload open shells to pick up shell changes\n\n     opening  new shell\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Install docker feature",
+    "background": [
+      {
+        "step": "Given the test environment is setup",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the test environment is setup",
+        "simple_template": "the test environment is setup",
+        "regex_to_link_to_step": "^the\\ test\\ environment\\ is\\ setup$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am using a linux OS",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am using a linux OS",
+        "simple_template": "I am using a linux OS",
+        "regex_to_link_to_step": "^I\\ am\\ using\\ a\\ linux\\ OS$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Linux install without sudo",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given sudo should not be installed",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox install`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\nINSTALL PICOBOX\n-------------------------------\n  This installer needs the ability to run commands as root.\n  We are unable to find 'sudo' available to make this happen.\n\n  You need to:\n    \\* Install sudo and add yourself to sudoers\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Linux install as root",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given sudo should not be installed",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I am root",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox install`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\nINSTALL PICOBOX\n-------------------------------\n  Not a great idea to install things as root user.\n\n  You need to:\n    \\* Install sudo and add yourself to sudoers\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Open Shell Commands",
+    "background": [
+      {
+        "step": "Given the test environment is setup",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the test environment is setup",
+        "simple_template": "the test environment is setup",
+        "regex_to_link_to_step": "^the\\ test\\ environment\\ is\\ setup$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am using a darwin OS",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am using a darwin OS",
+        "simple_template": "I am using a darwin OS",
+        "regex_to_link_to_step": "^I\\ am\\ using\\ a\\ darwin\\ OS$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And picobox has been installed",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "picobox has been installed",
+        "simple_template": "picobox has been installed",
+        "regex_to_link_to_step": "^picobox\\ has\\ been\\ installed$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am in a project directory called 'test'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am in a project directory called 'test'",
+        "simple_template": "I am in a project directory called 'test'",
+        "regex_to_link_to_step": "^I\\ am\\ in\\ a\\ project\\ directory\\ called\\ (.+?)$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I run `picobox init rails`",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I run `picobox init rails`",
+        "simple_template": "I run `picobox init rails`",
+        "regex_to_link_to_step": "^I\\ run\\ `picobox\\ init\\ rails`$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Open shell when stopped",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the containers have been stopped",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox ssh dev`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Getting shell\n        open  Running dev shell\n  Picobox is not running!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Remove Service Commands",
+    "background": [
+      {
+        "step": "Given the test environment is setup",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the test environment is setup",
+        "simple_template": "the test environment is setup",
+        "regex_to_link_to_step": "^the\\ test\\ environment\\ is\\ setup$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am using a darwin OS",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am using a darwin OS",
+        "simple_template": "I am using a darwin OS",
+        "regex_to_link_to_step": "^I\\ am\\ using\\ a\\ darwin\\ OS$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And picobox has been installed",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "picobox has been installed",
+        "simple_template": "picobox has been installed",
+        "regex_to_link_to_step": "^picobox\\ has\\ been\\ installed$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am in a project directory called 'test'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am in a project directory called 'test'",
+        "simple_template": "I am in a project directory called 'test'",
+        "regex_to_link_to_step": "^I\\ am\\ in\\ a\\ project\\ directory\\ called\\ (.+?)$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I run `picobox init rails`",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I run `picobox init rails`",
+        "simple_template": "I run `picobox init rails`",
+        "regex_to_link_to_step": "^I\\ run\\ `picobox\\ init\\ rails`$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I run `picobox service add postgres`",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I run `picobox service add postgres`",
+        "simple_template": "I run `picobox service add postgres`",
+        "regex_to_link_to_step": "^I\\ run\\ `picobox\\ service\\ add\\ postgres`$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Removing service",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox service remove postgres`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Removing postgres service\n      modify  .+test\\/docker-compose.yml\n  Service postgres removed\n  Picobox starting \\[:spinner\\]\n  Picobox started!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docker-compose.yml\" should match:\n\"\"\"\nversion: '2'\nvolumes:\n  db-data:\n    external: false\n  bundle-data:\n    external: false\nservices:\n  dev:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes:\n    - \".:/var/www:cached\"\n    volumes_from:\n    - bundle\n    environment:\n      RAILS_ENV: development\n    hostname: picobox\n    ports:\n    - 80:3000\n    - 3000:3000\n  test:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes:\n    - \".:/var/www:cached\"\n    volumes_from:\n    - bundle\n    environment:\n      RAILS_ENV: test\n    hostname: picobox_test\n  webpack:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes_from:\n    - bundle\n    volumes:\n    - \".:/var/www:cached\"\n    environment:\n      RAILS_ENV: development\n    hostname: picobox\n    ports:\n    - 8080:8080\n  bundle:\n    image: busybox\n    volumes:\n    - bundle-data:/usr/local/bundle:cached\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Removing multiple services",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox service add memcached`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `picobox service add redis`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then I run `picobox service remove postgres`",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `picobox service remove memcached`",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \"docker-compose.yml\" should match:\n\"\"\"\nversion: '2'\nvolumes:\n  db-data:\n    external: false\n  bundle-data:\n    external: false\nservices:\n  dev:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes:\n    - \".:/var/www:cached\"\n    volumes_from:\n    - bundle\n    environment:\n      RAILS_ENV: development\n    hostname: picobox\n    ports:\n    - 80:3000\n    - 3000:3000\n    links:\n    - redis\n  test:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes:\n    - \".:/var/www:cached\"\n    volumes_from:\n    - bundle\n    environment:\n      RAILS_ENV: test\n    hostname: picobox_test\n  webpack:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes_from:\n    - bundle\n    volumes:\n    - \".:/var/www:cached\"\n    environment:\n      RAILS_ENV: development\n    hostname: picobox\n    ports:\n    - 8080:8080\n  bundle:\n    image: busybox\n    volumes:\n    - bundle-data:/usr/local/bundle:cached\n  redis:\n    image: redis\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Removing same service multiple times",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox service remove postgres`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox service remove postgres`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Removing postgres service\n        info  postgres not installed\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the file named \"docker-compose.yml\" should match:\n\"\"\"\nversion: '2'\nvolumes:\n  db-data:\n    external: false\n  bundle-data:\n    external: false\nservices:\n  dev:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes:\n    - \".:/var/www:cached\"\n    volumes_from:\n    - bundle\n    environment:\n      RAILS_ENV: development\n    hostname: picobox\n    ports:\n    - 80:3000\n    - 3000:3000\n  test:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes:\n    - \".:/var/www:cached\"\n    volumes_from:\n    - bundle\n    environment:\n      RAILS_ENV: test\n    hostname: picobox_test\n  webpack:\n    build: \".\"\n    entrypoint: \".picobox/start\"\n    volumes_from:\n    - bundle\n    volumes:\n    - \".:/var/www:cached\"\n    environment:\n      RAILS_ENV: development\n    hostname: picobox\n    ports:\n    - 8080:8080\n  bundle:\n    image: busybox\n    volumes:\n    - bundle-data:/usr/local/bundle:cached\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Removing service in project sub-directory",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a directory named \"lib\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I cd to \"lib\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox service remove postgres`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Removing postgres service\n      modify  .+test\\/docker-compose.yml\n  Service postgres removed\n  Picobox starting \\[:spinner\\]\n  Picobox started!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Removing unknown service",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox service remove geek`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Removing geek service\n        info  geek not installed\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Removing service with missing docker_compose.yml",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \"docker-compose.yml\" does not exist",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox service remove postgres`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Removing postgres service\n       error  could not open .+test\\/docker-compose.yml\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Restart Commands",
+    "background": [
+      {
+        "step": "Given the test environment is setup",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the test environment is setup",
+        "simple_template": "the test environment is setup",
+        "regex_to_link_to_step": "^the\\ test\\ environment\\ is\\ setup$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am using a darwin OS",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am using a darwin OS",
+        "simple_template": "I am using a darwin OS",
+        "regex_to_link_to_step": "^I\\ am\\ using\\ a\\ darwin\\ OS$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And picobox has been installed",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "picobox has been installed",
+        "simple_template": "picobox has been installed",
+        "regex_to_link_to_step": "^picobox\\ has\\ been\\ installed$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am in a project directory called 'test'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am in a project directory called 'test'",
+        "simple_template": "I am in a project directory called 'test'",
+        "regex_to_link_to_step": "^I\\ am\\ in\\ a\\ project\\ directory\\ called\\ (.+?)$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I run `picobox init rails`",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I run `picobox init rails`",
+        "simple_template": "I run `picobox init rails`",
+        "regex_to_link_to_step": "^I\\ run\\ `picobox\\ init\\ rails`$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "When picobox is stopped",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given picobox is stopped",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox restart`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Picobox starting \\[:spinner\\]\n  Picobox started!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "When picobox is started",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given picobox is started",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox restart`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Picobox stopping \\[:spinner\\]\n  Picobox stopped!\n  Picobox starting \\[:spinner\\]\n  Picobox started!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Start Commands",
+    "background": [
+      {
+        "step": "Given the test environment is setup",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the test environment is setup",
+        "simple_template": "the test environment is setup",
+        "regex_to_link_to_step": "^the\\ test\\ environment\\ is\\ setup$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am using a darwin OS",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am using a darwin OS",
+        "simple_template": "I am using a darwin OS",
+        "regex_to_link_to_step": "^I\\ am\\ using\\ a\\ darwin\\ OS$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And picobox has been installed",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "picobox has been installed",
+        "simple_template": "picobox has been installed",
+        "regex_to_link_to_step": "^picobox\\ has\\ been\\ installed$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am in a project directory called 'test'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am in a project directory called 'test'",
+        "simple_template": "I am in a project directory called 'test'",
+        "regex_to_link_to_step": "^I\\ am\\ in\\ a\\ project\\ directory\\ called\\ (.+?)$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I run `picobox init rails`",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I run `picobox init rails`",
+        "simple_template": "I run `picobox init rails`",
+        "regex_to_link_to_step": "^I\\ run\\ `picobox\\ init\\ rails`$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Starting system for the first time",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there are no containers",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox start`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Picobox starting \\[:spinner\\]\n  Picobox started!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Starting system",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the containers have been stopped",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox start`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Picobox starting \\[:spinner\\]\n  Picobox started!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Starting system (one service down)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there are stopped and started containers",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox start`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Picobox starting \\[:spinner\\]\n  Picobox started!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Starting system (docker error)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given docker throws an error",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox start`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Picobox starting \\[:spinner\\]\n  Docker gave an error\n  Check to see if docker is running\n  Try running 'docker ps'\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Stop Commands",
+    "background": [
+      {
+        "step": "Given the test environment is setup",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the test environment is setup",
+        "simple_template": "the test environment is setup",
+        "regex_to_link_to_step": "^the\\ test\\ environment\\ is\\ setup$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am using a darwin OS",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am using a darwin OS",
+        "simple_template": "I am using a darwin OS",
+        "regex_to_link_to_step": "^I\\ am\\ using\\ a\\ darwin\\ OS$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And picobox has been installed",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "picobox has been installed",
+        "simple_template": "picobox has been installed",
+        "regex_to_link_to_step": "^picobox\\ has\\ been\\ installed$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am in a project directory called 'test'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am in a project directory called 'test'",
+        "simple_template": "I am in a project directory called 'test'",
+        "regex_to_link_to_step": "^I\\ am\\ in\\ a\\ project\\ directory\\ called\\ (.+?)$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I run `picobox init rails`",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I run `picobox init rails`",
+        "simple_template": "I run `picobox init rails`",
+        "regex_to_link_to_step": "^I\\ run\\ `picobox\\ init\\ rails`$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Stopping system",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the containers have been started",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox stop`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Picobox stopping \\[:spinner\\]\n  Picobox stopped!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Stopping system (one service down)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given there are stopped and started containers",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox stop`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Picobox stopping \\[:spinner\\]\n  Picobox stopped!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Stopping system (docker error)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given docker throws an error",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox stop`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Picobox stopping \\[:spinner\\]\n  Docker gave an error\n  Check to see if docker is running\n  Try running 'docker ps'\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Un-install feature",
+    "background": [
+      {
+        "step": "Given the test environment is setup",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the test environment is setup",
+        "simple_template": "the test environment is setup",
+        "regex_to_link_to_step": "^the\\ test\\ environment\\ is\\ setup$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am using a darwin OS",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am using a darwin OS",
+        "simple_template": "I am using a darwin OS",
+        "regex_to_link_to_step": "^I\\ am\\ using\\ a\\ darwin\\ OS$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And picobox has been installed",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "picobox has been installed",
+        "simple_template": "picobox has been installed",
+        "regex_to_link_to_step": "^picobox\\ has\\ been\\ installed$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Picobox can be un-installed",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox uninstall`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\nUNINSTALL PICOBOX\n-------------------------------\n  Removing shell extentions\n      remove .+aruba\\/.picobox\n     replace .+aruba\\/.profile\n  Uninstall Complete\n-------------------------------\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \".profile\" should not contain \"source ~/.picobox/shell_extensions\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \".profile\" should contain \"# picobox removed\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox can be uninstalled after a reinstall",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox uninstall`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I wait 2 seconds",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `picobox install`",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `picobox uninstall`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \".profile\" should not contain \"source ~/.picobox/shell_extensions\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file named \".profile\" should contain \"# picobox removed\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Uninstalled warnings",
+    "background": [
+      {
+        "step": "Given the test environment is setup",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the test environment is setup",
+        "simple_template": "the test environment is setup",
+        "regex_to_link_to_step": "^the\\ test\\ environment\\ is\\ setup$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am using a darwin OS",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am using a darwin OS",
+        "simple_template": "I am using a darwin OS",
+        "regex_to_link_to_step": "^I\\ am\\ using\\ a\\ darwin\\ OS$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Picobox cannot list boxes when uninstalled",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox boxes`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Picobox not installed!\n  Run: picobox install\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox cannot list services when uninstalled",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox service list`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Picobox not installed!\n  Run: picobox install\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox cannot init project when uninstalled",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox init rails`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Picobox not installed!\n  Run: picobox install\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox cannot be uninstalled when not installed in the first place",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox uninstall`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Picobox not installed!\n  Run: picobox install\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Project uninitialize warnings",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Picobox will not start when project uninitialized",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox start`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n       error  no project found\n  Run 'picobox init \\[BOX\\]'\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox will not stop when project uninitialized",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox stop`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n       error  no project found\n  Run 'picobox init \\[BOX\\]'\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox will not restart when project uninitialized",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox restart`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n       error  no project found\n  Run 'picobox init \\[BOX\\]'\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox can not add service when project uninitialized",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox service add postgres`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Adding postgres service\n       error  no project found\n  Run 'picobox init \\[BOX\\]'\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox can not remove service when project uninitialized",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox service remove postgres`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Removing postgres service\n       error  no project found\n  Run 'picobox init \\[BOX\\]'\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox can not ssh into service when project uninitialized",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `picobox ssh dev`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Getting shell\n        open  Running dev shell\n       error  no project found\n  Run 'picobox init \\[BOX\\]'\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "Update packages",
+    "background": [
+      {
+        "step": "Given the test environment is setup",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "the test environment is setup",
+        "simple_template": "the test environment is setup",
+        "regex_to_link_to_step": "^the\\ test\\ environment\\ is\\ setup$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am using a darwin OS",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am using a darwin OS",
+        "simple_template": "I am using a darwin OS",
+        "regex_to_link_to_step": "^I\\ am\\ using\\ a\\ darwin\\ OS$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And picobox has been installed",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "picobox has been installed",
+        "simple_template": "picobox has been installed",
+        "regex_to_link_to_step": "^picobox\\ has\\ been\\ installed$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I am in a project directory called 'test'",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I am in a project directory called 'test'",
+        "simple_template": "I am in a project directory called 'test'",
+        "regex_to_link_to_step": "^I\\ am\\ in\\ a\\ project\\ directory\\ called\\ (.+?)$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And I run `picobox init rails`",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "I run `picobox init rails`",
+        "simple_template": "I run `picobox init rails`",
+        "regex_to_link_to_step": "^I\\ run\\ `picobox\\ init\\ rails`$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "Picobox updates packages when new versions available (box list)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given I run `picobox boxes`",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Available boxes:\n    rails\n    ruby\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When a new package version becomes available",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I run `picobox boxes`",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\n  Updating packages \\[:spinner\\]\n  Packages updated!\n  Available boxes:\n    rails\n    ruby\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Picobox updates packages when new versions available (service list)",
+        "examples": [],
+        "steps": []
+      }
+    ]
+  }
+]

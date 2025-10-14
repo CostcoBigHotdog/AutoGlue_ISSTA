@@ -1,0 +1,2570 @@
+[
+  {
+    "feature": "configuration",
+    "background": [
+      {
+        "step": "Given a file named \"config/jcov.yml\" with:\n\"\"\"\nthreshold: 76.8\nthreshold_must_match: true\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a file named \"config/jcov.yml\" with:\n\"\"\"\nthreshold: 76.8\nthreshold_must_match: true\n\"\"\"",
+        "simple_template": "a file named \"config/jcov.yml\" with:",
+        "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "it can print out its loaded configuration",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov check`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nthreshold: 76.8\nthreshold_must_match: true\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it can have its configuration location overridden",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"foo/bar.yml\" with:\n\"\"\"\nthreshold: 10\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov check --config=foo/bar.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nthreshold: 10\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "looks for its configuration in a set of logical places",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"jcov.yml\" with:\n\"\"\"\nthreshold: 33\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I remove the file \"config/jcov.yml\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov check`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nthreshold: 33\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "uses its default configuration if it can't find a configuration file",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I remove the file \"config/jcov.yml\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov check`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nsource_directory: public/javascripts\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it merges configuration with the defaults",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov check`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nsource_directory: public/javascripts\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should contain:\n\"\"\"\nthreshold: 76.8\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it complains if we provide a configuration file that doesn't exist",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov check --config=not/a/file.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nCannot find file \"not/a/file.yml\"\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "configures where to look for the test files",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov check`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\ntest_directory:\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "configures where to find the source files",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov check`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nsource_directory:\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "configures which javascript file runs the tests",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov check`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\ntest_runner:\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "configures where to look for errors in javascript land",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov check`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nerror_field:\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "has defaults for all the configuration values",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I remove the file \"config/jcov.yml\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov check`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\ntest_directory: test/javascripts\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should contain:\n\"\"\"\nsource_directory: public/javascripts\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should contain:\n\"\"\"\ntest_runner: test/javascripts/runner.js\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should contain:\n\"\"\"\nerror_field: error_count\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should contain:\n\"\"\"\nreport_output_directory: jcov\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it prints out what file it is using",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov check`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nUsing configuration file: config/jcov.yml\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "if it can't find a file it tells us that",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I remove the file \"config/jcov.yml\"",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov check`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nNo configuration file! Using defaults.\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "coverage",
+    "background": [
+      {
+        "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nvar one = \"foo\";                  // 1\nvar z = 0;                        // 2\n\nvar two = function () {           // 3\n  for (var i = 0; i < 10; i++) {  // 4\n    z++;                          // 5\n  }\n};\n\nvar three = function () {         // 6\n  two();                          // 7\n};\n\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nvar one = \"foo\";                  // 1\nvar z = 0;                        // 2\n\nvar two = function () {           // 3\n  for (var i = 0; i < 10; i++) {  // 4\n    z++;                          // 5\n  }\n};\n\nvar three = function () {         // 6\n  two();                          // 7\n};\n\n\"\"\"",
+        "simple_template": "a file named \"public/javascripts/foo.js\" with:",
+        "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nload(\"public/javascripts/foo.js\");\nerror_count = 0;\n\"\"\"",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nload(\"public/javascripts/foo.js\");\nerror_count = 0;\n\"\"\"",
+        "simple_template": "a file named \"test/javascripts/runner.js\" with:",
+        "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "it will report coverage",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nTotal Coverage: (4/7) 57.1%\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it will not report coverage when disabled",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov --no-coverage`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should not contain:\n\"\"\"\nTotal Coverage:\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it will report slightly more coverage",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nload(\"public/javascripts/foo.js\");\ntwo();\nerror_count = 0;\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nTotal Coverage: (6/7) 85.7%\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it will report full coverage",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nload(\"public/javascripts/foo.js\");\nthree();\nerror_count = 0;\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nTotal Coverage: (7/7) 100.0%\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it reports correctly if we don't load any files",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nerror_count = 0;\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nTotal Coverage: (0/7) 0.0%\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it will report coverage across all files even if they're not loaded",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nload(\"public/javascripts/foo.js\");\nthree();\nerror_count = 0;\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"public/javascripts/bar.js\" with:\n\"\"\"\nvar foo = 1;\nvar bar = 2;\nvar baz = 3;\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nTotal Coverage: (7/10) 70.0%\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "reports an error message if the coverage is below the threshold",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"jcov.yml\" with:\n\"\"\"\nthreshold: 80\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nFAIL! Coverage is lower than threshold! 57.1% < 80% :(\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "doesn't report an error message if the coverage is above the threshold",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"jcov.yml\" with:\n\"\"\"\nthreshold: 40\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should not contain:\n\"\"\"\nFAIL!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "reports an error message if the coverage is above the threshold and threshold_must_match == true",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"jcov.yml\" with:\n\"\"\"\nthreshold: 40\nthreshold_must_match: true\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nCoverage does not match threshold! 57.1% != 40%\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "tells you where to update threshold if it does not match",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"jcov.yml\" with:\n\"\"\"\nthreshold: 40\nthreshold_must_match: true\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nPlease raise the threshold in ./jcov.yml\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "tells you where to update threshold if it does not match even if the file is not in a typical location",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"foo/bar/jcov.yml\" with:\n\"\"\"\nthreshold: 40\nthreshold_must_match: true\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --config foo/bar/jcov.yml`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nPlease raise the threshold in foo/bar/jcov.yml\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "doesn't report a threshold error message if the threshold is not set",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should not contain:\n\"\"\"\nFAIL!\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "returns a zero exit status if coverage is above the threshold",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"jcov.yml\" with:\n\"\"\"\nthreshold: 40\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the exit status should be 0",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "returns a non-zero exit status if coverage is below the threshold",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"jcov.yml\" with:\n\"\"\"\nthreshold: 80\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the exit status should not be 0",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "returns a non-zero exit status if coverage is above the threshold and threshold_must_match == true",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"jcov.yml\" with:\n\"\"\"\nthreshold: 40\nthreshold_must_match = true\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the exit status should not be 0",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "gives a helpful message if no files were checked for coverage",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"jcov.yml\" with:\n\"\"\"\nignore:\n  - foo\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nNo files were checked for coverage. Maybe your ignore list in ./jcov.yml is too inclusive?\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "don't check coverage if we're running focused tests",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"jcov.yml\" with:\n\"\"\"\nthreshold: 80\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov public/javascripts/foo.js`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the exit status should be 0",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain \"FAIL\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain \"Total Coverage\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "don't check coverage if we're running regex focused tests",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"jcov.yml\" with:\n\"\"\"\nthreshold: 80\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --test foo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the exit status should be 0",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain \"FAIL\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain \"Total Coverage\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it handles syntax errors gracefully",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\n// yep\nvar bar = \\foo;\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nerror: Expecting Unicode escape sequence \\uXXXX (2:11) in public/javascripts/foo.js\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "uncovered files with a syntax error should not cause a problem when loaded (Issue #3)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/notrun.js\" with:\n\"\"\"\nthis will cause a syntax error because it's not actual javascript\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nerror: Unexpected token (1:5) in public/javascripts/notrun.js\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "HTML Report",
+    "background": [
+      {
+        "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\n// this is a comment\n\nvar one = \"foo\";                  // 1\nvar z = 0;                        // 2\n\nvar two = function () {           // 3\n  for (var i = 0; i < 10; i++) {  // 4\n    z++;                          // 5\n  }\n};\n\nfunction three() {                // 6\n  two();                          // 7\n}\n\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a file named \"public/javascripts/foo.js\" with:\n\"\"\"\n// this is a comment\n\nvar one = \"foo\";                  // 1\nvar z = 0;                        // 2\n\nvar two = function () {           // 3\n  for (var i = 0; i < 10; i++) {  // 4\n    z++;                          // 5\n  }\n};\n\nfunction three() {                // 6\n  two();                          // 7\n}\n\n\"\"\"",
+        "simple_template": "a file named \"public/javascripts/foo.js\" with:",
+        "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a file named \"public/javascripts/bar.js\" with:\n\"\"\"\nvar foo = 1;\nvar bar = 2;\nvar baz = 3;\n\"\"\"",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a file named \"public/javascripts/bar.js\" with:\n\"\"\"\nvar foo = 1;\nvar bar = 2;\nvar baz = 3;\n\"\"\"",
+        "simple_template": "a file named \"public/javascripts/bar.js\" with:",
+        "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nload(\"public/javascripts/foo.js\");\nload(\"public/javascripts/bar.js\");\nerror_count = 0;\n\"\"\"",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nload(\"public/javascripts/foo.js\");\nload(\"public/javascripts/bar.js\");\nerror_count = 0;\n\"\"\"",
+        "simple_template": "a file named \"test/javascripts/runner.js\" with:",
+        "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "reports to an HTML file",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then a file named \"jcov/report.html\" should exist",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "reports individual files to their own HTML files",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then a file named \"jcov/public/javascripts/foo.js.html\" should exist",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then a file named \"jcov/public/javascripts/bar.js.html\" should exist",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it copies a css file",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then a file named \"jcov/report.css\" should exist",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "has a list of ran files",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I open the report",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3839
+          },
+          {
+            "step": "Then I should see \"public/javascripts/foo.js (4/7) 57%\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 3840
+          },
+          {
+            "step": "And I should see \"public/javascripts/bar.js (3/3) 100%\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": 3840
+          }
+        ]
+      },
+      {
+        "scenario_name": "shows the total coverage",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I open the report",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3839
+          },
+          {
+            "step": "And I should see \"Total: (7/10) 70%\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3840
+          }
+        ]
+      },
+      {
+        "scenario_name": "shows the total coverage in the title",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I open the report",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3839
+          },
+          {
+            "step": "And I should see \"JCov : 70%\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3840
+          }
+        ]
+      },
+      {
+        "scenario_name": "shows empty source files",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\n// this is a comment\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I open the report",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3839
+          },
+          {
+            "step": "Then I should see \"public/javascripts/foo.js (EMPTY) 100%\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 3840
+          }
+        ]
+      },
+      {
+        "scenario_name": "click through to an individual file's report",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I open the report",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3839
+          },
+          {
+            "step": "And I click \"public/javascripts/foo.js\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3843
+          },
+          {
+            "step": "Then I should see \"public/javascripts/foo.js\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 3840
+          }
+        ]
+      },
+      {
+        "scenario_name": "can click back to the index",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I open the report",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3839
+          },
+          {
+            "step": "And I click \"public/javascripts/foo.js\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3843
+          },
+          {
+            "step": "And I click \"JCov\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3843
+          },
+          {
+            "step": "Then I should be on /report.html",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "see a file-level coverage percentage",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I open the report",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3839
+          },
+          {
+            "step": "And I click \"public/javascripts/foo.js\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3843
+          },
+          {
+            "step": "Then I should see \"57%\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 3840
+          }
+        ]
+      },
+      {
+        "scenario_name": "see covered lines",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I open the report",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3839
+          },
+          {
+            "step": "And I click \"public/javascripts/foo.js\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3843
+          },
+          {
+            "step": "Then I should see these lines covered:\n| line |\n| var one = \"foo\"; |\n| var z = 0; |\n| var two = function () { |\n| function three() { |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "see uncovered lines",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I open the report",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3839
+          },
+          {
+            "step": "And I click \"public/javascripts/foo.js\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3843
+          },
+          {
+            "step": "Then I should see these lines not covered:\n| line |\n| for (var i = 0; i < 10; i++) { |\n| z++; |\n| two(); |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "see uncoverable lines",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I open the report",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3839
+          },
+          {
+            "step": "And I click \"public/javascripts/foo.js\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3843
+          },
+          {
+            "step": "Then I should see these lines uncoverable:\n| line |\n| // this is a comment |",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it escapes HTML entities",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And I open the report",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3839
+          },
+          {
+            "step": "And I click \"public/javascripts/foo.js\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": 3843
+          },
+          {
+            "step": "Then I should see \"for (var i = 0; i &lt; 10; i++)\" in the HTML",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": 3841
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "instrumentation",
+    "background": [
+      {
+        "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nload(\"public/javascripts/foo.js\");\nerror_count = 0;\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nload(\"public/javascripts/foo.js\");\nerror_count = 0;\n\"\"\"",
+        "simple_template": "a file named \"test/javascripts/runner.js\" with:",
+        "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "it dumps instrumented file contents when a flag is set",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nvar bar = 0;\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump --trace`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);var bar = 0;\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "functions should be covered",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nfunction foo() {\n  var bar = 0;\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);function foo() {\n  _coverage_tick('public/javascripts/foo.js', 2);var bar = 0;\n}\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "ignores comments",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\n// one\n// two\nvar bar = 0;\n// three\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n// one\n// two\n_coverage_tick('public/javascripts/foo.js', 3);var bar = 0;\n// three\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it handles object definitions with function values",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nvar obj = {\n  foo: function () {\n    var test = 0;\n  }\n};\n\nobj.foo();\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);var obj = {\n  foo: function () {\n    _coverage_tick('public/javascripts/foo.js', 3);var test = 0;\n  }\n};\n\n_coverage_tick('public/javascripts/foo.js', 7);obj.foo();\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it handles else if statements correctly",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nif (false) {\n  var one = 1;\n}\nelse if (true) {\n  var two = 2;\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);if (false) {\n  _coverage_tick('public/javascripts/foo.js', 2);var one = 1;\n}\nelse if (true) {\n  _coverage_tick('public/javascripts/foo.js', 5);var two = 2;\n}\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it handles broken up if statements",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nvar foo = 3;\nif (foo > 1 &&\n    foo < 8) {\n  var bar = 2;\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);var foo = 3;\n_coverage_tick('public/javascripts/foo.js', 2);if (foo > 1 &&\n    foo < 8) {\n  _coverage_tick('public/javascripts/foo.js', 4);var bar = 2;\n}\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it handles weirdly formatted case statements",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nvar foo = 'bar';\nswitch (foo) {\n  case 'bar': wibble = 1;\n    break;\n  case 'baz': wibble = 2;\n    break;\n  default:\n    wibble = 3;\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);var foo = 'bar';\n_coverage_tick('public/javascripts/foo.js', 2);switch (foo) {\n  case 'bar': _coverage_tick('public/javascripts/foo.js', 3);wibble = 1;\n    _coverage_tick('public/javascripts/foo.js', 4);break;\n  case 'baz': _coverage_tick('public/javascripts/foo.js', 5);wibble = 2;\n    _coverage_tick('public/javascripts/foo.js', 6);break;\n  default:\n    _coverage_tick('public/javascripts/foo.js', 8);wibble = 3;\n}\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it handles stupid formatting with grace",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nvar foo = 1\n  , bar = 2\n  , baz = function () { var wibble = 3; };\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);var foo = 1\n  , bar = 2\n  , baz = function () { _coverage_tick('public/javascripts/foo.js', 3);var wibble = 3; };\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it still handles multiline functions within stupid formatting",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nvar foo = 1\n  , bar = 2\n  , baz = function () {\n      var wibble = 3;\n    };\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);var foo = 1\n  , bar = 2\n  , baz = function () {\n      _coverage_tick('public/javascripts/foo.js', 4);var wibble = 3;\n    };\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it handles if..else statements without parens gracefully",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nif (foo)\n  bar = 1;\nelse\n  baz = 3;\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);if (foo)\n  bar = 1;\nelse\n  baz = 3;\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "covers inline object definitions",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nvar foo = {bar:'baz'};\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);var foo = {bar:'baz'};\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "covers single line if statements",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nif (foo) bar();\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);if (foo) bar();\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "handles catch statements",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\ntry {\n  foo();\n}\ncatch(e) {\n  bar();\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);try {\n  _coverage_tick('public/javascripts/foo.js', 2);foo();\n}\ncatch(e) {\n  _coverage_tick('public/javascripts/foo.js', 5);bar();\n}\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "ignores empty catch statements",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\ntry {\n  foo();\n}\ncatch(e) {}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);try {\n  _coverage_tick('public/javascripts/foo.js', 2);foo();\n}\ncatch(e) {}\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "ignores extra semicolons",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\ntry {\n  foo();\n}\ncatch(e) {};\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);try {\n  _coverage_tick('public/javascripts/foo.js', 2);foo();\n}\ncatch(e) {};\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "handles mixed inline and non-inline variable declarations",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nvar foo, bar,\n    wibble = 'foo';\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);var foo, bar,\n    wibble = 'foo';\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "handles inline functions appropriately",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nvar foo = function () { var bar = 0; };\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);var foo = function () { var bar = 0; };\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it handles for..in statements appropriately",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nfor (var i in foo) {\n  bar();\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);for (var i in foo) {\n  _coverage_tick('public/javascripts/foo.js', 2);bar();\n}\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "it does the right thing with \"use strict\";",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\n\"use strict\";\n\nvar foo = 1;\nvar bar = 2;\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --dump`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n_coverage_tick('public/javascripts/foo.js', 1);\"use strict\";\n\n_coverage_tick('public/javascripts/foo.js', 3);var foo = 1;\n_coverage_tick('public/javascripts/foo.js', 4);var bar = 2;\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "javascript interface",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "I want to print a line",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nprintln('foo');\nprintln('bar');\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nfoo\nbar\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "I want to print a line without a carrage return",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nprint('foo');\nprint('bar');\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nfoobar\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "I want to print a single character",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nputc('.');\nputc('.');\nputc('.');\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n...\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "I want to read the contents of a file as a string",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nvar contents = readFile('foo.txt');\nprint(contents);\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"foo.txt\" with:\n\"\"\"\nfoo contents\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nfoo contents\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "I want to load a javascript file and have it executed",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nload(\"test.js\");\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"test.js\" with:\n\"\"\"\nprint(\"here I am\");\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nhere I am\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "I want to find where I made an error in my runner file",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\n// this is a comment\n// this is another comment\nvar foo = 1;\nvar bar = 2;\nvar baz = 3;\nfail();\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --trace`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\ntest/javascripts/runner.js:6:\\d+: fail is not defined\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "I want to find where I made an error in tested Javascript",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nload(\"public/javascripts/foo.js\");\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"public/javascripts/foo.js\" with:\n\"\"\"\n// this is a comment\n// this is another comment\nvar foo = 1;\nvar bar = 2;\nvar baz = 3;\nfail();\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --trace`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\npublic/javascripts/foo.js:6:\\d+: fail is not defined\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "reporting",
+    "background": [
+      {
+        "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nvar one = \"foo\";                  // 1\nvar z = 0;                        // 2\n\nvar two = function () {           // 3\n  for (var i = 0; i < 10; i++) {  // 4\n    z++;                          // 5\n  }\n};\n\nvar three = function () {         // 6\n  two();                          // 7\n};\n\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nvar one = \"foo\";                  // 1\nvar z = 0;                        // 2\n\nvar two = function () {           // 3\n  for (var i = 0; i < 10; i++) {  // 4\n    z++;                          // 5\n  }\n};\n\nvar three = function () {         // 6\n  two();                          // 7\n};\n\n\"\"\"",
+        "simple_template": "a file named \"public/javascripts/foo.js\" with:",
+        "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+        "step_definition_id": -1
+      },
+      {
+        "step": "And a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nload(\"public/javascripts/foo.js\");\nerror_count = 0;\n\"\"\"",
+        "original_keyword": "And",
+        "keyword": "Given",
+        "template": "a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nload(\"public/javascripts/foo.js\");\nerror_count = 0;\n\"\"\"",
+        "simple_template": "a file named \"test/javascripts/runner.js\" with:",
+        "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "does not show a console coverage report unless asked",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should not contain:\n\"\"\"\nCoverage Report\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "shows a console coverage report when asked",
+        "examples": [],
+        "steps": [
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nCoverage Report\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should match:\n\"\"\"\npublic/javascripts/foo.js\\s+\\(4/7\\)\\s+57%\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "reports on multiple files",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/bar.js\" with:\n\"\"\"\nvar foo = 1;\nvar bar = 2;\nvar baz = 3;\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\npublic/javascripts/foo.js\\s+\\(4/7\\)\\s+57%\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should match:\n\"\"\"\npublic/javascripts/bar.js\\s+\\(0/3\\)\\s+0%\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "only report on files actually run if --test is provided",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/bar.js\" with:\n\"\"\"\nvar foo = 1;\nvar bar = 2;\nvar baz = 3;\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --report --test foo`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\npublic/javascripts/foo.js\\s+\\(4/7\\)\\s+57%\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\npublic/javascripts/bar.js\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "does not report on the runner if it's in the scripts directory",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/runner.js\" with:\n\"\"\"\nload(\"public/javascripts/foo.js\");\nerror_count = 0;\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"jcov.yml\" with:\n\"\"\"\ntest_runner: public/javascripts/runner.js\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\npublic/javascripts/foo.js\\s+\\(4/7\\)\\s+57%\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\npublic/javascripts/runner.js\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "reports files as empty",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"public/javascripts/bar.js\" with:\n\"\"\"\n\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --report`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should match:\n\"\"\"\npublic/javascripts/bar.js\\s+\\(EMPTY\\)\\s+100%\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "test runner",
+    "background": [
+      {
+        "step": "Given a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nvar z = 0;\n\"\"\"",
+        "original_keyword": "Given",
+        "keyword": "Given",
+        "template": "a file named \"public/javascripts/foo.js\" with:\n\"\"\"\nvar z = 0;\n\"\"\"",
+        "simple_template": "a file named \"public/javascripts/foo.js\" with:",
+        "regex_to_link_to_step": "^a\\ file\\ named\\ (.+?)\\ with:$",
+        "step_definition_id": -1
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario_name": "runs the runner.js file",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nload(\"public/javascripts/foo.js\");\nprintln('foo');\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nfoo\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "reports success",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nerror_count = 0;\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should not contain:\n\"\"\"\nTest Failures! :(\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the exit status should be 0",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "reports the failures",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nerror_count = 3;\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nTest Failures! :(\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the exit status should not be 0",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "provides the test framework the set of tests to run",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nerror_count = 0;\nvar t = JCov.tests;\nfor (var i = 0; i < t.length; i++) {\n  println(t[i]);\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an empty file named \"test/javascripts/foo_test.js\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an empty file named \"test/javascripts/wazzle/bar_test.js\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\ntest/javascripts/foo_test.js\ntest/javascripts/wazzle/bar_test.js\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\ntest/javascripts/runner.js\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "allows the user to run a focused test",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nerror_count = 0;\nvar t = JCov.tests;\nfor (var i = 0; i < t.length; i++) {\n  println(t[i]);\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an empty file named \"test/javascripts/foo_test.js\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an empty file named \"test/javascripts/wazzle/bar_test.js\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --test test/javascripts/wazzle/bar_test.js`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\ntest/javascripts/wazzle/bar_test.js\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\ntest/javascripts/foo_test.js\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "allows the user to run a focused test without the --test switch",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nerror_count = 0;\nvar t = JCov.tests;\nfor (var i = 0; i < t.length; i++) {\n  println(t[i]);\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an empty file named \"test/javascripts/foo_test.js\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an empty file named \"test/javascripts/wazzle/bar_test.js\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov test/javascripts/wazzle/bar_test.js`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\ntest/javascripts/wazzle/bar_test.js\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\ntest/javascripts/foo_test.js\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "allows the user to run multiple focused tests",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nerror_count = 0;\nvar t = JCov.tests;\nfor (var i = 0; i < t.length; i++) {\n  println(t[i]);\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an empty file named \"test/javascripts/foo_test.js\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an empty file named \"test/javascripts/wazzle/bar_test.js\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an empty file named \"test/javascripts/furble/baz_test.js\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov test/javascripts/wazzle/bar_test.js test/javascripts/furble/baz_test.js`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\ntest/javascripts/furble/baz_test.js\ntest/javascripts/wazzle/bar_test.js\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\ntest/javascripts/foo_test.js\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "allows the user to match tests with a regex",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nerror_count = 0;\nvar t = JCov.tests;\nfor (var i = 0; i < t.length; i++) {\n  println(t[i]);\n}\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an empty file named \"test/javascripts/foo_test.js\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And an empty file named \"test/javascripts/wazzle/bar_test.js\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --test \"wa[z]{2}le\"`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\ntest/javascripts/wazzle/bar_test.js\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the output should not contain:\n\"\"\"\ntest/javascripts/foo_test.js\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "configuration is available to the javascript context",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"jcov.yml\" with:\n\"\"\"\nthreshold: 33\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nerror_count = 0;\nprintln(JCov.config.threshold);\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\n33\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "user can enable verbose mode",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nerror_count = 0;\nprintln(JCov.config.verbose);\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --verbose`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\ntrue\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "user can disable color output",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nerror_count = 0;\nprintln(JCov.config.color);\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --no-color`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nfalse\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "user can enable color output",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nerror_count = 0;\nprintln(JCov.config.color);\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --color`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\ntrue\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "color defaults to off in a non-interactive shell (which cucumber is)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nerror_count = 0;\nprintln(JCov.config.color);\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\nfalse\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "user can also use the old options object",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given a file named \"test/javascripts/runner.js\" with:\n\"\"\"\nerror_count = 0;\nprintln(JCov.options.verbose);\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run `jcov --verbose`",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the output should contain:\n\"\"\"\ntrue\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  }
+]

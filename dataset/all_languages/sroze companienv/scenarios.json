@@ -1,0 +1,488 @@
+[
+  {
+    "feature": "",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "Displays the block title",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n## Something\nMY_VARIABLE=default-value\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |\n| MY_VARIABLE ? (default-value) | my-value |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the companion's output will look like that:\n\"\"\"\nIt looks like you are missing some configuration (1 variables). I will help you to sort this out.\nLet's fix this? (y)\n\nSomething\n\nMY_VARIABLE ? (default-value)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Displays the block description",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n## Something\n# With more details, so it's clearer to the user...\nMY_VARIABLE=default-value\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |\n| MY_VARIABLE ? (default-value) | my-value |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the companion's output will look like that:\n\"\"\"\nIt looks like you are missing some configuration (1 variables). I will help you to sort this out.\nLet's fix this? (y)\n\nSomething\nWith more details, so it's clearer to the user...\n\nMY_VARIABLE ? (default-value)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "Displays the block description (multiline)",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n## Something\n# With more details, so it's clearer to the user\n# and even with extra lines\nMY_VARIABLE=default-value\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |\n| MY_VARIABLE ? (default-value) | my-value |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the companion's output will look like that:\n\"\"\"\nIt looks like you are missing some configuration (1 variables). I will help you to sort this out.\nLet's fix this? (y)\n\nSomething\nWith more details, so it's clearer to the user and even with extra lines\n\nMY_VARIABLE ? (default-value)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "I ignores the commented variables",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n## Something\n#A_HIDDEN_VARIABLE=it-was-useful\nMY_VARIABLE=default-value\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |\n| MY_VARIABLE ? (default-value) | my-value |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the companion's output will look like that:\n\"\"\"\nIt looks like you are missing some configuration (1 variables). I will help you to sort this out.\nLet's fix this? (y)\n\nSomething\n\nMY_VARIABLE ? (default-value)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "We do not require a block",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\nMY_VARIABLE=default-value\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |\n| MY_VARIABLE ? (default-value) | my-value |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the companion's output will look like that:\n\"\"\"\nIt looks like you are missing some configuration (1 variables). I will help you to sort this out.\nLet's fix this? (y)\n\nMY_VARIABLE ? (default-value)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "It uses the package name from Symfony's blocks",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n# This file is a \"template\" of which env vars need to be defined for your application\n# Copy this file to .env file for development, create environment variables when deploying to production\n# https://symfony.com/doc/current/best_practices/configuration.html#infrastructure-related-configuration\n\n###> symfony/framework-bundle ###\nAPP_ENV=dev\nAPP_SECRET=e84c863b4b602b0907db13261d7d4851\n#TRUSTED_PROXIES=127.0.0.1,127.0.0.2\n#TRUSTED_HOSTS=localhost,example.com\n###< symfony/framework-bundle ###\n\n###> sroze/enqueue-bridge ###\nENQUEUE_DSN=something\n###< sroze/enqueue-bridge ###\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |\n| APP_ENV ? (dev) | my-value |\n| APP_SECRET ? (e84c863b4b602b0907db13261d7d4851) | e84c863b4b602b0907db13261d7d4851 |\n| ENQUEUE_DSN ? (something) | something |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the companion's output will look like that:\n\"\"\"\nIt looks like you are missing some configuration (3 variables). I will help you to sort this out.\nLet's fix this? (y)\n\n> symfony/framework-bundle\n\nAPP_ENV ? (dev)\nAPP_SECRET ? (e84c863b4b602b0907db13261d7d4851)\n\n> sroze/enqueue-bridge\n\nENQUEUE_DSN ? (something)\n\"\"\"",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "It gets the file and copies it to the right place",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n## GitHub\n#+file-to-propagate(GITHUB_INTEGRATION_PRIVATE_KEY_PATH)\nGITHUB_INTEGRATION_PRIVATE_KEY_PATH=/runtime/keys/github.pem\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"/tmp/file-to-propagate\" contains:\n\"\"\"\nSOMETHING\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |\n| GITHUB_INTEGRATION_PRIVATE_KEY_PATH: What is the path of your downloaded file? | /tmp/file-to-propagate |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" should contain:\n\"\"\"\nGITHUB_INTEGRATION_PRIVATE_KEY_PATH=/runtime/keys/github.pem\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \"/runtime/keys/github.pem\" should contain:\n\"\"\"\nSOMETHING\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "It does not consider the variable as missing if we it not included in the \"only-if\"",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n## Y'a know...\n# This is a configuration.\n#+file-to-propagate(GOOGLE_CLOUD_AUDIT_LOG_SERVICE_ACCOUNT_PATH)\n#+only-if(GOOGLE_CLOUD_AUDIT_LOG_SERVICE_ACCOUNT_PATH):(GOOGLE_CLOUD_AUDIT_ENABLED=true)\nGOOGLE_CLOUD_AUDIT_ENABLED=false\nGOOGLE_CLOUD_AUDIT_LOG_SERVICE_ACCOUNT_PATH=/runtime/keys/google-cloud-audit-log.json\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" contains:\n\"\"\"\nGOOGLE_CLOUD_AUDIT_ENABLED=false\nGOOGLE_CLOUD_AUDIT_LOG_SERVICE_ACCOUNT_PATH=/runtime/keys/google-cloud-audit-log.json\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "Then the companion's output should be empty",
+            "original_keyword": "Then",
+            "keyword": "Then",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "It does ask all the variables if condition is false",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n## Development & Audit\n#\n#+only-if(GOOGLE_CLOUD_AUDIT_LOG_PROJECT_ID):(GOOGLE_CLOUD_AUDIT_ENABLED=true)\n#+only-if(GOOGLE_CLOUD_AUDIT_LOG_SERVICE_ACCOUNT_PATH):(GOOGLE_CLOUD_AUDIT_ENABLED=true)\nGOOGLE_CLOUD_AUDIT_ENABLED=false\nGOOGLE_CLOUD_AUDIT_LOG_PROJECT_ID=\nGOOGLE_CLOUD_AUDIT_LOG_SERVICE_ACCOUNT_PATH=/runtime/keys/google-cloud-audit-log.json\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |\n| GOOGLE_CLOUD_AUDIT_ENABLED ? (false) | true |\n| GOOGLE_CLOUD_AUDIT_LOG_PROJECT_ID ? | project-id |\n| GOOGLE_CLOUD_AUDIT_LOG_SERVICE_ACCOUNT_PATH ? (/runtime/keys/google-cloud-audit-log.json) | /runtime/keys/google-cloud-audit-log.json |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" should contain:\n\"\"\"\nGOOGLE_CLOUD_AUDIT_ENABLED=true\nGOOGLE_CLOUD_AUDIT_LOG_PROJECT_ID=project-id\nGOOGLE_CLOUD_AUDIT_LOG_SERVICE_ACCOUNT_PATH=/runtime/keys/google-cloud-audit-log.json\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "It does not ask about the variable if condition is false",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n## Development & Audit\n#\n#+only-if(GOOGLE_CLOUD_AUDIT_LOG_PROJECT_ID):(GOOGLE_CLOUD_AUDIT_ENABLED=true)\n#+only-if(GOOGLE_CLOUD_AUDIT_LOG_SERVICE_ACCOUNT_PATH):(GOOGLE_CLOUD_AUDIT_ENABLED=true)\nGOOGLE_CLOUD_AUDIT_ENABLED=false\nGOOGLE_CLOUD_AUDIT_LOG_PROJECT_ID=\nGOOGLE_CLOUD_AUDIT_LOG_SERVICE_ACCOUNT_PATH=/runtime/keys/google-cloud-audit-log.json\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |\n| GOOGLE_CLOUD_AUDIT_ENABLED ? (false) | false |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" should contain:\n\"\"\"\nGOOGLE_CLOUD_AUDIT_ENABLED=false\nGOOGLE_CLOUD_AUDIT_LOG_PROJECT_ID=\nGOOGLE_CLOUD_AUDIT_LOG_SERVICE_ACCOUNT_PATH=/runtime/keys/google-cloud-audit-log.json\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "feature": "",
+    "background": [],
+    "scenarios": [
+      {
+        "scenario_name": "It asks all the variables if the file is missing",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n## Something\nMY_VARIABLE=default-value\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |\n| MY_VARIABLE ? (default-value) | my-value |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" should contain:\n\"\"\"\nMY_VARIABLE=my-value\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "It asks only the missing variables",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n## Something\nMY_VARIABLE=default-value\nA_NEW_VARIABLE=\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" contains:\n\"\"\"\nMY_VARIABLE=something-else\n\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |\n| A_NEW_VARIABLE ? | value |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" should contain:\n\"\"\"\nMY_VARIABLE=something-else\nA_NEW_VARIABLE=value\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "We ask an empty variable if it has a value",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n## Something\nMY_VARIABLE=default-value\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" contains:\n\"\"\"\nMY_VARIABLE=\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |\n| MY_VARIABLE ? (default-value) |  |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" should contain:\n\"\"\"\nMY_VARIABLE=\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "We do not ask an empty variable if the reference is empty",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n## Something\nEMPTY_VARIABLE=\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" contains:\n\"\"\"\nEMPTY_VARIABLE=\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" should contain:\n\"\"\"\nEMPTY_VARIABLE=\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "We do not ask for variable than have a falsy value",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n## Something\nMY_VARIABLE=default-value\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" contains:\n\"\"\"\nMY_VARIABLE=0\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" should contain:\n\"\"\"\nMY_VARIABLE=0\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "It supports variables containing equals sign",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n## Something\nA_BASE64_VALUE=abc123=\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" contains:\n\"\"\"\nA_BASE64_VALUE=\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |\n| A_BASE64_VALUE ? (abc123=) | abc123= |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" should contain:\n\"\"\"\nA_BASE64_VALUE=abc123=\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          }
+        ]
+      },
+      {
+        "scenario_name": "It displays correctly boolean with 1 and 0",
+        "examples": [],
+        "steps": [
+          {
+            "step": "Given the file \".env.dist\" contains:\n\"\"\"\n## Something\nMY_VARIABLE=0\n\"\"\"",
+            "original_keyword": "Given",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" contains:\n\"\"\"\nMY_VARIABLE=\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "Given",
+            "step_definition_id": -1
+          },
+          {
+            "step": "When I run the companion with the following answers:\n| Let's fix this? (y) | y |\n| MY_VARIABLE ? (0) | 0 |",
+            "original_keyword": "When",
+            "keyword": "When",
+            "step_definition_id": -1
+          },
+          {
+            "step": "And the file \".env\" should contain:\n\"\"\"\nMY_VARIABLE=0\n\"\"\"",
+            "original_keyword": "And",
+            "keyword": "When",
+            "step_definition_id": -1
+          }
+        ]
+      }
+    ]
+  }
+]

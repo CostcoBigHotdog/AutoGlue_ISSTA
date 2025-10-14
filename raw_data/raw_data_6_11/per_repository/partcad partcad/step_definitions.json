@@ -1,0 +1,857 @@
+{
+    "step_definitions_per_repo": {
+        "step_definitions_id": 81,
+        "step_definitions": [
+            {
+                "step_definition_id": 3804,
+                "annotation": "@given('environment variable \"{variable}\" is set to \"{value}\"')",
+                "glue_code": "def environment_variable_is_set_to(context: Context, variable: str, value: str):\n    value = expandvars(value, context)\n    logging.debug(f\"Set environment variable {variable} to {value}\")\n\n    if not hasattr(context, \"env\"):\n        context.env = {}\n    context.env[variable] = value",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "variable",
+                    "value"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 7,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/env.py",
+                    "directory": "features/steps",
+                    "filename": "env.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3811,
+                "annotation": "@when('a file named \"{filename}\" is written with content')",
+                "glue_code": "@given('a file named \"{filename}\" with content')",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "filename"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 10,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/add/assembly.py",
+                    "directory": "features/steps/partcad-cli/commands/add",
+                    "filename": "assembly.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3812,
+                "annotation": "@given('a file named \"{filename}\" with content')",
+                "glue_code": "def step_impl(context, filename):\n    content = context.text\n    filename = expandvars(filename, context)\n    filename = os.path.join(context.test_dir, filename)\n    with open(filename, \"w\") as file:\n        logging.debug(f\"Creating file: {filename}\")\n        file.write(content)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "filename"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 11,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/add/assembly.py",
+                    "directory": "features/steps/partcad-cli/commands/add",
+                    "filename": "assembly.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3813,
+                "annotation": "@given('a user configuration file named \"{filename}\" with content')",
+                "glue_code": "def step_impl(context, filename):\n    content = context.text\n    filename = expandvars(filename, context)\n    filename = os.path.join(context.user_config_dir, filename)\n    with open(filename, \"w\") as file:\n        logging.debug(f\"Creating file: {filename}\")\n        file.write(content)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "filename"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 21,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/add/assembly.py",
+                    "directory": "features/steps/partcad-cli/commands/add",
+                    "filename": "assembly.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3814,
+                "annotation": "@then('a file named \"{file_path}\" should have YAML content')",
+                "glue_code": "def step_impl(context, file_path):\n    # TODO-65: @alexanderilyin: allow use $PWD in the file path\n    file_path = os.path.join(context.test_dir, file_path)\n\n    # Parse the expected YAML content from the context\n    expected_yaml = yaml.safe_load(context.text)\n\n    # Resolve the file path\n    file_path = os.path.expandvars(file_path)\n\n    # Read and parse the actual YAML content from the file\n    with open(file_path, \"r\") as file:\n        actual_yaml = yaml.safe_load(file)\n\n    # Regex check for pythonVersion and partcad version\n    for key, item in expected_yaml.items():\n        if key in [\"pythonVersion\", \"partcad\"] and re.match(item, actual_yaml[key]):\n            expected_yaml[key] = actual_yaml[key]\n\n    # Compare the dictionaries\n    # assert actual_yaml == expected_yaml, f\"Expected {expected_yaml}, but got {actual_yaml}\"\n    assert_that(actual_yaml, equal_to(expected_yaml))",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "file_path"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 31,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/add/assembly.py",
+                    "directory": "features/steps/partcad-cli/commands/add",
+                    "filename": "assembly.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3835,
+                "annotation": "@given(u'a directory named \"{directory}\" exists')",
+                "glue_code": "def step_impl(context, directory):\n    \"\"\"Ensure the specified directory exists inside the test workspace.\"\"\"\n    dir_path = os.path.join(context.test_dir, directory)\n    os.makedirs(dir_path, exist_ok=True)\n    logging.debug(f\"Created directory: {dir_path}\")\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "directory"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 6,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/convert.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "convert.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3836,
+                "annotation": "@given(u'I copy file \"{src}\" to \"{dest}\" inside test workspace')",
+                "glue_code": "def step_impl(context, src, dest):\n    \"\"\"Copy a file from the project workspace to the test workspace.\"\"\"\n    if not hasattr(context, \"test_dir\"):\n        raise RuntimeError(\"Test directory (context.test_dir) is not set yet.\")\n\n    base_src_path = getattr(context, \"project_root\", os.getcwd())\n\n    src_path = os.path.join(base_src_path, src)\n    dest_path = os.path.join(context.test_dir, dest)\n\n    if not os.path.exists(src_path):\n        raise FileNotFoundError(f\"Source file '{src_path}' does not exist. Check repository path: {base_src_path}\")\n\n    shutil.copy(src_path, dest_path)\n    logging.debug(f\"Copied {src_path} to {dest_path}\")\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "src",
+                    "dest"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 13,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/convert.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "convert.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3837,
+                "annotation": "@then(u'a file named \"{filename}\" should exist')",
+                "glue_code": "def step_impl(context, filename):\n    \"\"\"Check if the specified file exists in the test workspace.\"\"\"\n    file_path = os.path.join(context.test_dir, filename)\n    assert os.path.exists(file_path), f\"File '{file_path}' does not exist!\"\n    logging.debug(f\"File exists: {file_path}\")",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "filename"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 30,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/convert.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "convert.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3815,
+                "annotation": "@when(\"I run partcad healthcheck\")",
+                "glue_code": "def step_impl(context):\n    healthcheck_cli(context)\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 27,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/healthcheck/common.py",
+                    "directory": "features/steps/partcad-cli/commands/healthcheck",
+                    "filename": "common.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3816,
+                "annotation": "@when(u'I run partcad healthcheck with options \"{options}\"')",
+                "glue_code": "def step_impl(context, options: str):\n    healthcheck_cli(context, options.split())",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "options"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 31,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/healthcheck/common.py",
+                    "directory": "features/steps/partcad-cli/commands/healthcheck",
+                    "filename": "common.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3817,
+                "annotation": "@given('system python version is \"{python_version}\"')",
+                "glue_code": "def step_impl(context, python_version):\n    major, minor = map(int, python_version.split(\".\"))\n\n    context.mock_sys = Mock()\n    context.mock_sys.version_info = VersionInfo(major, minor)",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "python_version"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 7,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/healthcheck/python_version.py",
+                    "directory": "features/steps/partcad-cli/commands/healthcheck",
+                    "filename": "python_version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3801,
+                "annotation": "@given(\"the system is running on Windows\")",
+                "glue_code": "def step_impl(context):\n    if platform.system() != \"Windows\":\n        context.scenario.skip(\"Skipping Windows-specific tests on non-Windows platform\")\n    context.reg_key_values = {}\n    context.mock_winreg = Mock()\n    context.mock_winreg.OpenKey = MagicMock()\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 5,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/healthcheck/windows_registry.py",
+                    "directory": "features/steps/partcad-cli/commands/healthcheck",
+                    "filename": "windows_registry.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3802,
+                "annotation": "@given('\"{reg_key}\" registry key is set to \"{val}\"')",
+                "glue_code": "def step_impl(context, reg_key, val):\n    context.reg_key_values[reg_key] = int(val)\n    context.mock_winreg.QueryValueEx = lambda key, value: (context.reg_key_values[value], None)\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "reg_key",
+                    "val"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 13,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/healthcheck/windows_registry.py",
+                    "directory": "features/steps/partcad-cli/commands/healthcheck",
+                    "filename": "windows_registry.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3803,
+                "annotation": "@given('\"{reg_key}\" registry key is missing')",
+                "glue_code": "def step_impl(context, reg_key):\n    context.mock_winreg.OpenKey.side_effect = FileNotFoundError",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "reg_key"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 18,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/healthcheck/windows_registry.py",
+                    "directory": "features/steps/partcad-cli/commands/healthcheck",
+                    "filename": "windows_registry.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3805,
+                "annotation": "@given('I am in \"{directory}\" directory')",
+                "glue_code": "def step_impl(context: Context, directory):\n    \"\"\"\n    Provides:\n    - context.test_dir: temporary directory for the test\n    \"\"\"\n    # TODO-66: @alexanderilyin: use dedicated object for test directories\n    # Create a temporary directory for the test\n    os.makedirs(directory, exist_ok=True)\n    context.test_dir = tempfile.mkdtemp(\n        prefix=\"partcad-cli-\",\n        dir=directory,\n    )\n    logging.debug(f\"Created temporary workspace: {context.test_dir}\")\n\n    # Changing the current working directory can interfere with Behave's ability to locate feature files and other resources.\n    # Therefore, we avoid changing the directory here to prevent such issues.\n    # # Change the current working directory to the test directory\n    # os.chdir(context.test_dir)\n\n    # Clean up after the test\n    # TODO-67: @alexanderilyin: mention in docs\n    if os.environ.get(\"BEHAVE_NO_CLEANUP\", \"0\") != \"1\":\n        context.add_cleanup(shutil.rmtree, context.test_dir)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "directory"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 10,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/init.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "init.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3806,
+                "annotation": "@then('a file named \"{filename}\" should be created')",
+                "glue_code": "def step_impl(context, filename):\n    # Check if the file exists in the current directory\n    file_path = os.path.join(context.test_dir, filename)\n    if not os.path.isfile(file_path):\n        raise FileNotFoundError(f\"File '{filename}' was not created\")\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "filename"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 36,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/init.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "init.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3807,
+                "annotation": "@then('a file named \"{filename}\" should not exist')",
+                "glue_code": "def step_impl(context, filename):\n    # Check if the file exists in the current directory\n    file_path = os.path.join(context.test_dir, filename)\n    if os.path.isfile(file_path):\n        raise Exception(f\"File '{filename}' was created\")\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "filename"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 44,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/init.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "init.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3808,
+                "annotation": "@given('a file named \"{filename}\" does not exist')",
+                "glue_code": "def step_impl(context, filename):\n    file_path = os.path.join(context.test_dir, filename)\n\n    # Check if the file does not exist\n    assert not os.path.isfile(file_path), f\"File '{filename}' should not exist\"\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "filename"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 52,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/init.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "init.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3809,
+                "annotation": "@then(\"the package should be marked as private\")",
+                "glue_code": "def step_impl(context):\n    \"\"\"\n    TODO-69: @alexanderilyin: -p flag is confusing, it only drops the 'import.pub' section\n    \"\"\"\n    file_path = os.path.join(context.test_dir, \"partcad.yaml\")\n\n    # Check if the file exists\n    assert os.path.isfile(file_path), \"File 'partcad.yaml' was not created\"\n\n    # Read and parse the YAML content\n    with open(file_path, \"r\") as file:\n        try:\n            yaml_content = yaml.safe_load(file)\n            if yaml_content is None:\n                raise ValueError(\"YAML content is empty or invalid\")\n\n            if yaml_content.get(\"private\") is not True:\n                raise ValueError(\"The package must be marked as private\")\n\n            # Check if the 'import.pub' key is not present\n            import_section = yaml_content.get(\"dependencies\")\n            import_missing = import_section is None\n            import_without_pub = import_section is not None and \"pub\" not in import_section\n            if not (import_missing or import_without_pub):\n                raise ValueError(\"'import.pub' key should not be present\")\n        except yaml.YAMLError as exc:\n            raise ValueError(f\"Error parsing YAML content: {exc}\") from exc",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 88,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/init.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "init.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3810,
+                "annotation": "@given('I have temporary $HOME in \"{directory}\"')",
+                "glue_code": "def step_impl(context: Context, directory: str) -> None:\n    # TODO-70: @alexanderilyin: use dedicated object for test directories\n    os.makedirs(directory, exist_ok=True)\n    context.home_dir = tempfile.mkdtemp(\n        prefix=\"partcad-cli-\",\n        dir=directory,\n    )\n    logging.info(\"Created temporary home: %s\", context.home_dir)\n\n    context.user_config_dir = os.path.join(context.home_dir, \".partcad\")\n    os.makedirs(context.user_config_dir, exist_ok=True)\n    logging.info(\"Created temporary partcad configuration directory: %s\", context.user_config_dir)\n\n    # TODO-71: @alexanderilyin: mention in docs\n    # Clean up after the test\n    if os.environ.get(\"BEHAVE_NO_CLEANUP\", \"0\") != \"1\":\n        context.add_cleanup(shutil.rmtree, context.home_dir, onerror=remove_readonly)",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "directory"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 15,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/list/packages.py",
+                    "directory": "features/steps/partcad-cli/commands/list",
+                    "filename": "packages.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3838,
+                "annotation": "@then('a file named \"{filename}\" should be created with content')",
+                "glue_code": "def step_impl(context, filename):\n    expected_content = yaml.safe_load(context.text.strip())\n    location = os.path.join(context.test_dir, filename)\n    assert os.path.exists(location), f\"File {location} does not exist\"\n\n    with open(location, \"r\") as file:\n        actual_content = yaml.safe_load(file.read().strip())\n\n    # Regex check for pythonVersion and partcad version\n    for key, item in expected_content.items():\n        if key in [\"pythonVersion\", \"partcad\"] and re.match(item, actual_content[key]):\n            expected_content[key] = actual_content[key]\n    assert (\n        actual_content == expected_content\n    ), f\"File content does not match.\\nExpected:\\n{expected_content}\\nActual:\\n{actual_content}\"",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "filename"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 7,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/status.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "status.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3818,
+                "annotation": "@then('command takes less than \"{max_duration}\" seconds')",
+                "glue_code": "def step_impl(context, max_duration):\n    assert context.duration < float(max_duration)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "max_duration"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 12,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3819,
+                "annotation": "@then(\"STDOUT should contain '{substring}' with path\")",
+                "glue_code": "@then('STDOUT should contain \"{substring}\" with path')",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "substring"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 17,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3820,
+                "annotation": "@then('STDOUT should contain \"{substring}\" with path')",
+                "glue_code": "def step_impl(context, substring):\n    # TODO-72: @alexanderilyin: refactor & unify all output matching related steps\n    substring = expandvars(substring, context)\n    logging.debug(f\"STDERR: {strip_ansi(context.result.stderr)}\")\n    logging.debug(f\"STDOUT: {strip_ansi(context.result.stdout)}\")\n    if normalize_path(substring) not in normalize_path(strip_ansi(context.result.stdout)):\n        raise AssertionError(\n            f\"Expected '{normalize_path(substring)}' in '{normalize_path(strip_ansi(context.result.stdout))}', but it was not found\"\n        )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "substring"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 18,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3821,
+                "annotation": "@then(\"STDOUT should contain '{substring}'\")",
+                "glue_code": "@then('STDOUT should contain \"{substring}\"')",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "substring"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 30,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3822,
+                "annotation": "@then('STDOUT should contain \"{substring}\"')",
+                "glue_code": "def step_impl(context, substring):\n    # TODO-72: @alexanderilyin: refactor & unify all output matching related steps\n    substring = expandvars(substring, context)\n    logging.info(f\"STDERR: {strip_ansi(context.result.stderr)}\")\n    logging.info(f\"STDOUT: {strip_ansi(context.result.stdout)}\")\n    if substring not in strip_ansi(context.result.stdout):\n        raise AssertionError(f\"Expected '{substring}' in STDOUT, but it was not found\")\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "substring"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 31,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3823,
+                "annotation": "@then(\"STDERR should contain '{substring}' with path\")",
+                "glue_code": "@then('STDERR should contain \"{substring}\" with path')",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "substring"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 41,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3824,
+                "annotation": "@then('STDERR should contain \"{substring}\" with path')",
+                "glue_code": "def step_impl(context, substring):\n    substring = expandvars(substring, context)\n    logging.debug(f\"STDERR: {context.result.stderr}\")\n    logging.debug(f\"STDOUT: {context.result.stdout}\")\n    # TODO-73: @alexanderilyin: strip ASCII color codes from the output\n    if normalize_path(substring) not in normalize_path(strip_ansi(context.result.stderr)):\n        raise AssertionError(\n            f\"Expected '{normalize_path(substring)}' in '{normalize_path(strip_ansi(context.result.stderr))}', but it was not found\"\n        )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "substring"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 42,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3825,
+                "annotation": "@then(\"STDERR should contain '{substring}'\")",
+                "glue_code": "@then('STDERR should contain \"{substring}\"')",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "substring"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 54,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3826,
+                "annotation": "@then('STDERR should contain \"{substring}\"')",
+                "glue_code": "def step_impl(context, substring):\n    substring = expandvars(substring, context)\n    logging.debug(f\"STDERR: {context.result.stderr}\")\n    logging.debug(f\"STDOUT: {context.result.stdout}\")\n    # TODO-73: @alexanderilyin: strip ASCII color codes from the output\n    if substring not in strip_ansi(context.result.stderr):\n        raise AssertionError(f\"Expected '{substring}' in STDERR, but it was not found\")\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "substring"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 55,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3827,
+                "annotation": "@then('STDOUT should not contain \"{substring}\" with path')",
+                "glue_code": "def step_impl(context, substring):\n    substring = expandvars(substring, context)\n    logging.debug(f\"STDERR: {context.result.stderr}\")\n    logging.debug(f\"STDOUT: {context.result.stdout}\")\n    # TODO-74: @alexanderilyin: strip ASCII color codes from the output\n    if normalize_path(substring) in normalize_path(strip_ansi(context.result.stdout)):\n        raise AssertionError(\n            f\"Expected '{normalize_path(substring)}' not to be in '{normalize_path(strip_ansi(context.result.stdout))}', but it was found\"\n        )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "substring"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 65,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3828,
+                "annotation": "@then('STDOUT should not contain \"{substring}\"')",
+                "glue_code": "def step_impl(context, substring):\n    substring = expandvars(substring, context)\n    logging.debug(f\"STDERR: {context.result.stderr}\")\n    logging.debug(f\"STDOUT: {context.result.stdout}\")\n    # TODO-74: @alexanderilyin: strip ASCII color codes from the output\n    if substring in context.result.stdout:\n        raise AssertionError(f\"Expected '{substring}' not to be in STDOUT, but it was found\")\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "substring"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 77,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3829,
+                "annotation": "@then('STDERR should not contain \"{substring}\" with path')",
+                "glue_code": "def step_impl(context, substring):\n    substring = expandvars(substring, context)\n    logging.debug(f\"STDERR: {context.result.stderr}\")\n    logging.debug(f\"STDOUT: {context.result.stdout}\")\n    # TODO-75: @alexanderilyin: strip ASCII color codes from the output\n    if normalize_path(substring) in normalize_path(strip_ansi(context.result.stderr)):\n        raise AssertionError(\n            f\"Expected '{normalize_path(substring)}' not to be in '{normalize_path(strip_ansi(context.result.stderr))}', but it was found\"\n        )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "substring"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 87,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3830,
+                "annotation": "@then('STDERR should not contain \"{substring}\"')",
+                "glue_code": "def step_impl(context, substring):\n    substring = expandvars(substring, context)\n    logging.debug(f\"STDERR: {context.result.stderr}\")\n    logging.debug(f\"STDOUT: {context.result.stdout}\")\n    # TODO-75: @alexanderilyin: strip ASCII color codes from the output\n    if substring in context.result.stderr:\n        raise AssertionError(f\"Expected '{substring}' not to be in STDERR, but it was found\")\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "substring"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 99,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3831,
+                "annotation": "@then('the command should exit with a status code of \"{exit_code}\"')",
+                "glue_code": "def step_impl(context, exit_code):\n    assert context.result.returncode == int(exit_code)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "exit_code"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 109,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3832,
+                "annotation": "@then(\"the command should exit with a non-zero status code\")",
+                "glue_code": "def step_impl(context):\n    assert context.result.returncode != 0\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 114,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3833,
+                "annotation": "@then(\"CLI version matches package version\")",
+                "glue_code": "def step_impl(context: Context) -> None:\n    import subprocess\n    import partcad\n\n    import shutil\n\n    partcad_path = shutil.which(\"partcad\")\n    if not partcad_path:\n        raise RuntimeError(\"partcad executable not found in PATH\")\n    cli_version = subprocess.check_output([partcad_path, \"version\"], stderr=subprocess.STDOUT).decode()\n    package_version = partcad.__version__\n\n    assert package_version in cli_version, (\n        f\"CLI version ({cli_version}) doesn't match \" f\"package version ({package_version})\"\n    )\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 119,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3834,
+                "annotation": "@then(\"the following messages should not be present\")",
+                "glue_code": "def step_impl(context):\n    messages = context.text.strip().split(\"\\n\")\n    for stream in [\"stdout\", \"stderr\"]:\n        output = getattr(context.result, stream)\n        for message in messages:\n            assert message not in output, f\"Message '{message}' found in {stream}\"",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 137,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/partcad-cli/commands/version.py",
+                    "directory": "features/steps/partcad-cli/commands",
+                    "filename": "version.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3847,
+                "annotation": "@then('STDOUT should match the regex \"{pattern}\"')",
+                "glue_code": "def step_impl(context, pattern):  # type: ignore\n    assert _check_output(context.result.stdout, pattern), \"STDOUT does not match the required pattern\"\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "pattern"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 17,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/pc.py",
+                    "directory": "features/steps",
+                    "filename": "pc.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3848,
+                "annotation": "@then('STDERR should match the regex \"{pattern}\"')",
+                "glue_code": "def step_impl(context, pattern):  # type: ignore\n    # TODO-77: @alexanderilyin: consider replace regex with https://pypi.org/project/parse/\n    matched = False\n    for line in context.result.stderr.splitlines():\n        logging.debug(f\"Checking line: {line} vs {pattern}\")\n        if re.match(pattern, line):\n            matched = True\n            break\n\n    assert matched, \"The string does not match the required pattern\"\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "then",
+                "keyword": "then",
+                "variables": [
+                    "pattern"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 22,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/pc.py",
+                    "directory": "features/steps",
+                    "filename": "pc.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3849,
+                "annotation": "@given('\"{variable}\" env var is set to the temp dir \"{directory}\"')",
+                "glue_code": "def step_impl(context, variable, directory):  # type: ignore\n    \"\"\"Set up temporary directory and assign it to an environment variable.\"\"\"\n    if not hasattr(context, \"env\"):\n        context.env = {}\n\n    try:\n        os.makedirs(directory, exist_ok=True)\n    except OSError as e:\n        raise RuntimeError(f\"Failed to create directory {directory}: {e}\") from e\n\n    context.env[variable] = tempfile.mkdtemp(\n        prefix=\"partcad-cli-\",\n        dir=directory,\n    )\n    logging.debug(\"Created temporary workspace: %s\", context.env[variable])",
+                "glue_code_by_parser": "",
+                "original_keyword": "given",
+                "keyword": "given",
+                "variables": [
+                    "variable",
+                    "directory"
+                ],
+                "variable_count": 2,
+                "line_in_the_file": 35,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/pc.py",
+                    "directory": "features/steps",
+                    "filename": "pc.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3845,
+                "annotation": "@when(\"I run command\")",
+                "glue_code": "def i_run_command_multiline(context: Context):\n    # TODO-80: Document that it's better to have 'Uses' rather than 'Depends'\n    \"\"\"\n    Provides:\n      - context.result: the result of the command\n      - context.duration: the duration of the command\n    Depends:\n      - @given('I am in \"{directory}\" directory')\n    Uses:\n      - @given('I have temporary $HOME in \"{directory}\"')\n    \"\"\"\n    run(context, context.text)\n\n",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [],
+                "variable_count": 0,
+                "line_in_the_file": 70,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/run.py",
+                    "directory": "features/steps",
+                    "filename": "run.py",
+                    "extension": ".py"
+                }
+            },
+            {
+                "step_definition_id": 3846,
+                "annotation": "@when('I run \"{command}\"')",
+                "glue_code": "def i_run_command_oneline(context: Context, command: str):\n    run(context, command)",
+                "glue_code_by_parser": "",
+                "original_keyword": "when",
+                "keyword": "when",
+                "variables": [
+                    "command"
+                ],
+                "variable_count": 1,
+                "line_in_the_file": 85,
+                "regex_to_get_glue_code": "^@\\s*(given|when|then|and|but)\\s*\\(?\\s*.*$",
+                "file_info": {
+                    "path": "features/steps/run.py",
+                    "directory": "features/steps",
+                    "filename": "run.py",
+                    "extension": ".py"
+                }
+            }
+        ]
+    }
+}

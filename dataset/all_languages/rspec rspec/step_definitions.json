@@ -1,0 +1,632 @@
+[
+  {
+    "step_definition_id": 1332,
+    "annotation": "Then /^the output should print the (include|exclude)d tags {(\\w+): (.*)}$/ do |word, key, value|",
+    "glue_code": "  if RUBY_VERSION.to_f > 3.3\n    expect(all_output).to include \"#{word} {#{key}: #{value}}\"\n  else\n    expect(all_output).to include \"#{word} {:#{key}=>#{value}}\"\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 6,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1333,
+    "annotation": "\nThen /^the output should contain in either hash syntax \"(.*)\"$/ do |string|",
+    "glue_code": "Then /^the output should contain in either hash syntax \"(.*)\"$/ do |string|\n  if RUBY_VERSION.to_f > 3.3\n    step \"the output should contain \\\"#{string.gsub(/:(\\w+)=>/, '\\1: ')}\\\"\"\n  else\n    step \"the output should contain \\\"#{string}\\\"\"\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 13,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1334,
+    "annotation": "\nThen /^the output should contain all of these:$/ do |table|",
+    "glue_code": "Then /^the output should contain all of these:$/ do |table|\n  table.raw.flatten.each do |string|\n    expect(all_output).to include(string)\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 21,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1335,
+    "annotation": "\nThen /^the output should not contain any of these:$/ do |table|",
+    "glue_code": "Then /^the output should not contain any of these:$/ do |table|\n  table.raw.flatten.each do |string|\n    expect(all_output).not_to include(string)\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 27,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1336,
+    "annotation": "\nThen /^the output should contain one of the following:$/ do |table|",
+    "glue_code": "Then /^the output should contain one of the following:$/ do |table|\n  matching_output = table.raw.flatten.select do |string|\n    all_output.include?(string)\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 33,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1337,
+    "annotation": "\nThen /^the example(?:s)? should(?: all)? pass$/ do",
+    "glue_code": "Then /^the example(?:s)? should(?: all)? pass$/ do\n  step %q{the output should contain \"0 failures\"}\n  step %q{the output should not contain \"0 examples\"}\n  step %q{the exit status should be 0}\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 41,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1338,
+    "annotation": "\nThen /^the example(?:s)? should(?: all)? fail$/ do",
+    "glue_code": "Then /^the example(?:s)? should(?: all)? fail$/ do\n  step %q{the output should not contain \"0 examples\"}\n  step %q{the output should not contain \"0 failures\"}\n  step %q{the exit status should be 1}\n  example_summary = /(\\d+) examples?, (\\d+) failures?/.match(all_output)\n  example_count, failure_count = example_summary.captures\n  expect(failure_count).to eq(example_count)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 47,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1339,
+    "annotation": "\nThen /^the process should succeed even though no examples were run$/ do",
+    "glue_code": "Then /^the process should succeed even though no examples were run$/ do\n  step %q{the output should contain \"0 examples, 0 failures\"}\n  step %q{the exit status should be 0}\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 56,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1340,
+    "annotation": "\nThen /^the output from `([^`]+)` (should(?: not)?) be in documentation format$/ do |cmd, should_or_not|",
+    "glue_code": "Then /^the output from `([^`]+)` (should(?: not)?) be in documentation format$/ do |cmd, should_or_not|\n  step %Q{I run `#{cmd}`}\n  step %q{the examples should all pass}\n  step %Q{the output from \"#{cmd}\" #{should_or_not} contain \"#{addition_example_formatter_output}\"}\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 66,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1341,
+    "annotation": "\nThen(/^the output from `([^`]+)` should indicate it ran only the subtraction file$/) do |cmd|",
+    "glue_code": "Then(/^the output from `([^`]+)` should indicate it ran only the subtraction file$/) do |cmd|\n  step %Q{I run `#{cmd}`}\n  step %q{the examples should all pass}\n  step %Q{the output from \"#{cmd}\" should contain \"1 example, 0 failures\"}\n  step %Q{the output from \"#{cmd}\" should contain \"Subtraction\"}\n  step %Q{the output from \"#{cmd}\" should not contain \"Addition\"}\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 72,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1342,
+    "annotation": "\nThen /^the backtrace\\-normalized output should contain:$/ do |partial_output|",
+    "glue_code": "Then /^the backtrace\\-normalized output should contain:$/ do |partial_output|\n  # ruby 1.9 includes additional stuff in the backtrace,\n  # so we need to normalize it to compare it with our expected output.\n  normalized_output = all_output.split(\"\\n\").map do |line|\n    line =~ /(^\\s+# [^:]+:\\d+)/ ? $1 : line # http://rubular.com/r/zDD7DdWyzF\n  end.join(\"\\n\")\n\n  expect(normalized_output).to include(partial_output)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 80,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1343,
+    "annotation": "\nThen /^the output should not contain any error backtraces$/ do",
+    "glue_code": "Then /^the output should not contain any error backtraces$/ do\n  step %q{the output should not contain \"lib/rspec/core\"}\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 90,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1344,
+    "annotation": "Then /^the failing example is printed (?:wrapped )?in (.*)$/ do |color|",
+    "glue_code": "  code =\n    case color\n    when \"magenta\" then \"\\e[35m\"\n    when /\"(.*)\"/ then \"\\e[#{$1}m\"\n    end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 96,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1345,
+    "annotation": "\nThen /^the output from `([^`]+)` should contain \"(.*?)\"$/  do |cmd, expected_output|",
+    "glue_code": "Then /^the output from `([^`]+)` should contain \"(.*?)\"$/  do |cmd, expected_output|\n  step %Q{I run `#{cmd}`}\n  step %Q{the output from \"#{cmd}\" should contain \"#{expected_output}\"}\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 107,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1346,
+    "annotation": "\nThen /^the output from `([^`]+)` should not contain \"(.*?)\"$/  do |cmd, expected_output|",
+    "glue_code": "Then /^the output from `([^`]+)` should not contain \"(.*?)\"$/  do |cmd, expected_output|\n  step %Q{I run `#{cmd}`}\n  step %Q{the output from \"#{cmd}\" should not contain \"#{expected_output}\"}\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 112,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1347,
+    "annotation": "\nThen /^the output from `([^`]+)` should( not)? contain %R{(.*?)}$/  do |cmd, negated, expected_output|",
+    "glue_code": "Then /^the output from `([^`]+)` should( not)? contain %R{(.*?)}$/  do |cmd, negated, expected_output|\n  step %Q{I run `#{cmd}`}\n\n  command = aruba.command_monitor.find(Aruba.platform.detect_ruby(cmd))\n  regexp = Regexp.new(expected_output)\n\n  if negated\n    expect(command.output).to_not match regexp\n  else\n    expect(command.output).to match regexp\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 117,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1348,
+    "annotation": "\nGiven /^I have a brand new project with no files$/ do",
+    "glue_code": "Given /^I have a brand new project with no files$/ do\n  cd('.') do\n    expect(Dir[\"**/*\"]).to eq([])\n  end",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 130,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1349,
+    "annotation": "\nGiven /^I have run `([^`]*)`$/ do |cmd|",
+    "glue_code": "Given /^I have run `([^`]*)`$/ do |cmd|\n  run_command_and_stop(sanitize_text(cmd), :fail_on_error => true)\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 136,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1350,
+    "annotation": "\nGiven(/^a vendored gem named \"(.*?)\" containing a file named \"(.*?)\" with:$/) do |gem_name, file_name, file_contents|",
+    "glue_code": "Given(/^a vendored gem named \"(.*?)\" containing a file named \"(.*?)\" with:$/) do |gem_name, file_name, file_contents|\n  gem_dir = \"vendor/#{gem_name}-1.2.3\"\n  step %Q{a file named \"#{gem_dir}/#{file_name}\" with:}, file_contents\n  set_environment_variable('RUBYOPT', ENV['RUBYOPT'] + \" -I#{gem_dir}/lib\")\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 140,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1351,
+    "annotation": "\nWhen('I accept the recommended settings by removing `=begin` and `=end` from `spec_helper.rb`') do",
+    "glue_code": "When('I accept the recommended settings by removing `=begin` and `=end` from `spec_helper.rb`') do\n  cd('.') do\n    spec_helper = File.read(\"spec/spec_helper.rb\")\n    expect(spec_helper).to include(\"=begin\", \"=end\")\n\n    to_keep = spec_helper.lines.reject do |line|\n      line.start_with?(\"=begin\") || line.start_with?(\"=end\")\n    end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 146,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1352,
+    "annotation": "\nWhen /^I create \"([^\"]*)\" with the following content:$/ do |file_name, content|",
+    "glue_code": "When /^I create \"([^\"]*)\" with the following content:$/ do |file_name, content|\n  write_file(file_name, content)\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 160,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1353,
+    "annotation": "\nGiven(/^I have run `([^`]*)` once, resulting in \"([^\"]*)\"$/) do |command, output_snippet|",
+    "glue_code": "Given(/^I have run `([^`]*)` once, resulting in \"([^\"]*)\"$/) do |command, output_snippet|\n  step %Q{I run `#{command}`}\n  step %Q{the output from \"#{command}\" should contain \"#{output_snippet}\"}\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 164,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1354,
+    "annotation": "\nThen /^the output should contain %R{(.*)}$/ do |output_regexp|",
+    "glue_code": "Then /^the output should contain %R{(.*)}$/ do |output_regexp|\n  expect(all_output).to match(Regexp.new(output_regexp))\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 169,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1355,
+    "annotation": "\nWhen(/^I fix \"(.*?)\" by replacing \"(.*?)\" with \"(.*?)\"$/) do |file_name, original, replacement|",
+    "glue_code": "When(/^I fix \"(.*?)\" by replacing \"(.*?)\" with \"(.*?)\"$/) do |file_name, original, replacement|\n  cd('.') do\n    contents = File.read(file_name)\n    expect(contents).to include(original)\n    fixed = contents.sub(original, replacement)\n    File.open(file_name, \"w\") { |f| f.write(fixed) }\n  end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 173,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1356,
+    "annotation": "\nGiven(/^I have not configured `example_status_persistence_file_path`$/) do",
+    "glue_code": "Given(/^I have not configured `example_status_persistence_file_path`$/) do\n  cd('.') do\n    return unless File.exist?(\"spec/spec_helper.rb\")\n    return unless File.read(\"spec/spec_helper.rb\").include?(\"example_status_persistence_file_path\")\n    File.open(\"spec/spec_helper.rb\", \"w\") { |f| f.write(\"\") }\n  end",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 182,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1357,
+    "annotation": "\nGiven(/^files \"(.*?)\" through \"(.*?)\" with an unrelated passing spec in each file$/) do |file1, file2|",
+    "glue_code": "Given(/^files \"(.*?)\" through \"(.*?)\" with an unrelated passing spec in each file$/) do |file1, file2|\n  index_1 = Integer(file1[/\\d+/])\n  index_2 = Integer(file2[/\\d+/])\n  pattern = file1.sub(/\\d+/, '%s')\n\n  index_1.upto(index_2) do |index|\n    write_file(pattern % index, <<-EOS)\n      RSpec.describe \"Spec file #{index}\" do\n        example { }\n      end",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 190,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1358,
+    "annotation": "\nThen(/^bisect should (succeed|fail) with output like:$/) do |succeed, expected_output|",
+    "glue_code": "Then(/^bisect should (succeed|fail) with output like:$/) do |succeed, expected_output|\n  last_process = all_commands.last\n  expected_status = succeed == \"succeed\" ? 0 : 1\n  expect(last_process.exit_status).to eq(expected_status),\n    \"Expected exit status of #{expected_status} but got #{last_process.exit_status} \\n\\n\" \\\n    \"Output:\\n\\n#{last_process.stdout}\"\n\n  expected = normalize_durations(expected_output)\n  actual   = normalize_durations(last_process.stdout).sub(/\\n+\\Z/, '')\n\n  if !RSpec::Support::RubyFeatures.fork_supported?\n    expected.gsub!('runner: :fork', 'runner: :shell')\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 204,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1359,
+    "annotation": "\nWhen(/^I run `([^`]+)` and abort in the middle with ctrl\\-c$/) do |cmd|",
+    "glue_code": "When(/^I run `([^`]+)` and abort in the middle with ctrl\\-c$/) do |cmd|\n  set_environment_variable('RUBYOPT', ENV['RUBYOPT'] + \" -r#{File.expand_path(\"../../support/send_sigint_during_bisect.rb\", __FILE__)}\")\n  step \"I run `#{cmd}`\"\nend",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 226,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1360,
+    "annotation": "\nThen(/^it should fail and list all the failures:$/) do |string|",
+    "glue_code": "Then(/^it should fail and list all the failures:$/) do |string|\n  step %q{the exit status should not be 0}\n  expect(normalize_failure_output(all_output)).to include(normalize_failure_output(string))\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 231,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1361,
+    "annotation": "\nThen(/^it should pass and list all the pending examples:$/) do |string|",
+    "glue_code": "Then(/^it should pass and list all the pending examples:$/) do |string|\n  step %q{the exit status should be 0}\n  expect(normalize_failure_output(all_output)).to include(normalize_failure_output(string))\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 236,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1362,
+    "annotation": "\nThen(/^the output should report \"slow before context hook\" as the slowest example group$/) do",
+    "glue_code": "Then(/^the output should report \"slow before context hook\" as the slowest example group$/) do\n  # These expectations are trying to guard against a regression that introduced\n  # this output:\n  #   Top 1 slowest example groups:\n  #     slow before context hook\n  #       Inf seconds average (0.00221 seconds / 0 examples) RSpec::ExampleGroups::SlowBeforeContextHook::Nested\n  #\n  # Problems:\n  # - \"Inf seconds\"\n  # - 0 examples\n  # - \"Nested\" group listed (it should be the outer group)\n  # - The example group class name is listed (it should be the location)\n\n  output = all_output\n\n  expect(output).not_to match(/nested/i)\n  expect(output).not_to match(/inf/i)\n  expect(output).not_to match(/\\b0 examples/i)\n\n  seconds = '\\d+(?:\\.\\d+)? seconds'\n\n  expect(output).to match(\n    %r{Top 1 slowest example groups?:\\n\\s+slow before context hook\\n\\s+#{seconds} average \\(#{seconds} / 1 example\\) \\./spec/example_spec\\.rb:1}\n  )\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 241,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1363,
+    "annotation": "\nGiven(/^I have changed `([^`]+)` to `([^`]+)` in \"(.*?)\"$/) do |old_code, new_code, file_name|",
+    "glue_code": "Given(/^I have changed `([^`]+)` to `([^`]+)` in \"(.*?)\"$/) do |old_code, new_code, file_name|\n  cd('.') do\n    file_content = File.read(file_name)\n    expect(file_content).to include(old_code)\n    new_file_content = file_content.sub(old_code, new_code)\n    File.open(file_name, \"w\") { |f| f.write(new_file_content) }\n  end",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 267,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1364,
+    "annotation": "\nThen /^the file `([^`]+)` should exist$/ do |file|",
+    "glue_code": "Then /^the file `([^`]+)` should exist$/ do |file|\n  cd('.') do\n    File.exist?(file)\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 276,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1330,
+    "annotation": "Given(/^only rspec-core is installed$/) do",
+    "glue_code": "  if RUBY_VERSION.to_f >= 1.9 # --disable-gems is invalid on 1.8.7\n    # Ensure the gem versions of rspec-mocks and rspec-expectations\n    # won't be loaded if available on the developers machine.\n    set_environment_variable('RUBYOPT', ENV['RUBYOPT'] + ' --disable-gems')\n  end",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 1,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/core_standalone_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "core_standalone_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1331,
+    "annotation": "\nGiven(/^rspec-expectations is not installed$/) do",
+    "glue_code": "Given(/^rspec-expectations is not installed$/) do\n  step \"only rspec-core is installed\"\nend",
+    "original_keyword": "Given",
+    "keyword": "Given",
+    "line_in_the_file": 13,
+    "file_info": {
+      "path": "rspec-core/features/step_definitions/core_standalone_steps.rb",
+      "directory": "rspec-core/features/step_definitions",
+      "filename": "core_standalone_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1365,
+    "annotation": "Then(/^the output should contain \"([^\"]*)\" or \"([^\"]*)\"$/) do |string1, string2|",
+    "glue_code": "  unless [string1, string2].any? { |s| all_output.include?(s) }\n    fail %(Neither \"#{string1}\" or \"#{string2}\" were found in:\\n#{all_output})\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 4,
+    "file_info": {
+      "path": "rspec-expectations/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-expectations/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1366,
+    "annotation": "\nThen(/^the output should contain all of these:$/) do |table|",
+    "glue_code": "Then(/^the output should contain all of these:$/) do |table|\n  table.raw.flatten.each do |string|\n    if RUBY_VERSION == '1.8.7' && string =~ /\\{.+=>.+\\}/\n      warn \"Skipping checking #{string} on 1.8.7 because hash ordering is not consistent\"\n    elsif RUBY_VERSION.to_f > 3.3\n      expect(all_output).to include_output_string string.gsub('undefined method `', \"undefined method '\")\n    else\n      expect(all_output).to include_output_string string\n    end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 9,
+    "file_info": {
+      "path": "rspec-expectations/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-expectations/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1367,
+    "annotation": "\nThen(/^the example(?:s)? should(?: all)? pass$/) do",
+    "glue_code": "Then(/^the example(?:s)? should(?: all)? pass$/) do\n  step 'the output should contain \"0 failures\"'\n  step 'the exit status should be 0'\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 21,
+    "file_info": {
+      "path": "rspec-expectations/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-expectations/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1368,
+    "annotation": "\nThen(/^the example should fail$/) do",
+    "glue_code": "Then(/^the example should fail$/) do\n  step 'the output should contain \"1 failure\"'\n  step 'the exit status should not be 0'\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 26,
+    "file_info": {
+      "path": "rspec-expectations/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-expectations/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1369,
+    "annotation": "\nThen(/^the output should contain, ignoring hash syntax, \"(.*)\"$/) do |output|",
+    "glue_code": "Then(/^the output should contain, ignoring hash syntax, \"(.*)\"$/) do |output|\n  if RUBY_VERSION.to_f > 3.3\n    expect(all_output).to include(output.gsub(/:(\\w+)=>/, '\\1: '))\n  else\n    expect(all_output).to include(output)\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 31,
+    "file_info": {
+      "path": "rspec-expectations/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-expectations/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1370,
+    "annotation": "\nThen \"the output should contain all of these, ignoring hash syntax:\" do |table|",
+    "glue_code": "Then \"the output should contain all of these, ignoring hash syntax:\" do |table|\n  lines = table.raw.flatten.reject(&:empty?)\n\n  if RUBY_VERSION.to_f > 3.3\n    lines = lines.map { |line| line.gsub(/:(\\w+)\\s+=>\\s+/, '\\1: ') }\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 47,
+    "file_info": {
+      "path": "rspec-expectations/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-expectations/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1371,
+    "annotation": "When you call a matcher in an example without a String, like this:",
+    "glue_code": "\nspecify { expect(object).to matcher }\n\nor this:\n\nit { is_expected.to matcher }\n\nRSpec expects the matcher to have a #description method. You should either\nadd a String to the example this matcher is being used in, or give it a\ndescription method. Then you won't have to suffer this lengthy warning again.\nMESSAGE\n    end",
+    "original_keyword": "When",
+    "keyword": "When",
+    "line_in_the_file": 29,
+    "file_info": {
+      "path": "rspec-expectations/lib/rspec/matchers/generated_descriptions.rb",
+      "directory": "rspec-expectations/lib/rspec/matchers",
+      "filename": "generated_descriptions.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1372,
+    "annotation": "Then /^the example(?:s)? should(?: all)? pass$/ do",
+    "glue_code": "  step %q(the output should contain \"0 failures\")\n  step %q(the exit status should be 0)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 1,
+    "file_info": {
+      "path": "rspec-mocks/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-mocks/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1373,
+    "annotation": "\nThen /^the examples should all fail, producing the following output:$/ do |table|",
+    "glue_code": "Then /^the examples should all fail, producing the following output:$/ do |table|\n  step %q(the exit status should be 1)\n  examples, failures = all_output.match(/(\\d+) examples?, (\\d+) failures?/).captures.map(&:to_i)\n\n  expect(examples).to be > 0\n  expect(examples).to eq(failures)\n\n  lines = table.raw.flatten.reject(&:empty?)\n  expect(all_output).to include(*lines)\nend",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 5,
+    "file_info": {
+      "path": "rspec-mocks/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-mocks/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  },
+  {
+    "step_definition_id": 1374,
+    "annotation": "\nThen /^it should fail with the following output(, ignoring hash syntax)?:$/ do |ignore_hash_syntax, table|",
+    "glue_code": "Then /^it should fail with the following output(, ignoring hash syntax)?:$/ do |ignore_hash_syntax, table|\n  step %q(the exit status should be 1)\n  lines = table.raw.flatten.reject(&:empty?)\n\n  if ignore_hash_syntax && RUBY_VERSION.to_f > 3.3\n    lines = lines.map { |line| line.gsub(/:(\\w+)=>/, '\\1: ') }\n  end",
+    "original_keyword": "Then",
+    "keyword": "Then",
+    "line_in_the_file": 24,
+    "file_info": {
+      "path": "rspec-mocks/features/step_definitions/additional_cli_steps.rb",
+      "directory": "rspec-mocks/features/step_definitions",
+      "filename": "additional_cli_steps.rb",
+      "extension": ".rb"
+    }
+  }
+]
