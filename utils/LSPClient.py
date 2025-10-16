@@ -13,9 +13,7 @@ class LSPClient:
         self.java_file = java_file
         self.proc = None
 
-    # =====================================
-    # 启动 JDTLS
-    # =====================================
+
     def start_server(self):
         jdtls_cmd = [
             "java",
@@ -41,9 +39,7 @@ class LSPClient:
         logging.info("JDTLS started...")
         time.sleep(3)
 
-    # =====================================
-    # 读取 LSP 消息
-    # =====================================
+
     def read_message(self):
         """严格按照 Content-Length 解析 LSP 消息"""
         header = b""
@@ -68,9 +64,7 @@ class LSPClient:
 
         return json.loads(body.decode("utf-8"))
 
-    # =====================================
-    # 统一的响应等待函数
-    # =====================================
+
     def wait_for_response(self, target_id=None, target_method=None, log_all=False):
         """
         循环读取 LSP 消息直到匹配目标。
@@ -83,35 +77,31 @@ class LSPClient:
                 continue
 
             if log_all:
-                logging.debug(json.dumps(msg, indent=2))
+                logging.debug(msg)
 
             # 匹配响应 ID
             if target_id is not None and msg.get("id") == target_id:
+                logging.info(f"[RECV] {msg}")
                 return msg
 
             # 匹配指定方法（如 server 发的通知）
             if target_method is not None and msg.get("method") == target_method:
+                logging.info(f"[RECV] {msg}")
                 return msg
 
-            # 否则继续等待或记录日志
-            if "method" in msg:
-                logging.debug(f"[LOG] {msg['method']}")
 
-    # =====================================
-    # 发送 LSP 消息
-    # =====================================
     def send_message(self, msg):
         msg_bytes = json.dumps(msg).encode("utf-8")
         content = f"Content-Length: {len(msg_bytes)}\r\n\r\n".encode("utf-8") + msg_bytes
         self.proc.stdin.write(content)
         self.proc.stdin.flush()
-        logging.info(f"[SEND] {msg.get('method', msg.get('id'))}")
+        logging.info(f"[SEND] {msg}")
 
-    # =====================================
-    # 初始化
-    # =====================================
-    def initialize(self, root_uri):
+
+    def initialize(self, root_path, log_all=False):
+        root_uri = f"file://{root_path}"
         msg_id = 1
+
         self.send_message({
             "jsonrpc": "2.0",
             "id": msg_id,
@@ -123,16 +113,33 @@ class LSPClient:
             }
         })
 
-        # 直接调用统一等待函数
-        msg = self.wait_for_response(target_id=msg_id)
+        self.wait_for_response(target_id=msg_id)
         logging.info("[RECV] initialize result")
 
-        # initialized 通知
         self.send_message({"jsonrpc": "2.0", "method": "initialized", "params": {}})
 
-    # =====================================
-    # 关闭服务器
-    # =====================================
+        logging.info("Waiting for ServiceReady...")
+
+        while True:
+            msg = self.read_message()
+            if not msg:
+                continue
+
+            if log_all:
+                logging.debug(msg)
+
+            if msg.get("method") == "language/status":
+                p = msg.get("params", {})
+                if p.get("type") == "ServiceReady":
+                    logging.info("ServiceReady received.")
+                    break
+            # elif msg.get("method") == "window/logMessage":
+            #     text = msg.get("params", {}).get("message", "")
+            #     if "Workspace initialized" in text or "initialization job finished" in text:
+            #         logging.info("Workspace initialized.")
+            #         break
+
+
     def shutdown(self):
         shutdown_id = 999
         self.send_message({
