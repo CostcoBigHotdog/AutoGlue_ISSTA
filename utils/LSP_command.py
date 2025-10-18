@@ -5,7 +5,7 @@ import os
 import logging
 from xmlrpc import client
 
-from utils.LSPClient import LSPClient
+from utils.LSP_client import LSPClient
 from langchain_core.tools import tool
 
 
