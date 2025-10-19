@@ -109,7 +109,13 @@ class LSPClient:
             "params": {
                 "processId": None,
                 "rootUri": root_uri,
-                "capabilities": {}
+                "capabilities": {
+                    "textDocument": {
+                        "documentSymbol": {
+                            "hierarchicalDocumentSymbolSupport": True
+                        }
+                    }
+                }
             }
         })
 
