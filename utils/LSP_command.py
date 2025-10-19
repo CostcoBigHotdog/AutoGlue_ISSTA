@@ -10,9 +10,6 @@ from langchain_core.tools import tool
 
 
 def get_document_symbol(lsp_client: LSPClient, file_path: str):
-    """
-    Get document symbol
-    """
     msg_id = 2000
     lsp_client.send_message({
         "jsonrpc": "2.0",
@@ -25,9 +22,6 @@ def get_document_symbol(lsp_client: LSPClient, file_path: str):
 
 
 def prepare_call_hierarchy(lsp_client: LSPClient, file_path: str, line: int, character: int):
-    """
-    Prepare call hierarchy
-    """
     msg_id = 3000
     lsp_client.send_message({
         "jsonrpc": "2.0",
@@ -75,10 +69,6 @@ def get_incoming_calls(lsp_client, call_item):
 
 
 def prepare_type_hierarchy(lsp_client, file_path: str, line: int, character: int):
-    """
-    Prepare type hierarchy for a class or interface.
-    Equivalent to 'textDocument/prepareTypeHierarchy'.
-    """
     msg_id = 4000
     lsp_client.send_message({
         "jsonrpc": "2.0",
@@ -98,17 +88,6 @@ def prepare_type_hierarchy(lsp_client, file_path: str, line: int, character: int
 
 
 def extract_code_snippet_from_hierarchyitem(item, context_lines=0):
-    """
-    Extract the full lines of source code corresponding to a HierarchyItem
-    (CallHierarchyItem or TypeHierarchyItem), ignoring column offsets.
-
-    Args:
-        item: dict. The HierarchyItem containing 'uri' and 'range'.
-        context_lines: Number of extra context lines to include (default 0).
-
-    Returns:
-        str: The extracted code snippet (full lines).
-    """
     try:
         uri = item["uri"]
         file_path = uri.replace("file://", "")
@@ -133,17 +112,6 @@ def extract_code_snippet_from_hierarchyitem(item, context_lines=0):
 
 
 def search_workspace_symbol(lsp_client: LSPClient, query: str):
-    """
-    Search symbols in the entire workspace.
-    Equivalent to 'workspace/symbol'.
-
-    Args:
-        lsp_client (LSPClient): The active LSP client instance.
-        query (str): The symbol name or keyword to search for.
-
-    Returns:
-        list[dict]: List of matched symbols with details such as name, kind, location, etc.
-    """
     msg_id = 5000
     lsp_client.send_message({
         "jsonrpc": "2.0",
@@ -163,10 +131,6 @@ def search_workspace_symbol(lsp_client: LSPClient, query: str):
 
 
 def get_definition(lsp_client: LSPClient, file_path: str, line: int, character: int):
-    """
-    Go to definition for a symbol at the given position.
-    Equivalent to 'textDocument/definition'.
-    """
     msg_id = 6001
     lsp_client.send_message({
         "jsonrpc": "2.0",
@@ -189,19 +153,6 @@ def get_definition(lsp_client: LSPClient, file_path: str, line: int, character: 
 
 
 def get_hover(lsp_client: LSPClient, file_path: str, line: int, character: int):
-    """
-    Get hover information (type, documentation, etc.) for a symbol at the given position.
-    Equivalent to 'textDocument/hover'.
-
-    Args:
-        lsp_client (LSPClient): The active LSP client instance.
-        file_path (str): Path to the Java source file.
-        line (int): Zero-based line number.
-        character (int): Zero-based character offset in the line.
-
-    Returns:
-        dict or None: The hover result, which may contain 'contents' and 'range'.
-    """
     msg_id = 6002
     lsp_client.send_message({
         "jsonrpc": "2.0",
