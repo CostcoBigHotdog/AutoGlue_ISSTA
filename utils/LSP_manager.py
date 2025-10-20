@@ -1,71 +1,60 @@
 import logging
-from utils.LSP_client import LSPClient  # 你自己的实现
+from utils.LSP_client import LSPClient
 
 class LSPManager:
-    """
-    Manage the lifecycle of the JDTLS client:
-    - Singleton: only one Manager instance globally
-    - Factory: create or reuse LSPClient per workspace
-    - Auto switch: automatically shutdown and restart when the workspace changes
-    - Controlled restart: supports force_restart
-    """
     _instance = None
-    _active_client = None
 
     def __new__(cls):
         if cls._instance is None:
             cls._instance = super().__new__(cls)
+            cls._instance._client = None
+            cls._instance._workspace = None
         return cls._instance
 
-    def get_client(
-        self,
-        jdtls_path: str,
-        config_path: str,
-        workspace_path: str,
-        force_restart: bool = False,
-        log_all: bool = False,
-    ) -> LSPClient:
-        if (
-            force_restart
-            or self._active_client is None
-            or self._active_client.workspace_path != workspace_path
-        ):
-            if self._active_client is not None:
-                logging.info(f"Switching LSP workspace to: {workspace_path}")
+    def set_workspace(self, workspace_path: str):
+        if self._workspace != workspace_path:
+            logging.info(f"Switching workspace: {self._workspace} → {workspace_path}")
+            self._workspace = workspace_path
+            if self._client:
                 try:
-                    self._active_client.shutdown()
+                    self._client.shutdown()
+                    logging.info("Old JDTLS client shut down.")
                 except Exception as e:
-                    logging.warning(f"Error shutting down old LSP: {e}")
+                    logging.warning(f"Error shutting down old client: {e}")
+                finally:
+                    self._client = None
 
-            logging.info(f"Starting new JDTLS for workspace: {workspace_path}")
+    def get_client(self) -> LSPClient:
+        if self._workspace is None:
+            raise ValueError("Workspace not set. Call set_workspace(path) first.")
 
-            client = LSPClient(
-                jdtls_path=jdtls_path,
-                config_path=config_path,
-                workspace_path=workspace_path,
+        if self._client is None:
+            logging.info(f"Starting JDTLS for {self._workspace}")
+            self._client = LSPClient(
+                jdtls_path="/home/xinyu/projects/third_paper/app/jdtls",
+                config_path="/home/xinyu/projects/third_paper/app/jdtls/config_linux",
+                workspace_path=self._workspace,
             )
-            client.start_server()
-            client.initialize(workspace_path, log_all=log_all)
-            self._active_client = client
+            self._client.start_server()
+            self._client.initialize(self._workspace)
+        return self._client
 
-        return self._active_client
+    def restart(self):
+        if self._client:
+            try:
+                self._client.shutdown()
+            except Exception as e:
+                logging.warning(f"Error during restart: {e}")
+        self._client = None
+        logging.info("JDTLS restarted.")
+        return self.get_client()
 
     def shutdown(self):
-        if self._active_client:
+        if self._client:
             try:
-                self._active_client.shutdown()
+                self._client.shutdown()
+                logging.info("JDTLS stopped.")
             except Exception as e:
                 logging.warning(f"Error during shutdown: {e}")
             finally:
-                self._active_client = None
-                logging.info("🛑 LSP client shutdown complete.")
-
-    def is_active(self) -> bool:
-        return self._active_client is not None
-
-    def current_workspace(self) -> str:
-        return (
-            self._active_client.workspace_path
-            if self._active_client is not None
-            else None
-        )
+                self._client = None
