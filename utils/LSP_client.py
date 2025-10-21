@@ -6,10 +6,10 @@ import logging
 
 
 class LSPClient:
-    def __init__(self, jdtls_path, config_path, workspace_path, java_file=None):
+    def __init__(self, jdtls_path, config_path, data_path, java_file=None):
         self.jdtls_path = jdtls_path
         self.config_path = config_path
-        self.workspace_path = workspace_path
+        self.data_path = data_path
         self.java_file = java_file
         self.proc = None
 
@@ -26,7 +26,7 @@ class LSPClient:
             "-Xmx1G",
             "-jar", os.path.join(self.jdtls_path, "plugins/org.eclipse.equinox.launcher_1.7.0.v20250519-0528.jar"),
             "-configuration", self.config_path,
-            "-data", self.workspace_path
+            "-data", self.data_path
         ]
 
         self.proc = subprocess.Popen(
