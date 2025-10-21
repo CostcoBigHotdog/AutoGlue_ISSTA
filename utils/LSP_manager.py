@@ -33,10 +33,10 @@ class LSPManager:
             self._client = LSPClient(
                 jdtls_path="/home/xinyu/projects/third_paper/app/jdtls",
                 config_path="/home/xinyu/projects/third_paper/app/jdtls/config_linux",
-                workspace_path=self._workspace,
+                data_path="/home/xinyu/projects/third_paper/.jdtls",
             )
             self._client.start_server()
-            self._client.initialize(self._workspace)
+            self._client.initialize(self._workspace, log_all=True)
         return self._client
 
     def restart(self):
