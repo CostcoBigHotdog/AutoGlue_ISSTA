@@ -21,6 +21,7 @@ class LSPClient:
             "-Dosgi.bundles.defaultStartLevel=4",
             "-Declipse.product=org.eclipse.jdt.ls.core.product",
             "-Dlog.level=ALL",
+            "-Dsyntaxserver=true",
             "-noverify",
             "-Xmx1G",
             "-jar", os.path.join(self.jdtls_path, "plugins/org.eclipse.equinox.launcher_1.7.0.v20250519-0528.jar"),
@@ -136,7 +137,7 @@ class LSPClient:
 
             if msg.get("method") == "language/status":
                 p = msg.get("params", {})
-                if p.get("type") == "ServiceReady":
+                if p.get("type") == "ServiceReady" or p.get('message') == "LightWeightServiceReady":
                     logging.info("ServiceReady received.")
                     break
             # elif msg.get("method") == "window/logMessage":
