@@ -2,21 +2,27 @@ import contextvars
 from typing import TypedDict
 
 
-# The information of the current target project 
-GHERKIN_STEPS_DB_PATH = "gherkin_steps.db"
-project_root_path = "/home/xinyu/projects/third_paper/tmp/metasfresh"
+# The current target project information 
+class ProjectInfo:
+    project_root = "/home/xinyu/projects/third_paper/tmp/metasfresh"
+    gherkin_step_dataset_path = "gherkin_steps.db"
+    project_symbol_database_path = "symbol_index.db"
+    
 
-
-# The ground truth information for the current target step
+# The current target step ground truth information
 class GroundTruthType(TypedDict):
+    step: str
+    symbol: str
     file_path: str
     start_line: int
     end_line: int
     code: str
+    step_definition_id: int | None
 
 ground_truth: contextvars.ContextVar[GroundTruthType] = contextvars.ContextVar(
     "ground_truth",
     default={
+        'step': '',
         "symbol": '',
         "file_path": '',
         "start_line": 0,
