@@ -3,21 +3,21 @@ from typing import List, Dict, Any
 
 import shared_states
 
-DB_PATH = shared_states.GHERKIN_STEPS_DB_PATH
-
 
 def connect_db():
     """Connect to SQLite database."""
-    return sqlite3.connect(DB_PATH)
+    return sqlite3.connect(shared_states.GHERKIN_STEPS_DB_PATH)
 
 
-def get_same_scenario_steps(step_text: str, exclude_step_definition_id: int = None) -> List[Dict[str, Any]]:
+def get_same_scenario_steps(step_text: str) -> List[Dict[str, Any]]:
     """
     Get all steps in the same scenario as the given step text.
     Exclude the ground truth step_definition_id if provided.
     """
     conn = connect_db()
     cur = conn.cursor()
+    gt = shared_states.ground_truth.get()
+    exclude_step_definition_id = gt.get("step_definition_id")
 
     # Locate scenario_id and feature_id of the step
     cur.execute("""
@@ -59,13 +59,15 @@ def get_same_scenario_steps(step_text: str, exclude_step_definition_id: int = No
     return results
 
 
-def get_same_feature_steps(step_text: str, exclude_step_definition_id: int = None) -> List[Dict[str, Any]]:
+def get_same_feature_steps(step_text: str) -> List[Dict[str, Any]]:
     """
     Get all steps in the same feature as the given step text,
     excluding steps in the same scenario and the ground truth id if provided.
     """
     conn = connect_db()
     cur = conn.cursor()
+    gt = shared_states.ground_truth.get()
+    exclude_step_definition_id = gt.get("step_definition_id")
 
     # Locate feature_id and scenario_id of the step
     cur.execute("""
@@ -109,12 +111,14 @@ def get_same_feature_steps(step_text: str, exclude_step_definition_id: int = Non
     return results
 
 
-def search_steps_by_keyword(keyword: str, exclude_step_definition_id: int = None, limit: int = 20) -> List[Dict[str, Any]]:
+def search_steps_by_keyword(keyword: str, limit: int = 20) -> List[Dict[str, Any]]:
     """
     Search steps globally by keyword, excluding the given step_definition_id if provided.
     """
     conn = connect_db()
     cur = conn.cursor()
+    gt = shared_states.ground_truth.get()
+    exclude_step_definition_id = gt.get("step_definition_id")
 
     if exclude_step_definition_id is not None:
         cur.execute("""
