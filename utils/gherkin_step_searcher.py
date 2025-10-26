@@ -4,9 +4,9 @@ from typing import List, Dict, Any
 import shared_states
 
 
-def connect_db():
+def connect_gherkin_db():
     """Connect to SQLite database."""
-    return sqlite3.connect(shared_states.GHERKIN_STEPS_DB_PATH)
+    return sqlite3.connect(shared_states.gherkin_step_dataset_path)
 
 
 def get_same_scenario_steps(step_text: str) -> List[Dict[str, Any]]:
@@ -14,7 +14,7 @@ def get_same_scenario_steps(step_text: str) -> List[Dict[str, Any]]:
     Get all steps in the same scenario as the given step text.
     Exclude the ground truth step_definition_id if provided.
     """
-    conn = connect_db()
+    conn = connect_gherkin_db()
     cur = conn.cursor()
     gt = shared_states.ground_truth.get()
     exclude_step_definition_id = gt.get("step_definition_id")
@@ -64,7 +64,7 @@ def get_same_feature_steps(step_text: str) -> List[Dict[str, Any]]:
     Get all steps in the same feature as the given step text,
     excluding steps in the same scenario and the ground truth id if provided.
     """
-    conn = connect_db()
+    conn = connect_gherkin_db()
     cur = conn.cursor()
     gt = shared_states.ground_truth.get()
     exclude_step_definition_id = gt.get("step_definition_id")
@@ -115,7 +115,7 @@ def search_steps_by_keyword(keyword: str, limit: int = 20) -> List[Dict[str, Any
     """
     Search steps globally by keyword, excluding the given step_definition_id if provided.
     """
-    conn = connect_db()
+    conn = connect_gherkin_db()
     cur = conn.cursor()
     gt = shared_states.ground_truth.get()
     exclude_step_definition_id = gt.get("step_definition_id")

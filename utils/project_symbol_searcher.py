@@ -4,7 +4,11 @@ import logging
 import os
 
 import shared_states
-from utils.gherkin_step_searcher import connect_db
+
+
+def connect_project_db():
+    """Connect to SQLite database."""
+    return sqlite3.connect(shared_states.project_symbol_database_path)
 
 
 def extract_code_from_range_with_mask(abs_file_path: str, start_line: int, end_line: int, context_lines: int = 0) -> str | None:
@@ -58,7 +62,7 @@ def extract_code_from_range(file_path: str, start_line: int, end_line: int, cont
 # TODO: exclude Ground Truth
 def search_symbol_sql(keyword: str):
     """Search symbols from SQLite database by name."""
-    conn = connect_db()
+    conn = connect_project_db()
     cur = conn.cursor()
     cur.execute("""
         SELECT name, kind, container, file_path, start_line, end_line
