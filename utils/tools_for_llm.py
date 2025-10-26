@@ -1,50 +1,55 @@
 import logging
 from typing import List, Dict, Any
+import os
 
 from utils import LSP_client
 from utils import LSP_command
 from utils.LSP_manager import LSPManager
-from utils import gherkin_steps_searcher
+from utils import gherkin_step_searcher
 from utils import project_symbol_searcher
 
 from langchain_core.tools import tool
 
+import shared_states
+
 
 
 @tool
-def get_similar_step(query: str):
-    """Find similar Cucumber step in the workspace."""
-    # results = ["And load C_AcctSchema:"]
-    # return results
+def get_relevant_gherkin_steps():
+    """
+    Get the relevant Gherkin steps from the same scenario and feature.
+    """
+    gt = shared_states.ground_truth.get()
+    step_text = gt.get("step")
+    if not step_text:
+        logging.warning("Ground truth step_text is not set.")
+        return []
+
+    scenario_steps = gherkin_step_searcher.get_same_scenario_steps(step_text)
+    feature_steps = gherkin_step_searcher.get_same_feature_steps(step_text)
+
     return {
-    "file_path": "/home/xinyu/projects/third_paper/tmp/metasfresh/backend/de.metas.cucumber/src/test/java/de/metas/cucumber/stepdefs/acctschema/C_AcctSchema_StepDef.java",
-    "start_line": 55,
-    "end_line": 61,
-    "code": "@And(\"load C_AcctSchema:\")\n"
-        "public void load_C_AcctSchemas(@NonNull final DataTable dataTable)\n"
-        "{\n"
-        "\tDataTableRows.of(dataTable)\n"
-        "\t\t.setAdditionalRowIdentifierColumnName(I_C_AcctSchema.COLUMNNAME_C_AcctSchema_ID)\n"
-        "\t\t.forEach(this::loadAcctSchema);\n"
-        "}"
+        "scenario_steps": scenario_steps,
+        "feature_steps": feature_steps
     }
 
 
+
+
 @tool
-def get_step_definition(step_text: str):
-    """Get the step definition code for a given Cucumber step."""
-    return {
-    "file_path": "/home/xinyu/projects/third_paper/tmp/metasfresh/backend/de.metas.cucumber/src/test/java/de/metas/cucumber/stepdefs/acctschema/C_AcctSchema_StepDef.java",
-    "start_line": 55,
-    "end_line": 61,
-    "code": "@And(\"load C_AcctSchema:\")\n"
-        "public void load_C_AcctSchemas(@NonNull final DataTable dataTable)\n"
-        "{\n"
-        "\tDataTableRows.of(dataTable)\n"
-        "\t\t.setAdditionalRowIdentifierColumnName(I_C_AcctSchema.COLUMNNAME_C_AcctSchema_ID)\n"
-        "\t\t.forEach(this::loadAcctSchema);\n"
-        "}"
-}
+def search_gherkin_steps_from_query(query: str):
+    """
+    Search similar Gherkin steps from project by a text query.
+    """
+    results = gherkin_step_searcher.search_steps_by_keyword(query)
+    return results
+    
+
+
+# TODO:
+@tool
+def get_step_definition(step: str):
+    pass
 
 
 
@@ -59,7 +64,7 @@ def search_symbol_definition(keyword: str):
     Returns:
         A list of matching symbols. Each item includes:
         - name: symbol name
-        - kind: symbol type (e.g., Class, Method)
+        - kind: symbol type from LSP
         - container: parent scope or class name
         - file_path: absolute path of the source file
         - start_line, end_line: line range of the definition
@@ -68,7 +73,8 @@ def search_symbol_definition(keyword: str):
     rows = project_symbol_searcher.search_symbol_sql(keyword)
     results = []
     for name, kind, container, file_path, start_line, end_line in rows:
-        code = project_symbol_searcher.extract_code_from_range(file_path, start_line, end_line)
+        file_path = os.path.join(shared_states.project_root, file_path)
+        code = project_symbol_searcher.extract_code_from_range_with_mask(file_path, start_line, end_line)
         results.append({
             "name": name,
             "kind": kind,
