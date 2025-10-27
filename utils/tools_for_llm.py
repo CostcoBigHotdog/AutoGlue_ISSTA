@@ -57,18 +57,25 @@ def get_step_definition(step: str):
     if gt.get("step") == step:
         return {"message": "Ground truth step is excluded."}
 
-    json_path = shared_states.ProjectInfo.meta_data_path + "step_definitions.json"
-    with open(json_path, "r", encoding="utf-8") as f:
+    scenarios_json_path = os.path.join(shared_states.ProjectInfo.meta_data_path, "scenarios.json")
+    with open(scenarios_json_path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
+    step_definition_id = None
     for item in data:
         if item.get("step") == step:
-            return {
-                "file_path": item["file_info"]["path"],
-                "glue_code": item["glue_code"].strip()
-            }
-
-    return {"message": f"No step definition found for: {step}"}
+            step_definition_id = item.get("step_definition_id")
+    if step_definition_id is not None:
+        step_definition_json_path = os.path.join(shared_states.ProjectInfo.meta_data_path, "step_definitions.json")
+        with open(step_definition_json_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        for item in data:
+            if item.get("id") == step_definition_id:
+                return {
+                    "file_path": item["file_info"]["path"],
+                    "glue_code": item["glue_code"].strip()
+                }
+    return {f"No step definition found for: {step}"}
 
 
 

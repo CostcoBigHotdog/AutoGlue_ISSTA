@@ -19,7 +19,7 @@ def extract_code_from_range_with_mask(abs_file_path: str, start_line: int, end_l
     """
     try:
         gt = shared_states.ground_truth.get()
-        gt_file_path = os.path.join(shared_states.project_root_path, gt.get("file_path"))
+        gt_file_path = os.path.join(shared_states.ProjectInfo.project_root, gt.get("file_path"))
         with open(abs_file_path, "r", encoding="utf-8") as f:
             lines = f.readlines()
 
