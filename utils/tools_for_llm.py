@@ -1,6 +1,7 @@
 import logging
 from typing import List, Dict, Any
 import os
+import json
 
 from utils import LSP_client
 from utils import LSP_command
@@ -35,7 +36,6 @@ def get_relevant_gherkin_steps():
 
 
 
-
 @tool
 def search_gherkin_steps_from_query(query: str):
     """
@@ -46,10 +46,29 @@ def search_gherkin_steps_from_query(query: str):
     
 
 
-# TODO:
 @tool
 def get_step_definition(step: str):
-    pass
+    """
+    Return the step definition (glue code) for a given Gherkin step.
+    This performs an exact match using the JSON dataset, not fuzzy search.
+    It excludes the current ground truth step.
+    """
+    gt = shared_states.ground_truth.get()
+    if gt.get("step") == step:
+        return {"message": "Ground truth step is excluded."}
+
+    json_path = shared_states.ProjectInfo.meta_data_path + "step_definitions.json"
+    with open(json_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    for item in data:
+        if item.get("step") == step:
+            return {
+                "file_path": item["file_info"]["path"],
+                "glue_code": item["glue_code"].strip()
+            }
+
+    return {"message": f"No step definition found for: {step}"}
 
 
 
