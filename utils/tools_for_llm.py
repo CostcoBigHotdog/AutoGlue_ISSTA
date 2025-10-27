@@ -92,8 +92,8 @@ def search_symbol_definition(keyword: str):
     rows = project_symbol_searcher.search_symbol_sql(keyword)
     results = []
     for name, kind, container, file_path, start_line, end_line in rows:
-        file_path = os.path.join(shared_states.project_root, file_path)
-        code = project_symbol_searcher.extract_code_from_range_with_mask(file_path, start_line, end_line)
+        file_path = os.path.join(shared_states.ProjectInfo.project_root, file_path)
+        code = project_symbol_searcher.extract_code_from_range_with_mask(abs_file_path=file_path, start_line=start_line, end_line=end_line)
         results.append({
             "name": name,
             "kind": kind,

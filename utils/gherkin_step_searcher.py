@@ -6,7 +6,7 @@ import shared_states
 
 def connect_gherkin_db():
     """Connect to SQLite database."""
-    return sqlite3.connect(shared_states.gherkin_step_dataset_path)
+    return sqlite3.connect(shared_states.ProjectInfo.gherkin_step_dataset_path)
 
 
 def get_same_scenario_steps(step_text: str) -> List[Dict[str, Any]]:

@@ -8,7 +8,7 @@ import shared_states
 
 def connect_project_db():
     """Connect to SQLite database."""
-    return sqlite3.connect(shared_states.project_symbol_database_path)
+    return sqlite3.connect(shared_states.ProjectInfo.project_symbol_database_path)
 
 
 def extract_code_from_range_with_mask(abs_file_path: str, start_line: int, end_line: int, context_lines: int = 0) -> str | None:
