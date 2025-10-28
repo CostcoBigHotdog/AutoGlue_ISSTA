@@ -50,7 +50,7 @@ def search_gherkin_steps_from_query(query: str):
 def get_step_definition(step: str):
     """
     Return the step definition (glue code) for a given Gherkin step.
-    This performs an exact match using the JSON dataset, not fuzzy search.
+    This performs an exact match not fuzzy search.
     It excludes the current ground truth step.
     """
     gt = shared_states.ground_truth.get()
