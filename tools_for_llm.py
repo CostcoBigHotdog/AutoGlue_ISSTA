@@ -82,7 +82,7 @@ def get_step_definition(step: str):
 @tool
 def search_symbol_definition(keyword: str):
     """
-    Search the project symbol database by name and return matching code snippets.
+    Search the class or method name in the project, return the definition codes.
 
     Args:
         keyword: Symbol(class or method) name.
