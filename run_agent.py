@@ -8,11 +8,12 @@ from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 from langchain_openai import ChatOpenAI
 
 import shared_states
-from utils import tools_for_llm
+import tools_for_llm
 
 
 load_dotenv()
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+MODEL_NAME = os.getenv("MODEL_NAME")
 LOG_PATH = "logs/run_agent.log"
 
 
@@ -26,7 +27,7 @@ logging.basicConfig(
 
 # initialize LLM
 llm = ChatOpenAI(
-    model="openai/gpt-5-mini",
+    model=MODEL_NAME,
     api_key=OPENROUTER_API_KEY,
     base_url="https://openrouter.ai/api/v1"
 )
