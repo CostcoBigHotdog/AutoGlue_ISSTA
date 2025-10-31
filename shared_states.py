@@ -12,7 +12,10 @@ class ProjectInfo:
 
 # The current target step ground truth information
 class GroundTruthType(TypedDict):
+    feature: str
+    scenario: str   
     step: str
+
     symbol: str
     file_path: str
     start_line: int
@@ -23,7 +26,10 @@ class GroundTruthType(TypedDict):
 ground_truth: contextvars.ContextVar[GroundTruthType] = contextvars.ContextVar(
     "ground_truth",
     default={
+        'feature': '',
+        'scenario': '',
         'step': '',
+        
         "symbol": '',
         "file_path": "",
         "start_line": 0,
