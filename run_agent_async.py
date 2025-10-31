@@ -15,6 +15,7 @@ import tools_for_llm
 # ====== 1. Environment & Logging ======
 load_dotenv()
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+MODEL_NAME = os.getenv("MODEL_NAME")
 LOG_PATH = "logs/run_agent_async.log"
 
 logging.basicConfig(
@@ -39,7 +40,7 @@ class GlueCodeResponse(BaseModel):
 
 # ====== 3. Initialize LLM and Agent ======
 llm = ChatOpenAI(
-    model="openai/gpt-5-mini",
+    model=MODEL_NAME,
     api_key=OPENROUTER_API_KEY,
     base_url="https://openrouter.ai/api/v1"
 )
