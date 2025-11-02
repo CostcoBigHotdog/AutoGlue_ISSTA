@@ -13,6 +13,17 @@ import shared_states
 from multi_agents.agents import supervisor_agent
 
 
+
+# ====== logging settings ======
+LOG_PATH = "logs/run_agents.log"
+logging.basicConfig(
+    filename=LOG_PATH,
+    filemode='w',
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    level=logging.DEBUG
+)
+
+
 # ====== Global concurrency limit ======
 SEM_LIMIT = 8
 semaphore = asyncio.Semaphore(SEM_LIMIT)
@@ -66,6 +77,8 @@ async def process_step(step_item, step_definitions_df):
             "ground_truth_code": gt.get("code", "")
         }
     
+
+
 # ====== Main async entry ======
 async def main():
     """Main async entry point."""
@@ -79,9 +92,9 @@ async def main():
     # Only valid steps, drop duplicate step text
     valid_steps_df = scenarios_df[scenarios_df["step_definition_id"] != -1] 
     valid_steps_df.drop_duplicates(subset=["step"], inplace=True)
-    # LIMIT = 2
-    # valid_steps_df = valid_steps_df[:LIMIT]
-    valid_steps_df = valid_steps_df[2:3]
+    LIMIT = 2
+    valid_steps_df = valid_steps_df[:LIMIT]
+    # valid_steps_df = valid_steps_df[2:3]
 
     # Turn into list of dict for iterating
     valid_steps = valid_steps_df.to_dict(orient="records")

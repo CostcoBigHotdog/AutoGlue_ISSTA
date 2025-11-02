@@ -16,14 +16,7 @@ from multi_agents import agent_tools
 load_dotenv()
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 MODEL_NAME = os.getenv("MODEL_NAME")
-LOG_PATH = "logs/run_multi_agent.log"
 
-logging.basicConfig(
-    filename=LOG_PATH,
-    filemode='w',
-    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    level=logging.DEBUG
-)
 
 llm = ChatOpenAI(
     model=MODEL_NAME,
@@ -46,27 +39,28 @@ bdd_agent = create_agent(
     model=llm,
     tools=[
         agent_tools.get_relevant_gherkin_steps,
+        agent_tools.semantic_search_similar_steps,
         agent_tools.look_up_step_definition
     ],
     system_prompt="""You are a *BDD Context Collector*.
 
 Your goal is to analyze and collect existing BDD information in the project that may help another agent generate a Java step definition (glue code) from a given Gherkin step.
-Typically, steps within the same feature or the same scenario may contain reusable patterns or related domain objects. Your job is to inspect these steps, determine which ones could be helpful for generating the new glue code, retrieve their corresponding glue code when necessary, and then analyze whether the retrieved glue code contains useful references. Only pass along information that is truly useful for generating the new step definition.
+Typically, steps within the same feature or the same scenario may contain reusable patterns or related domain objects. You can also use semantic search to find similar steps across the project by querying. After inspecting these steps, you can determine which ones could be helpful for generating the new glue code, retrieve their corresponding glue code when necessary, and then analyze whether the retrieved glue code contains useful references. Only pass along information that the glue code is truly useful for generating the new step definition.
 
 
 Your responsibilities:
 1. Use tools to search steps from:
    - the same feature
    - the same scenario
-2. Evaluate whether a step can help generate the target glue code **before calling any tool**.
-   - If a step is not relevant, ignore it. Do NOT try to be exhaustive.
+   - semantic search
+2. Evaluate whether a step can help generate the target glue code before checking the corresponding glue code. If a step is not relevant, ignore it. Do NOT try to be exhaustive.
 3. For a step you consider relevant:
    - briefly explain WHY it is relevant
    - then call the tool to look up its glue code
 
 Hard constraints:
 - DO NOT loop through or inspect every step in the project.
-- DO NOT call the lookup tool unless the step is relevant and could help the glue code generation.
+- DO NOT call the lookup glue code tool unless the step is relevant and could help the glue code generation.
 - Stop when you have enough context (usually within 5 relevant steps).
 - DO NOT generate glue code.
 """
@@ -117,7 +111,7 @@ supervisor_agent = create_agent(
 
 Your are doing the following works:
 1. First reason about the purpose of the given Gherkin step and what information is needed to generate it. 
-2. Coordinating with the BDD Context Collector agent. When calling the other agent, you must put both the Gherkin step and the instruction or advice into the `query` string.
+2. Coordinating with the BDD Context Collector agent. When calling the other agent, you can put the instruction and advice into the `query` string.
 3. Ensuring that relevant information is gathered before generating the final glue code.
 4. The final output code should be only a function in Java. Show the context and reason you used to generate the code.
 """,

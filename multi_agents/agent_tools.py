@@ -3,15 +3,29 @@ from typing import List, Dict, Any
 import os
 import json
 import pandas as pd
+from dotenv import load_dotenv
 
 from langchain_core.tools import tool
+from langchain_openai import OpenAIEmbeddings
+from langchain_chroma import Chroma
 
 import shared_states
 
 
+# ========== Load environment ==========
+load_dotenv()
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+
+embeddings = OpenAIEmbeddings(
+    model="openai/text-embedding-3-small",     # embedding model
+    api_key=OPENROUTER_API_KEY,
+    base_url="https://openrouter.ai/api/v1",
+)
+
+
+
 @tool("get_relevant_gherkin_steps", description="get the Gherkin steps from the same feature and scenario.")
 def get_relevant_gherkin_steps() -> List[Dict[str, Any]]:
-    # get ground truth (feature, scenario, step, step_definition_id)
     # logging.info("Getting relevant Gherkin steps based on ground truth.")
     gt = shared_states.ground_truth.get()
     gt_feature = gt.get("feature")
@@ -82,8 +96,40 @@ def look_up_step_definition(step: str, step_definition_id: int) -> List[Dict[str
 
 
 
+@tool("semantic_search_similar_steps", description="Perform semantic search to find similar Gherkin steps in the project with a query.")
+def semantic_search_similar_steps(query: str):
+    vector_db_dir = shared_states.ProjectInfo.meta_data_path + "/steps_vector_db"
+    gt = shared_states.ground_truth.get()
+    gt_step_definition_id = gt.get("step_definition_id")
+
+    # Load vector store
+    vectorstore = Chroma(
+        persist_directory=vector_db_dir,
+        embedding_function=embeddings,
+    )
+
+    # Get more first, filter later
+    retriever = vectorstore.as_retriever(search_kwargs={"k": 200})
+    results = retriever.invoke(query)
+
+    unique_results = []
+    seen_step_def_ids = set()  # dedupe based on step_definition_id
+
+    for r in results:
+        step_def_id = r.metadata.get("step_definition_id")
+
+        if step_def_id == gt_step_definition_id:
+            continue
+        if step_def_id in seen_step_def_ids:
+            continue
+
+        seen_step_def_ids.add(step_def_id)
+        unique_results.append(r)
+
+        # stop when collected 5
+        if len(unique_results) >= 5:
+            break
+
+    return unique_results
 
 
-@tool("get project structure", description="Look up the project file tree and return project structure")
-def look_up_project_file_tree() -> List[str]:
-    pass
