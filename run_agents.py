@@ -13,12 +13,12 @@ import shared_states
 from multi_agents.agents import supervisor_agent
 
 
-# ====== 4. Global concurrency limit ======
+# ====== Global concurrency limit ======
 SEM_LIMIT = 8
 semaphore = asyncio.Semaphore(SEM_LIMIT)
 
 
-# ====== 5. Async worker for each step ======
+# ====== Async worker for each step ======
 async def process_step(step_item, step_definitions_df):
     """Generate glue code for one Gherkin step."""
     async with semaphore:
@@ -66,7 +66,7 @@ async def process_step(step_item, step_definitions_df):
             "ground_truth_code": gt.get("code", "")
         }
     
-# ====== 6. Main async entry ======
+# ====== Main async entry ======
 async def main():
     """Main async entry point."""
 
@@ -111,6 +111,6 @@ async def main():
     logging.info("All valid steps processed. Results saved to async_results_11_01.json.")
 
 
-# ====== 7. Run script ======
+# ====== Run script ======
 if __name__ == "__main__":
     asyncio.run(main())
