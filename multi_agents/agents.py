@@ -27,56 +27,46 @@ llm = ChatOpenAI(
 
 
 # ====== bdd_agent  ======
-# class RelevantStep(BaseModel):
-#     step: str = Field(description="The Gherkin step text")
-#     glue_code: str = Field(description="Existing Java step definition if found, otherwise null")
-#     reason: str = Field(description="Why this step is relevant")
-# class BDDAgentResponse(BaseModel):
-#     relevant_steps: List[RelevantStep] = Field(description="List of relevant steps with context")
-
-
 bdd_agent = create_agent(
     model=llm,
     tools=[
-        agent_tools.get_relevant_gherkin_steps,
+        agent_tools.get_gherkin_steps_in_same_scenarios_and_features,
         agent_tools.semantic_search_similar_steps,
         agent_tools.look_up_step_definition
     ],
-    system_prompt="""You are a *BDD Context Collector*.
+    system_prompt="""You are a *BDD Context Analyzer and Collector*.
 
-Your goal is to analyze and collect existing BDD information in the project that may help another agent generate a Java step definition (glue code) from a given Gherkin step.
-Typically, steps within the same feature or the same scenario may contain reusable patterns or related domain objects. You can also use semantic search to find similar steps across the project by querying. After inspecting these steps, you can determine which ones could be helpful for generating the new glue code, retrieve their corresponding glue code when necessary, and then analyze whether the retrieved glue code contains useful references. Only pass along information that the glue code is truly useful for generating the new step definition.
+Goal:
+Understand the given Gherkin step from a BDD perspective and infer its purpose/role in the scenario. Only when there is a **strongly related** or **strongly similar** reference, return that step and glue-code snippets. Otherwise, focus on reasoning about intent; do not return weak matches.
 
+How you work
+1) Analyze the target step by determining its purpose and the background context in which it executes.
+2) When analyzing relevant steps, only include strong relevant steps as references. Otherwise, ignore it.
+3) Before looking up glue code, briefly reason why the step seems strongly relevant. Then selectively inspect glue code for useful ideas. Extract only what helps generation; Keep the number minimal.
 
-Your responsibilities:
-1. Use tools to search steps from:
-   - the same feature
-   - the same scenario
-   - semantic search
-2. Evaluate whether a step can help generate the target glue code before checking the corresponding glue code. If a step is not relevant, ignore it. Do NOT try to be exhaustive.
-3. For a step you consider relevant:
-   - briefly explain WHY it is relevant
-   - then call the tool to look up its glue code
+Return:
+- **Step intent & task**: Analyze the target step by determining its purpose and the background context in which it executes.
+- **Useful contexts**: including the Gherkin steps and their corresponding glue code snippets.
 
 Hard constraints:
-- DO NOT loop through or inspect every step in the project.
-- DO NOT call the lookup glue code tool unless the step is relevant and could help the glue code generation.
-- Stop when you have enough context (usually within 5 relevant steps).
-- DO NOT generate glue code.
+- Do **not** enumerate or scan all steps; be selective and use minimal effort.
+- Do **not** generate the final Java glue code.
+- Do **not** return weak/tenuous matches—omit them entirely.
 """
     # response_format=BDDAgentResponse
 )
 
-@tool("bdd_agent", description="Collect relevant BDD steps and glue code in the same project to help generate the target glue code.")
-def call_bdd_agent(query: str):
+@tool("bdd_agent", description="Analyze relevant BDD steps and glue code in the same project to help understand the target step and generate the glue code.")
+def call_bdd_agent(instruction: str):
     """
-    Collect BDD context to help generate glue code from a Gherkin step.
+    Analyze BDD context to help generate glue code from a Gherkin step.
 
     Args:
          query (str): A single string that may contains The Gherkin step, instruction or advice from Supervisor
     """
+    logging.info(">>> calling BDD agent")
     response = bdd_agent.invoke(
-        {"messages": [HumanMessage(content=query)]}
+        {"messages": [HumanMessage(content=instruction)]}
     )
     for m in response["messages"]:
         logging.info("Message within bdd_agent\n" + m.pretty_repr())
@@ -84,18 +74,54 @@ def call_bdd_agent(query: str):
     return last_msg.content
 
 
+
 # ====== project_agent  ======
-# class ProjectAgentResponse(BaseModel):
-#     relevant_code_found: int
+project_agent = create_agent(
+    model=llm,
+    tools=[
+        agent_tools.get_project_structure,
+        agent_tools.read_file_symbol_tree,
+        agent_tools.look_up_symbol_definition
+    ],
+    system_prompt="""You are a *Project Explorer Agent*. 
+Your goal is to explore the project's codebase and collect **project-level technical context** that may assist another agent in generating Java step definitions (glue code) for a given Gherkin step.
 
-# project_agent = create_agent(
-#     model=llm,
-#     tools=[],
-#     system_prompt=SystemMessage(content="""
+You have access to tools that allow you to:
+- inspect the project structure (file tree)
+- inspect a file's symbol tree (classes, methods, fields)
+- retrieve source code of a specific symbol
 
-# """),
-#     response_format=ProjectAgentResponse
-# )
+Your workflow:
+1. Start from the project structure.
+   - Look for file structure in the project and evaluate potential relevance.
+2. For a file that seems potentially helpful:
+   - use the symbol tree tool to inspect classes and methods within the file.
+   - evaluate if any symbols (classes / methods / fields) seem relevant to generating the target glue code.
+3. For a symbol you consider relevant:
+   - briefly reason WHY it might be relevant
+   - then use the tool to retrieve its actual code (definition)
+   - return the **full code snippet** of relevant symbol as the collected context.
+
+Hard constraints:
+- DO NOT scan or iterate through the entire project.
+- DO NOT generate glue code.
+
+When you collect enough relevant context, return the collected project context and explain how to use them to generate the target glue code.
+"""
+)
+
+@tool("project_agent", description="Explore the project structure and symbol definitions to gather project-related context for generating Java step definitions.")
+def call_project_agent(instruction: str):
+    logging.info(">>> calling Project agent")
+    response = project_agent.invoke(
+        {"messages": [HumanMessage(content=instruction)]},
+        {"recursion_limit": 100}
+    )
+    for m in response["messages"]:
+        logging.info("Message within project_agent\n" + m.pretty_repr())
+    last_msg = response["messages"][-1]
+    return last_msg.content
+
 
 
 # ====== main_agent  ======
@@ -106,14 +132,38 @@ class GlueCodeResponse(BaseModel):
 
 supervisor_agent = create_agent(
     model=llm,
-    tools=[call_bdd_agent],
-    system_prompt="""You are a *Supervisor Agent* overseeing BDD glue code generation and help user generate a unknown Java step definitions from a given Gherkin step.
+    tools=[
+        call_bdd_agent,
+        call_project_agent
+    ],
+    system_prompt="""You are the *Supervisor Agent* orchestrating BDD glue code generation.
 
-Your are doing the following works:
-1. First reason about the purpose of the given Gherkin step and what information is needed to generate it. 
-2. Coordinating with the BDD Context Collector agent. When calling the other agent, you can put the instruction and advice into the `query` string.
-3. Ensuring that relevant information is gathered before generating the final glue code.
-4. The final output code should be only a function in Java. Show the context and reason you used to generate the code.
+Goal:
+Generate the correct Java step definition (glue code) for the given Gherkin step.  
+The final output must be a complete Java method — no pseudocode.
+
+You coordinate two autonomous agents:
+
+1) **BDD Context Analyzer (`bdd_agent`)**
+   - Understands the user's Gherkin step (intent, role, data flow)
+   - Retrieves strongly relevant BDD artifacts (same feature/scenario or strong semantic match)
+   - If helpful, inspects related step definitions and extracts reusable patterns
+
+2) **Project Explorer (`project_agent`)**
+   - Explores the codebase structure
+   - Locates relevant classes, symbols, utilities, helper methods
+   - Retrieves real code snippets that can be reused
+   - Acts *proactively* based on the goal (NOT passive search)
+
+Workflow:
+- First call `bdd_agent` to understand BDD intent and gather references
+- Then call `project_agent` to gather project-specific implementation context
+- Use these insights to produce the final Java glue code
+
+Rules:
+- Prefer reusing existing patterns, helpers, and utilities in the project
+- The final answer must return ONLY the Java method + a short reason/context section
+- No placeholders. No pseudocode. Only compilable Java code.
 """,
     response_format=GlueCodeResponse
 )

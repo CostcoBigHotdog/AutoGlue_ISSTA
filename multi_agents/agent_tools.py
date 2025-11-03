@@ -9,6 +9,7 @@ import sqlite3
 from langchain_core.tools import tool
 from langchain_openai import OpenAIEmbeddings
 from langchain_chroma import Chroma
+from chromadb import PersistentClient
 
 import shared_states
 from utils.project_symbol_searcher import extract_code_from_range_with_mask
@@ -24,51 +25,91 @@ embeddings = OpenAIEmbeddings(
     base_url="https://openrouter.ai/api/v1",
 )
 
+vector_db_dir = shared_states.ProjectInfo.meta_data_path + "/steps_vector_db"
+client = PersistentClient(path=vector_db_dir)
+
+vectorstore = Chroma(
+    client=client,                    # ✅ instead of persist_directory=
+    collection_name="gherkin_steps",  # MUST match your build script
+    embedding_function=embeddings,
+)
 
 
-@tool("get_relevant_gherkin_steps", description="get the Gherkin steps from the same feature and scenario.")
-def get_relevant_gherkin_steps() -> List[Dict[str, Any]]:
-    # logging.info("Getting relevant Gherkin steps based on ground truth.")
+@tool(
+    "get_gherkin_steps_in_same_scenarios_and_features",
+    description="Get useful Gherkin context from the same scenario or feature."
+)
+def get_gherkin_steps_in_same_scenarios_and_features() -> Dict[str, Any]:
+    """
+    Returns context about the target step:
+    - steps in the same scenario (if any)
+    - steps in the same feature
+    - plus a natural language context message for the LLM
+    """
+    import pandas as pd
+    import os
+
     gt = shared_states.ground_truth.get()
     gt_feature = gt.get("feature")
     gt_scenario = gt.get("scenario")
     gt_step = gt.get("step")
     gt_step_definition_id = gt.get("step_definition_id")
 
-
-    import pandas as pd
     csv_path = os.path.join(shared_states.ProjectInfo.meta_data_path, "scenarios.csv")
     steps_df = pd.read_csv(csv_path)
 
-    # Only consider rows with valid step_definition_id (exclude -1 / missing glue code)
+    # Only keep rows with valid glue code (step_definition_id != -1)
     steps_df = steps_df[steps_df["step_definition_id"] != -1]
 
-    # same scenario
-    same_scenario = steps_df[
-        (steps_df["feature"] == gt_feature) &
-        (steps_df["scenario"] == gt_scenario) &
-        (steps_df["step"] != gt_step) &
-        (steps_df["step_definition_id"] != gt_step_definition_id)
-    ].copy()
+    # ---- same scenario ----
+    same_scenario = (
+        steps_df[
+            (steps_df["feature"] == gt_feature) &
+            (steps_df["scenario"] == gt_scenario) &
+            (steps_df["step"] != gt_step) &
+            (steps_df["step_definition_id"] != gt_step_definition_id)
+        ]
+        .drop_duplicates(subset=["step"])
+        [["step", "step_definition_id"]]
+        .to_dict(orient="records")
+    )
 
-    same_scenario.drop_duplicates(subset=["step"], inplace=True)
-    same_scenario = same_scenario[["step", "step_definition_id"]].to_dict(orient="records")
+    # ---- same feature ----
+    same_feature = (
+        steps_df[
+            (steps_df["feature"] == gt_feature) &
+            (steps_df["scenario"] != gt_scenario) &
+            (steps_df["step"] != gt_step) &
+            (steps_df["step_definition_id"] != gt_step_definition_id)
+        ]
+        .drop_duplicates(subset=["step"])
+        [["step", "step_definition_id"]]
+        .to_dict(orient="records")
+    )
 
-    #  same feature
-    same_feature = steps_df[
-        (steps_df["feature"] == gt_feature) &
-        (steps_df["scenario"] != gt_scenario) &
-        (steps_df["step"] != gt_step) &
-        (steps_df["step_definition_id"] != gt_step_definition_id)
-    ].copy()
+    # ---- natural language explanation ----
+    if len(same_scenario) == 0:
+        # this is the background case
+        context_msg = (
+            f"The step appears in the *Background* section of feature `{gt_feature}`. "
+            f"Background steps run before every scenario. No other steps exist in the same scenario."
+        )
+        return {
+            "context": context_msg,
+            "same_feature": same_feature,
+        }
 
-    same_feature.drop_duplicates(subset=["step"], inplace=True)
-    same_feature = same_feature[["step", "step_definition_id"]].to_dict(orient="records")
+    else:
+        context_msg = (
+            f"The step belongs to scenario `{gt_scenario}` of feature `{gt_feature}`. "
+            f"Here are related steps from the same scenario and feature."
+        )
+        return {
+            "context": context_msg,
+            "same_scenario": same_scenario,
+            "same_feature": same_feature,
+        }
 
-    return {
-        "same_scenario": same_scenario,
-        "same_feature": same_feature,
-    }
 
 
 
@@ -100,15 +141,10 @@ def look_up_step_definition(step: str, step_definition_id: int) -> List[Dict[str
 
 @tool("semantic_search_similar_steps", description="Perform semantic search to find similar Gherkin steps in the project with a query.")
 def semantic_search_similar_steps(query: str):
-    vector_db_dir = shared_states.ProjectInfo.meta_data_path + "/steps_vector_db"
+    logging.info(f">>> Performing semantic search for query: {query}")
+
     gt = shared_states.ground_truth.get()
     gt_step_definition_id = gt.get("step_definition_id")
-
-    # Load vector store
-    vectorstore = Chroma(
-        persist_directory=vector_db_dir,
-        embedding_function=embeddings,
-    )
 
     # Get more first, filter later
     retriever = vectorstore.as_retriever(search_kwargs={"k": 200})
