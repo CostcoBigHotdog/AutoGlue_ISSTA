@@ -4,12 +4,14 @@ import os
 import json
 import pandas as pd
 from dotenv import load_dotenv
+import sqlite3
 
 from langchain_core.tools import tool
 from langchain_openai import OpenAIEmbeddings
 from langchain_chroma import Chroma
 
 import shared_states
+from utils.project_symbol_searcher import extract_code_from_range_with_mask
 
 
 # ========== Load environment ==========
@@ -133,3 +135,149 @@ def semantic_search_similar_steps(query: str):
     return unique_results
 
 
+
+@tool("get_project_structure", description="Return the directory tree of the project's workspace, listing subfolders and java files in a hierarchical tree format.")
+def get_project_structure():
+    project_workspace = shared_states.ProjectInfo.project_workspace
+    
+    def generate_tree(root, indent=""):
+        """Recursively generate directory tree, only include .java files"""
+        entries = sorted(os.listdir(root))
+        entries = [e for e in entries if not e.startswith(".")]  # ignore hidden folders
+
+        java_files = [e for e in entries if e.endswith(".java")]
+        subdirs = [e for e in entries if os.path.isdir(os.path.join(root, e))]
+
+        tree_lines = []
+
+        # add java files
+        for idx, file in enumerate(java_files):
+            connector = "└── " if idx == len(java_files) - 1 and not subdirs else "├── "
+            tree_lines.append(f"{indent}{connector}{file}")
+
+        # recursively add subdirectories
+        for idx, subdir in enumerate(subdirs):
+            connector = "└── " if idx == len(subdirs) - 1 else "├── "
+            tree_lines.append(f"{indent}{connector}{subdir}/")
+
+            next_indent = indent + ("    " if idx == len(subdirs) else "│   ")
+            tree_lines.extend(generate_tree(os.path.join(root, subdir), next_indent))
+
+        return tree_lines
+
+    return generate_tree(project_workspace)
+    
+
+
+
+# LSP SymbolKind mapping
+SYMBOL_KIND_MAP = {
+    1: "File",
+    2: "Module",
+    3: "Namespace",
+    4: "Package",
+    5: "Class",
+    6: "Method",
+    7: "Property",
+    8: "Field",
+    9: "Constructor",
+    10: "Enum",
+    11: "Interface",
+    12: "Function",
+    13: "Variable",
+    14: "Constant",
+    15: "String",
+    16: "Number",
+    17: "Boolean",
+    18: "Array",
+}
+
+
+@tool("read_file_symbol_tree", description="Return the symbol tree for a given Java file in the project.")
+def read_file_symbol_tree(rel_path: str):
+    import sqlite3, json
+    db_path = shared_states.ProjectInfo.file_symbol_path
+
+    conn = sqlite3.connect(db_path)
+    cur = conn.cursor()
+    cur.execute("SELECT raw_json FROM symbols WHERE file_path = ?", (rel_path,))
+    row = cur.fetchone()
+    conn.close()
+
+    if not row:
+        return {"error": f"No symbol tree found for: {rel_path}"}
+
+    raw_symbols = json.loads(row[0])
+
+    def convert_symbol(sym):
+        node = {
+            "name": sym.get("name"),
+            "kind": SYMBOL_KIND_MAP.get(sym.get("kind"), sym.get("kind")),
+        }
+
+        detail = sym.get("detail", "")
+        if detail:  # only keep detail when not empty
+            node["detail"] = detail
+
+        children = [convert_symbol(c) for c in sym.get("children", [])]
+        if children:  # only keep children when not empty
+            node["children"] = children
+
+        return node
+
+    symbols = [convert_symbol(sym) for sym in raw_symbols]
+
+    return {
+        "file": rel_path,
+        "symbols": symbols
+    }
+
+
+@tool("look_up_symbol_definition", description="Given a symbol name and file path, return its code definition.")
+def look_up_symbol_definition(symbol_name: str, file_path: str) -> dict:
+    file_symbol_db_path = shared_states.ProjectInfo.file_symbol_path
+    project_workspace = shared_states.ProjectInfo.project_workspace
+    abs_file_path = os.path.join(project_workspace, file_path)
+
+    # --- Load file symbol tree (raw json) ---
+    conn = sqlite3.connect(file_symbol_db_path)
+    cur = conn.cursor()
+    cur.execute("SELECT raw_json FROM symbols WHERE file_path = ?", (file_path,))
+    row = cur.fetchone()
+    conn.close()
+
+    if not row:
+        return {"error": f"File not indexed or not found: {file_path}"}
+
+    raw_symbols = json.loads(row[0])
+
+    # Recursive DFS search for matching symbol
+    def find_symbol(sym_list):
+        for sym in sym_list:
+            name = sym.get("name", "")
+            if symbol_name in name:  # partial match to support overload / params
+                return sym
+
+            child = sym.get("children")
+            if child:
+                found = find_symbol(child)
+                if found:
+                    return found
+        return None
+
+    target = find_symbol(raw_symbols)
+    if not target:
+        return {"error": f"Symbol '{symbol_name}' not found in symbol tree."}
+
+    # --- Extract line range ---
+    start = target["range"]["start"]["line"]
+    end = target["range"]["end"]["line"]
+
+    # --- Read code snippet using your existing function ---
+    snippet = extract_code_from_range_with_mask(abs_file_path, start, end, context_lines=0)
+
+    return {
+        "file": file_path,
+        "symbol": symbol_name,
+        "code": snippet or "Failed to extract snippet."
+    }
