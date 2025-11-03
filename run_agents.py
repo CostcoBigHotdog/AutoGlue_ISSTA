@@ -20,12 +20,12 @@ logging.basicConfig(
     filename=LOG_PATH,
     filemode='w',
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    level=logging.DEBUG
+    level=logging.INFO
 )
 
 
 # ====== Global concurrency limit ======
-SEM_LIMIT = 8
+SEM_LIMIT = 10
 semaphore = asyncio.Semaphore(SEM_LIMIT)
 
 
@@ -71,10 +71,10 @@ async def process_step(step_item, step_definitions_df):
         return {
             "step": step,
             "step_definition_id": step_def_id,
+            "ground_truth_code": gt.get("code", ""),
             "generated_code": structured.result if structured else "",
             "context": structured.context if structured else "",
-            "reason": structured.reason if structured else "",
-            "ground_truth_code": gt.get("code", "")
+            "reason": structured.reason if structured else ""
         }
     
 
@@ -92,9 +92,9 @@ async def main():
     # Only valid steps, drop duplicate step text
     valid_steps_df = scenarios_df[scenarios_df["step_definition_id"] != -1] 
     valid_steps_df.drop_duplicates(subset=["step"], inplace=True)
-    LIMIT = 2
-    valid_steps_df = valid_steps_df[:LIMIT]
-    # valid_steps_df = valid_steps_df[2:3]
+    # LIMIT = 30
+    # valid_steps_df = valid_steps_df[:LIMIT]
+    valid_steps_df = valid_steps_df[70:90]
 
     # Turn into list of dict for iterating
     valid_steps = valid_steps_df.to_dict(orient="records")
@@ -118,10 +118,10 @@ async def main():
         else:
             final.append(res)
 
-    with open("async_results_11_01.json", "w", encoding="utf-8") as f:
+    with open("async_results_11_02.json", "w", encoding="utf-8") as f:
         json.dump(final, f, indent=2, ensure_ascii=False)
 
-    logging.info("All valid steps processed. Results saved to async_results_11_01.json.")
+    logging.info("All valid steps processed. Results saved to async_results_11_02.json.")
 
 
 # ====== Run script ======

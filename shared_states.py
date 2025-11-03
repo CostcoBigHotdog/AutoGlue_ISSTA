@@ -5,9 +5,9 @@ from typing import TypedDict
 # The current target project information 
 class ProjectInfo:
     project_root = "/home/xinyu/projects/third_paper/tmp/metasfresh"
+    project_workspace = "/home/xinyu/projects/third_paper/tmp/metasfresh/backend/de.metas.cucumber"
     meta_data_path = "/home/xinyu/projects/third_paper/dataset/Java/metasfresh metasfresh"
-    gherkin_step_dataset_path = "gherkin_steps.db"
-    project_symbol_database_path = "symbol_index.db"
+    file_symbol_path = "symbol_index.db"
     
 
 # The current target step ground truth information
