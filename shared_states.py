@@ -1,5 +1,5 @@
 import contextvars
-from typing import TypedDict
+from typing_extensions import TypedDict
 
 
 # The current target project information 
@@ -23,19 +23,4 @@ class GroundTruthType(TypedDict):
     code: str
     step_definition_id: int | None
 
-ground_truth: contextvars.ContextVar[GroundTruthType] = contextvars.ContextVar(
-    "ground_truth",
-    default={
-        'feature': '',
-        'scenario': '',
-        'step': '',
-        
-        "symbol": '',
-        "file_path": "",
-        "start_line": 0,
-        "end_line": 0,
-        "code": "",
-        "step_definition_id": None
-    }
-)
 

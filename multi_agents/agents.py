@@ -7,9 +7,10 @@ import pandas as pd
 from langchain.agents import create_agent
 from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 from langchain_openai import ChatOpenAI
-from langchain_core.tools import tool
+from langchain.tools import tool, ToolRuntime
 
 from multi_agents import agent_tools
+from shared_states import GroundTruthType
 
 
 # ====== environment & logging settings ======
@@ -34,6 +35,7 @@ bdd_agent = create_agent(
         agent_tools.semantic_search_similar_steps,
         agent_tools.look_up_step_definition
     ],
+    context_schema=GroundTruthType,
     system_prompt="""You are a *BDD Context Analyzer and Collector*.
 
 Goal:
@@ -57,7 +59,7 @@ Hard constraints:
 )
 
 @tool("bdd_agent", description="Analyze relevant BDD steps and glue code in the same project to help understand the target step and generate the glue code.")
-def call_bdd_agent(instruction: str):
+def call_bdd_agent(instruction: str, runtime: ToolRuntime[GroundTruthType]):
     """
     Analyze BDD context to help generate glue code from a Gherkin step.
 
@@ -66,10 +68,15 @@ def call_bdd_agent(instruction: str):
     """
     logging.info(">>> calling BDD agent")
     response = bdd_agent.invoke(
-        {"messages": [HumanMessage(content=instruction)]}
+        {"messages": [HumanMessage(content=instruction)]},
+        context = runtime.context
     )
-    for m in response["messages"]:
-        logging.info("Message within bdd_agent\n" + m.pretty_repr())
+
+    logging.info(
+        "Message within bdd_agent\n" +
+        "\n".join(m.pretty_repr() for m in response["messages"])
+    )
+
     last_msg = response["messages"][-1]
     return last_msg.content
 
@@ -83,6 +90,7 @@ project_agent = create_agent(
         agent_tools.read_file_symbol_tree,
         agent_tools.look_up_symbol_definition
     ],
+    context_schema=GroundTruthType,
     system_prompt="""You are a *Project Explorer Agent*. 
 Your goal is to explore the project's codebase and collect **project-level technical context** that may assist another agent in generating Java step definitions (glue code) for a given Gherkin step.
 
@@ -111,14 +119,19 @@ When you collect enough relevant context, return the collected project context a
 )
 
 @tool("project_agent", description="Explore the project structure and symbol definitions to gather project-related context for generating Java step definitions.")
-def call_project_agent(instruction: str):
+def call_project_agent(instruction: str, runtime: ToolRuntime[GroundTruthType] ):
     logging.info(">>> calling Project agent")
     response = project_agent.invoke(
         {"messages": [HumanMessage(content=instruction)]},
-        {"recursion_limit": 100}
+        {"recursion_limit": 100},
+        context = runtime.context
     )
-    for m in response["messages"]:
-        logging.info("Message within project_agent\n" + m.pretty_repr())
+
+    logging.info(
+        "Message within project_agent\n" +
+        "\n".join(m.pretty_repr() for m in response["messages"])
+    )
+
     last_msg = response["messages"][-1]
     return last_msg.content
 
@@ -136,6 +149,7 @@ supervisor_agent = create_agent(
         call_bdd_agent,
         call_project_agent
     ],
+    context_schema=GroundTruthType,
     system_prompt="""You are the *Supervisor Agent* orchestrating BDD glue code generation.
 
 Goal:
@@ -165,5 +179,5 @@ Rules:
 - The final answer must return ONLY the Java method + a short reason/context section
 - No placeholders. No pseudocode. Only compilable Java code.
 """,
-    response_format=GlueCodeResponse
+    response_format=GlueCodeResponse,
 )

@@ -6,12 +6,13 @@ import pandas as pd
 from dotenv import load_dotenv
 import sqlite3
 
-from langchain_core.tools import tool
+from langchain.tools import tool, ToolRuntime
 from langchain_openai import OpenAIEmbeddings
 from langchain_chroma import Chroma
 from chromadb import PersistentClient
 
 import shared_states
+from shared_states import GroundTruthType
 from utils.project_symbol_searcher import extract_code_from_range_with_mask
 
 
@@ -39,7 +40,7 @@ vectorstore = Chroma(
     "get_gherkin_steps_in_same_scenarios_and_features",
     description="Get useful Gherkin context from the same scenario or feature."
 )
-def get_gherkin_steps_in_same_scenarios_and_features() -> Dict[str, Any]:
+def get_gherkin_steps_in_same_scenarios_and_features(runtime: ToolRuntime[GroundTruthType]) -> Dict[str, Any]:
     """
     Returns context about the target step:
     - steps in the same scenario (if any)
@@ -49,7 +50,7 @@ def get_gherkin_steps_in_same_scenarios_and_features() -> Dict[str, Any]:
     import pandas as pd
     import os
 
-    gt = shared_states.ground_truth.get()
+    gt = runtime.context
     gt_feature = gt.get("feature")
     gt_scenario = gt.get("scenario")
     gt_step = gt.get("step")
@@ -114,9 +115,9 @@ def get_gherkin_steps_in_same_scenarios_and_features() -> Dict[str, Any]:
 
 
 @tool("look_up_step_definition", description="look up step definition for a given Gherkin step, return the step definition code for a given Gherkin step if it exists.")
-def look_up_step_definition(step: str, step_definition_id: int) -> List[Dict[str, Any]]:
+def look_up_step_definition(step: str, step_definition_id: int, runtime: ToolRuntime[GroundTruthType]) -> List[Dict[str, Any]]:
     # logging.info(f"Looking up step definition for step: {step} with id: {step_definition_id}")
-    gt = shared_states.ground_truth.get()
+    gt = runtime.context
     gt_feature = gt.get("feature")
     gt_scenario = gt.get("scenario")
     gt_step = gt.get("step")
@@ -140,10 +141,10 @@ def look_up_step_definition(step: str, step_definition_id: int) -> List[Dict[str
 
 
 @tool("semantic_search_similar_steps", description="Perform semantic search to find similar Gherkin steps in the project with a query.")
-def semantic_search_similar_steps(query: str):
+def semantic_search_similar_steps(query: str, runtime: ToolRuntime[GroundTruthType]):
     logging.info(f">>> Performing semantic search for query: {query}")
 
-    gt = shared_states.ground_truth.get()
+    gt = runtime.context
     gt_step_definition_id = gt.get("step_definition_id")
 
     # Get more first, filter later
@@ -270,10 +271,11 @@ def read_file_symbol_tree(rel_path: str):
 
 
 @tool("look_up_symbol_definition", description="Given a symbol name and file path, return its code definition.")
-def look_up_symbol_definition(symbol_name: str, file_path: str) -> dict:
+def look_up_symbol_definition(symbol_name: str, file_path: str, runtime: ToolRuntime[GroundTruthType]) -> dict:
     file_symbol_db_path = shared_states.ProjectInfo.file_symbol_path
     project_workspace = shared_states.ProjectInfo.project_workspace
     abs_file_path = os.path.join(project_workspace, file_path)
+    gt = runtime.context
 
     # --- Load file symbol tree (raw json) ---
     conn = sqlite3.connect(file_symbol_db_path)
@@ -310,7 +312,7 @@ def look_up_symbol_definition(symbol_name: str, file_path: str) -> dict:
     end = target["range"]["end"]["line"]
 
     # --- Read code snippet using your existing function ---
-    snippet = extract_code_from_range_with_mask(abs_file_path, start, end, context_lines=0)
+    snippet = extract_code_from_range_with_mask(gt, abs_file_path, start, end, context_lines=0)
 
     return {
         "file": file_path,

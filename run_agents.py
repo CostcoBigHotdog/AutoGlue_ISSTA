@@ -9,6 +9,7 @@ import pandas as pd
 from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 
 import shared_states
+from shared_states import GroundTruthType
 
 from multi_agents.agents import supervisor_agent
 
@@ -33,48 +34,59 @@ semaphore = asyncio.Semaphore(SEM_LIMIT)
 async def process_step(step_item, step_definitions_df):
     """Generate glue code for one Gherkin step."""
     async with semaphore:
-
+        # get all step info
         step = step_item["step"]
+        feature = step_item["feature"]
+        scenario = step_item["scenario"]
         step_def_id = int(step_item["step_definition_id"])  # important: ensure numeric
-
-        gt = shared_states.ground_truth.get().copy()
-        gt["step"] = step
-        gt["step_definition_id"] = step_def_id
-        gt["feature"] = step_item["feature"]
-        gt["scenario"] = step_item["scenario"]
 
         matched_step_definition = step_definitions_df[step_definitions_df["step_definition_id"] == step_def_id]
         if not matched_step_definition.empty:
             row = matched_step_definition.iloc[0]
-            gt.update({
-                "symbol": row.get("symbol", ""),
-                "file_path": row.get("file_path", ""),
-                "start_line": int(row.get("start_line", 0)),
-                "end_line": int(row.get("end_line", 0)),
-                "code": row.get("glue_code", ""),
-            })
+            symbol = row.get("symbol", "")
+            file_path = row.get("file_path", "")
+            start_line = int(row.get("start_line", 0))
+            end_line = int(row.get("end_line", 0))
+            code = row.get("glue_code", "")
+        else:
+            logging.error(f"When get the ground truth info, step definition ID {step_def_id} not found in the dataset.")
+            raise ValueError(f"Step definition ID {step_def_id} not found in step_definitions_df.")
 
-    
-        shared_states.ground_truth.set(gt)
+        gt:GroundTruthType = {
+            "feature": feature,
+            "scenario": scenario,
+            "step": step,
+
+            "symbol": symbol,
+            "file_path": file_path,
+            "start_line": start_line,
+            "end_line": end_line,
+            "code": code,
+            "step_definition_id": step_def_id
+
+        }
+
         logging.info(f"Processing step: {json.dumps(gt)}")
 
 
         # send to LLM
-        human_message = HumanMessage(content=f"Generate glue code for the step:\n{step}")
-        response = await supervisor_agent.ainvoke({"messages": [human_message]})
-        structured = response["structured_response"]
+        human_message = HumanMessage(content=f"Generate glue code for the step:\n{gt['step']}\n")
+        response = await supervisor_agent.ainvoke(
+            {"messages": [human_message]},
+            context=gt
+            )
+        structured_response = response["structured_response"]
 
-        for m in response["messages"]:
-            logging.info("\n" + m.pretty_repr())
+        logging.info("\n" + "\n".join(m.pretty_repr() for m in response["messages"]))
 
         # pack result
         return {
             "step": step,
             "step_definition_id": step_def_id,
             "ground_truth_code": gt.get("code", ""),
-            "generated_code": structured.result if structured else "",
-            "context": structured.context if structured else "",
-            "reason": structured.reason if structured else ""
+            "generated_code": structured_response.result if structured_response else "",
+            "context": structured_response.context if structured_response else "",
+            "reason": structured_response.reason if structured_response else ""
         }
     
 
@@ -92,9 +104,9 @@ async def main():
     # Only valid steps, drop duplicate step text
     valid_steps_df = scenarios_df[scenarios_df["step_definition_id"] != -1] 
     valid_steps_df.drop_duplicates(subset=["step"], inplace=True)
-    # LIMIT = 30
-    # valid_steps_df = valid_steps_df[:LIMIT]
-    valid_steps_df = valid_steps_df[70:90]
+    LIMIT = 2
+    valid_steps_df = valid_steps_df[:LIMIT]
+    # valid_steps_df = valid_steps_df[70:90]
 
     # Turn into list of dict for iterating
     valid_steps = valid_steps_df.to_dict(orient="records")
@@ -103,8 +115,7 @@ async def main():
     # Create tasks
     tasks = []
     for step_item in valid_steps:
-        ctx = contextvars.copy_context()
-        task = asyncio.create_task(ctx.run(process_step, step_item, step_definitions_df))
+        task = asyncio.create_task(process_step(step_item, step_definitions_df))
         tasks.append(task)
 
     # gather results
