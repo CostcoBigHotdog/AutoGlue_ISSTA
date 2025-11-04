@@ -3,6 +3,7 @@ import os
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 import pandas as pd
+import asyncio
 
 from langchain.agents import create_agent
 from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
@@ -59,7 +60,7 @@ Hard constraints:
 )
 
 @tool("bdd_agent", description="Analyze relevant BDD steps and glue code in the same project to help understand the target step and generate the glue code.")
-def call_bdd_agent(instruction: str, runtime: ToolRuntime[GroundTruthType]):
+async def call_bdd_agent(instruction: str, runtime: ToolRuntime[GroundTruthType]):
     """
     Analyze BDD context to help generate glue code from a Gherkin step.
 
@@ -67,7 +68,7 @@ def call_bdd_agent(instruction: str, runtime: ToolRuntime[GroundTruthType]):
          query (str): A single string that may contains The Gherkin step, instruction or advice from Supervisor
     """
     logging.info(">>> calling BDD agent")
-    response = bdd_agent.invoke(
+    response = await bdd_agent.ainvoke(
         {"messages": [HumanMessage(content=instruction)]},
         context = runtime.context
     )
@@ -119,9 +120,9 @@ When you collect enough relevant context, return the collected project context a
 )
 
 @tool("project_agent", description="Explore the project structure and symbol definitions to gather project-related context for generating Java step definitions.")
-def call_project_agent(instruction: str, runtime: ToolRuntime[GroundTruthType] ):
+async def call_project_agent(instruction: str, runtime: ToolRuntime[GroundTruthType] ):
     logging.info(">>> calling Project agent")
-    response = project_agent.invoke(
+    response = await project_agent.ainvoke(
         {"messages": [HumanMessage(content=instruction)]},
         {"recursion_limit": 100},
         context = runtime.context
