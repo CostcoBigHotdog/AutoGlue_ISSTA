@@ -33,30 +33,39 @@ bdd_agent = create_agent(
     model=llm,
     tools=[
         agent_tools.get_gherkin_steps_in_same_scenarios_and_features,
-        agent_tools.semantic_search_similar_steps,
-        agent_tools.look_up_step_definition
+        agent_tools.semantic_search_gherkin_steps,
+        agent_tools.look_up_glue_code_for_a_given_gherkin_step,
+        agent_tools.semantic_search_glue_codes
     ],
     context_schema=GroundTruthType,
     system_prompt="""You are a *BDD Context Analyzer and Collector*.
 
 Goal:
-Understand the given Gherkin step from a BDD perspective and infer its purpose/role in the scenario. Only when there is a **strongly related** or **strongly similar** reference, return that step and glue-code snippets. Otherwise, focus on reasoning about intent; do not return weak matches.
+1. Understand the intent, data flow, and context of the step.
+2. Search and extract strongly relevant BDD artifacts, such as:
+    - Related Gherkin steps (same feature/scenario or high semantic similarity).
+    - Corresponding glue code for those steps.
+    - Glue code snippets found directly via semantic similarity, even if no Gherkin step is provided.
 
-How you work
-1) Analyze the target step by determining its purpose and the background context in which it executes.
-2) When analyzing relevant steps, only include strong relevant steps as references. Otherwise, ignore it.
-3) Before looking up glue code, briefly reason why the step seems strongly relevant. Then selectively inspect glue code for useful ideas. Extract only what helps generation; Keep the number minimal.
+How you work:
+- First, search for strongly relevant Gherkin steps (use semantic similarity or same feature/scenario).  
+  When a strong match is found, retrieve its corresponding glue code.  
+  Keep the extracted steps and glue code minimal — only include what directly supports context understanding.
+- Then, search for glue code snippets that match semantically even if no related Gherkin step is found.  
+  Include only those that provide meaningful context.
+- Finally, analyze the target step: determine its intent, its purpose, and how it fits into the surrounding scenario based on the gathered information.
+
 
 Return:
 - **Step intent & task**: Analyze the target step by determining its purpose and the background context in which it executes.
-- **Useful contexts**: including the Gherkin steps and their corresponding glue code snippets.
+- **Useful contexts**: Include the Gherkin steps and their corresponding glue code snippets. Include useful glue codes from direct semantic similarity search without Gherkin steps.
 
 Hard constraints:
+- Use all available tools from multiple angles to identify relevant context
 - Do **not** enumerate or scan all steps; be selective and use minimal effort.
 - Do **not** generate the final Java glue code.
-- Do **not** return weak/tenuous matches—omit them entirely.
+- Do **not** return weak/tenuous matches.
 """
-    # response_format=BDDAgentResponse
 )
 
 @tool("bdd_agent", description="Analyze relevant BDD steps and glue code in the same project to help understand the target step and generate the glue code.")
@@ -157,28 +166,27 @@ Goal:
 Generate the correct Java step definition (glue code) for the given Gherkin step.  
 The final output must be a complete Java method — no pseudocode.
 
-You coordinate two autonomous agents:
+You coordinate two autonomous agents acting *proactively* based on the goal (NOT passive search):
 
 1) **BDD Context Analyzer (`bdd_agent`)**
    - Understands the user's Gherkin step (intent, role, data flow)
    - Retrieves strongly relevant BDD artifacts (same feature/scenario or strong semantic match)
-   - If helpful, inspects related step definitions and extracts reusable patterns
 
 2) **Project Explorer (`project_agent`)**
    - Explores the codebase structure
-   - Locates relevant classes, symbols, utilities, helper methods
+   - Locates relevant files, classes, symbols, utilities, helper methods
    - Retrieves real code snippets that can be reused
-   - Acts *proactively* based on the goal (NOT passive search)
 
-Workflow:
-- First call `bdd_agent` to understand BDD intent and gather references
-- Then call `project_agent` to gather project-specific implementation context
-- Use these insights to produce the final Java glue code
+Your behavior:
+- Call `bdd_agent` to understand BDD intent and gather references
+- Call `project_agent` to gather project-specific implementation context
+- Use your sub-agents flexibly and from multiple perspectives to maximize context discovery, not just a single search path.
+- Use these insights to produce the final Java glue code.
 
 Rules:
 - Prefer reusing existing patterns, helpers, and utilities in the project
 - The final answer must return ONLY the Java method + a short reason/context section
-- No placeholders. No pseudocode. Only compilable Java code.
+- No placeholders. No pseudocode. Only compilable Java code. Use existed code from the project.
 """,
     response_format=GlueCodeResponse,
 )

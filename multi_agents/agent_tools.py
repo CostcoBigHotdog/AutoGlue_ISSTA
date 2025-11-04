@@ -13,27 +13,9 @@ from chromadb import PersistentClient
 
 import shared_states
 from shared_states import GroundTruthType
+from shared_states import steps_vectorstore, glue_code_vectorstore
 from utils.project_symbol_searcher import extract_code_from_range_with_mask
 
-
-# ========== Load environment ==========
-load_dotenv()
-OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
-
-embeddings = OpenAIEmbeddings(
-    model="openai/text-embedding-3-small",     # embedding model
-    api_key=OPENROUTER_API_KEY,
-    base_url="https://openrouter.ai/api/v1",
-)
-
-vector_db_dir = shared_states.ProjectInfo.meta_data_path + "/steps_vector_db"
-client = PersistentClient(path=vector_db_dir)
-
-vectorstore = Chroma(
-    client=client,                    # ✅ instead of persist_directory=
-    collection_name="gherkin_steps",  # MUST match your build script
-    embedding_function=embeddings,
-)
 
 
 @tool(
@@ -114,8 +96,8 @@ def get_gherkin_steps_in_same_scenarios_and_features(runtime: ToolRuntime[Ground
 
 
 
-@tool("look_up_step_definition", description="look up step definition for a given Gherkin step, return the step definition code for a given Gherkin step if it exists.")
-def look_up_step_definition(step: str, step_definition_id: int, runtime: ToolRuntime[GroundTruthType]) -> List[Dict[str, Any]]:
+@tool("look_up_glue_code_for_a_given_gherkin_step", description="look up step definition for a given Gherkin step, return the step definition code for a given Gherkin step if it exists.")
+def look_up_glue_code_for_a_given_gherkin_step(step: str, step_definition_id: int, runtime: ToolRuntime[GroundTruthType]) -> List[Dict[str, Any]]:
     # logging.info(f"Looking up step definition for step: {step} with id: {step_definition_id}")
     gt = runtime.context
     gt_feature = gt.get("feature")
@@ -140,15 +122,48 @@ def look_up_step_definition(step: str, step_definition_id: int, runtime: ToolRun
 
 
 
-@tool("semantic_search_similar_steps", description="Perform semantic search to find similar Gherkin steps in the project with a query.")
-def semantic_search_similar_steps(query: str, runtime: ToolRuntime[GroundTruthType]):
-    logging.info(f">>> Performing semantic search for query: {query}")
+@tool("semantic_search_gherkin_steps", description="Perform semantic search to find similar Gherkin steps in the project with a query.")
+def semantic_search_gherkin_steps(query: str, runtime: ToolRuntime[GroundTruthType]):
+    logging.info(f">>> Performing semantic step search for query: {query}")
 
     gt = runtime.context
     gt_step_definition_id = gt.get("step_definition_id")
 
     # Get more first, filter later
-    retriever = vectorstore.as_retriever(search_kwargs={"k": 200})
+    retriever = steps_vectorstore.as_retriever(search_kwargs={"k": 200})
+    results = retriever.invoke(query)
+
+    unique_results = []
+    seen_step_def_ids = set()  # dedupe based on step_definition_id
+
+    for r in results:
+        step_def_id = r.metadata.get("step_definition_id")
+
+        if step_def_id == gt_step_definition_id:
+            continue
+        if step_def_id in seen_step_def_ids:
+            continue
+
+        seen_step_def_ids.add(step_def_id)
+        unique_results.append(r)
+
+        # stop when collected 5
+        if len(unique_results) >= 5:
+            break
+
+    return unique_results
+
+
+
+@tool("semantic_search_glue_codes", description="Perform semantic search to find similar glue codes in the project with a query.")
+def semantic_search_glue_codes(query: str, runtime: ToolRuntime[GroundTruthType]):
+    logging.info(f">>> Performing semantic glue codes search for query: {query}")
+
+    gt = runtime.context
+    gt_step_definition_id = gt.get("step_definition_id")
+
+    # Get more first, filter later
+    retriever = glue_code_vectorstore.as_retriever(search_kwargs={"k": 200})
     results = retriever.invoke(query)
 
     unique_results = []
