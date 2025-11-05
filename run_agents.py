@@ -104,9 +104,11 @@ async def main():
     # Only valid steps, drop duplicate step text
     valid_steps_df = scenarios_df[scenarios_df["step_definition_id"] != -1] 
     valid_steps_df.drop_duplicates(subset=["step"], inplace=True)
-    LIMIT = 2
+    LIMIT = 1
     valid_steps_df = valid_steps_df[:LIMIT]
     # valid_steps_df = valid_steps_df[70:90]
+    # SEED = 42  # 你想要的随机种子
+    # valid_steps_df = valid_steps_df.sample(n=20, random_state=SEED)
 
     # Turn into list of dict for iterating
     valid_steps = valid_steps_df.to_dict(orient="records")
@@ -129,10 +131,10 @@ async def main():
         else:
             final.append(res)
 
-    with open("async_results_11_02.json", "w", encoding="utf-8") as f:
+    with open("async_results_11_04.json", "w", encoding="utf-8") as f:
         json.dump(final, f, indent=2, ensure_ascii=False)
 
-    logging.info("All valid steps processed. Results saved to async_results_11_02.json.")
+    logging.info("All valid steps processed. Results saved to async_results_11_04.json.")
 
 
 # ====== Run script ======

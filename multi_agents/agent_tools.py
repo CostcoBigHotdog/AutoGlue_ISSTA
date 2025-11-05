@@ -22,29 +22,64 @@ from utils.project_symbol_searcher import extract_code_from_range_with_mask
     "get_gherkin_steps_in_same_scenarios_and_features",
     description="Get useful Gherkin context from the same scenario or feature."
 )
-def get_gherkin_steps_in_same_scenarios_and_features(runtime: ToolRuntime[GroundTruthType]) -> Dict[str, Any]:
-    """
-    Returns context about the target step:
-    - steps in the same scenario (if any)
-    - steps in the same feature
-    - plus a natural language context message for the LLM
-    """
-    import pandas as pd
-    import os
-
+def get_gherkin_steps_in_same_scenarios_and_features(
+    runtime: ToolRuntime[GroundTruthType]
+) -> Dict[str, Any]:
     gt = runtime.context
     gt_feature = gt.get("feature")
-    gt_scenario = gt.get("scenario")
+    gt_scenario = gt.get("scenario")     # None / "" → background
     gt_step = gt.get("step")
     gt_step_definition_id = gt.get("step_definition_id")
 
     csv_path = os.path.join(shared_states.ProjectInfo.meta_data_path, "scenarios.csv")
     steps_df = pd.read_csv(csv_path)
 
-    # Only keep rows with valid glue code (step_definition_id != -1)
+    # Only consider rows with valid glue code
     steps_df = steps_df[steps_df["step_definition_id"] != -1]
 
-    # ---- same scenario ----
+    # Normalize scenario column: treat None / "" / NaN as background
+    steps_df["scenario"] = steps_df["scenario"].fillna("").astype(str)
+    is_background_df = steps_df["scenario"].str.strip() == ""
+
+    # ------ background steps (same feature, no scenario) ------
+    background_steps = (
+        steps_df[
+            (steps_df["feature"] == gt_feature) &
+            (is_background_df) &
+            (steps_df["step"] != gt_step)
+        ]
+        [["step", "step_definition_id"]]
+        .drop_duplicates(subset=["step"])
+        .to_dict(orient="records")
+    )
+
+    # ------ same feature (but different scenario) ------
+    same_feature = (
+        steps_df[
+            (steps_df["feature"] == gt_feature) &
+            (~is_background_df) &
+            (steps_df["scenario"] != gt_scenario) &
+            (steps_df["step"] != gt_step) &
+            (steps_df["step_definition_id"] != gt_step_definition_id)
+        ]
+        [["step", "step_definition_id"]]
+        .drop_duplicates(subset=["step"])
+        .to_dict(orient="records")
+    )
+
+    # case 1: current step is a BACKGROUND step
+    if gt_scenario is None or str(gt_scenario).strip() == "":
+        context_msg = (
+            f"This step belongs to the *Background* of feature `{gt_feature}`. "
+            f"Background steps run before every scenario."
+        )
+        return {
+            "context": context_msg,
+            "background_steps": background_steps,
+            "same_feature": same_feature,
+        }
+
+    # ------ same scenario (only if current step belongs to a scenario) ------
     same_scenario = (
         steps_df[
             (steps_df["feature"] == gt_feature) &
@@ -52,46 +87,21 @@ def get_gherkin_steps_in_same_scenarios_and_features(runtime: ToolRuntime[Ground
             (steps_df["step"] != gt_step) &
             (steps_df["step_definition_id"] != gt_step_definition_id)
         ]
-        .drop_duplicates(subset=["step"])
         [["step", "step_definition_id"]]
+        .drop_duplicates(subset=["step"])
         .to_dict(orient="records")
     )
 
-    # ---- same feature ----
-    same_feature = (
-        steps_df[
-            (steps_df["feature"] == gt_feature) &
-            (steps_df["scenario"] != gt_scenario) &
-            (steps_df["step"] != gt_step) &
-            (steps_df["step_definition_id"] != gt_step_definition_id)
-        ]
-        .drop_duplicates(subset=["step"])
-        [["step", "step_definition_id"]]
-        .to_dict(orient="records")
+    # case 2: normal SCENARIO step
+    context_msg = (
+        f"This step belongs to scenario `{gt_scenario}` of feature `{gt_feature}`."
     )
-
-    # ---- natural language explanation ----
-    if len(same_scenario) == 0:
-        # this is the background case
-        context_msg = (
-            f"The step appears in the *Background* section of feature `{gt_feature}`. "
-            f"Background steps run before every scenario. No other steps exist in the same scenario."
-        )
-        return {
-            "context": context_msg,
-            "same_feature": same_feature,
-        }
-
-    else:
-        context_msg = (
-            f"The step belongs to scenario `{gt_scenario}` of feature `{gt_feature}`. "
-            f"Here are related steps from the same scenario and feature."
-        )
-        return {
-            "context": context_msg,
-            "same_scenario": same_scenario,
-            "same_feature": same_feature,
-        }
+    return {
+        "context": context_msg,
+        "background_steps": background_steps,
+        "same_scenario": same_scenario,
+        "same_feature": same_feature,
+    }
 
 
 
@@ -247,7 +257,6 @@ SYMBOL_KIND_MAP = {
 
 @tool("read_file_symbol_tree", description="Return the symbol tree for a given Java file in the project.")
 def read_file_symbol_tree(rel_path: str):
-    import sqlite3, json
     db_path = shared_states.ProjectInfo.file_symbol_path
 
     conn = sqlite3.connect(db_path)
