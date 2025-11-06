@@ -198,36 +198,24 @@ def semantic_search_glue_codes(query: str, runtime: ToolRuntime[GroundTruthType]
 
 
 
-@tool("get_project_structure", description="Return the directory tree of the project's workspace, listing subfolders and java files in a hierarchical tree format.")
+@tool("get_project_structure", description="Return all Java file paths in the project's workspace.")
 def get_project_structure():
+    """Return a list of .java file paths relative to the project workspace."""
+    import os
+
     project_workspace = shared_states.ProjectInfo.project_workspace
-    
-    def generate_tree(root, indent=""):
-        """Recursively generate directory tree, only include .java files"""
-        entries = sorted(os.listdir(root))
-        entries = [e for e in entries if not e.startswith(".")]  # ignore hidden folders
+    java_files = []
 
-        java_files = [e for e in entries if e.endswith(".java")]
-        subdirs = [e for e in entries if os.path.isdir(os.path.join(root, e))]
+    for root, dirs, files in os.walk(project_workspace):
+        dirs[:] = [d for d in dirs if not d.startswith(".")]  # ignore hidden folders
 
-        tree_lines = []
+        for file in files:
+            if file.endswith(".java"):
+                abs_path = os.path.join(root, file)
+                rel_path = os.path.relpath(abs_path, project_workspace)
+                java_files.append(rel_path)
 
-        # add java files
-        for idx, file in enumerate(java_files):
-            connector = "└── " if idx == len(java_files) - 1 and not subdirs else "├── "
-            tree_lines.append(f"{indent}{connector}{file}")
-
-        # recursively add subdirectories
-        for idx, subdir in enumerate(subdirs):
-            connector = "└── " if idx == len(subdirs) - 1 else "├── "
-            tree_lines.append(f"{indent}{connector}{subdir}/")
-
-            next_indent = indent + ("    " if idx == len(subdirs) else "│   ")
-            tree_lines.extend(generate_tree(os.path.join(root, subdir), next_indent))
-
-        return tree_lines
-
-    return generate_tree(project_workspace)
+    return java_files
     
 
 

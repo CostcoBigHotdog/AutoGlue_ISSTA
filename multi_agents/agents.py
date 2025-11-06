@@ -109,7 +109,7 @@ You have access to tools that allow you to:
 - inspect a file's symbol tree (classes, methods, fields) and retrieve source code of a specific symbol
 
 Your workflow:
-1. Start from the project structure.
+1. Start from the check the project files.
    - Identify multiple files that may be related to the target task.
    - Do not stop at the first promising file.
 
