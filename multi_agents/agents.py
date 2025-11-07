@@ -87,8 +87,7 @@ async def call_bdd_agent(instruction: str, runtime: ToolRuntime[GroundTruthType]
         "\n".join(m.pretty_repr() for m in response["messages"])
     )
 
-    last_msg = response["messages"][-1]
-    return last_msg.content
+    return response["messages"][-1].text
 
 
 
@@ -148,8 +147,8 @@ async def call_project_agent(instruction: str, runtime: ToolRuntime[GroundTruthT
         "\n".join(m.pretty_repr() for m in response["messages"])
     )
 
-    last_msg = response["messages"][-1]
-    return last_msg.content
+    return response["messages"][-1].text
+
 
 
 
