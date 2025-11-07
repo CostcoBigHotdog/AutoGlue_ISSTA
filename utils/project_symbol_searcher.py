@@ -14,36 +14,44 @@ def connect_project_db():
 
 def extract_code_from_range_with_mask(gt: GroundTruthType, abs_file_path: str, start_line: int, end_line: int, context_lines: int = 0) -> str | None:
     """
-    Extract a code snippet from the given file and line range, optionally 
-    including surrounding context lines. Skip lines that match the current
-    Ground Truth region.
+    Extract code from a file within the given JDTLS range.
+    JDTLS/LSP: range.end is exclusive.
+    Optionally include surrounding context lines.
+    Skip lines that belong to the Ground Truth region.
     """
     try:
         if gt is None:
-            logging.error("Ground Truth is None, cannot extract code snippet with mask.")
+            logging.error("Ground Truth is None, cannot extract snippet.")
             return None
-        gt_file_path = os.path.join(shared_states.ProjectInfo.project_root, gt.get("file_path"))
+
+        gt_file_path = os.path.join(
+            shared_states.ProjectInfo.project_root,
+            gt.get("file_path")
+        )
+
         with open(abs_file_path, "r", encoding="utf-8") as f:
             lines = f.readlines()
 
         start_idx = max(0, start_line - context_lines)
-        end_idx = min(len(lines), end_line + 1 + context_lines)
+        end_idx = min(len(lines), end_line + context_lines)
 
         snippet_lines = []
+        # skip lines that belong to the Ground Truth region
         for i in range(start_idx, end_idx):
-            # Skip lines in the Ground Truth region of the same file
             if (
                 abs_file_path == gt_file_path
-                and gt.get("start_line") <= i <= gt.get("end_line")
+                and gt.get("start_line") <= i < gt.get("end_line")
             ):
                 continue
+
             snippet_lines.append(lines[i])
 
         return "".join(snippet_lines)
 
     except Exception as e:
-        logging.error(f"Failed to extract code snippet from {abs_file_path}: {e}")
+        logging.error(f"Failed to extract snippet from {abs_file_path}: {e}")
         return None
+
 
 
 def extract_code_from_range(file_path: str, start_line: int, end_line: int, context_lines: int = 0):
@@ -52,11 +60,10 @@ def extract_code_from_range(file_path: str, start_line: int, end_line: int, cont
             lines = f.readlines()
 
         start_idx = max(0, start_line - context_lines)
-        end_idx = min(len(lines), end_line + 1 + context_lines)
+        end_idx = min(len(lines), end_line + context_lines)
 
-        snippet_lines = lines[start_idx:end_idx]
-        snippet = "".join(snippet_lines)
-        return snippet
+        return "".join(lines[start_idx:end_idx])
+
     except Exception as e:
         logging.error(f"Failed to extract code snippet from {file_path}: {e}")
         return None
