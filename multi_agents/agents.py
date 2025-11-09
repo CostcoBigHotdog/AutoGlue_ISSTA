@@ -35,7 +35,7 @@ bdd_agent = create_agent(
         agent_tools.get_gherkin_steps_in_same_scenarios_and_features,
         agent_tools.semantic_search_gherkin_steps,
         agent_tools.look_up_glue_code_for_a_given_gherkin_step,
-        agent_tools.semantic_search_glue_codes
+        agent_tools.semantic_search_step_definitions
     ],
     context_schema=GroundTruthType,
     system_prompt="""You are a *BDD Context Analyzer and Collector*.

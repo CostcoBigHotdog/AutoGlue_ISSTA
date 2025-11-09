@@ -164,9 +164,9 @@ def semantic_search_gherkin_steps(query: str, runtime: ToolRuntime[GroundTruthTy
 
 
 @tool
-def semantic_search_glue_codes(query: str, runtime: ToolRuntime[GroundTruthType]):
-    """ Perform embedding-based semantic search to find similar glue codes in the project with a query."""
-    logging.info(f">>> Performing semantic glue codes search for query: {query}")
+def semantic_search_step_definitions(query: str, runtime: ToolRuntime[GroundTruthType]):
+    """ Perform embedding-based semantic search to find similar step definitions in the project with a query."""
+    logging.info(f">>> Performing semantic step definitions search for query: {query}")
 
     gt = runtime.context
     gt_step_definition_id = gt.get("step_definition_id")
