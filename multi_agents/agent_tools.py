@@ -18,13 +18,9 @@ from utils.project_symbol_searcher import extract_code_from_range_with_mask
 
 
 
-@tool(
-    "get_gherkin_steps_in_same_scenarios_and_features",
-    description="Get useful Gherkin context from the same scenario or feature."
-)
-def get_gherkin_steps_in_same_scenarios_and_features(
-    runtime: ToolRuntime[GroundTruthType]
-) -> Dict[str, Any]:
+@tool
+def get_gherkin_steps_in_same_scenarios_and_features(runtime: ToolRuntime[GroundTruthType]):
+    """Get other Gherkin steps in the same scenario or feature as the current step."""
     gt = runtime.context
     gt_feature = gt.get("feature")
     gt_scenario = gt.get("scenario")     # None / "" → background
@@ -106,8 +102,9 @@ def get_gherkin_steps_in_same_scenarios_and_features(
 
 
 
-@tool("look_up_glue_code_for_a_given_gherkin_step", description="look up step definition for a given Gherkin step, return the step definition code for a given Gherkin step if it exists.")
-def look_up_glue_code_for_a_given_gherkin_step(step: str, step_definition_id: int, runtime: ToolRuntime[GroundTruthType]) -> List[Dict[str, Any]]:
+@tool
+def look_up_glue_code_for_a_given_gherkin_step(step: str, step_definition_id: int, runtime: ToolRuntime[GroundTruthType]):
+    """ Look up the glue code for a given Gherkin step in the project."""
     # logging.info(f"Looking up step definition for step: {step} with id: {step_definition_id}")
     gt = runtime.context
     gt_feature = gt.get("feature")
@@ -132,8 +129,9 @@ def look_up_glue_code_for_a_given_gherkin_step(step: str, step_definition_id: in
 
 
 
-@tool("semantic_search_gherkin_steps", description="Perform semantic search to find similar Gherkin steps in the project with a query.")
+@tool
 def semantic_search_gherkin_steps(query: str, runtime: ToolRuntime[GroundTruthType]):
+    """Perform embedding-based semantic search to find similar Gherkin steps in the project with a query."""
     logging.info(f">>> Performing semantic step search for query: {query}")
 
     gt = runtime.context
@@ -165,8 +163,9 @@ def semantic_search_gherkin_steps(query: str, runtime: ToolRuntime[GroundTruthTy
 
 
 
-@tool("semantic_search_glue_codes", description="Perform semantic search to find similar glue codes in the project with a query.")
+@tool
 def semantic_search_glue_codes(query: str, runtime: ToolRuntime[GroundTruthType]):
+    """ Perform embedding-based semantic search to find similar glue codes in the project with a query."""
     logging.info(f">>> Performing semantic glue codes search for query: {query}")
 
     gt = runtime.context
@@ -198,9 +197,9 @@ def semantic_search_glue_codes(query: str, runtime: ToolRuntime[GroundTruthType]
 
 
 
-@tool("get_project_structure", description="Return all Java file paths in the project's workspace.")
+@tool
 def get_project_structure():
-    """Return a list of .java file paths relative to the project workspace."""
+    """Return a list of Java file paths in the project."""
     import os
 
     project_workspace = shared_states.ProjectInfo.project_workspace
@@ -243,8 +242,9 @@ SYMBOL_KIND_MAP = {
 }
 
 
-@tool("read_file_symbol_tree", description="Return the symbol tree for a given Java file in the project.")
+@tool
 def read_file_symbol_tree(rel_path: str):
+    """Read the symbol tree for a given Java file path."""
     db_path = shared_states.ProjectInfo.file_symbol_path
 
     conn = sqlite3.connect(db_path)
@@ -282,52 +282,46 @@ def read_file_symbol_tree(rel_path: str):
     }
 
 
-@tool("look_up_symbol_definition", description="Given a symbol name and file path, return its code definition.")
-def look_up_symbol_definition(symbol_name: str, file_path: str, runtime: ToolRuntime[GroundTruthType]) -> dict:
-    file_symbol_db_path = shared_states.ProjectInfo.file_symbol_path
-    project_workspace = shared_states.ProjectInfo.project_workspace
-    abs_file_path = os.path.join(project_workspace, file_path)
+
+@tool
+def search_symbol_by_name(symbol_name: str, runtime: ToolRuntime[GroundTruthType]):
+    """Search for a symbol in the entire project and return its code snippet."""
+    project_symbol_path = shared_states.ProjectInfo.project_symbol_path
+    project_root = shared_states.ProjectInfo.project_root
     gt = runtime.context
 
-    # --- Load file symbol tree (raw json) ---
-    conn = sqlite3.connect(file_symbol_db_path)
-    cur = conn.cursor()
-    cur.execute("SELECT raw_json FROM symbols WHERE file_path = ?", (file_path,))
-    row = cur.fetchone()
-    conn.close()
+    # Validate dataset existence 
+    if not os.path.exists(project_symbol_path):
+        return [{"error": f"Project symbol dataset file not found: {project_symbol_path}"}]
+    df = pd.read_csv(project_symbol_path)
 
-    if not row:
-        return {"error": f"File not indexed or not found: {file_path}"}
+    # Match symbol by name (partial match, case insensitive)
+    matches = df[df["name"].str.contains(symbol_name, case=False, na=False)]
 
-    raw_symbols = json.loads(row[0])
+    if matches.empty:
+        return [{"message": f"No occurrences found for symbol: {symbol_name}"}]
 
-    # Recursive DFS search for matching symbol
-    def find_symbol(sym_list):
-        for sym in sym_list:
-            name = sym.get("name", "")
-            if symbol_name in name:  # partial match to support overload / params
-                return sym
+    # filter out symbols within the range of other symbols 
+    matched_names = set(matches["name"])
+    filtered = matches[~matches["container"].isin(matched_names)]
 
-            child = sym.get("children")
-            if child:
-                found = find_symbol(child)
-                if found:
-                    return found
-        return None
+    # Fallback: if filtering results in empty, use full matches
+    final_df = filtered if not filtered.empty else matches
 
-    target = find_symbol(raw_symbols)
-    if not target:
-        return {"error": f"Symbol '{symbol_name}' not found in symbol tree."}
+    results = []
+    for _, row in final_df.iterrows():
+        file_path = row["file_path"]
+        abs_file_path = os.path.join(project_root, file_path)
+        start = int(row["start_line"])
+        end = int(row["end_line"])
+        snippet = extract_code_from_range_with_mask(gt, abs_file_path, start, end, context_lines=0)
+        results.append({
+            "symbol": row["name"],
+            "file_path": file_path,
+            "code": snippet or "Failed to extract code."
+        })
 
-    # --- Extract line range ---
-    start = target["range"]["start"]["line"]
-    end = target["range"]["end"]["line"]
+        if len(results) >= 3:
+            break
 
-    # --- Read code snippet using your existing function ---
-    snippet = extract_code_from_range_with_mask(gt, abs_file_path, start, end, context_lines=0)
-
-    return {
-        "file": file_path,
-        "symbol": symbol_name,
-        "code": snippet or "Failed to extract snippet."
-    }
+    return results

@@ -74,7 +74,7 @@ project_agent = create_agent(
     tools=[
         agent_tools.get_project_structure,
         agent_tools.read_file_symbol_tree,
-        agent_tools.look_up_symbol_definition
+        agent_tools.search_symbol_by_name
     ],
     context_schema=GroundTruthType,
     system_prompt="""You are a Project agent.
@@ -83,7 +83,7 @@ Your can explore the project's codebase and collect project codes that may assis
 You have access to tools that allow you to:
 - get all the Java files name in the project
 - inspect a file's symbol tree (classes, methods, fields) and retrieve source code of a specific symbol
-- look up the definition of a specific symbol across the project
+- search for symbols by name across the entire project and get their definitions.
 
 Your should find the most concise api that can fulfill the requirements. Then return the relevant code snippets to the caller agent. Try to check multiple files to find the best implementation.
 """

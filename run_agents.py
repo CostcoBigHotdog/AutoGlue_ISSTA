@@ -107,7 +107,7 @@ async def main():
     LIMIT = 1
     valid_steps_df = valid_steps_df[:LIMIT]
     # valid_steps_df = valid_steps_df[70:90]
-    # SEED = 42  # 你想要的随机种子
+    # SEED = 42
     # valid_steps_df = valid_steps_df.sample(n=20, random_state=SEED)
 
     # Turn into list of dict for iterating
