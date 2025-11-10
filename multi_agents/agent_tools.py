@@ -17,6 +17,44 @@ from shared_states import steps_vectorstore, glue_code_vectorstore
 from utils.project_symbol_searcher import extract_code_from_range_with_mask
 
 
+@tool
+def view_feature_file(runtime: ToolRuntime[GroundTruthType]):
+    """ Look up the feature file corresponding to the current Gherkin step in the project."""
+    project_root = shared_states.ProjectInfo.project_root
+    gt = runtime.context
+    gt_feature = gt.get("feature")
+    if not gt_feature:
+        return {"error": "No 'feature' value found in context."}
+
+    feature_keyword = f"Feature:"
+    feature_name = gt_feature
+
+    matched_results = []
+
+    # Traverse project to find .feature files
+    for root, _, files in os.walk(project_root):
+        for file in files:
+            if file.endswith(".feature"):
+                abs_path = os.path.join(root, file)
+
+                try:
+                    with open(abs_path, "r", encoding="utf-8") as f:
+                        content = f.read()
+
+                        # Check whether file contains the Feature name
+                        if feature_keyword in content and feature_name in content:
+                            matched_results.append({
+                                "file_path": os.path.relpath(abs_path, project_root),
+                                "content": content
+                            })
+
+                except Exception:
+                    continue
+
+    if not matched_results:
+        return {"message": f"No matching feature file found that contains 'Feature: {feature_name}'."}
+
+    return matched_results 
 
 @tool
 def get_gherkin_steps_in_same_scenarios_and_features(runtime: ToolRuntime[GroundTruthType]):
@@ -100,6 +138,42 @@ def get_gherkin_steps_in_same_scenarios_and_features(runtime: ToolRuntime[Ground
     }
 
 
+@tool
+def view_step_definition_for_gherkin_step(step: str, runtime: ToolRuntime[GroundTruthType]):
+    """ Look up the step definition for a given Gherkin step in the project."""
+    # Prevent looking up the target step itself
+    gt = runtime.context
+    gt_step = gt.get("step")
+    if step == gt_step:
+        return "You are trying to look up the target step itself, which has no glue code in this project."
+
+    # ---- Load metadata files ----
+    scenarios_csv = os.path.join(shared_states.ProjectInfo.meta_data_path, "scenarios.csv")
+    step_defs_csv = os.path.join(shared_states.ProjectInfo.meta_data_path, "step_definitions.csv")
+
+    scenarios_df = pd.read_csv(scenarios_csv)
+    step_defs_df = pd.read_csv(step_defs_csv)
+
+    # ---- Match step in scenarios.csv first ----
+    matched = scenarios_df[scenarios_df["step"] == step]
+
+    if matched.empty:
+        return [{"glue_code": None, "message": "No matching step found in project"}]
+
+    step_definition_id = matched.iloc[0]["step_definition_id"]
+
+    # Might be -1 (no glue code)
+    if step_definition_id == -1:
+        return [{"glue_code": None, "message": "This step has no glue code. Maybe it's not implemented yet."}]
+
+    # ---- Use ID to retrieve glue code from step_definitions.csv ----
+    result = step_defs_df[step_defs_df["step_definition_id"] == step_definition_id]
+
+    if result.empty:
+        return [{"glue_code": None, "message": f"No glue code found for step_definition_id={step_definition_id}"}]
+
+    return [{"glue_code": code} for code in result["glue_code"].tolist()]
+
 
 
 @tool
@@ -131,31 +205,51 @@ def look_up_glue_code_for_a_given_gherkin_step(step: str, step_definition_id: in
 
 @tool
 def semantic_search_gherkin_steps(query: str, runtime: ToolRuntime[GroundTruthType]):
-    """Perform embedding-based semantic search to find similar Gherkin steps in the project with a query."""
+    """Perform embedding-based semantic search to find similar Gherkin steps. Return the steps along with their feature, scenario, and glue code."""
     logging.info(f">>> Performing semantic step search for query: {query}")
 
     gt = runtime.context
     gt_step_definition_id = gt.get("step_definition_id")
 
-    # Get more first, filter later
+    # Load step definitions CSV (for retrieving glue code later)
+    step_defs_csv = os.path.join(shared_states.ProjectInfo.meta_data_path, "step_definitions.csv")
+    step_defs_df = pd.read_csv(step_defs_csv)
+
+    # Step semantic search (get top 200 first, filter later)
     retriever = steps_vectorstore.as_retriever(search_kwargs={"k": 200})
     results = retriever.invoke(query)
 
     unique_results = []
-    seen_step_def_ids = set()  # dedupe based on step_definition_id
+    seen_step_def_ids = set()
 
     for r in results:
         step_def_id = r.metadata.get("step_definition_id")
 
+        # Skip itself (for the target step)
         if step_def_id == gt_step_definition_id:
             continue
+
+        # dedupe
         if step_def_id in seen_step_def_ids:
             continue
-
         seen_step_def_ids.add(step_def_id)
-        unique_results.append(r)
 
-        # stop when collected 5
+        # lookup glue code from CSV
+        glue_code_row = step_defs_df[step_defs_df["step_definition_id"] == step_def_id]
+
+        if not glue_code_row.empty:
+            glue_code = glue_code_row.iloc[0]["glue_code"]
+        else:
+            glue_code = None
+
+        # build output item
+        unique_results.append({
+            "step": r.page_content,
+            "feature": r.metadata.get("feature"),
+            "scenario": r.metadata.get("scenario"),
+            "step_definition": glue_code
+        })
+
         if len(unique_results) >= 5:
             break
 
@@ -284,7 +378,7 @@ def read_file_symbol_tree(rel_path: str):
 
 
 @tool
-def search_symbol_by_name(symbol_name: str, runtime: ToolRuntime[GroundTruthType]):
+def search_symbol_by_keyword(symbol_name: str, runtime: ToolRuntime[GroundTruthType]):
     """Search for a symbol in the entire project and return its code snippet."""
     project_symbol_path = shared_states.ProjectInfo.project_symbol_path
     project_root = shared_states.ProjectInfo.project_root

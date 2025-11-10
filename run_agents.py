@@ -11,7 +11,7 @@ from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 import shared_states
 from shared_states import GroundTruthType
 
-from multi_agents.agents import supervisor_agent
+from multi_agents.agents import bdd_helper, invoke_langgraph
 
 
 
@@ -70,14 +70,7 @@ async def process_step(step_item, step_definitions_df):
 
 
         # send to LLM
-        human_message = HumanMessage(content=f"Generate glue code for the step:\n{gt['step']}\n")
-        response = await supervisor_agent.ainvoke(
-            {"messages": [human_message]},
-            context=gt
-            )
-        structured_response = response["structured_response"]
-
-        logging.info("\n" + "\n".join(m.pretty_repr() for m in response["messages"]))
+        structured_response = await invoke_langgraph(gt, step)
 
         # pack result
         return {
@@ -85,7 +78,7 @@ async def process_step(step_item, step_definitions_df):
             "step_definition_id": step_def_id,
             "ground_truth_code": gt.get("code", ""),
             "generated_code": structured_response.result if structured_response else "",
-            "context": structured_response.context if structured_response else "",
+            # "context": structured_response.context if structured_response else "",
             "reason": structured_response.reason if structured_response else ""
         }
     
