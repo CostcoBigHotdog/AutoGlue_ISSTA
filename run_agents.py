@@ -97,11 +97,11 @@ async def main():
     # Only valid steps, drop duplicate step text
     valid_steps_df = scenarios_df[scenarios_df["step_definition_id"] != -1] 
     valid_steps_df.drop_duplicates(subset=["step"], inplace=True)
-    LIMIT = 1
-    valid_steps_df = valid_steps_df[:LIMIT]
+    # LIMIT = 1
+    # valid_steps_df = valid_steps_df[:LIMIT]
     # valid_steps_df = valid_steps_df[70:90]
-    # SEED = 42
-    # valid_steps_df = valid_steps_df.sample(n=20, random_state=SEED)
+    SEED = 100
+    valid_steps_df = valid_steps_df.sample(n=5, random_state=SEED)
 
     # Turn into list of dict for iterating
     valid_steps = valid_steps_df.to_dict(orient="records")

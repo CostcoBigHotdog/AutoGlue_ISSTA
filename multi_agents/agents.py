@@ -50,9 +50,9 @@ You have access to the following tools to assist you:
 - view_feature_file: View the corresponding feature file to understand the goal of the target step and its surrounding context.
 - view_step_definition_for_gherkin_step: View the step definition corresponding to a specific Gherkin step. You can use it to inspect the implementation details of steps you are interested in to better understand the behavior of the surrounding scenario or feature. Do not use it in the current target step because it has not been written yet.
 
-Do not generate step definition code yourself. Instead, focus on providing clear explanations of the behavior and context to guide the developer in their implementation. Just answer the following questions shortly and clearly:
-What is the role of this step with the BDD test.
-What is the intended behavior expressed by this step?
+Do not generate step definition code yourself. Answer the following questions shortly and clearly:
+What is the role of this step in the BDD test?
+What is the intended behavior of this step?
 """
 )
 async def run_behavior_interpreter(state: BDDState, runtime: ToolRuntime[GroundTruthType]):
@@ -76,19 +76,23 @@ bdd_retriever = create_agent(
     ],
     context_schema=GroundTruthType,
     system_prompt="""
-You are a BDD retriever that analyzes Behavior-driven Development (BDD) context to help generate glue code from a Gherkin step.
+You are a BDD retriever that retrieves Behavior-driven Development (BDD) context to help generate glue code from a Gherkin step.
 You have access to the following tools to assist you:
 - semantic_search_gherkin_steps: Search for similar Gherkin steps in the project to find reusable behavior implementations.
 - semantic_search_step_definitions: Search for relevant step definitions in the project to find reusable code snippets.
 
 Return the relevant information to help generate the step definition code.
-Do not generate step definition code yourself.
+
+Guidelines:
+- Do not be exhaustive, only return the most relevant results that can help generate the step definition code. Do not return information that is not directly relevant.
+- Directly relevant information may include other steps that operate on the same objects, or use similar APIs. Try to find information that can be reused.
+- Do not generate step definition code yourself.
 """
 )
 
 @tool
 async def call_bdd_retriever(request: str, runtime: ToolRuntime[GroundTruthType]):
-    """Call the BDD retriever to analyze BDD context to help generate glue code from a Gherkin step."""
+    """Call the BDD retriever to analyze other Gherkin steps and step definitions to help generate glue code from a Gherkin step."""
     logging.info(">>> calling BDD retriever")
     response = await bdd_retriever.ainvoke(
         {"messages": [HumanMessage(content=request)]},
@@ -96,7 +100,7 @@ async def call_bdd_retriever(request: str, runtime: ToolRuntime[GroundTruthType]
     )
 
     logging.info(
-        "Message within bdd_agent\n" +
+        "Message within bdd_retriever\n" +
         "\n".join(m.pretty_repr() for m in response["messages"])
     )
 
@@ -119,10 +123,15 @@ You are a project code retriever that explores the project codebase to collect c
 
 You have access to the following tools to assist you:
 - get_project_structure: Get an overview of the project structure to understand its organization.
-- read_file_symbol_tree: Read the symbol tree of a specific file to identify relevant classes and
-- search_symbol_by_keyword: Search for symbols in the project by keyword to find relevant code snippets.
+- read_file_symbol_tree: Read the symbol tree of a specific file to identify all the symbol names.
+- search_symbol_by_keyword: Search for symbols by keyword to find relevant code snippets. Use this tool only when you need to find specific APIs, classes, or keywords in the Gherkin steps. Do not use it recursively.
+
+Guidelines:
+- Use get_project_structure to determine whether a file might be helpful based on its filename, and then use read_file_symbol_tree to read the symbol definitions inside that file.
+- When you want to view the concrete code for a specific symbol, or if obvious keywords appear in the request, use search_symbol_by_keyword to find the corresponding code snippets.
 
 Return the relevant information to help generate the step definition code.
+In BDD, there are often higher-level helper functions that assist step definition implementation. You should find the simplest, most reliable APIs instead of reinventing the wheel.
 Do not generate step definition code yourself.
 """
 )
@@ -138,7 +147,7 @@ async def call_project_retriever(request: str, runtime: ToolRuntime[GroundTruthT
     )
 
     logging.info(
-        "Message within project_agent\n" +
+        "Message within project_retriever\n" +
         "\n".join(m.pretty_repr() for m in response["messages"])
     )
 
@@ -160,15 +169,16 @@ developer_agent = create_agent(
     ],
     context_schema=GroundTruthType,
     system_prompt="""
-You are the developer using Behavior-driven Development (BDD). You are going to write a Java step definition from a given Gherkin step. 
+You are a developer working in Behavior-Driven Development (BDD). Your task is to write a Java step definition that implements a given Gherkin step.
 
-You can use the following tools to help you:
-- call_bdd_retriever: Retrieves reusable code snippets from other steps and step definitions within the same project.
-- call_project_retriever: Explores the project codebase to collect APIs relevant to the target functionality.
+You have access to the following agents to assist you:
+- call_bdd_retriever: use this to find other similar Gherkin steps and reusable step definition implementations in the project.
+- call_project_retriever: use this to inspect the project codebase for relevant APIs, classes, and symbols.
 
-Make full use of the information provided by the tools above to generate Java step definition code that matches the Gherkin step. 
-Try not to be exhausted. Only use the tools when necessary.
-Choose the **simplest** APIs and implementations.
+Guidelines:
+- Favor the simplest, most reliable APIs and minimal implementations that clearly fulfill the step intent.
+- Output only the step definition code: the step annotation (e.g., @Given, @When, @Then) plus the method signature and method body. Do NOT include imports, package or class declarations, comments, or any extra text.
+- Be concise and produce a short reason for your choices in the structured response.
 """,
     response_format=DeveloperResponse,
 )
