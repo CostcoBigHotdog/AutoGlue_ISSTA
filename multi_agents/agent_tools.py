@@ -304,9 +304,7 @@ def get_project_structure():
 
         for file in files:
             if file.endswith(".java"):
-                abs_path = os.path.join(root, file)
-                rel_path = os.path.relpath(abs_path, project_workspace)
-                java_files.append(rel_path)
+                java_files.append(file)
 
     return java_files
     
@@ -337,20 +335,19 @@ SYMBOL_KIND_MAP = {
 
 
 @tool
-def read_file_symbol_tree(rel_path: str):
-    """Read the symbol tree for a given Java file path."""
+def read_file_symbol_tree(filename: str):
+    """Read the symbol tree(s) for a given file name (no path). Return all matches whose path ends with this filename."""
     db_path = shared_states.ProjectInfo.file_symbol_path
 
     conn = sqlite3.connect(db_path)
     cur = conn.cursor()
-    cur.execute("SELECT raw_json FROM symbols WHERE file_path = ?", (rel_path,))
-    row = cur.fetchone()
+    pattern = f"%{filename}"
+    cur.execute("SELECT raw_json, file_path FROM symbols WHERE file_path LIKE ?", (pattern,))
+    rows = cur.fetchall()
     conn.close()
 
-    if not row:
-        return {"error": f"No symbol tree found for: {rel_path}"}
-
-    raw_symbols = json.loads(row[0])
+    if not rows:
+        return {"error": f"No symbol tree found for filename ending with: {filename}"}
 
     def convert_symbol(sym):
         node = {
@@ -359,21 +356,29 @@ def read_file_symbol_tree(rel_path: str):
         }
 
         detail = sym.get("detail", "")
-        if detail:  # only keep detail when not empty
+        if detail:
             node["detail"] = detail
 
         children = [convert_symbol(c) for c in sym.get("children", [])]
-        if children:  # only keep children when not empty
+        if children:
             node["children"] = children
 
         return node
 
-    symbols = [convert_symbol(sym) for sym in raw_symbols]
+    results = []
+    for raw_json, rel_path in rows:
+        try:
+            raw_symbols = json.loads(raw_json)
+        except Exception:
+            continue
 
-    return {
-        "file": rel_path,
-        "symbols": symbols
-    }
+        symbols = [convert_symbol(sym) for sym in raw_symbols]
+        results.append({
+            "file": rel_path,
+            "symbols": symbols
+        })
+
+    return results
 
 
 
