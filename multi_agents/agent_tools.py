@@ -392,8 +392,8 @@ def read_file_symbol_tree(filename: str):
 
 
 @tool
-def search_symbol_by_keyword(symbol_name: str, runtime: ToolRuntime[GroundTruthType]):
-    """Search for a symbol in the entire project and return its code snippet."""
+def look_up_symbol_code(symbol_name: str, runtime: ToolRuntime[GroundTruthType]):
+    """Look up a specific symbol name in the entire project and return its code snippet."""
     project_symbol_path = shared_states.ProjectInfo.project_symbol_path
     project_root = shared_states.ProjectInfo.project_root
     gt = runtime.context

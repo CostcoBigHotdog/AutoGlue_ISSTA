@@ -115,7 +115,7 @@ project_retriever = create_agent(
     tools=[
         agent_tools.get_project_structure,
         agent_tools.read_file_symbol_tree,
-        agent_tools.search_symbol_by_keyword
+        agent_tools.look_up_symbol_code
     ],
     context_schema=GroundTruthType,
     system_prompt="""
