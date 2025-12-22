@@ -11,6 +11,8 @@ from langchain_openai import ChatOpenAI
 from langchain.tools import tool, ToolRuntime
 from langgraph.graph import StateGraph, MessagesState, START, END
 from langsmith import traceable
+from langchain.agents import create_agent
+from langchain.agents.middleware import ToolCallLimitMiddleware
 
 from multi_agents import agent_tools
 from shared_states import GroundTruthType
@@ -29,18 +31,19 @@ llm = ChatOpenAI(
 )
 
 
-
-
-
-# ====== Behavior Interpreter agent ======
+# ====== State definitions ======
 class BDDState(MessagesState):
     structured_response: str
 
+# ====== Behavior Interpreter agent ======
 behavior_interpreter_agent = create_agent(
     model=llm,
     tools=[
         agent_tools.view_feature_file,
         agent_tools.view_step_definition_for_gherkin_step
+    ],
+    middleware=[
+        ToolCallLimitMiddleware(run_limit=30, exit_behavior='continue'),
     ],
     context_schema=GroundTruthType,
     system_prompt="""
@@ -73,6 +76,9 @@ bdd_retriever = create_agent(
     tools=[
         agent_tools.semantic_search_gherkin_steps,
         agent_tools.semantic_search_step_definitions
+    ],
+    middleware=[
+        ToolCallLimitMiddleware(run_limit=30, exit_behavior='continue'),
     ],
     context_schema=GroundTruthType,
     system_prompt="""
@@ -117,6 +123,9 @@ project_retriever = create_agent(
         agent_tools.read_file_symbol_tree,
         agent_tools.look_up_symbol_code
     ],
+    middleware=[
+        ToolCallLimitMiddleware(run_limit=30, exit_behavior='continue'),
+    ],
     context_schema=GroundTruthType,
     system_prompt="""
 You are a project code retriever that explores the project codebase to locate relevant code snippets that help developers write step definition code for a given Gherkin step.
@@ -129,6 +138,7 @@ You have access to the following tools to assist you:
 Guidelines:
 - Use get_project_structure to determine whether a file might be helpful based on its filename, and then use read_file_symbol_tree to read the symbol names inside that file.
 - When you want to view the concrete code for a specific symbol, or if obvious keywords appear in the request, use look_up_symbol_code to find the corresponding code snippets.
+
 Return the useful code snippets that developer can use to generate the step definition code.
 In BDD, there are often higher-level helper functions that assist step definition implementation. You should find the simplest, most reliable APIs instead of reinventing the wheel.
 Do not generate step definition code yourself.

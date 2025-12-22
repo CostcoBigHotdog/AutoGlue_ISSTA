@@ -294,8 +294,6 @@ def semantic_search_step_definitions(query: str, runtime: ToolRuntime[GroundTrut
 @tool
 def get_project_structure():
     """Return a list of Java file paths in the project."""
-    import os
-
     project_workspace = shared_states.ProjectInfo.project_workspace
     java_files = []
 
