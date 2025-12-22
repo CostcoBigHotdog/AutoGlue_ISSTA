@@ -13,6 +13,9 @@ from shared_states import GroundTruthType
 
 from multi_agents.agents import bdd_helper, invoke_langgraph
 
+# baseline
+# from baselines.rag_baseline import bm25_helper as bdd_helper, invoke_langgraph
+
 
 
 # ====== logging settings ======
@@ -38,7 +41,7 @@ async def process_step(step_item, step_definitions_df):
         step = step_item["step"]
         feature = step_item["feature"]
         scenario = step_item["scenario"]
-        step_def_id = int(step_item["step_definition_id"])  # important: ensure numeric
+        step_def_id = int(step_item["step_definition_id"])
 
         matched_step_definition = step_definitions_df[step_definitions_df["step_definition_id"] == step_def_id]
         if not matched_step_definition.empty:
@@ -97,11 +100,11 @@ async def main():
     # Only valid steps, drop duplicate step text
     valid_steps_df = scenarios_df[scenarios_df["step_definition_id"] != -1] 
     valid_steps_df.drop_duplicates(subset=["step"], inplace=True)
-    # LIMIT = 1
-    # valid_steps_df = valid_steps_df[:LIMIT]
+    LIMIT = 1
+    valid_steps_df = valid_steps_df[:LIMIT]
     # valid_steps_df = valid_steps_df[70:90]
-    SEED = 100
-    valid_steps_df = valid_steps_df.sample(n=5, random_state=SEED)
+    # SEED = 100
+    # valid_steps_df = valid_steps_df.sample(n=5, random_state=SEED)
 
     # Turn into list of dict for iterating
     valid_steps = valid_steps_df.to_dict(orient="records")
@@ -124,11 +127,11 @@ async def main():
         else:
             final.append(res)
 
-    with open("async_results_11_04.json", "w", encoding="utf-8") as f:
+    save_path = f"output/12_21.json"
+    # save_path = "baseline_results.json"
+    with open(save_path, "w", encoding="utf-8") as f:
         json.dump(final, f, indent=2, ensure_ascii=False)
-
-    logging.info("All valid steps processed. Results saved to async_results_11_04.json.")
-
+    logging.info(f"All valid steps processed. Results saved to {save_path}.")
 
 # ====== Run script ======
 if __name__ == "__main__":

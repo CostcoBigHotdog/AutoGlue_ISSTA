@@ -337,44 +337,53 @@ SYMBOL_KIND_MAP = {
 @tool
 def read_file_symbol_tree(filename: str):
     """Read the symbol tree(s) for a given file name (no path). Return all matches whose path ends with this filename."""
-    db_path = shared_states.ProjectInfo.file_symbol_path
+    project_symbol_path = shared_states.ProjectInfo.project_symbol_path
 
-    conn = sqlite3.connect(db_path)
-    cur = conn.cursor()
-    pattern = f"%{filename}"
-    cur.execute("SELECT raw_json, file_path FROM symbols WHERE file_path LIKE ?", (pattern,))
-    rows = cur.fetchall()
-    conn.close()
+    # Check whether the CSV file exists
+    if not project_symbol_path:
+        return {"error": f"Project symbol dataset file not found: {project_symbol_path}"}
 
-    if not rows:
-        return {"error": f"No symbol tree found for filename ending with: {filename}"}
+    # Load CSV into DataFrame
+    df = pd.read_csv(project_symbol_path)
 
-    def convert_symbol(sym):
-        node = {
-            "name": sym.get("name"),
-            "kind": SYMBOL_KIND_MAP.get(sym.get("kind"), sym.get("kind")),
-        }
+    # Filter rows whose file_path ends with the given filename
+    df = df[df["file_path"].astype(str).str.endswith(filename)]
 
-        detail = sym.get("detail", "")
-        if detail:
-            node["detail"] = detail
+    # Return error if no matching rows are found
+    if df.empty:
+        return {"error": f"No symbol info found for filename ending with: {filename}"}
 
-        children = [convert_symbol(c) for c in sym.get("children", [])]
-        if children:
-            node["children"] = children
+    # Map LSP SymbolKind integer to readable string
+    def map_kind(x):
+        try:
+            x = int(x)
+            return SYMBOL_KIND_MAP.get(x, x)
+        except Exception:
+            return x
 
-        return node
+    df["kind"] = df["kind"].apply(map_kind)
 
     results = []
-    for raw_json, rel_path in rows:
-        try:
-            raw_symbols = json.loads(raw_json)
-        except Exception:
-            continue
 
-        symbols = [convert_symbol(sym) for sym in raw_symbols]
+    # Group symbols by file_path
+    for file_path, group in df.groupby("file_path"):
+        symbols = []
+
+        for _, row in group.iterrows():
+            symbol = {
+                "name": row["name"],
+                "kind": row["kind"],
+            }
+
+            # Add container only if it is present
+            container = row.get("container")
+            if pd.notna(container) and container != "":
+                symbol["container"] = container
+
+            symbols.append(symbol)
+
         results.append({
-            "file": rel_path,
+            "file": file_path,
             "symbols": symbols
         })
 

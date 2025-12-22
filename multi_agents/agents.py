@@ -78,8 +78,8 @@ bdd_retriever = create_agent(
     system_prompt="""
 You are a BDD retriever that retrieves Behavior-driven Development (BDD) context to help generate glue code from a Gherkin step.
 You have access to the following tools to assist you:
-- semantic_search_gherkin_steps: Search for similar Gherkin steps in the project to find reusable behavior implementations.
-- semantic_search_step_definitions: Search for relevant step definitions in the project to find reusable code snippets.
+- semantic_search_gherkin_steps: Search for similar Gherkin steps in the project to find reusable implementations.
+- semantic_search_step_definitions: Search for relevant step definitions in the project to find reusable implementations.
 
 Return the relevant information to help generate the step definition code.
 
@@ -119,11 +119,11 @@ project_retriever = create_agent(
     ],
     context_schema=GroundTruthType,
     system_prompt="""
-You are a project code retriever that explores the project codebase to collect project code to help developer write step definition code for a Gherkin step in Behavior-driven Development (BDD) process.
+You are a project code retriever that explores the project codebase to locate relevant code elements that help developers write step definition code for a given Gherkin step.
 
 You have access to the following tools to assist you:
-- get_project_structure: Get an overview of the project structure to understand its organization.
-- read_file_symbol_tree: Read the symbol tree of a specific file to identify all the symbol names.
+- get_project_structure: Retrieve the full list of files in the project to provide an overview of available resources.
+- read_file_symbol_tree: Retrieve the list of all symbol names and types defined in a specific file..
 - search_symbol_by_keyword: Search for symbols by keyword to find relevant code snippets. Use this tool only when you need to find specific APIs, classes, or keywords in the Gherkin steps. Do not use it recursively.
 
 Guidelines:
