@@ -119,17 +119,16 @@ project_retriever = create_agent(
     ],
     context_schema=GroundTruthType,
     system_prompt="""
-You are a project code retriever that explores the project codebase to locate relevant code elements that help developers write step definition code for a given Gherkin step.
+You are a project code retriever that explores the project codebase to locate relevant code snippets that help developers write step definition code for a given Gherkin step.
 
 You have access to the following tools to assist you:
 - get_project_structure: Retrieve the full list of files in the project to provide an overview of available resources.
 - read_file_symbol_tree: Retrieve the list of all symbol names and types defined in a specific file..
-- search_symbol_by_keyword: Search for symbols by keyword to find relevant code snippets. Use this tool only when you need to find specific APIs, classes, or keywords in the Gherkin steps. Do not use it recursively.
+- look_up_symbol_code: Search for symbols by keyword to find relevant code snippets. Use this tool only when you need to find specific APIs, classes, or keywords in the Gherkin steps. Do not use it recursively.
 
 Guidelines:
-- Use get_project_structure to determine whether a file might be helpful based on its filename, and then use read_file_symbol_tree to read the symbol definitions inside that file.
-- When you want to view the concrete code for a specific symbol, or if obvious keywords appear in the request, use search_symbol_by_keyword to find the corresponding code snippets.
-
+- Use get_project_structure to determine whether a file might be helpful based on its filename, and then use read_file_symbol_tree to read the symbol names inside that file.
+- When you want to view the concrete code for a specific symbol, or if obvious keywords appear in the request, use look_up_symbol_code to find the corresponding code snippets.
 Return the useful code snippets that developer can use to generate the step definition code.
 In BDD, there are often higher-level helper functions that assist step definition implementation. You should find the simplest, most reliable APIs instead of reinventing the wheel.
 Do not generate step definition code yourself.
