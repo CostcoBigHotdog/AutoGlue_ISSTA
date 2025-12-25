@@ -40,9 +40,17 @@ class LSPClient:
         logging.info("JDTLS started...")
         time.sleep(3)
 
+    def read_exact(self, n: int) -> bytes:
+        buf = b""
+        while len(buf) < n:
+            chunk = self.proc.stdout.read(n - len(buf))
+            if not chunk:
+                continue
+            buf += chunk
+        return buf
+
 
     def read_message(self):
-        """严格按照 Content-Length 解析 LSP 消息"""
         header = b""
         while True:
             chunk = self.proc.stdout.read(1)
@@ -52,18 +60,25 @@ class LSPClient:
             if header.endswith(b"\r\n\r\n"):
                 break
 
-        headers = header.decode("utf-8").split("\r\n")
-        content_length = 0
+        headers = header.decode("utf-8", errors="replace").split("\r\n")
+        content_length = None
         for h in headers:
             if h.lower().startswith("content-length:"):
                 content_length = int(h.split(":")[1].strip())
                 break
 
-        body = self.proc.stdout.read(content_length)
-        if not body:
+        if content_length is None:
             return None
 
-        return json.loads(body.decode("utf-8"))
+        body = self.read_exact(content_length)
+
+        try:
+            return json.loads(body.decode("utf-8"))
+        except json.JSONDecodeError as e:
+            logging.error("JSON decode failed")
+            logging.error(body[:500])
+            logging.error("... truncated ...")
+            raise
 
 
     def wait_for_response(self, target_id=None, target_method=None, log_all=False):
