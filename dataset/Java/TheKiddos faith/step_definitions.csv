@@ -1,0 +1,565 @@
+"step_definition_id","original_keyword","keyword","annotation","glue_code","symbol","file_path","file_directory","file_name","file_extension","start_line","end_line"
+"83","Given","Given","
+    @Given( ""Bidding Freelancer logins"" )","    @Given( ""Bidding Freelancer logins"" )
+    public void freelancerLogins() {
+        emailRepository.deleteAll();
+        bidRepository.deleteAll();
+
+        webDriver.get( Utils.LOGIN_PAGE );
+        webDriver.findElement( By.id( ""email"" ) ).sendKeys( freelancer.getEmail() );
+        webDriver.findElement( By.id( ""password"" ) ).sendKeys( ""password"" );
+        webDriver.findElement( By.id( ""submit"" ) ).click();
+    }","freelancerLogins","code/src/test/java/org/thekiddos/faith/functional/BiddingFeature.java","code/src/test/java/org/thekiddos/faith/functional","BiddingFeature.java",".java","75","84"
+"84","And","Given","
+    @And( ""user visits a public project page"" )","    @And( ""user visits a public project page"" )
+    public void freelancerVisitsAPublicProjectPage() {
+        webDriver.get( Utils.getProjectDetailsPage( project.getId() ) );
+    }","freelancerVisitsAPublicProjectPage","code/src/test/java/org/thekiddos/faith/functional/BiddingFeature.java","code/src/test/java/org/thekiddos/faith/functional","BiddingFeature.java",".java","86","89"
+"85","And","Given","
+    @And( ""Freelancer adds his bid"" )","    @And( ""Freelancer adds his bid"" )
+    public void freelancerAddsHisBid() {
+        webDriver.findElement( By.id( ""amount"" ) ).clear();
+        webDriver.findElement( By.id( ""amount"" ) ).sendKeys( ""200"" );
+    }","freelancerAddsHisBid","code/src/test/java/org/thekiddos/faith/functional/BiddingFeature.java","code/src/test/java/org/thekiddos/faith/functional","BiddingFeature.java",".java","91","95"
+"86","When","When","
+    @When( ""Freelancer clicks the Bid button"" )","    @When( ""Freelancer clicks the Bid button"" )
+    public void freelancerClicksTheBidButton() {
+        webDriver.findElement( By.id( ""add-bid-btn"" ) ).click();
+    }","freelancerClicksTheBidButton","code/src/test/java/org/thekiddos/faith/functional/BiddingFeature.java","code/src/test/java/org/thekiddos/faith/functional","BiddingFeature.java",".java","97","100"
+"87","Then","Then","
+    @Then( ""Bid is added to project"" )","    @Then( ""Bid is added to project"" )
+    public void bidIsAddedToProject() {
+        WebDriverWait wait = new WebDriverWait( webDriver, 20 );
+        wait.until( ExpectedConditions.visibilityOfElementLocated( By.id( ""toast-container"" ) ) );
+
+        var bids = bidRepository.findAll();
+        assertEquals( 1, bids.size() );
+
+        var bid = bids.get( 0 );
+        assertEquals( 200, bid.getAmount() );
+        assertEquals( project, bid.getProject() );
+        assertEquals( freelancer, bid.getBidder().getUser() );
+    }","bidIsAddedToProject","code/src/test/java/org/thekiddos/faith/functional/BiddingFeature.java","code/src/test/java/org/thekiddos/faith/functional","BiddingFeature.java",".java","102","114"
+"88","And","Then","
+    @And( ""Freelancer adds a comment"" )","    @And( ""Freelancer adds a comment"" )
+    public void freelancerAddsAComment() {
+        webDriver.findElement( By.id( ""comment"" ) ).sendKeys( ""Hehe"" );
+    }","freelancerAddsAComment","code/src/test/java/org/thekiddos/faith/functional/BiddingFeature.java","code/src/test/java/org/thekiddos/faith/functional","BiddingFeature.java",".java","126","129"
+"89","And","Then","
+    @And( ""Comment is added"" )","    @And( ""Comment is added"" )
+    public void commentIsAdded() {
+        var comments = bidCommentService.findByBid( bidRepository.findAll().get( 0 ) );
+        assertEquals( 1, comments.size() );
+        assertEquals( ""Hehe"", comments.get( 0 ).getText() );
+    }","commentIsAdded","code/src/test/java/org/thekiddos/faith/functional/BiddingFeature.java","code/src/test/java/org/thekiddos/faith/functional","BiddingFeature.java",".java","131","136"
+"90","Given","Given","
+    @Given( ""Bidding Stakeholder logins"" )","    @Given( ""Bidding Stakeholder logins"" )
+    public void stakeholderLogins() {
+        BidDto bidDto = BidDto.builder()
+                .projectId( project.getId() )
+                .amount( 100 )
+                .build();
+        bidService.addBid( bidDto, (Freelancer) freelancer.getType() );
+
+        webDriver.get( Utils.LOGIN_PAGE );
+        webDriver.findElement( By.id( ""email"" ) ).sendKeys( stakeholder.getEmail() );
+        webDriver.findElement( By.id( ""password"" ) ).sendKeys( ""password"" );
+        webDriver.findElement( By.id( ""submit"" ) ).click();
+    }","stakeholderLogins","code/src/test/java/org/thekiddos/faith/functional/BiddingFeature.java","code/src/test/java/org/thekiddos/faith/functional","BiddingFeature.java",".java","138","150"
+"91","And","Given","
+    @And( ""stakeholder types a comment on a bidding"" )","    @And( ""stakeholder types a comment on a bidding"" )
+    public void stakeholderTypesACommentOnABidding() {
+        webDriver.findElement( By.className( ""show-comments-btn"" ) ).click();
+
+        WebDriverWait wait = new WebDriverWait( webDriver, 20 );
+        wait.until( ExpectedConditions.visibilityOfElementLocated( By.id( ""new-comment-text"" ) ) );
+
+        webDriver.findElement( By.id( ""new-comment-text"" ) ).sendKeys( ""Diee"" );
+    }","stakeholderTypesACommentOnABidding","code/src/test/java/org/thekiddos/faith/functional/BiddingFeature.java","code/src/test/java/org/thekiddos/faith/functional","BiddingFeature.java",".java","152","160"
+"92","When","When","
+    @When( ""stakeholder clicks add comment button"" )","    @When( ""stakeholder clicks add comment button"" )
+    public void stakeholderClicksAddCommentButton() {
+        webDriver.findElement( By.id( ""add-comment-btn"" ) ).click();
+        WebDriverWait wait = new WebDriverWait( webDriver, 20 );
+        wait.until( ExpectedConditions.visibilityOfElementLocated( By.id( ""toast-container"" ) ) );
+    }","stakeholderClicksAddCommentButton","code/src/test/java/org/thekiddos/faith/functional/BiddingFeature.java","code/src/test/java/org/thekiddos/faith/functional","BiddingFeature.java",".java","162","167"
+"93","Then","Then","
+    @Then( ""comment is saved"" )","    @Then( ""comment is saved"" )
+    public void commentIsSaved() {
+        assertTrue( bidCommentService.findByBid( bidRepository.findByBidderAndProject( (Freelancer) freelancer.getType(), project ).orElseThrow() ).stream().anyMatch( bidComment -> bidComment.getText().equals( ""Diee"" ) ) );
+    }","commentIsSaved","code/src/test/java/org/thekiddos/faith/functional/BiddingFeature.java","code/src/test/java/org/thekiddos/faith/functional","BiddingFeature.java",".java","169","172"
+"94","And","Then","
+    @And( ""Bidding Close Browser"" )","    @And( ""Bidding Close Browser"" )
+    public void biddingCloseBrowser() {
+        webDriver.close();
+    }","biddingCloseBrowser","code/src/test/java/org/thekiddos/faith/functional/BiddingFeature.java","code/src/test/java/org/thekiddos/faith/functional","BiddingFeature.java",".java","174","177"
+"95","Given","Given","
+    @Given( ""Close Dashboard Stakeholder logins"" )","    @Given( ""Close Dashboard Stakeholder logins"" )
+    public void closeDashboardStakeholderLogins() {
+        webDriver.get( Utils.LOGIN_PAGE );
+        webDriver.manage().window().maximize();
+
+        webDriver.findElement( By.id( ""email"" ) ).sendKeys( stakeholder.getEmail() );
+        webDriver.findElement( By.id( ""password"" ) ).sendKeys( ""password"" );
+        webDriver.findElement( By.id( ""submit"" ) ).click();
+    }","closeDashboardStakeholderLogins","code/src/test/java/org/thekiddos/faith/functional/CloseProjectFeature.java","code/src/test/java/org/thekiddos/faith/functional","CloseProjectFeature.java",".java","56","64"
+"96","And","Given","
+    @And( ""Close Dashboard Stakeholder goes to an open project dashboard"" )","    @And( ""Close Dashboard Stakeholder goes to an open project dashboard"" )
+    public void closeDashboardStakeholderGoesToAnOpenProjectDashboard() {
+        webDriver.get( Utils.getProjectDashboardPage( project.getId() ) );
+    }","closeDashboardStakeholderGoesToAnOpenProjectDashboard","code/src/test/java/org/thekiddos/faith/functional/CloseProjectFeature.java","code/src/test/java/org/thekiddos/faith/functional","CloseProjectFeature.java",".java","66","69"
+"97","When","When","
+    @When( ""Close Dashboard Stakeholder clicks the close project button for a project"" )","    @When( ""Close Dashboard Stakeholder clicks the close project button for a project"" )
+    public void closeDashboardStakeholderClicksTheCloseProjectButtonForAProject() {
+        webDriver.findElement( By.id( ""close-project-btn"" ) ).click();
+    }","closeDashboardStakeholderClicksTheCloseProjectButtonForAProject","code/src/test/java/org/thekiddos/faith/functional/CloseProjectFeature.java","code/src/test/java/org/thekiddos/faith/functional","CloseProjectFeature.java",".java","71","74"
+"98","Then","Then","
+    @Then( ""Project Status Is Changed To Closed"" )","    @Then( ""Project Status Is Changed To Closed"" )
+    public void closeDashboardStakeholderIsRedirectedToProjectDashboardPage() {
+        assertTrue( projectRepository.findById( project.getId() ).orElse( new Project() ).isClosed() );
+    }","closeDashboardStakeholderIsRedirectedToProjectDashboardPage","code/src/test/java/org/thekiddos/faith/functional/CloseProjectFeature.java","code/src/test/java/org/thekiddos/faith/functional","CloseProjectFeature.java",".java","76","79"
+"99","Given","Given","
+    @Given( ""Freelancer logins"" )","    @Given( ""Freelancer logins"" )
+    public void freelancerLogins() {
+        webDriver.get( Utils.LOGIN_PAGE );
+        webDriver.findElement( By.id( ""email"" ) ).sendKeys( ""freelancer@test.com"" );
+        webDriver.findElement( By.id( ""password"" ) ).sendKeys( ""password"" );
+        webDriver.findElement( By.id( ""submit"" ) ).click();
+    }","freelancerLogins","code/src/test/java/org/thekiddos/faith/functional/FreelancerProfileFeature.java","code/src/test/java/org/thekiddos/faith/functional","FreelancerProfileFeature.java",".java","32","38"
+"100","And","Given","
+    @And( ""Freelancer visits my profile page"" )","    @And( ""Freelancer visits my profile page"" )
+    public void freelancerVisitsMyProfilePage() {
+        webDriver.get( Utils.FREELANCER_PROFILE );
+    }","freelancerVisitsMyProfilePage","code/src/test/java/org/thekiddos/faith/functional/FreelancerProfileFeature.java","code/src/test/java/org/thekiddos/faith/functional","FreelancerProfileFeature.java",".java","40","43"
+"101","And","Given","
+    @And( ""Freelancer fills his details"" )","    @And( ""Freelancer fills his details"" )
+    public void freelancerFillsHisDetails() {
+        webDriver.findElement( By.id( ""summary"" ) ).sendKeys( ""Blah Blah"" );
+        webDriver.findElement( By.id( ""skills"" ) ).sendKeys( ""python\\nc++ sleeping"" );
+        webDriver.findElement( By.id( ""is-available"" ) ).click();
+    }","freelancerFillsHisDetails","code/src/test/java/org/thekiddos/faith/functional/FreelancerProfileFeature.java","code/src/test/java/org/thekiddos/faith/functional","FreelancerProfileFeature.java",".java","45","50"
+"102","When","When","
+    @When( ""Freelancer clicks the update button"" )","    @When( ""Freelancer clicks the update button"" )
+    public void freelancerClicksTheUpdateButton() {
+        webDriver.findElement( By.id( ""submit-profile"" ) ).click();
+    }","freelancerClicksTheUpdateButton","code/src/test/java/org/thekiddos/faith/functional/FreelancerProfileFeature.java","code/src/test/java/org/thekiddos/faith/functional","FreelancerProfileFeature.java",".java","52","55"
+"103","Then","Then","
+    @Then( ""Freelancer profile is updated"" )","    @Then( ""Freelancer profile is updated"" )
+    public void freelancerProfileIsUpdated() {
+        var user = (User) userService.loadUserByUsername( this.user.getEmail() );
+
+        Freelancer freelancer = (Freelancer) user.getType();
+        assertEquals( ""Blah Blah"", freelancer.getSummary() );
+        assertTrue( freelancer.isAvailable() );
+
+        Set<Skill> skills = Set.of( Skill.of( ""python"" ), Skill.of( ""c++ sleeping"" ) );
+        assertEquals( skills, freelancer.getSkills() );
+        webDriver.close();
+    }","freelancerProfileIsUpdated","code/src/test/java/org/thekiddos/faith/functional/FreelancerProfileFeature.java","code/src/test/java/org/thekiddos/faith/functional","FreelancerProfileFeature.java",".java","57","68"
+"129","Given","Given","
+    @Given( ""Dashboard Stakeholder logins"" )","    @Given( ""Dashboard Stakeholder logins"" )
+    public void stakeholderLogins() {
+        webDriver.get( Utils.LOGIN_PAGE );
+        webDriver.findElement( By.id( ""email"" ) ).sendKeys( ""stakeholder@test.com"" );
+        webDriver.findElement( By.id( ""password"" ) ).sendKeys( ""password"" );
+        webDriver.findElement( By.id( ""submit"" ) ).click();
+    }","stakeholderLogins","code/src/test/java/org/thekiddos/faith/functional/ProjectDashboardFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProjectDashboardFeature.java",".java","48","54"
+"130","And","Given","
+    @And( ""Dashboard Stakeholder visits my projects page"" )","    @And( ""Dashboard Stakeholder visits my projects page"" )
+    public void stakeholderVisitsMyProjectsPage() {
+        webDriver.get( Utils.MY_PROJECTS_PAGE );
+    }","stakeholderVisitsMyProjectsPage","code/src/test/java/org/thekiddos/faith/functional/ProjectDashboardFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProjectDashboardFeature.java",".java","56","59"
+"131","When","When","
+    @When( ""Stakeholder clicks dashboard button for a project"" )","    @When( ""Stakeholder clicks dashboard button for a project"" )
+    public void stakeholderClicksDashboardButtonForAProject() {
+        webDriver.findElement( By.id( ""project-dashboard-btn-"" + project.getId() ) ).click();
+    }","stakeholderClicksDashboardButtonForAProject","code/src/test/java/org/thekiddos/faith/functional/ProjectDashboardFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProjectDashboardFeature.java",".java","61","64"
+"132","Then","Then","
+    @Then( ""Stakeholder is redirected to project dashboard page"" )","    @Then( ""Stakeholder is redirected to project dashboard page"" )
+    public void stakeholderIsRedirectedToProjectDashboardPage() {
+        assertEquals( Utils.getProjectDashboardPage( project.getId() ) , webDriver.getCurrentUrl() );
+    }","stakeholderIsRedirectedToProjectDashboardPage","code/src/test/java/org/thekiddos/faith/functional/ProjectDashboardFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProjectDashboardFeature.java",".java","66","69"
+"118","Given","Given","
+    @Given( ""Stakeholder logins"" )","    @Given( ""Stakeholder logins"" )
+    public void stakeholderLogins() {
+        webDriver.get( Utils.LOGIN_PAGE );
+        webDriver.findElement( By.id( ""email"" ) ).sendKeys( ""stakeholder@test.com"" );
+        webDriver.findElement( By.id( ""password"" ) ).sendKeys( ""password"" );
+        webDriver.findElement( By.id( ""submit"" ) ).click();
+    }","stakeholderLogins","code/src/test/java/org/thekiddos/faith/functional/ProjectFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProjectFeature.java",".java","44","50"
+"119","And","Given","
+    @And( ""Stakeholder visits my projects page"" )","    @And( ""Stakeholder visits my projects page"" )
+    public void stakeholderVisitsMyProjectsPage() {
+        webDriver.get( Utils.MY_PROJECTS_PAGE );
+    }","stakeholderVisitsMyProjectsPage","code/src/test/java/org/thekiddos/faith/functional/ProjectFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProjectFeature.java",".java","52","55"
+"120","And","Given","
+    @And( ""Stakeholder clicks add project buttons"" )","    @And( ""Stakeholder clicks add project buttons"" )
+    public void stakeholderClicksAddProjectButtons() {
+        webDriver.findElement( By.id( ""add-project"" ) ).click();
+        assertEquals( Utils.ADD_PROJECT_PAGE , webDriver.getCurrentUrl() );
+    }","stakeholderClicksAddProjectButtons","code/src/test/java/org/thekiddos/faith/functional/ProjectFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProjectFeature.java",".java","57","61"
+"121","And","Given","
+    @And( ""Stakeholder fills project details"" )","    @And( ""Stakeholder fills project details"" )
+    public void stakeholderFillsProjectDetails() {
+            webDriver.findElement( By.id( ""name"" ) ).sendKeys( ""new world order"" );
+            webDriver.findElement( By.id( ""description"" ) ).sendKeys( ""Make all people slaves"" );
+            webDriver.findElement( By.id( ""preferred-bid"" ) ).clear();
+            webDriver.findElement( By.id( ""preferred-bid"" ) ).sendKeys( ""200.0"" );
+            webDriver.findElement( By.id( ""duration"" ) ).clear();
+            webDriver.findElement( By.id( ""duration"" ) ).sendKeys( ""31"" );
+            webDriver.findElement( By.id( ""minimum-qualification"" ) ).clear();
+            webDriver.findElement( By.id( ""minimum-qualification"" ) ).sendKeys( ""100"" );
+    }","stakeholderFillsProjectDetails","code/src/test/java/org/thekiddos/faith/functional/ProjectFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProjectFeature.java",".java","63","73"
+"122","And","Given","
+    @And( ""Stakeholder sets the project public"" )","    @And( ""Stakeholder sets the project public"" )
+    public void stakeholderSetsTheProjectPublic() {
+        webDriver.findElement( By.id( ""allow-bidding"" ) ).click();
+    }","stakeholderSetsTheProjectPublic","code/src/test/java/org/thekiddos/faith/functional/ProjectFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProjectFeature.java",".java","75","78"
+"123","When","When","
+    @When( ""Stakeholder clicks the submit button"" )","    @When( ""Stakeholder clicks the submit button"" )
+    public void stakeholderClicksTheSubmitButton() {
+        webDriver.findElement( By.id( ""submit-project"" ) ).click();
+    }","stakeholderClicksTheSubmitButton","code/src/test/java/org/thekiddos/faith/functional/ProjectFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProjectFeature.java",".java","80","83"
+"124","Then","Then","
+    @Then( ""Project is added with {string} for bidding"" )","    @Then( ""Project is added with {string} for bidding"" )
+    public void projectIsAddedWithForBidding( String bidding ) {
+        var projects = projectRepository.findAll();
+
+        assertFalse( projects.isEmpty() );
+
+        var project = projects.get( 0 );
+        assertNotNull( project );
+        assertEquals( ""new world order"", project.getName() );
+        assertEquals( ""Make all people slaves"", project.getDescription() );
+        assertEquals( 200.0, project.getPreferredBid() );
+        assertEquals( 31, project.getDuration().toDays() );
+        assertEquals( 100, project.getMinimumQualification() );
+        assertEquals( bidding, String.valueOf( project.isAllowBidding() ) );
+        assertNotNull( project.getOwner() );
+        assertEquals( this.user.getEmail(), project.getOwner().getUser().getEmail() );
+
+        projectRepository.deleteAll(); // For other tests
+        webDriver.close();
+    }","projectIsAddedWithForBidding","code/src/test/java/org/thekiddos/faith/functional/ProjectFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProjectFeature.java",".java","85","104"
+"125","And","Then","
+    @And( ""Stakeholder sets the project private"" )","    @And( ""Stakeholder sets the project private"" )
+    public void stakeholderSetsTheProjectPrivate() {
+        // Default value is private so no need to do anything here right?
+    }","stakeholderSetsTheProjectPrivate","code/src/test/java/org/thekiddos/faith/functional/ProjectFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProjectFeature.java",".java","106","109"
+"104","Given","Given","
+    @Given(""Proposal Stakeholder logs in"")","    @Given(""Proposal Stakeholder logs in"")
+    public void proposalStakeholderLogsIn() {
+        setUp();
+        emailRepository.deleteAll();
+        webDriver.manage().window().maximize();
+        webDriver.get( Utils.LOGIN_PAGE );
+        webDriver.findElement( By.id( ""email"" ) ).sendKeys( stakeholder.getEmail() );
+        webDriver.findElement( By.id( ""password"" ) ).sendKeys( ""password"" );
+        webDriver.findElement( By.id( ""submit"" ) ).click();
+    }","proposalStakeholderLogsIn","code/src/test/java/org/thekiddos/faith/functional/ProposalFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProposalFeature.java",".java","87","96"
+"105","And","Given","
+    @And(""stakeholder goes to a project dashboard"")","    @And(""stakeholder goes to a project dashboard"")
+    public void stakeholderGoesToAProjectDashboard() {
+        webDriver.get( Utils.getProjectDashboardPage( project.getId() ) );
+    }","stakeholderGoesToAProjectDashboard","code/src/test/java/org/thekiddos/faith/functional/ProposalFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProposalFeature.java",".java","98","101"
+"106","And","Given","
+    @And(""stakeholder sets his proposal amount to a freelancer"")","    @And(""stakeholder sets his proposal amount to a freelancer"")
+    public void stakeholderSetsHisProposalAmountToAFreelancer() {
+        webDriver.findElement( By.id( ""amount-"" + freelancer.getType().getId() ) ).clear();
+        webDriver.findElement( By.id( ""amount-"" + freelancer.getType().getId() ) ).sendKeys( ""200"" );
+    }","stakeholderSetsHisProposalAmountToAFreelancer","code/src/test/java/org/thekiddos/faith/functional/ProposalFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProposalFeature.java",".java","103","107"
+"107","When","When","
+    @When(""stakeholder clicks the send proposal button"")","    @When(""stakeholder clicks the send proposal button"")
+    public void stakeholderClicksTheSendProposalButton() {
+        var element = webDriver.findElement( By.className( ""send-proposal-btn"" ) );
+        WebDriverWait wait = new WebDriverWait( webDriver, 3 );
+        wait.until( ExpectedConditions.elementToBeClickable( element ) );
+        element.click();
+    }","stakeholderClicksTheSendProposalButton","code/src/test/java/org/thekiddos/faith/functional/ProposalFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProposalFeature.java",".java","109","115"
+"108","Then","Then","
+    @Then(""proposal is saved"")","    @Then(""proposal is saved"")
+    public void proposalIsSaved() {
+        WebDriverWait wait = new WebDriverWait( webDriver, 20 );
+        wait.until( ExpectedConditions.visibilityOfElementLocated( By.id( ""toast-container"" ) ) );
+
+        var proposal = proposalRepository.findByProjectAndFreelancer( project, (Freelancer) freelancer.getType() );
+        assertTrue( proposal.isPresent() );
+        assertEquals( 200, proposal.get().getAmount() );
+    }","proposalIsSaved","code/src/test/java/org/thekiddos/faith/functional/ProposalFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProposalFeature.java",".java","117","125"
+"109","And","Then","
+    @And(""freelancer is informed by email that a new proposal was sent"")","    @And(""freelancer is informed by email that a new proposal was sent"")
+    public void freelancerIsInformedByEmailThatANewProposalWasSent() {
+        var emails = emailRepository.findAll();
+        assertEquals( 1, emails.size() );
+
+        var email = emails.get( 0 );
+        assertEquals( freelancer.getEmail(), email.getTo() );
+        assertEquals( EmailSubjectConstants.NEW_PROPOSAL, email.getSubject() );
+        webDriver.close();
+    }","freelancerIsInformedByEmailThatANewProposalWasSent","code/src/test/java/org/thekiddos/faith/functional/ProposalFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProposalFeature.java",".java","127","136"
+"110","Given","Given","
+    @Given(""Proposal Freelancer logs in"")","    @Given(""Proposal Freelancer logs in"")
+    public void proposalFreelancerLogsIn() {
+        setUp();
+        proposalService.sendProposal(
+                ProposalDto
+                        .builder()
+                        .freelancerId( freelancer.getType().getId() )
+                        .projectId( project.getId() )
+                        .amount( 200 )
+                        .build()
+        );
+        var proposals = proposalRepository.findAll();
+        assertEquals( proposals.size(), 1 );
+
+        this.proposal = proposals.get( 0 );
+        emailRepository.deleteAll();
+        webDriver.manage().window().maximize();
+
+        webDriver.get( Utils.LOGIN_PAGE );
+        webDriver.findElement( By.id( ""email"" ) ).sendKeys( freelancer.getEmail() );
+        webDriver.findElement( By.id( ""password"" ) ).sendKeys( ""password"" );
+        webDriver.findElement( By.id( ""submit"" ) ).click();
+    }","proposalFreelancerLogsIn","code/src/test/java/org/thekiddos/faith/functional/ProposalFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProposalFeature.java",".java","138","160"
+"111","And","Given","
+    @And(""freelancer visits my proposals page"")","    @And(""freelancer visits my proposals page"")
+    public void freelancerVisitsMyProposalsPage() {
+        webDriver.get( Utils.MY_PROPOSALS_PAGE );
+    }","freelancerVisitsMyProposalsPage","code/src/test/java/org/thekiddos/faith/functional/ProposalFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProposalFeature.java",".java","162","165"
+"112","When","When","
+    @When(""Freelancer clicks the accept button"")","    @When(""Freelancer clicks the accept button"")
+    public void freelancerClicksTheAcceptButton() {
+        webDriver.findElement( By.className( ""accept-btn"" ) ).click();
+    }","freelancerClicksTheAcceptButton","code/src/test/java/org/thekiddos/faith/functional/ProposalFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProposalFeature.java",".java","167","170"
+"113","Then","Then","
+    @Then(""proposal status is changed to accepted"")","    @Then(""proposal status is changed to accepted"")
+    public void proposalStatusIsChangedToAccepted() {
+        var proposal = proposalRepository.findById( this.proposal.getId() );
+        assertTrue( proposal.isPresent() );
+        assertEquals( Status.ACCEPTED, proposal.get().getStatus() );
+    }","proposalStatusIsChangedToAccepted","code/src/test/java/org/thekiddos/faith/functional/ProposalFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProposalFeature.java",".java","172","177"
+"114","And","Then","
+    @And(""stakeholder is informed by email that proposal was accepted"")","    @And(""stakeholder is informed by email that proposal was accepted"")
+    public void stakeholderIsInformedByEmailThatProposalWasAccepted() {
+        var emails = emailRepository.findAll();
+        assertEquals( 1, emails.size() );
+
+        var email = emails.get( 0 );
+        assertEquals( stakeholder.getEmail(), email.getTo() );
+        assertEquals( EmailSubjectConstants.PROPOSAL_STATUS_CHANGED, email.getSubject() );
+        webDriver.close();
+    }","stakeholderIsInformedByEmailThatProposalWasAccepted","code/src/test/java/org/thekiddos/faith/functional/ProposalFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProposalFeature.java",".java","179","188"
+"115","When","When","
+
+    @When(""Freelancer clicks the reject button"")","
+    @When(""Freelancer clicks the reject button"")
+    public void freelancerClicksTheRejectButton() {
+        webDriver.findElement( By.className( ""reject-btn"" ) ).click();
+    }","freelancerClicksTheRejectButton","code/src/test/java/org/thekiddos/faith/functional/ProposalFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProposalFeature.java",".java","191","194"
+"116","Then","Then","
+    @Then(""proposal status is changed to rejected"")","    @Then(""proposal status is changed to rejected"")
+    public void proposalStatusIsChangedToRejected() {
+        var proposal = proposalRepository.findById( this.proposal.getId() );
+        assertTrue( proposal.isPresent() );
+        assertEquals( Status.REJECTED, proposal.get().getStatus() );
+    }","proposalStatusIsChangedToRejected","code/src/test/java/org/thekiddos/faith/functional/ProposalFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProposalFeature.java",".java","196","201"
+"117","And","Then","
+    @And(""stakeholder is informed by email that proposal was rejected"")","    @And(""stakeholder is informed by email that proposal was rejected"")
+    public void stakeholderIsInformedByEmailThatProposalWasRejected() {
+        var emails = emailRepository.findAll();
+        assertEquals( 1, emails.size() );
+
+        var email = emails.get( 0 );
+        assertEquals( stakeholder.getEmail(), email.getTo() );
+        assertEquals( EmailSubjectConstants.PROPOSAL_STATUS_CHANGED, email.getSubject() );
+        webDriver.close();
+    }","stakeholderIsInformedByEmailThatProposalWasRejected","code/src/test/java/org/thekiddos/faith/functional/ProposalFeature.java","code/src/test/java/org/thekiddos/faith/functional","ProposalFeature.java",".java","203","212"
+"126","Given","Given","
+    @Given( ""a user open list of available projects for bidding"" )","    @Given( ""a user open list of available projects for bidding"" )
+    public void aUserOpenListOfAvailableProjectsForBidding() {
+        webDriver.get( Utils.PUBLIC_PROJECTS_PAGE );
+    }","aUserOpenListOfAvailableProjectsForBidding","code/src/test/java/org/thekiddos/faith/functional/PublicProjectFeature.java","code/src/test/java/org/thekiddos/faith/functional","PublicProjectFeature.java",".java","47","50"
+"127","When","When","
+    @When( ""user clicks on a project"" )","    @When( ""user clicks on a project"" )
+    public void userClicksOnAProject() {
+        webDriver.findElement( By.className( ""btn"" ) ).click();
+    }","userClicksOnAProject","code/src/test/java/org/thekiddos/faith/functional/PublicProjectFeature.java","code/src/test/java/org/thekiddos/faith/functional","PublicProjectFeature.java",".java","52","55"
+"128","Then","Then","
+    @Then( ""user is redirected to project details page"" )","    @Then( ""user is redirected to project details page"" )
+    public void userIsRedirectedToProjectDetailsPage() {
+        assertTrue( isProjectDetailsUrl( webDriver.getCurrentUrl() ) );
+        webDriver.close();
+    }","userIsRedirectedToProjectDetailsPage","code/src/test/java/org/thekiddos/faith/functional/PublicProjectFeature.java","code/src/test/java/org/thekiddos/faith/functional","PublicProjectFeature.java",".java","57","61"
+"133","When","When","
+    @When( ""Rating User Opens Homepage"" )","    @When( ""Rating User Opens Homepage"" )
+    public void ratingUserOpensHomepage() {
+        webDriver.manage().window().maximize();
+        webDriver.get( Utils.SITE_ROOT );
+    }","ratingUserOpensHomepage","code/src/test/java/org/thekiddos/faith/functional/RatingFeature.java","code/src/test/java/org/thekiddos/faith/functional","RatingFeature.java",".java","27","31"
+"134","Then","Then","
+    @Then( ""He Can See Each Freelancer Rating"" )","    @Then( ""He Can See Each Freelancer Rating"" )
+    public void heCanSeeEachFreelancerRating() {
+        assertDoesNotThrow( () -> webDriver.findElement( By.className( ""rating"" ) ) );
+        webDriver.close();
+    }","heCanSeeEachFreelancerRating","code/src/test/java/org/thekiddos/faith/functional/RatingFeature.java","code/src/test/java/org/thekiddos/faith/functional","RatingFeature.java",".java","33","37"
+"135","When","When","
+    @When(""User visits homepage"")","    @When(""User visits homepage"")
+    public void userVisitsHomepage() {
+        webDriver.get( Utils.SITE_ROOT );
+    }","userVisitsHomepage","code/src/test/java/org/thekiddos/faith/functional/SeleniumStepDefs.java","code/src/test/java/org/thekiddos/faith/functional","SeleniumStepDefs.java",".java","32","35"
+"136","Then","Then","
+    @Then(""User will see homepage"")","    @Then(""User will see homepage"")
+    public void userWillSeeHomepage() {
+        // If the connection was accepted then the page was rendered and the test passes so close and end
+        webDriver.close();
+    }","userWillSeeHomepage","code/src/test/java/org/thekiddos/faith/functional/SeleniumStepDefs.java","code/src/test/java/org/thekiddos/faith/functional","SeleniumStepDefs.java",".java","37","41"
+"137","Given","Given","
+    @Given( ""a user visits forgot password page"" )","    @Given( ""a user visits forgot password page"" )
+    public void aUserVisitsForgotPasswordPage() {
+        webDriver.get( Utils.FORGOT_PASSWORD_URL );
+    }","aUserVisitsForgotPasswordPage","code/src/test/java/org/thekiddos/faith/functional/UserLoginFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserLoginFeature.java",".java","32","35"
+"138","And","Given","
+    @And( ""user enters his email"" )","    @And( ""user enters his email"" )
+    public void userEntersHisEmail() {
+        User user = Utils.getOrCreateTestUser( userService );
+
+        webDriver.findElement( By.id( ""email"" ) ).sendKeys( user.getEmail() );
+    }","userEntersHisEmail","code/src/test/java/org/thekiddos/faith/functional/UserLoginFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserLoginFeature.java",".java","37","42"
+"139","When","When","
+    @When( ""user clicks the submit button"" )","    @When( ""user clicks the submit button"" )
+    public void userClicksTheSubmitButton() {
+        webDriver.findElement( By.id( ""submit"" ) ).click();
+    }","userClicksTheSubmitButton","code/src/test/java/org/thekiddos/faith/functional/UserLoginFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserLoginFeature.java",".java","44","47"
+"140","Then","Then","
+    @Then( ""a unique token is generated"" )","    @Then( ""a unique token is generated"" )
+    public void aUniqueTokenIsGenerated() {
+        User user = Utils.getOrCreateTestUser( userService );
+        var tokenOptional = passwordResetTokenRepository.findByUser_Email( user.getEmail() );
+        assertNotNull( user.getPasswordResetToken() );
+        assertTrue( tokenOptional.isPresent() );
+        assertEquals( user, tokenOptional.get().getUser() );
+    }","aUniqueTokenIsGenerated","code/src/test/java/org/thekiddos/faith/functional/UserLoginFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserLoginFeature.java",".java","49","56"
+"141","And","Then","
+    @And( ""an email with instruction on how to reset the password is sent to the user"" )","    @And( ""an email with instruction on how to reset the password is sent to the user"" )
+    public void anEmailWithInstructionOnHowToResetThePasswordIsSentToTheUser() {
+        User user = Utils.getOrCreateTestUser( userService );
+
+        var emails = emailRepository.findAll();
+        var emailOptional = emails.stream().filter( email -> email.getSubject().equals( EmailSubjectConstants.PASSWORD_RESET ) ).findAny();
+
+        assertTrue( emailOptional.isPresent() );
+        assertEquals( user.getEmail(), emailOptional.get().getTo() );
+
+        webDriver.close();
+    }","anEmailWithInstructionOnHowToResetThePasswordIsSentToTheUser","code/src/test/java/org/thekiddos/faith/functional/UserLoginFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserLoginFeature.java",".java","58","69"
+"142","Given","Given","
+    @Given( ""a user with a token visits the password reset page"" )","    @Given( ""a user with a token visits the password reset page"" )
+    public void aUserWithATokenVisitsThePasswordResetPage() {
+        User user = Utils.getOrCreateTestUser( userService );
+        var token = userService.createForgotPasswordToken( user.getEmail() );
+
+        webDriver.get( Utils.getPasswordResetTokenUrl( token.getToken() ) );
+    }","aUserWithATokenVisitsThePasswordResetPage","code/src/test/java/org/thekiddos/faith/functional/UserLoginFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserLoginFeature.java",".java","71","77"
+"143","And","Given","
+    @And( ""user enters his new password and password confirm"" )","    @And( ""user enters his new password and password confirm"" )
+    public void userEntersHisNewPasswordAndPasswordConfirm() {
+        webDriver.findElement( By.id( ""password"" ) ).sendKeys( ""newpassword"" );
+        webDriver.findElement( By.id( ""password-confirm"" ) ).sendKeys( ""newpassword"" );
+    }","userEntersHisNewPasswordAndPasswordConfirm","code/src/test/java/org/thekiddos/faith/functional/UserLoginFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserLoginFeature.java",".java","79","83"
+"144","Then","Then","
+    @Then( ""his password changes"" )","    @Then( ""his password changes"" )
+    public void hisPasswordChanges() {
+        User user = Utils.getOrCreateTestUser( userService );
+        assertTrue( user.checkPassword( ""newpassword"" ) );
+    }","hisPasswordChanges","code/src/test/java/org/thekiddos/faith/functional/UserLoginFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserLoginFeature.java",".java","85","91"
+"145","And","Then","
+    @And( ""token is deleted"" )","    @And( ""token is deleted"" )
+    public void tokenIsDeleted() {
+        User user = Utils.getOrCreateTestUser( userService );
+        assertNull( user.getPasswordResetToken() );
+        assertTrue( passwordResetTokenRepository.findByUser_Email( user.getEmail() ).isEmpty() );
+        webDriver.close();
+    }","tokenIsDeleted","code/src/test/java/org/thekiddos/faith/functional/UserLoginFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserLoginFeature.java",".java","93","99"
+"146","And","And","
+    @And( ""User is redirected to thank you page"" )","    @And( ""User is redirected to thank you page"" )
+    public void userIsRedirectedToThankYouPage() {
+        assertEquals( Utils.REGISTRATION_SUCCESSFUL_URL, webDriver.getCurrentUrl() );
+        webDriver.close();
+    }","userIsRedirectedToThankYouPage","code/src/test/java/org/thekiddos/faith/functional/UserRegistrationFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserRegistrationFeature.java",".java","105","109"
+"147","Given","Given","
+    @Given( ""User visits login page"" )","    @Given( ""User visits login page"" )
+    public void userVisitsLoginPage() {
+        webDriver.manage().window().maximize();
+        webDriver.get( Utils.LOGIN_PAGE );
+    }","userVisitsLoginPage","code/src/test/java/org/thekiddos/faith/functional/UserRegistrationFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserRegistrationFeature.java",".java","111","115"
+"148","And","Given","
+    @And( ""User enters default admin credentials"" )","    @And( ""User enters default admin credentials"" )
+    public void userEntersDefaultAdminCredentials() {
+        webDriver.findElement( By.id( ""email"" ) ).sendKeys( ""admin@faith.com"" );
+        webDriver.findElement( By.id( ""password"" ) ).sendKeys( ""Admin@Fa1ith"" );
+    }","userEntersDefaultAdminCredentials","code/src/test/java/org/thekiddos/faith/functional/UserRegistrationFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserRegistrationFeature.java",".java","117","121"
+"149","When","When","
+    @When( ""User Clicks the login button"" )","    @When( ""User Clicks the login button"" )
+    public void userClicksTheLoginButton() {
+        webDriver.findElement( By.id( ""submit"" ) ).click();
+    }","userClicksTheLoginButton","code/src/test/java/org/thekiddos/faith/functional/UserRegistrationFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserRegistrationFeature.java",".java","123","126"
+"150","Then","Then","
+    @Then( ""User is redirected to admin panel"" )","    @Then( ""User is redirected to admin panel"" )
+    public void userIsRedirectedToAdminPanel() {
+        assertEquals( Utils.ADMIN_PANEL, webDriver.getCurrentUrl() );
+        webDriver.close();
+    }","userIsRedirectedToAdminPanel","code/src/test/java/org/thekiddos/faith/functional/UserRegistrationFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserRegistrationFeature.java",".java","128","132"
+"151","Given","Given","
+    @Given( ""Admin visits users admin page"" )","    @Given( ""Admin visits users admin page"" )
+    public void adminVisitsUsersAdminPage() {
+        User user = Utils.getOrCreateTestUser( userService );
+
+        // setup user for this test (user must be disabled and have no emails)
+        user.setEnabled( false );
+        userRepository.save( user );
+        emailRepository.deleteAll( emailRepository.findAllByTo( user.getEmail() ) );
+
+        loginAsAdmin();
+
+        webDriver.get( Utils.USER_ADMIN_PANEL );
+    }","adminVisitsUsersAdminPage","code/src/test/java/org/thekiddos/faith/functional/UserRegistrationFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserRegistrationFeature.java",".java","134","146"
+"152","When","When","
+    @When( ""Admin clicks the activate button on a deactivated user"" )","    @When( ""Admin clicks the activate button on a deactivated user"" )
+    public void adminClicksTheActivateButtonOnADeactivatedUser() {
+        webDriver.findElement( By.className( ""enable-user-btn"" ) ).click();
+    }","adminClicksTheActivateButtonOnADeactivatedUser","code/src/test/java/org/thekiddos/faith/functional/UserRegistrationFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserRegistrationFeature.java",".java","154","157"
+"153","Then","Then","
+    @Then( ""User is activated"" )","    @Then( ""User is activated"" )
+    public void userIsActivated() {
+        User user = (User) userService.loadUserByUsername( ""testuser@test.com"" );
+        assertTrue( user.isEnabled() );
+    }","userIsActivated","code/src/test/java/org/thekiddos/faith/functional/UserRegistrationFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserRegistrationFeature.java",".java","159","163"
+"154","And","Then","
+    @And( ""User receives an email"" )","    @And( ""User receives an email"" )
+    public void userReceivesAnEmail() {
+        User user = (User) userService.loadUserByUsername( ""testuser@test.com"" );
+
+        List<Email> emails = emailService.getEmailsFor( user.getEmail() );
+        assertEquals( 1, emails.size() );
+        assertEquals( EmailSubjectConstants.ACCOUNT_ACTIVATED, emails.get( 0 ).getSubject() );
+
+        webDriver.close();
+    }","userReceivesAnEmail","code/src/test/java/org/thekiddos/faith/functional/UserRegistrationFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserRegistrationFeature.java",".java","165","174"
+"155","When","When","
+    @When( ""Admin clicks the reject button on a deactivated user"" )","    @When( ""Admin clicks the reject button on a deactivated user"" )
+    public void adminClicksTheRejectButtonOnADeactivatedUser() {
+        User user = Utils.getOrCreateTestUser( userService );
+        webDriver.findElement( By.id( ""delete-"" + user.getNickname() ) ).click();
+    }","adminClicksTheRejectButtonOnADeactivatedUser","code/src/test/java/org/thekiddos/faith/functional/UserRegistrationFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserRegistrationFeature.java",".java","176","180"
+"156","Then","Then","
+    @Then( ""User receives an email with the {string} Subject"" )","    @Then( ""User receives an email with the {string} Subject"" )
+    public void userReceivesAnEmailWithTheSubject( String emailSubject ) {
+        List<Email> emails = emailService.getEmailsFor( ""testuser@test.com"" );
+        assertEquals( emailSubject, emails.get( 0 ).getSubject() );
+    }","userReceivesAnEmailWithTheSubject","code/src/test/java/org/thekiddos/faith/functional/UserRegistrationFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserRegistrationFeature.java",".java","182","186"
+"157","And","Then","
+    @And( ""User is deleted"" )","    @And( ""User is deleted"" )
+    public void userIsDeleted() {
+        assertThrows( UsernameNotFoundException.class, () -> userService.loadUserByUsername( ""testuser@test.com"" ) );
+        webDriver.close();
+    }","userIsDeleted","code/src/test/java/org/thekiddos/faith/functional/UserRegistrationFeature.java","code/src/test/java/org/thekiddos/faith/functional","UserRegistrationFeature.java",".java","188","192"

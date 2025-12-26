@@ -1,0 +1,937 @@
+"step_definition_id","original_keyword","keyword","annotation","glue_code","symbol","file_path","file_directory","file_name","file_extension","start_line","end_line"
+"432","Given","Given","
+    @Given(""^I should be logged in$"")","    @Given(""^I should be logged in$"")
+    public void iShouldBeLogin() {
+        String url = WebPage.getUrl();
+        if (!url.contains(""https://jdi-testing.github.io/jdi-light/"")
+                || url.contains(""issue"")) {
+            homePage.open();
+        }
+        if (userName.isHidden()) {
+            if (loginForm.isHidden()) {
+                userIcon.click();
+            }
+            loginForm.submit(DEFAULT_USER);
+        }
+    }","iShouldBeLogin","jdi-bdd-tests/src/test/java/cucumberTests/stepdefs/UserStepdefs.java","jdi-bdd-tests/src/test/java/cucumberTests/stepdefs","UserStepdefs.java",".java","19","32"
+"433","When","When","
+    @When(""^I try to upload file \\""([^\\""]*)\\"" by \\""([^\\""]*)\\"" file input element$"")","    @When(""^I try to upload file \\""([^\\""]*)\\"" by \\""([^\\""]*)\\"" file input element$"")
+    public void iTryToUploadFileByFileInputElement(String pathToFile, String elementName) {
+        FileInput fileInput = getUI(elementName, FileInput.class);
+        try {
+            fileInput.uploadFile(mergePath(COMMON.projectPath, pathToFile));
+            fail(""Can't upload file in disabled FileInput"");
+        } catch (Exception ex) {
+            assertTrue(ex.getLocalizedMessage().contains(""FileInput 'Disabled File Input' is disabled. Can't upload file""));
+        }
+    }","iTryToUploadFileByFileInputElement","jdi-bdd-tests/src/test/java/cucumberTests/stepdefs/UserStepdefs.java","jdi-bdd-tests/src/test/java/cucumberTests/stepdefs","UserStepdefs.java",".java","34","43"
+"434","When","When","    @When(""^I select \\""([^\\""]*)\\"" disabled option \\""([^\\""]*)\\"""")","    public void iSelectDisabled(String name, String option) {
+        try {
+            iCheckCheckBox(name, option);
+            fail(""Select disabled should throw exception"");
+        } catch (Exception ignore) {}","iSelectDisabled","jdi-bdd-tests/src/test/java/cucumberTests/stepdefs/UserStepdefs.java","jdi-bdd-tests/src/test/java/cucumberTests/stepdefs","UserStepdefs.java",".java","44","50"
+"435","Given","Given","    @Given(""^I open application$"")","    public void iMOpenSite() {
+        openUrl(getDomain());
+    }
+
+    @Given(""^I open \\""([^\\""]*)\\""(?: page|)$"")
+    public void iOpen(String pageName) {","iMOpenSite","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","30","33"
+"436","Given","Given","
+    @Given(""^I open \\""([^\\""]*)\\""(?: page|)$"")","    @Given(""^I open \\""([^\\""]*)\\""(?: page|)$"")
+    public void iOpen(String pageName) {
+        if (pageName.startsWith(""http"")) {
+            WebPage.openUrl(pageName);
+            return;
+        }
+        getPage(pageName).shouldBeOpened();
+    }","iOpen","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","35","42"
+"437","Given","Given","
+    @Given(""^I open \\""([^\\""]*)\\""(?: page|) with params \\""([^\\""]*)\\""$"")","    @Given(""^I open \\""([^\\""]*)\\""(?: page|) with params \\""([^\\""]*)\\""$"")
+    public void iMOpenParams(String pageName, Object params) {
+        getPage(pageName).shouldBeOpened(params);
+    }","iMOpenParams","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","49","52"
+"438","When","When","    @When(""^(?:I |)refresh webpage$"")","    public void refreshWebpage() {
+        WebPage.refresh();
+    }
+
+    @When(""^(?:I |)click on \\""([^\\""]*)\\""$"")
+    public void click(String name) {","refreshWebpage","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","54","58"
+"439","When","When","
+    @When(""^(?:I |)click on \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)click on \\""([^\\""]*)\\""$"")
+    public void click(String name) {
+        getUI(name, IClickable.class).click();
+    }","click","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","60","63"
+"440","When","When","
+    @When(""^(?:I |)send keys \\""([^\\""]*)\\"" to \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)send keys \\""([^\\""]*)\\"" to \\""([^\\""]*)\\""$"")
+    public void sendKeys(String value, String name) {
+        input(name).sendKeys(value);
+    }","sendKeys","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","65","68"
+"441","When","When","
+    @When(""^(?:I |)check \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)check \\""([^\\""]*)\\""$"")
+    public void check(String name) {
+        getUI(name, HasCheck.class).check();
+    }","check","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","70","73"
+"442","When","When","
+    @When(""^(?:I |)uncheck \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)uncheck \\""([^\\""]*)\\""$"")
+    public void uncheck(String name) {
+        getUI(name, HasCheck.class).uncheck();
+    }","uncheck","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","75","78"
+"443","When","When","
+    @When(""^(?:I |)clear \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)clear \\""([^\\""]*)\\""$"")
+    public void clear(String name) {
+        input(name).clear();
+    }","clear","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","80","83"
+"444","When","When","
+    @When(""^(?:I |)click with JS on \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)click with JS on \\""([^\\""]*)\\""$"")
+    public void jsClick(String name) {
+        getUI(name, HasClick.class).click(JS);
+    }","jsClick","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","85","88"
+"445","When","When","
+    @When(""^(?:I |)input \\""([^\\""]*)\\"" in \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)input \\""([^\\""]*)\\"" in \\""([^\\""]*)\\""$"")
+    public void inputText(String value, String name) {
+        input(name).input(value);
+    }","inputText","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","90","93"
+"446","When","When","
+    @When(""^(?:I |)select \\""([^\\""]*)\\"" field from \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)select \\""([^\\""]*)\\"" field from \\""([^\\""]*)\\""$"")
+    public void select(String value, String name) {
+        getUI(name, ISelector.class).select(value);
+    }","select","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","95","98"
+"447","When","When","
+    @When(""^(?:I |)focus on \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)focus on \\""([^\\""]*)\\""$"")
+    public void focusOn(String name) {
+        input(name).focus();
+    }","focusOn","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","100","103"
+"448","When","When","
+    @When(""^(?:I |)set text \\""([^\\""]*)\\"" in \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)set text \\""([^\\""]*)\\"" in \\""([^\\""]*)\\""$"")
+    public void setText(String value, String name) {
+        input(name).setText(value);
+    }","setText","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","105","108"
+"449","When","When","
+    @When(""^(?:I |)double click on \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)double click on \\""([^\\""]*)\\""$"")
+    public void doubleClick(String name) {
+        getUI(name, HasClick.class).doubleClick();
+    }","doubleClick","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","110","113"
+"450","When","When","
+    @When(""^(?:I |)right click on \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)right click on \\""([^\\""]*)\\""$"")
+    public void rightClick(String name) {
+        getUI(name, HasClick.class).rightClick();
+    }","rightClick","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","115","118"
+"451","When","When","
+    @When(""^(?:I |)highlight \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)highlight \\""([^\\""]*)\\""$"")
+    public void highlight(String name) {
+        getUI(name).highlight();
+    }","highlight","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","120","123"
+"452","When","When","
+    @When(""^(?:I |)show \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)show \\""([^\\""]*)\\""$"")
+    public void show(String name) {
+        getUI(name).show();
+    }","show","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","125","128"
+"453","When","When","
+    @When(""^(?:I |)set \\""([^\\""]*)\\"" attribute \\""([^\\""]*)\\"" with value \\""([^\\""]*)\\"" element$"")","    @When(""^(?:I |)set \\""([^\\""]*)\\"" attribute \\""([^\\""]*)\\"" with value \\""([^\\""]*)\\"" element$"")
+    public void setAttribute(String name, String attrName, String attrValue) {
+        core(name).setAttribute(attrName, attrValue);
+    }","setAttribute","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","130","133"
+"454","When","When","
+    @When(""^(?:I |)go forward$"")","    @When(""^(?:I |)go forward$"")
+    public void goForward() {
+        WebPage.forward();
+    }","goForward","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","135","138"
+"455","When","When","
+    @When(""^(?:I |)go back$"")","    @When(""^(?:I |)go back$"")
+    public void goBack() {
+        WebPage.back();
+    }","goBack","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","140","143"
+"456","When","When","
+    @When(""^(?:I |)set browser size to \\""([0-9]+)\\""px width and \\""([0-9]+)\\""px height$"")","    @When(""^(?:I |)set browser size to \\""([0-9]+)\\""px width and \\""([0-9]+)\\""px height$"")
+    public void setBrowserSize(int width, int height) {
+        Dimension dimension = new Dimension(width, height);
+        WebDriverFactory.getDriver().manage().window().setSize(dimension);
+    }","setBrowserSize","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","145","149"
+"457","Given","Given","
+    @Given(""Page with url \\""([^\\""]*)\\"" openned$"")","    @Given(""Page with url \\""([^\\""]*)\\"" openned$"")
+    @When(""^(?:I |)open url \\""([^\\""]*)\\""$"")
+    public void iOpenUrl(String url) {
+        openUrl(url);
+    }","iOpenUrl","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","151","155"
+"458","When","When","    @When(""^(?:I |)open url \\""([^\\""]*)\\""$"")","    public void iOpenUrl(String url) {
+        openUrl(url);
+    }
+
+    //#endregion
+    //#region Then
+    @Then(""^the \\""([^\\""]*)\\"" (?:page |)is opened$"")
+    public void iMOn(String pageName) {","iOpenUrl","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","151","155"
+"459","Then","Then","    @Then(""^the \\""([^\\""]*)\\"" (?:page |)is opened$"")","    public void iMOn(String pageName) {
+        getPage(pageName).shouldBeOpened();
+    }
+
+    @Then(""^the \\""([^\\""]*)\\"" (?:page |)is opened with params \\""([^\\""]*)\\""$"")
+    public void pageOpenedParams(String pageName, Object params) {","iMOn","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","157","162"
+"460","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:page |)is opened with params \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:page |)is opened with params \\""([^\\""]*)\\""$"")
+    public void pageOpenedParams(String pageName, Object params) {
+        getPage(pageName).shouldBeOpened(params);
+    }","pageOpenedParams","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","164","167"
+"461","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" label text equals to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" label text equals to \\""([^\\""]*)\\""$"")
+    public void labelTextEquals(String name, String value) {
+        getUI(name, HasLabel.class).label().has().text(equalTo(value));
+    }","labelTextEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","169","172"
+"462","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" label text contains \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" label text contains \\""([^\\""]*)\\""$"")
+    public void labelTextContains(String name, String value) {
+        label(name).has().text(containsString(value));
+    }","labelTextContains","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","174","177"
+"463","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" label text matches to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" label text matches to \\""([^\\""]*)\\""$"")
+    public void labelTextMatchRegex(String name, String regex) {
+        label(name).has().text(matchesPattern(regex));
+    }","labelTextMatchRegex","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","179","182"
+"464","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" is selected$"")","    @Then(""^the \\""([^\\""]*)\\"" is selected$"")
+    public void isSelected(String name) {
+        selectedAssert(name).selected();
+    }","isSelected","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","184","187"
+"465","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" is deselected$"")","    @Then(""^the \\""([^\\""]*)\\"" is deselected$"")
+    public void isDeselected(String name) {
+        selectedAssert(name).deselected();
+    }","isDeselected","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","189","192"
+"466","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" placeholder equals to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" placeholder equals to \\""([^\\""]*)\\""$"")
+    public void placeholderEquals(String name, String placeholder) {
+        isAssert(name).attr(""placeholder"", placeholder);
+    }","placeholderEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","194","197"
+"467","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" placeholder contains \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" placeholder contains \\""([^\\""]*)\\""$"")
+    public void placeholderContains(String name, String placeholder) {
+        isAssert(name).attr(""placeholder"", containsString(placeholder));
+    }","placeholderContains","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","199","202"
+"468","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" placeholder matches to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" placeholder matches to \\""([^\\""]*)\\""$"")
+    public void placeholderMatchRegex(String name, String regex) {
+        isAssert(name).attr(""placeholder"", matchesPattern(regex));
+    }","placeholderMatchRegex","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","204","207"
+"469","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" text equals to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" text equals to \\""([^\\""]*)\\""$"")
+    public void textEquals(String name, String value) {
+        textAssert(name).text(value);
+    }","textEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","209","212"
+"470","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" text contains \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" text contains \\""([^\\""]*)\\""$"")
+    public void textContains(String name, String value) {
+        textAssert(name).text(containsString(value));
+    }","textContains","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","214","217"
+"471","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" text matches to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" text matches to \\""([^\\""]*)\\""$"")
+    public void textMatchRegex(String name, String regex) {
+        textAssert(name).text(matchesPattern(regex));
+    }","textMatchRegex","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","219","222"
+"472","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" attribute \\""([^\\""]*)\\"" equals to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" attribute \\""([^\\""]*)\\"" equals to \\""([^\\""]*)\\""$"")
+    public void attributeEquals(String name, String attrName, String attrValue) {
+        isAssert(name).attr(attrName, attrValue);
+    }","attributeEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","224","227"
+"473","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" attribute \\""([^\\""]*)\\"" contains \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" attribute \\""([^\\""]*)\\"" contains \\""([^\\""]*)\\""$"")
+    public void attributeContains(String name, String attrName, String attrValue) {
+        isAssert(name).attr(attrName, containsString(attrValue));
+    }","attributeContains","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","229","232"
+"474","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" attribute \\""([^\\""]*)\\"" matches to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" attribute \\""([^\\""]*)\\"" matches to \\""([^\\""]*)\\""$"")
+    public void attributeMatchRegex(String name, String attrName, String regex) {
+        isAssert(name).attr(attrName, matchesPattern(regex));
+    }","attributeMatchRegex","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","234","237"
+"475","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" css \\""([^\\""]*)\\"" equals to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" css \\""([^\\""]*)\\"" equals to \\""([^\\""]*)\\""$"")
+    public void cssEquals(String name, String attrName, String cssValue) {
+        isAssert(name).css(attrName, cssValue);
+    }","cssEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","239","242"
+"476","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" css \\""([^\\""]*)\\"" contains \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" css \\""([^\\""]*)\\"" contains \\""([^\\""]*)\\""$"")
+    public void cssContains(String name, String css, String cssValue) {
+        isAssert(name).css(css, containsString(cssValue));
+    }","cssContains","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","244","247"
+"494","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" css \\""([^\\""]*)\\"" matches to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" css \\""([^\\""]*)\\"" matches to \\""([^\\""]*)\\""$"")
+    public void cssMatchRegex(String name, String css, String regex) {
+        isAssert(name).css(css, matchesPattern(regex));
+    }","cssMatchRegex","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","249","252"
+"495","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" is enabled$"")","    @Then(""^the \\""([^\\""]*)\\"" is enabled$"")
+    public void isEnabled(String name) {
+        uiAssert(name).enabled();
+    }","isEnabled","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","254","257"
+"496","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" is disabled$"")","    @Then(""^the \\""([^\\""]*)\\"" is disabled$"")
+    public void isDisabled(String name) {
+        uiAssert(name).disabled();
+    }","isDisabled","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","259","262"
+"497","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" is displayed$"")","    @Then(""^the \\""([^\\""]*)\\"" is displayed$"")
+    public void isDisplayed(String name) {
+        uiAssert(name).displayed();
+    }","isDisplayed","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","264","267"
+"498","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" is hidden$"")","    @Then(""^the \\""([^\\""]*)\\"" is hidden$"")
+    public void isHidden(String name) {
+        uiAssert(name).hidden();
+    }","isHidden","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","269","272"
+"499","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" disappear$"")","    @Then(""^the \\""([^\\""]*)\\"" disappear$"")
+    public void isDisappear(String name) {
+        uiAssert(name).disappear();
+    }","isDisappear","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","274","277"
+"500","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" does not appear$"")","    @Then(""^the \\""([^\\""]*)\\"" does not appear$"")
+    public void isNotAppear(String name) {
+        uiAssert(name).notAppear();
+    }","isNotAppear","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","279","282"
+"501","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" does not appear during \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" does not appear during \\""([^\\""]*)\\""$"")
+    public void isNotAppear(String name, int seconds) {
+        uiAssert(name).notAppear(seconds);
+    }","isNotAppear","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","284","287"
+"502","Then","Then","
+    @Then(""^the \\""(.*?)\\"" text is on page$"")","    @Then(""^the \\""(.*?)\\"" text is on page$"")
+    public void textOnPage(String text) {
+        $(byText(text)).is().displayed();
+    }","textOnPage","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","289","292"
+"503","Then","Then","
+    @Then(""^the current page url is \\""(.*?)\\""$"")","    @Then(""^the current page url is \\""(.*?)\\""$"")
+    public void urlIs(String expectedUrl) {
+        assertThat(expectedUrl, is(getUrl()));
+    }","urlIs","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","294","297"
+"504","Then","Then","
+    @Then(""^the current page title is \\""([^\\""]*)\\""$"")","    @Then(""^the current page title is \\""([^\\""]*)\\""$"")
+    public void titleIs(String expectedUrl) {
+        assertThat(expectedUrl, is(getTitle()));
+    }","titleIs","jdi-bdd/src/main/java/com/epam/jdi/bdd/JDISteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd","JDISteps.java",".java","299","302"
+"505","When","When","    @When(""^(?:I |)accept alert"")","    public void accept() {
+        acceptAlert();
+    }
+
+    @When(""^(?:I |)dismiss alert"")
+    public void dismiss() {","accept","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/AlertSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","AlertSteps.java",".java","14","18"
+"506","When","When","
+    @When(""^(?:I |)dismiss alert"")","    @When(""^(?:I |)dismiss alert"")
+    public void dismiss() {
+        dismissAlert();
+    }","dismiss","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/AlertSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","AlertSteps.java",".java","20","23"
+"507","Then","Then","    @Then(""^the Alert text equals to \\""([^\\""]*)\\""$"")","    public void alertTextEquals(String alertText) {
+        validateAndAcceptAlert(is(alertText));
+    }
+
+    @Then(""^the Alert text contains \\""([^\\""]*)\\""$"")
+    public void alertTextContains(String alertText) {","alertTextEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/AlertSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","AlertSteps.java",".java","24","30"
+"508","Then","Then","
+    @Then(""^the Alert text contains \\""([^\\""]*)\\""$"")","    @Then(""^the Alert text contains \\""([^\\""]*)\\""$"")
+    public void alertTextContains(String alertText) {
+        validateAndAcceptAlert(containsString(alertText));
+    }","alertTextContains","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/AlertSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","AlertSteps.java",".java","32","35"
+"509","Then","Then","
+    @Then(""^the Alert text matches to \\""([^\\""]*)\\""$"")","    @Then(""^the Alert text matches to \\""([^\\""]*)\\""$"")
+    public void alertTextMatches(String alertText) {
+        validateAndAcceptAlert(matchesPattern(alertText));
+    }","alertTextMatches","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/AlertSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","AlertSteps.java",".java","37","40"
+"477","When","When","
+    @When(""^(?:I |)check element \\""([^\\""]*)\\"" in \\""([^\\""]*)\\"" checklist$"")","    @When(""^(?:I |)check element \\""([^\\""]*)\\"" in \\""([^\\""]*)\\"" checklist$"")
+    public static void iCheckCheckBox(String value, String name) {
+        checklist(name).check(value);
+    }","iCheckCheckBox","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","25","28"
+"478","When","When","
+    @When(""^(?:I |)check elements in \\""([^\\""]*)\\"" checklist:$"")","    @When(""^(?:I |)check elements in \\""([^\\""]*)\\"" checklist:$"")
+    public static void iCheckCheckboxes(String name, DataTable values) {
+        checklist(name).check(values.values().toArray(new String[0]));
+    }","iCheckCheckboxes","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","30","33"
+"479","When","When","
+    @When(""^(?:I |)uncheck in \\""([^\\""]*)\\"" checklist elements:$"")","    @When(""^(?:I |)uncheck in \\""([^\\""]*)\\"" checklist elements:$"")
+    public static void iUncheckElements(String name, DataTable values) {
+        checklist(name).uncheck(values.values().toArray(new String[0]));
+    }","iUncheckElements","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","35","38"
+"480","When","When","
+    @When(""^(?:I |)uncheck element \\""([^\\""]*)\\"" in \\""([^\\""]*)\\"" checklist$"")","    @When(""^(?:I |)uncheck element \\""([^\\""]*)\\"" in \\""([^\\""]*)\\"" checklist$"")
+    public static void iUnCheckCheckBox(String value, String name) {
+        checklist(name).uncheck(value);
+    }","iUnCheckCheckBox","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","40","43"
+"481","When","When","
+    @When(""^(?:I |)check in \\""([^\\""]*)\\"" checklist elements by numbers:$"")","    @When(""^(?:I |)check in \\""([^\\""]*)\\"" checklist elements by numbers:$"")
+    public static void iCheckElementsByNumbers(String name, DataTable values) {
+        List<Integer> intValues = values.values().stream().map(Integer::parseInt).collect(Collectors.toList());
+        checklist(name).check(toIntArray(intValues));
+    }","iCheckElementsByNumbers","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","45","49"
+"482","When","When","
+    @When(""^(?:I |)check in \\""([^\\""]*)\\"" checklist element by numbers ([0-9]+)$"")","    @When(""^(?:I |)check in \\""([^\\""]*)\\"" checklist element by numbers ([0-9]+)$"")
+    public static void iCheckElementByNumbers(String name, int value) {
+        checklist(name).check(value);
+    }","iCheckElementByNumbers","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","51","54"
+"483","When","When","
+    @When(""^(?:I |)uncheck in \\""([^\\""]*)\\"" checklist elements by numbers:$"")","    @When(""^(?:I |)uncheck in \\""([^\\""]*)\\"" checklist elements by numbers:$"")
+    public static void iUncheckCheckBoxesByNumbers(String name, DataTable values) {
+        List<Integer> intValues = values.values().stream().map(Integer::parseInt).collect(Collectors.toList());
+        checklist(name).uncheck(toIntArray(intValues));
+    }","iUncheckCheckBoxesByNumbers","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","56","60"
+"484","When","When","
+    @When(""^(?:I |)uncheck in \\""([^\\""]*)\\"" checklist element by numbers ([0-9]+)$"")","    @When(""^(?:I |)uncheck in \\""([^\\""]*)\\"" checklist element by numbers ([0-9]+)$"")
+    public static void iUncheckCheckBoxesByNumbers(String name, int value) {
+        checklist(name).uncheck(value);
+    }","iUncheckCheckBoxesByNumbers","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","62","65"
+"485","When","When","
+    @When(""^(?:I |)select elements in \\""([^\\""]*)\\"" checklist by numbers:$"")","    @When(""^(?:I |)select elements in \\""([^\\""]*)\\"" checklist by numbers:$"")
+    public static void iSelectCheckBoxesByNumbers(String name, DataTable values) {
+        List<Integer> intValues = values.values().stream().map(Integer::parseInt).collect(Collectors.toList());
+        checklist(name).select(toIntArray(intValues));
+    }","iSelectCheckBoxesByNumbers","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","67","71"
+"486","When","When","
+    @When(""^(?:I |)select element in \\""([^\\""]*)\\"" checklist by number ([0-9]+)$"")","    @When(""^(?:I |)select element in \\""([^\\""]*)\\"" checklist by number ([0-9]+)$"")
+    public static void iSelectCheckBoxByNumbers(String name, int value) {
+        checklist(name).select(value);
+    }","iSelectCheckBoxByNumbers","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","73","76"
+"487","When","When","
+    @When(""^(?:I |)check all elements in \\""([^\\""]*)\\"" checklist"")","    @When(""^(?:I |)check all elements in \\""([^\\""]*)\\"" checklist"")
+    public static void iCheckAllCheckBoxes(String name) {
+        checklist(name).checkAll();
+    }","iCheckAllCheckBoxes","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","78","81"
+"488","When","When","
+    @When(""^(?:I |)uncheck all elements in \\""([^\\""]*)\\"" checklist$"")","    @When(""^(?:I |)uncheck all elements in \\""([^\\""]*)\\"" checklist$"")
+    public static void iUncheckAllCheckBoxes(String name) {
+        checklist(name).uncheckAll();
+    }","iUncheckAllCheckBoxes","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","83","86"
+"489","Then","Then","
+    @Then(""^in \\""([^\\""]*)\\"" checklist \\""([^\\""]*)\\"" is checked$"")","    @Then(""^in \\""([^\\""]*)\\"" checklist \\""([^\\""]*)\\"" is checked$"")
+    public static void isCheckBoxChecked(String name, String value) {
+        checklist(name).is().selected(containsString(value));
+    }","isCheckBoxChecked","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","88","91"
+"490","Then","Then","
+    @Then(""count of selected elements in {string} checklist is {int}"")","    @Then(""count of selected elements in {string} checklist is {int}"")
+    public static void countOfSelectedCheckBoxes(String name, int count) {
+        checklist(name).is().checked(hasSize(count));
+    }","countOfSelectedCheckBoxes","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","93","96"
+"491","Then","Then","
+    @Then(""in the \\""([^\\""]*)\\"" checklist checked elements are:$"")","    @Then(""in the \\""([^\\""]*)\\"" checklist checked elements are:$"")
+    public static void isCheckBoxesChecked(String name, DataTable values) {
+        checklist(name).is().checked(values.values());
+    }","isCheckBoxesChecked","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","98","101"
+"492","Then","Then","
+    @Then(""the \\""([^\\""]*)\\"" checklist value is \\""([^\\""]*)\\""$"")","    @Then(""the \\""([^\\""]*)\\"" checklist value is \\""([^\\""]*)\\""$"")
+    public static void checkListTextIs(String name, String text) {
+        checklist(name).has().text(text);
+    }","checkListTextIs","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","103","106"
+"493","When","When","
+    @When(""^(?:I |)Select fields from \\""([^\\""]*)\\"":$"")","    @When(""^(?:I |)Select fields from \\""([^\\""]*)\\"":$"")
+    public static void multiSelect(String name, DataTable values) {
+        checklist(name).select(values.values().toArray(new String[0]));
+    }","multiSelect","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/CheckListSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","CheckListSteps.java",".java","108","111"
+"514","Given","Given","
+    @Given(""^the \\""([^\\""]*)\\"" was set to \\""([^\\""]*)\\"" color$"")","    @Given(""^the \\""([^\\""]*)\\"" was set to \\""([^\\""]*)\\"" color$"")
+    @When(""^I set \\""([^\\""]*)\\"" to \\""([^\\""]*)\\"" color$"")
+    public void preSetColor(String name, String color) {
+        colorPicker(name).setColor(color);
+    }","preSetColor","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/ColorPickerSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","ColorPickerSteps.java",".java","18","22"
+"515","When","When","    @When(""^I set \\""([^\\""]*)\\"" to \\""([^\\""]*)\\"" color$"")","    public void preSetColor(String name, String color) {
+        colorPicker(name).setColor(color);
+    }
+
+    @Then(""^the \\""([^\\""]*)\\"" has color \\""([^\\""]*)\\""$"")
+    public void hasColor(String name, String color) {","preSetColor","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/ColorPickerSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","ColorPickerSteps.java",".java","18","22"
+"516","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" has color \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" has color \\""([^\\""]*)\\""$"")
+    public void hasColor(String name, String color) {
+        colorPicker(name).has().color(color);
+    }","hasColor","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/ColorPickerSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","ColorPickerSteps.java",".java","24","27"
+"513","When","When","
+    @When(""^select index ([0-9]+) in \\""([^\\""]*)\\""$"")","    @When(""^select index ([0-9]+) in \\""([^\\""]*)\\""$"")
+    public void comboboxSelect(int index, String name) {
+        combobox(name).select(index);
+    }","comboboxSelect","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/ComboboxSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","ComboboxSteps.java",".java","16","19"
+"510","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" min equals to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" min equals to \\""([^\\""]*)\\""$"")
+    public void attributeMinEquals(String name, String date) {
+        dateTimeSelector(name).is().min(date);
+    }","attributeMinEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/DateTimeSelectorSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","DateTimeSelectorSteps.java",".java","17","20"
+"511","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" max equals to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" max equals to \\""([^\\""]*)\\""$"")
+    public void attributeMaxEquals(String name, String date) {
+        dateTimeSelector(name).is().max(date);
+    }","attributeMaxEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/DateTimeSelectorSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","DateTimeSelectorSteps.java",".java","22","25"
+"512","When","When","
+    @When(""^(?:I |)set date \\""([^\\""]*)\\"" in the \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)set date \\""([^\\""]*)\\"" in the \\""([^\\""]*)\\""$"")
+    public void iSetDate(String date, String name) {
+        dateTimeSelector(name).setDateTime(date);
+    }","iSetDate","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/DateTimeSelectorSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","DateTimeSelectorSteps.java",".java","27","30"
+"517","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" in \\""([^\\""]*)\\"" is selected$"")","    @Then(""^the \\""([^\\""]*)\\"" in \\""([^\\""]*)\\"" is selected$"")
+    public void theInIsSelected(String textValue, String name) {
+        dropdown(name).is().selected(textValue);
+    }","theInIsSelected","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/DropdownSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","DropdownSteps.java",".java","16","19"
+"533","When","When","
+    @When(""^I upload file \\""([^\\""]*)\\"" by \\""([^\\""]*)\\"" file input element$"")","    @When(""^I upload file \\""([^\\""]*)\\"" by \\""([^\\""]*)\\"" file input element$"")
+    public void iUploadFileByFileInputElement(String pathToFile, String name) {
+        fileInput(name).uploadFile(mergePath(COMMON.projectPath, pathToFile));
+    }","iUploadFileByFileInputElement","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/FileInputSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","FileInputSteps.java",".java","18","21"
+"518","When","When","
+    @When(""^I login as \\""([^\\""]*)\\""$"")","    @When(""^I login as \\""([^\\""]*)\\""$"")
+    public void loginAsForm(String jsonName) {
+        getForm(""Login form"").submit(getMapFromJson(jsonName, ""json.test.data""));
+    }","loginAsForm","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/FormSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","FormSteps.java",".java","39","42"
+"519","When","When","
+    @When(""^(?:I |)fill form \\""([^\\""]*)\\"" with data:$"")","    @When(""^(?:I |)fill form \\""([^\\""]*)\\"" with data:$"")
+    public void fillForm(String name, DataTable data) {
+        getForm(name).fill(getMapFromTable(data));
+    }","fillForm","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/FormSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","FormSteps.java",".java","44","47"
+"520","When","When","
+    @When(""^(?:I |)fill form \\""([^\\""]*)\\"" with \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)fill form \\""([^\\""]*)\\"" with \\""([^\\""]*)\\""$"")
+    public void fillForm(String name, String jsonName) {
+        getForm(name).fill(getMapFromJson(jsonName, ""json.test.data""));
+    }","fillForm","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/FormSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","FormSteps.java",".java","49","52"
+"521","When","When","
+    @When(""^(?:I |)(?:submit|send|add|publich|save|update|cancel|close|back|select|next|search) form$"")","    @When(""^(?:I |)(?:submit|send|add|publich|save|update|cancel|close|back|select|next|search) form$"")
+    public void submitDataForm() {
+        getLastForm().submit();
+    }","submitDataForm","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/FormSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","FormSteps.java",".java","54","57"
+"522","When","When","
+    @When(""^(?:I |)(?:submit|send|add|publich|save|update|cancel|close|back|select|next|search) "" +","    @When(""^(?:I |)(?:submit|send|add|publich|save|update|cancel|close|back|select|next|search) "" +
+            ""form \\""([^\\""]*)\\"" with data:$"")
+    public void submitDataForm(String name, DataTable data) {
+        getForm(name).submit(getMapFromTable(data));
+    }","submitDataForm","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/FormSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","FormSteps.java",".java","59","63"
+"523","When","When","
+    @When(""^(?:I |)(?:submit|send|add|publich|save|update|cancel|close|back|select|next|search) form using button \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)(?:submit|send|add|publich|save|update|cancel|close|back|select|next|search) form using button \\""([^\\""]*)\\""$"")
+    public void submitForm(String buttonName) {
+        getLastForm().pressButton(buttonName);
+    }","submitForm","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/FormSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","FormSteps.java",".java","65","68"
+"524","When","When","
+    @When(""^(?:I |)(?:submit|send|add|publich|save|update|cancel|close|back|select|next|search) ""","    @When(""^(?:I |)(?:submit|send|add|publich|save|update|cancel|close|back|select|next|search) ""
+            + ""form \\""([^\\""]*)\\"" with \\""([^\\""]*)\\""$"")
+    public void submitForm(String name, String jsonName) {
+        getForm(name).submit(getMapFromJson(jsonName, ""json.test.data""));
+    }","submitForm","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/FormSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","FormSteps.java",".java","70","74"
+"525","Then","Then","
+    @Then(""^the form \\""([^\\""]*)\\"" data equals to:$"")","    @Then(""^the form \\""([^\\""]*)\\"" data equals to:$"")
+    public void dataEquals(String name, DataTable data) {
+        getForm(name).check(getMapFromTable(data));
+    }","dataEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/FormSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","FormSteps.java",".java","76","79"
+"526","Then","Then","
+    @Then(""^the form \\""([^\\""]*)\\"" data equals to \\""([^\\""]*)\\""$"")","    @Then(""^the form \\""([^\\""]*)\\"" data equals to \\""([^\\""]*)\\""$"")
+    public void dataEquals(String name, String jsonName) {
+        getForm(name).check(getMapFromJson(jsonName, ""json.test.data""));
+    }","dataEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/FormSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","FormSteps.java",".java","81","84"
+"527","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" reference equals to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" reference equals to \\""([^\\""]*)\\""$"")
+    public void refEquals(String name, String expectedText) {
+        link(name).is().ref(equalTo(expectedText));
+    }","refEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/LinkSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","LinkSteps.java",".java","16","19"
+"528","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" reference contains \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" reference contains \\""([^\\""]*)\\""$"")
+    public void refContains(String name, String expectedText) {
+        link(name).is().ref(containsString(expectedText));
+    }","refContains","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/LinkSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","LinkSteps.java",".java","21","24"
+"529","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" reference match to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" reference match to \\""([^\\""]*)\\""$"")
+    public void refMatchRegex(String name, String regex) {
+        link(name).is().ref(matchesPattern(regex));
+    }","refMatchRegex","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/LinkSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","LinkSteps.java",".java","26","29"
+"530","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" alt text equals to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" alt text equals to \\""([^\\""]*)\\""$"")
+    public void altEquals(String name, String expectedText) {
+        link(name).is().alt(equalTo(expectedText));
+    }","altEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/LinkSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","LinkSteps.java",".java","31","34"
+"531","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" alt text contains \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" alt text contains \\""([^\\""]*)\\""$"")
+    public void altContains(String name, String expectedText) {
+        link(name).is().alt(containsString(expectedText));
+    }","altContains","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/LinkSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","LinkSteps.java",".java","36","39"
+"532","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" alt text match to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" alt text match to \\""([^\\""]*)\\""$"")
+    public void altMatchRegex(String name, String regex) {
+        link(name).is().alt(matchesPattern(regex));
+    }","altMatchRegex","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/LinkSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","LinkSteps.java",".java","41","44"
+"534","When","When","
+    @When(""^(?:I |)select \\""([^\\""]*)\\"" in \\""([^\\""]*)\\"" menu$"")","    @When(""^(?:I |)select \\""([^\\""]*)\\"" in \\""([^\\""]*)\\"" menu$"")
+    public void select(String value, String name) {
+        menu(name).select(value);
+    }","select","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/MenuSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","MenuSteps.java",".java","19","22"
+"535","When","When","
+    @When(""^(?:I |)select items in \\""([^\\""]*)\\"" menu:$"")","    @When(""^(?:I |)select items in \\""([^\\""]*)\\"" menu:$"")
+    public void selectItems(String name, DataTable values) {
+        for (String item : values.values())
+            menu(name).select(item);
+    }","selectItems","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/MenuSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","MenuSteps.java",".java","24","28"
+"536","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" in \\""([^\\""]*)\\"" menu is selected$"")","    @Then(""^the \\""([^\\""]*)\\"" in \\""([^\\""]*)\\"" menu is selected$"")
+    public void isSelected(String value, String name) {
+        menu(name).is().selected(value);
+    }","isSelected","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/MenuSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","MenuSteps.java",".java","30","33"
+"546","When","When","
+    @When(""^(?:I |)check in the \\""([^\\""]*)\\"" values:$"")","    @When(""^(?:I |)check in the \\""([^\\""]*)\\"" values:$"")
+    public void iCheckInTheValues(String name, DataTable values) {
+        multiDropDown(name).check(values.values().toArray(new String[0]));
+    }","iCheckInTheValues","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/MultiDropDownSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","MultiDropDownSteps.java",".java","28","31"
+"547","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" selected values:$"")","    @Then(""^the \\""([^\\""]*)\\"" selected values:$"")
+    public void theSelectedValues(String name, DataTable values) {
+        multiDropDown(name).is().checked(values.values());
+    }","theSelectedValues","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/MultiDropDownSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","MultiDropDownSteps.java",".java","33","36"
+"548","When","When","
+    @When(""^(?:I |)check in the \\""([^\\""]*)\\"" values by number:$"")","    @When(""^(?:I |)check in the \\""([^\\""]*)\\"" values by number:$"")
+    public void iCheckInTheValuesByNumber(String name, DataTable values) {
+        List<Integer> intValues = values.values().stream().map(Integer::parseInt).collect(Collectors.toList());
+        multiDropDown(name).check(toIntArray(intValues));
+    }","iCheckInTheValuesByNumber","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/MultiDropDownSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","MultiDropDownSteps.java",".java","38","42"
+"549","When","When","
+    @When(""^(?:I |)check value \\""([^\\""]*)\\"" in the \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)check value \\""([^\\""]*)\\"" in the \\""([^\\""]*)\\""$"")
+    public void iCheckValueInThe(String value, String name) {
+        multiDropDown(name).check(value);
+    }","iCheckValueInThe","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/MultiDropDownSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","MultiDropDownSteps.java",".java","44","47"
+"550","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" selected value is \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" selected value is \\""([^\\""]*)\\""$"")
+    public void theSelectedValueIs(String name, String value) {
+        selectAssert(name).selected(value);
+    }","theSelectedValueIs","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/MultiDropDownSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","MultiDropDownSteps.java",".java","49","52"
+"551","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" values has item \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" values has item \\""([^\\""]*)\\""$"")
+    public void theValuesHasItem(String name, String value) {
+        selectAssert(name).values(hasItem(value));
+    }","theValuesHasItem","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/MultiDropDownSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","MultiDropDownSteps.java",".java","54","57"
+"552","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" has disabled item \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" has disabled item \\""([^\\""]*)\\""$"")
+    public void theHasDisabledItem(String name, String value) {
+        selectAssert(name).disabled(hasItem(value));
+    }","theHasDisabledItem","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/MultiDropDownSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","MultiDropDownSteps.java",".java","59","62"
+"553","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" has no enabled item \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" has no enabled item \\""([^\\""]*)\\""$"")
+    public void theHasNotEnabledItem(String name, String value) {
+        selectAssert(name).enabled(not(hasItem(value)));
+    }","theHasNotEnabledItem","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/MultiDropDownSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","MultiDropDownSteps.java",".java","64","67"
+"554","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" has enabled items:$"")","    @Then(""^the \\""([^\\""]*)\\"" has enabled items:$"")
+    public void theHasEnabledItems(String name, DataTable values) {
+        selectAssert(name).enabled(hasItems(values.values().toArray(new String[0])));
+    }","theHasEnabledItems","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/MultiDropDownSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","MultiDropDownSteps.java",".java","69","72"
+"555","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" contains items:$"")","    @Then(""^the \\""([^\\""]*)\\"" contains items:$"")
+    public void theContainsItems(String name, DataTable values) {
+        selectAssert(name).values(containsInAnyOrder(values.values().toArray(new String[0])));
+    }","theContainsItems","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/MultiDropDownSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","MultiDropDownSteps.java",".java","74","77"
+"537","When","When","
+    @When(""^(?:I |)set number \\""([^\\""]*)\\"" in \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)set number \\""([^\\""]*)\\"" in \\""([^\\""]*)\\""$"")
+    public void setNumber(String value, String name) {
+        numberSelector(name).setNumber(value);
+    }","setNumber","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/NumberSelectorSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","NumberSelectorSteps.java",".java","18","21"
+"538","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" number selector value equals to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" number selector value equals to \\""([^\\""]*)\\""$"")
+    public void getValue(String name, String value) {
+        numberSelector(name).has().number(is(Double.valueOf((value))));
+    }","getValue","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/NumberSelectorSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","NumberSelectorSteps.java",".java","23","26"
+"539","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" number selector min is \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" number selector min is \\""([^\\""]*)\\""$"")
+    public void getMin(String name, String value) {
+        numberSelector(name).has().min(is(Double.valueOf((value))));
+    }","getMin","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/NumberSelectorSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","NumberSelectorSteps.java",".java","28","31"
+"540","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" number selector max is \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" number selector max is \\""([^\\""]*)\\""$"")
+    public void getMax(String name, String value) {
+        numberSelector(name).has().max(is(Double.valueOf((value))));
+    }","getMax","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/NumberSelectorSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","NumberSelectorSteps.java",".java","33","36"
+"541","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" number selector step is \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" number selector step is \\""([^\\""]*)\\""$"")
+    public void getStep(String name, String value) {
+        numberSelector(name).has().step(is(Double.valueOf((value))));
+    }","getStep","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/NumberSelectorSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","NumberSelectorSteps.java",".java","38","41"
+"542","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" number selector value is greater or equal to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" number selector value is greater or equal to \\""([^\\""]*)\\""$"")
+    public void numberIsGreaterOrEqual(String name, String value) {
+        numberSelector(name).is().number(greaterThanOrEqualTo(Double.valueOf(value)));
+    }","numberIsGreaterOrEqual","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/NumberSelectorSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","NumberSelectorSteps.java",".java","43","46"
+"543","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" number selector value less or equal to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" number selector value less or equal to \\""([^\\""]*)\\""$"")
+    public void numberLessThanOrEqual(String name, String value) {
+        numberSelector(name).is().number(lessThanOrEqualTo(Double.valueOf(value)));
+    }","numberLessThanOrEqual","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/NumberSelectorSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","NumberSelectorSteps.java",".java","48","51"
+"544","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" number selector value is greater than \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" number selector value is greater than \\""([^\\""]*)\\""$"")
+    public void numberIsGreaterThan(String name, String value) {
+        numberSelector(name).is().number(greaterThan(Double.valueOf(value)));
+    }","numberIsGreaterThan","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/NumberSelectorSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","NumberSelectorSteps.java",".java","53","56"
+"545","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" number selector value less than \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" number selector value less than \\""([^\\""]*)\\""$"")
+    public void numberLessThan(String name, String value) {
+        numberSelector(name).is().number(lessThan(Double.valueOf(value)));
+    }","numberLessThan","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/NumberSelectorSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","NumberSelectorSteps.java",".java","58","61"
+"565","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" progress value greater or equal to ([0-9]+)$"")","    @Then(""^the \\""([^\\""]*)\\"" progress value greater or equal to ([0-9]+)$"")
+    public void valueGreaterOrEqualTo(String name, int value) {
+        progressBar(name).is().value(greaterThanOrEqualTo(value));
+    }","valueGreaterOrEqualTo","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/ProgressBarSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","ProgressBarSteps.java",".java","19","22"
+"566","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" progress value less or equal to ([0-9]+)$"")","    @Then(""^the \\""([^\\""]*)\\"" progress value less or equal to ([0-9]+)$"")
+    public void valueLessOrEqualTo(String name, int value) {
+        progressBar(name).is().value(lessThanOrEqualTo(value));
+    }","valueLessOrEqualTo","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/ProgressBarSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","ProgressBarSteps.java",".java","24","27"
+"556","When","When","
+    @When(""^(?:I |)select the radio button with \\""([^\\""]*)\\"" index from \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)select the radio button with \\""([^\\""]*)\\"" index from \\""([^\\""]*)\\""$"")
+    public void selectRadioIndex(int index, String name) {
+        radioButtons(name).select(index);
+    }","selectRadioIndex","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/RadioSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","RadioSteps.java",".java","20","23"
+"557","Then","Then","    @Then(""^the \\""([^\\""]*)\\"" consists of next values:$"")","    public void theConsistOfNextValues(String name, DataTable values) {
+        radioButtons(name).has().values(values.values());
+    }
+
+    @Then(""^the \\""([^\\""]*)\\"" contains \\""([^\\""]*)\\"" radio button$"")
+    public void theContainsRadioButton(String name, String value) {","theConsistOfNextValues","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/RadioSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","RadioSteps.java",".java","25","29"
+"558","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" contains \\""([^\\""]*)\\"" radio button$"")","    @Then(""^the \\""([^\\""]*)\\"" contains \\""([^\\""]*)\\"" radio button$"")
+    public void theContainsRadioButton(String name, String value) {
+        radioButtons(name).is().values(hasItem(value));
+    }","theContainsRadioButton","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/RadioSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","RadioSteps.java",".java","31","34"
+"559","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" contains \\""([^\\""]*)\\"" disabled radio button$"")","    @Then(""^the \\""([^\\""]*)\\"" contains \\""([^\\""]*)\\"" disabled radio button$"")
+    public void theContainsDisabledRadioButton(String name, String value) {
+        radioButtons(name).is().disabled(hasItem(value));
+    }","theContainsDisabledRadioButton","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/RadioSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","RadioSteps.java",".java","36","39"
+"560","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" does not contain \\""([^\\""]*)\\"" enabled radio button$"")","    @Then(""^the \\""([^\\""]*)\\"" does not contain \\""([^\\""]*)\\"" enabled radio button$"")
+    public void theDoesNotContainEnabledRadioButton(String name, String value) {
+        radioButtons(name).is().enabled(not(hasItem(value)));
+    }","theDoesNotContainEnabledRadioButton","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/RadioSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","RadioSteps.java",".java","41","44"
+"561","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" contains next enabled values:$"")","    @Then(""^the \\""([^\\""]*)\\"" contains next enabled values:$"")
+    public void theContainsNextValues(String name, DataTable values) {
+        for (String string : values.values()) {
+            radioButtons(name).is().enabled(hasItem(string));
+        }
+    }","theContainsNextValues","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/RadioSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","RadioSteps.java",".java","46","51"
+"562","When","When","
+    @When(""^(?:I |)set \\""([^\\""]*)\\"" value to ([0-9]+)$"")","    @When(""^(?:I |)set \\""([^\\""]*)\\"" value to ([0-9]+)$"")
+    public void installTo(String name, double value) {
+        range(name).setupValue(value);
+    }","installTo","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/RangeSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","RangeSteps.java",".java","19","22"
+"563","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" range value less or equal to ([0-9]+)$"")","    @Then(""^the \\""([^\\""]*)\\"" range value less or equal to ([0-9]+)$"")
+    public void rangeLessOrEqualTo(String name, double value) {
+        range(name).is().value(lessThanOrEqualTo(value));
+    }","rangeLessOrEqualTo","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/RangeSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","RangeSteps.java",".java","24","27"
+"564","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" range value greater or equal to ([0-9]+)$"")","    @Then(""^the \\""([^\\""]*)\\"" range value greater or equal to ([0-9]+)$"")
+    public void rangeGreaterOrEqualTo(String name, double value) {
+        range(name).is().value(greaterThanOrEqualTo(value));
+    }","rangeGreaterOrEqualTo","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/RangeSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","RangeSteps.java",".java","29","32"
+"567","When","When","    @When(""^(?:I |)click the cell \\\\(([^\\\\)]*)\\\\) in the \\""([^\\""]*)\\""(?: table|)$"")","    public void selectCell(String cellPair, String name) {
+        cell(name, cellPair).click();
+    }
+    //endregion
+
+    //#region Then
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has \\""([^\\""]*)\\"" columns$"")
+    public void assertColumnsCount(String name, int size) {","selectCell","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","33","37"
+"568","Then","Then","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has \\""([^\\""]*)\\"" columns$"")","    public void assertColumnsCount(String name, int size) {
+        table(name).assertThat().columns(hasSize(size));
+    }
+
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has \\""([^\\""]*)\\"" rows$"")
+    public void assertRowsCount(String name, int count) {","assertColumnsCount","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","38","44"
+"569","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has \\""([^\\""]*)\\"" rows$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has \\""([^\\""]*)\\"" rows$"")
+    public void assertRowsCount(String name, int count) {
+        table(name).has().size(count);
+    }","assertRowsCount","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","46","49"
+"570","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has at least \\""([^\\""]*)\\"" rows$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has at least \\""([^\\""]*)\\"" rows$"")
+    public void atLeastRows(String name, int count) {
+        table(name).has().size(greaterThanOrEqualTo(count));
+    }","atLeastRows","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","51","54"
+"571","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has not more than \\""([^\\""]*)\\"" rows$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has not more than \\""([^\\""]*)\\"" rows$"")
+    public void notMoreThan(String name, int count) {
+        table(name).has().size(lessThanOrEqualTo(count));
+    }","notMoreThan","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","56","59"
+"572","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has header:$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has header:$"")
+    public void assertHasItems(String name, DataTable values) {
+        table(name).has().columns(values.values());
+    }","assertHasItems","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","61","64"
+"573","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)preview is:$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)preview is:$"")
+    public void assertEqualsValues(String name, DataTable values) {
+        List<List<String>> content = values.asLists();
+        String preview = print(map(content, v -> print(map(v, String::trim), "" "")), "" "");
+        table(name).has().preview(preview);
+    }","assertEqualsValues","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","66","71"
+"574","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)is not empty$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)is not empty$"")
+    public void assertNotEmpty(String name) {
+        table(name).is().notEmpty();
+    }","assertNotEmpty","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","73","76"
+"575","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)is empty$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)is empty$"")
+    public void assertEmpty(String name) {
+        table(name).is().empty();
+    }","assertEmpty","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","78","81"
+"576","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has row with \\""([^\\""]*)\\"" in column \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has row with \\""([^\\""]*)\\"" in column \\""([^\\""]*)\\""$"")
+    public void assertHasRowContainValue(String name, String value, String column) {
+        table(name).has().rowThat(containsValue(value, inColumn(column)));
+    }","assertHasRowContainValue","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","83","86"
+"577","Then","Then","
+    @Then(""^all rows of the \\""([^\\""]*)\\"" (?:table |)contains \\""([^\\""]*)\\"" in column \\""([^\\""]*)\\""$"")","    @Then(""^all rows of the \\""([^\\""]*)\\"" (?:table |)contains \\""([^\\""]*)\\"" in column \\""([^\\""]*)\\""$"")
+    public void assertAllRowsContainValue(String name, String value, String column) {
+        table(name).assertThat().all().rows(containsValue(value, inColumn(column)));
+    }","assertAllRowsContainValue","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","88","91"
+"578","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has no rows which has \\""([^\\""]*)\\"" in column \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has no rows which has \\""([^\\""]*)\\"" in column \\""([^\\""]*)\\""$"")
+    public void assertNoRowsContainValue(String name, String value, String column) {
+        table(name).assertThat().no().rows(hasValue(value, inColumn(column)));
+    }","assertNoRowsContainValue","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","93","96"
+"579","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has at least \\""([^\\""]*)\\"" rows which contains \\""([^\\""]*)\\"" in column \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has at least \\""([^\\""]*)\\"" rows which contains \\""([^\\""]*)\\"" in column \\""([^\\""]*)\\""$"")
+    public void assertAtLeastRowsContainValue(String name, int rows, String value, String column) {
+        table(name).assertThat().atLeast(rows).rows(containsValue(value, inColumn(column)));
+    }","assertAtLeastRowsContainValue","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","98","101"
+"580","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has exact \\""([^\\""]*)\\"" rows which contains \\""([^\\""]*)\\"" in column \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has exact \\""([^\\""]*)\\"" rows which contains \\""([^\\""]*)\\"" in column \\""([^\\""]*)\\""$"")
+    public void assertExactRowsContainValue(String name, int rows, String value, String column) {
+        table(name).assertThat().exact(rows).rows(containsValue(value, inColumn(column)));
+    }","assertExactRowsContainValue","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","103","106"
+"581","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has exact \\""([^\\""]*)\\"" rows with \\""([^\\""]*)\\"" in column \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)has exact \\""([^\\""]*)\\"" rows with \\""([^\\""]*)\\"" in column \\""([^\\""]*)\\""$"")
+    public void assertExactRowsHaveValue(String name, int rows, String value, String column) {
+        table(name).assertThat().exact(rows).rows(hasValue(value, inColumn(column)));
+    }","assertExactRowsHaveValue","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","108","111"
+"582","Then","Then","
+    @Then(""^the cell \\\\(([^\\\\)]*)\\\\) in the \\""([^\\""]*)\\"" (?:table |)is selected$"")","    @Then(""^the cell \\\\(([^\\\\)]*)\\\\) in the \\""([^\\""]*)\\"" (?:table |)is selected$"")
+    public void isCellSelected(String cellPair, String name) {
+        cellIs(name, cellPair).selected();
+    }","isCellSelected","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","113","116"
+"583","Then","Then","
+    @Then(""^the cell \\\\(([^\\\\)]*)\\\\) in the \\""([^\\""]*)\\"" (?:table |)is deselected$"")","    @Then(""^the cell \\\\(([^\\\\)]*)\\\\) in the \\""([^\\""]*)\\"" (?:table |)is deselected$"")
+    public void isCellDeselected(String cellPair, String name) {
+        cellIs(name, cellPair).deselected();
+    }","isCellDeselected","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","118","121"
+"584","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)cell \\\\(([^\\\\)]*)\\\\) text equals to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)cell \\\\(([^\\\\)]*)\\\\) text equals to \\""([^\\""]*)\\""$"")
+    public void isHasText(String name, String cellPair, String text) {
+        cellIs(name, cellPair).text(text);
+    }","isHasText","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","123","126"
+"585","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)cell \\\\(([^\\\\)]*)\\\\) text contains \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)cell \\\\(([^\\\\)]*)\\\\) text contains \\""([^\\""]*)\\""$"")
+    public void isTextContains(String name, String cellPair, String text) {
+        cellIs(name, cellPair).text(containsString(text));
+    }","isTextContains","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","128","131"
+"586","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" (?:table |)cell \\\\(([^\\\\)]*)\\\\) text matches to \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" (?:table |)cell \\\\(([^\\\\)]*)\\\\) text matches to \\""([^\\""]*)\\""$"")
+    public void isTextMatches(String name, String cellPair, String regex) {
+        cellIs(name, cellPair).text(matchesPattern(regex));
+    }","isTextMatches","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TableSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TableSteps.java",".java","133","136"
+"587","When","When","
+    @When(""^(?:I |)input in the \\""([^\\""]*)\\"" line \\""([^\\""]*)\\""$"")","    @When(""^(?:I |)input in the \\""([^\\""]*)\\"" line \\""([^\\""]*)\\""$"")
+    public void addNewLine(String name, String line) {
+        textArea(name).addNewLine(line);
+    }","addNewLine","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TextAreaSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TextAreaSteps.java",".java","21","24"
+"600","When","When","
+    @When(""^(?:I |)input in the \\""([^\\""]*)\\"" lines$"")","    @When(""^(?:I |)input in the \\""([^\\""]*)\\"" lines$"")
+    public void inputIn(String name, List<String> lines) {
+        textArea(name).setLines(lines.toArray(new String[0]));
+    }","inputIn","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TextAreaSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TextAreaSteps.java",".java","26","29"
+"601","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" rows count equals \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" rows count equals \\""([^\\""]*)\\""$"")
+    public void rowsCountEquals(String name, int rows) {
+        textArea(name).is().rowsCount(is(rows));
+    }","rowsCountEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TextAreaSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TextAreaSteps.java",".java","31","34"
+"602","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" columns count equals \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" columns count equals \\""([^\\""]*)\\""$"")
+    public void colsCountEquals(String name, int cols) {
+        textArea(name).is().colsCount(is(cols));
+    }","colsCountEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TextAreaSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TextAreaSteps.java",".java","36","39"
+"603","Then","Then","
+    @Then(""^the lines in the \\""([^\\""]*)\\"" are equal$"")","    @Then(""^the lines in the \\""([^\\""]*)\\"" are equal$"")
+    public void linesInTextAreaAreEqual(String name, DataTable providedLines) {
+        List<String> fixedLines = providedLines.values().stream().map(s -> {
+            if (s == null) {
+                return """";
+            } else {
+                return s;
+            }
+        }).collect(Collectors.toList());
+        textArea(name).has().lines(fixedLines);
+    }","linesInTextAreaAreEqual","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TextAreaSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TextAreaSteps.java",".java","41","51"
+"604","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" minimal length equals \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" minimal length equals \\""([^\\""]*)\\""$"")
+    public void minLengthEquals(String name, int minLength) {
+        textArea(name).is().minlength(is(minLength));
+    }","minLengthEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TextAreaSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TextAreaSteps.java",".java","53","56"
+"605","Then","Then","
+    @Then(""^the \\""([^\\""]*)\\"" maximal length equals \\""([^\\""]*)\\""$"")","    @Then(""^the \\""([^\\""]*)\\"" maximal length equals \\""([^\\""]*)\\""$"")
+    public void maxLengthEquals(String name, int maxLength) {
+        textArea(name).is().maxlength(is(maxLength));
+    }","maxLengthEquals","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/TextAreaSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","TextAreaSteps.java",".java","58","61"
+"588","When","When","    @When(""^(?:I |)scroll to the bottom of the page$"")","    public void scrollToBottomOfPage() {
+        scrollToBottom();
+    }
+
+    @When(""^(?:I |)scroll to the top of the page$"")
+    public void scrollToTopOfPage() {","scrollToBottomOfPage","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/WebPageSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","WebPageSteps.java",".java","19","23"
+"589","When","When","
+    @When(""^(?:I |)scroll to the top of the page$"")","    @When(""^(?:I |)scroll to the top of the page$"")
+    public void scrollToTopOfPage() {
+        scrollToTop();
+    }","scrollToTopOfPage","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/WebPageSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","WebPageSteps.java",".java","25","28"
+"590","When","When","
+    @When(""^(?:I |)scroll \\""([0-9]+)\\"" px down$"")","    @When(""^(?:I |)scroll \\""([0-9]+)\\"" px down$"")
+    public void scrollNPxDownAndNPxUp(int x) {
+        scrollDown(x);
+    }","scrollNPxDownAndNPxUp","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/WebPageSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","WebPageSteps.java",".java","30","33"
+"591","When","When","
+    @When(""^(?:I |)scroll \\""([0-9]+)\\"" px up$"")","    @When(""^(?:I |)scroll \\""([0-9]+)\\"" px up$"")
+    public void scrollNPxUp(int x) {
+        scrollUp(x);
+    }","scrollNPxUp","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/WebPageSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","WebPageSteps.java",".java","35","38"
+"592","When","When","
+    @When(""^(?:I |)scroll \\""([0-9]+)\\"" px right$"")","    @When(""^(?:I |)scroll \\""([0-9]+)\\"" px right$"")
+    public void scrollNPxRight(int x) {
+        scrollRight(x);
+    }","scrollNPxRight","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/WebPageSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","WebPageSteps.java",".java","40","43"
+"593","When","When","
+    @When(""^(?:I |)scroll \\""([0-9]+)\\"" px left$"")","    @When(""^(?:I |)scroll \\""([0-9]+)\\"" px left$"")
+    public void scrollNPxLeft(int x) {
+        scrollLeft(x);
+    }","scrollNPxLeft","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/WebPageSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","WebPageSteps.java",".java","45","48"
+"594","When","When","
+    @When(""^(?:I |)zoom in \\""([0-9]+)\\"" times$"")","    @When(""^(?:I |)zoom in \\""([0-9]+)\\"" times$"")
+    public void zoomIn(int x) {
+        zoom(x);
+    }","zoomIn","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/WebPageSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","WebPageSteps.java",".java","50","53"
+"595","Then","Then","    @Then(""^the bottom of the page is reached$"")","    public void bottomOfPageReached() {
+        boolean execResult = isBottomOfThePage();
+        assertThat(execResult, is(true));
+    }
+
+    @Then(""^the top of the page is reached$"")
+    public void topOfPageReached() {","bottomOfPageReached","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/WebPageSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","WebPageSteps.java",".java","55","60"
+"596","Then","Then","
+    @Then(""^the top of the page is reached$"")","    @Then(""^the top of the page is reached$"")
+    public void topOfPageReached() {
+        boolean execResult = isTopOfThePage();
+        assertThat(execResult, is(true));
+    }","topOfPageReached","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/WebPageSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","WebPageSteps.java",".java","62","66"
+"597","Then","Then","
+    @Then(""^the page scrolled by \\""([0-9]+)\\"" px down$"")","    @Then(""^the page scrolled by \\""([0-9]+)\\"" px down$"")
+    public void pageScrolledDown(int y) {
+        int execResult = getInt(jsExecute(""return window.scrollY;""));
+        assertThat(execResult, greaterThan(SCROLLY + y-2));
+        assertThat(execResult, lessThan(SCROLLY + y+1));
+    }","pageScrolledDown","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/WebPageSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","WebPageSteps.java",".java","68","73"
+"598","Then","Then","
+    @Then(""^the page scrolled by \\""([0-9]+)\\"" px right$"")","    @Then(""^the page scrolled by \\""([0-9]+)\\"" px right$"")
+    public void pageScrolledRight(int x) {
+        int execResult = getInt(jsExecute(""return Math.ceil(window.scrollX);""));
+        assertThat(execResult, greaterThan(SCROLLX + x-2));
+        assertThat(execResult, lessThan(SCROLLX + x+1));
+    }","pageScrolledRight","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/WebPageSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","WebPageSteps.java",".java","75","80"
+"599","Then","Then","
+    @Then(""^the page is zoomed \\""([0-9]+)\\"" times$"")","    @Then(""^the page is zoomed \\""([0-9]+)\\"" times$"")
+    public void pageIsZoomed(double x) {
+        assertThat(zoomLevel(), is(x));
+    }","pageIsZoomed","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs/WebPageSteps.java","jdi-bdd/src/main/java/com/epam/jdi/bdd/stepdefs","WebPageSteps.java",".java","82","85"
+"606","Given","Given","    @Given(""^CUSTOM \\""([^\\""]*)\\"" STEP$"")","    public void customStep(String name) {
+    }
+}","customStep","test-examples/jdi-bdd-no-po-tests/src/test/java/cucumberTests/steps/UserStepdefs.java","test-examples/jdi-bdd-no-po-tests/src/test/java/cucumberTests/steps","UserStepdefs.java",".java","5","7"
