@@ -294,15 +294,22 @@ def semantic_search_step_definitions(query: str, runtime: ToolRuntime[GroundTrut
 @tool
 def get_project_structure():
     """Return a list of Java file paths in the project."""
-    project_workspace = shared_states.ProjectInfo.project_workspace
-    java_files = []
+    project_symbol_path = shared_states.ProjectInfo.project_symbol_path
 
-    for root, dirs, files in os.walk(project_workspace):
-        dirs[:] = [d for d in dirs if not d.startswith(".")]  # ignore hidden folders
+    df = pd.read_csv(project_symbol_path)
 
-        for file in files:
-            if file.endswith(".java"):
-                java_files.append(file)
+    if "file_path" not in df.columns:
+        return {"error": "CSV does not contain file_path column"}
+
+    java_files = (
+        df["file_path"]
+        .dropna()
+        .astype(str)
+        .apply(lambda p: p.replace("\\", "/").split("/")[-1])
+        .loc[lambda s: s.str.endswith(".java")]
+        .unique()
+        .tolist()
+    )
 
     return java_files
     
