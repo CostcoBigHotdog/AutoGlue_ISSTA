@@ -21,9 +21,8 @@ embeddings = OpenAIEmbeddings(
 
 # The current target project information 
 class ProjectInfo:
-    project_root = "/home/xinyu/projects/third_paper/tmp/metasfresh"
-    project_workspace = "/home/xinyu/projects/third_paper/tmp/metasfresh/backend/de.metas.cucumber"
-    meta_data_path = "/home/xinyu/projects/third_paper/dataset/Java/metasfresh metasfresh"
+    project_root = "/home/xinyu/projects/third_paper/tmp/cx-flow"
+    meta_data_path = "/home/xinyu/projects/third_paper/dataset/Java/checkmarx-ltd cx-flow"
     project_symbol_path = os.path.join(meta_data_path, "project_symbols.csv")
 
 

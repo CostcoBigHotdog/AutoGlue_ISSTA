@@ -138,6 +138,7 @@ You have access to the following tools to assist you:
 Guidelines:
 - Use get_project_structure to determine whether a file might be helpful based on its filename, and then use read_file_symbol_tree to read the symbol names inside that file.
 - When you want to view the concrete code for a specific symbol, or if obvious keywords appear in the request, use look_up_symbol_code to find the corresponding code snippets.
+- Do not be exhaustive, only check the relevant files and symbols.
 
 Return the useful code snippets that developer can use to generate the step definition code.
 In BDD, there are often higher-level helper functions that assist step definition implementation. You should find the simplest, most reliable APIs instead of reinventing the wheel.
@@ -168,7 +169,7 @@ async def call_project_retriever(request: str, runtime: ToolRuntime[GroundTruthT
 # ====== developer agent  ======
 class DeveloperResponse(BaseModel):
     result: str = Field(description="The generated Java step definition code")
-    reason: str = Field(description="The reasoning for the generation")
+    explanation: str = Field(description="The reasoning for the generation")
 
 developer_agent = create_agent(
     model=llm,
