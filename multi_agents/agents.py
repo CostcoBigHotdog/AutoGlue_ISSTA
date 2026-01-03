@@ -15,7 +15,7 @@ from langchain.agents import create_agent
 from langchain.agents.middleware import ToolCallLimitMiddleware
 
 from multi_agents import agent_tools
-from shared_states import GroundTruthType
+from shared_states import BDDRuntimeContext
 
 
 # ====== environment & logging settings ======
@@ -45,7 +45,7 @@ behavior_interpreter_agent = create_agent(
     middleware=[
         ToolCallLimitMiddleware(run_limit=30, exit_behavior='continue'),
     ],
-    context_schema=GroundTruthType,
+    context_schema=BDDRuntimeContext,
     system_prompt="""
 You are a Behavior Interpreter that supports the Behavior-Driven Development (BDD) process. Your role is to help developers understand the behavior expressed in a given Gherkin step, along with the context of its scenario and feature, so that they can write the correct step definition code.
 
@@ -58,7 +58,7 @@ What is the role of this step in the BDD test?
 What is the intended behavior of this step?
 """
 )
-async def run_behavior_interpreter(state: BDDState, runtime: ToolRuntime[GroundTruthType]):
+async def run_behavior_interpreter(state: BDDState, runtime: ToolRuntime[BDDRuntimeContext]):
     response = await behavior_interpreter_agent.ainvoke({"messages": state["messages"]}, context=runtime.context)
     logging.info(
         "Message within behavior_interpreter\n" +
@@ -80,7 +80,7 @@ bdd_retriever = create_agent(
     middleware=[
         ToolCallLimitMiddleware(run_limit=30, exit_behavior='continue'),
     ],
-    context_schema=GroundTruthType,
+    context_schema=BDDRuntimeContext,
     system_prompt="""
 You are a BDD retriever that retrieves Behavior-driven Development (BDD) context to help generate glue code from a Gherkin step.
 You have access to the following tools to assist you:
@@ -97,7 +97,7 @@ Guidelines:
 )
 
 @tool
-async def call_bdd_retriever(request: str, runtime: ToolRuntime[GroundTruthType]):
+async def call_bdd_retriever(request: str, runtime: ToolRuntime[BDDRuntimeContext]):
     """Call the BDD retriever to analyze other Gherkin steps and step definitions to help generate glue code from a Gherkin step."""
     logging.info(">>> calling BDD retriever")
     response = await bdd_retriever.ainvoke(
@@ -126,7 +126,7 @@ project_retriever = create_agent(
     middleware=[
         ToolCallLimitMiddleware(run_limit=30, exit_behavior='continue'),
     ],
-    context_schema=GroundTruthType,
+    context_schema=BDDRuntimeContext,
     system_prompt="""
 You are a project code retriever that explores the project codebase to locate relevant code snippets that help developers write step definition code for a given Gherkin step.
 
@@ -147,7 +147,7 @@ Do not generate step definition code yourself.
 )
 
 @tool
-async def call_project_retriever(request: str, runtime: ToolRuntime[GroundTruthType] ):
+async def call_project_retriever(request: str, runtime: ToolRuntime[BDDRuntimeContext] ):
     """Call the project retriever to explore project codebase and collect context for code generation."""
     logging.info(">>> calling Project retriever")
     response = await project_retriever.ainvoke(
@@ -177,7 +177,7 @@ developer_agent = create_agent(
         call_bdd_retriever,
         call_project_retriever,
     ],
-    context_schema=GroundTruthType,
+    context_schema=BDDRuntimeContext,
     system_prompt="""
 You are a developer working in Behavior-Driven Development (BDD). Your task is to write a Java step definition that implements a given Gherkin step.
 
@@ -192,7 +192,7 @@ Guidelines:
 """,
     response_format=DeveloperResponse,
 )
-async def run_developer(state: BDDState, runtime: ToolRuntime[GroundTruthType]):
+async def run_developer(state: BDDState, runtime: ToolRuntime[BDDRuntimeContext]):
     response = await developer_agent.ainvoke({"messages": state["messages"]}, {"recursion_limit": 100}, context=runtime.context)
     logging.info(
         "Message within developer\n" +
@@ -223,10 +223,10 @@ bdd_helper = workflow.compile()
 
 
 @traceable
-async def invoke_langgraph(gt: GroundTruthType, step_text: str):
+async def invoke_langgraph(runtime: BDDRuntimeContext, step_text: str):
     response = await bdd_helper.ainvoke(
         {"messages": [HumanMessage(content=f"Generate glue code for the step:\n{step_text}\n")]},
-        context=gt
+        context=runtime
     )
 
     logging.info(f"Full response keys: {list(response.keys())}")

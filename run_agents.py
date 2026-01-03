@@ -2,14 +2,13 @@ import logging
 import os
 from dotenv import load_dotenv
 import asyncio
-import contextvars
 import json
 import pandas as pd
 
 from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 
-import shared_states
-from shared_states import GroundTruthType
+
+from shared_states import BDDRuntimeContext, build_project_context, embeddings
 
 from multi_agents.agents import bdd_helper, invoke_langgraph
 
@@ -34,7 +33,7 @@ semaphore = asyncio.Semaphore(SEM_LIMIT)
 
 
 # ====== Async worker for each step ======
-async def process_step(step_item, step_definitions_df):
+async def process_step(step_item, step_definitions_df, project_info):
     """Generate glue code for one Gherkin step."""
     async with semaphore:
         # get all step info
@@ -55,7 +54,7 @@ async def process_step(step_item, step_definitions_df):
             logging.error(f"When get the ground truth info, step definition ID {step_def_id} not found in the dataset.")
             raise ValueError(f"Step definition ID {step_def_id} not found in step_definitions_df.")
 
-        gt:GroundTruthType = {
+        runtime:BDDRuntimeContext = {
             "feature": feature,
             "scenario": scenario,
             "step": step,
@@ -65,24 +64,26 @@ async def process_step(step_item, step_definitions_df):
             "start_line": start_line,
             "end_line": end_line,
             "code": code,
-            "step_definition_id": step_def_id
+            "step_definition_id": step_def_id,
+
+            "project_info": project_info
 
         }
 
-        logging.info(f"Processing step: {json.dumps(gt)}")
+        logging.info(f"Processing project {runtime['project_info']['project_name']}, step: {runtime['step']}")
 
 
         # send to LLM
-        structured_response = await invoke_langgraph(gt, step)
+        structured_response = await invoke_langgraph(runtime, step)
 
         # pack result
         return {
             "step": step,
             "step_definition_id": step_def_id,
-            "ground_truth_code": gt.get("code", ""),
+            "ground_truth_code": runtime.get("code", ""),
             "generated_code": structured_response.result if structured_response else "",
             # "context": structured_response.context if structured_response else "",
-            "reason": structured_response.reason if structured_response else ""
+            "explanation": structured_response.explanation if structured_response else ""
         }
     
 
@@ -90,19 +91,27 @@ async def process_step(step_item, step_definitions_df):
 # ====== Main async entry ======
 async def main():
     """Main async entry point."""
+    project_info = build_project_context(
+        project_name="metasfresh",
+        project_root="/home/xinyu/projects/third_paper/tmp/cx-flow",
+        meta_data_path="/home/xinyu/projects/third_paper/dataset/Java/checkmarx-ltd cx-flow",
+        embeddings=embeddings,
+    )
 
     # Load CSV data
-    scenarios_path = os.path.join(shared_states.ProjectInfo.meta_data_path, "scenarios.csv")
-    step_defs_path = os.path.join(shared_states.ProjectInfo.meta_data_path, "step_definitions.csv")
+    scenarios_path = os.path.join(project_info["meta_data_path"], "scenarios.csv")
+    step_defs_path = os.path.join(project_info["meta_data_path"], "step_definitions.csv")
     scenarios_df = pd.read_csv(scenarios_path)
     step_definitions_df = pd.read_csv(step_defs_path)
 
     # Only valid steps, drop duplicate step text
     valid_steps_df = scenarios_df[scenarios_df["step_definition_id"] != -1] 
     valid_steps_df.drop_duplicates(subset=["step"], inplace=True)
-    LIMIT = 1
-    valid_steps_df = valid_steps_df[:LIMIT]
+
+    # LIMIT = 1
+    # valid_steps_df = valid_steps_df[:LIMIT]
     # valid_steps_df = valid_steps_df[70:90]
+    valid_steps_df = valid_steps_df[6:9]
     # SEED = 100
     # valid_steps_df = valid_steps_df.sample(n=5, random_state=SEED)
 
@@ -113,7 +122,7 @@ async def main():
     # Create tasks
     tasks = []
     for step_item in valid_steps:
-        task = asyncio.create_task(process_step(step_item, step_definitions_df))
+        task = asyncio.create_task(process_step(step_item, step_definitions_df, project_info))
         tasks.append(task)
 
     # gather results

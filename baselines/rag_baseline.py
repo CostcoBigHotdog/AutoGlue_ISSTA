@@ -11,7 +11,7 @@ from langsmith import traceable
 from typing import List
 
 import shared_states
-from shared_states import GroundTruthType
+from shared_states import BDDRuntimeContext
 from multi_agents.agents import DeveloperResponse   # using the same structured response
 
 # ====== 环境配置 ======
@@ -62,7 +62,7 @@ class BM25State(MessagesState):
 
 
 # ====== 单节点：BM25 Few-shot 生成 ======
-async def run_bm25_baseline(state: BM25State, runtime: ToolRuntime[GroundTruthType]):
+async def run_bm25_baseline(state: BM25State, runtime: ToolRuntime[BDDRuntimeContext]):
     gt = runtime.context
     step_text = gt["step"]
     step_def_id = gt["step_definition_id"]
@@ -134,7 +134,7 @@ bm25_helper = workflow.compile()
 
 # ====== 调用入口 ======
 @traceable
-async def invoke_langgraph(gt: GroundTruthType, step_text: str):
+async def invoke_langgraph(gt: BDDRuntimeContext, step_text: str):
     """Invoke the BM25 baseline LangGraph to generate glue code."""
     response = await bm25_helper.ainvoke(
         {"messages": [HumanMessage(content=f"Generate glue code for step:\n{step_text}\n")]},
