@@ -4,16 +4,17 @@ from dotenv import load_dotenv
 import asyncio
 import json
 import pandas as pd
+import argparse
 
 from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 
 
 from shared_states import BDDRuntimeContext, build_project_context, embeddings
 
-from multi_agents.agents import bdd_helper, invoke_langgraph
+from multi_agents.agents import invoke_langgraph
 
 # baseline
-# from baselines.rag_baseline import bm25_helper as bdd_helper, invoke_langgraph
+# from baselines.rag_baseline import invoke_langgraph
 
 
 
@@ -54,23 +55,23 @@ async def process_step(step_item, step_definitions_df, project_info):
             logging.error(f"When get the ground truth info, step definition ID {step_def_id} not found in the dataset.")
             raise ValueError(f"Step definition ID {step_def_id} not found in step_definitions_df.")
 
-        runtime:BDDRuntimeContext = {
-            "feature": feature,
-            "scenario": scenario,
-            "step": step,
+        runtime = BDDRuntimeContext(
+            feature=feature,
+            scenario=scenario,
+            step=step,
 
-            "symbol": symbol,
-            "file_path": file_path,
-            "start_line": start_line,
-            "end_line": end_line,
-            "code": code,
-            "step_definition_id": step_def_id,
+            symbol=symbol,
+            file_path=file_path,
+            start_line=start_line,
+            end_line=end_line,
+            code=code,
+            step_definition_id=step_def_id,
 
-            "project_info": project_info
+            project_info=project_info,
+        )
 
-        }
 
-        logging.info(f"Processing project {runtime['project_info']['project_name']}, step: {runtime['step']}")
+        logging.info(f"Processing project {runtime.project_info.project_name}, step: {runtime.step}")
 
 
         # send to LLM
@@ -80,9 +81,8 @@ async def process_step(step_item, step_definitions_df, project_info):
         return {
             "step": step,
             "step_definition_id": step_def_id,
-            "ground_truth_code": runtime.get("code", ""),
+            "ground_truth_code": runtime.code,
             "generated_code": structured_response.result if structured_response else "",
-            # "context": structured_response.context if structured_response else "",
             "explanation": structured_response.explanation if structured_response else ""
         }
     
@@ -90,17 +90,18 @@ async def process_step(step_item, step_definitions_df, project_info):
 
 # ====== Main async entry ======
 async def main():
-    """Main async entry point."""
+    args = parse_args()
+
     project_info = build_project_context(
-        project_name="metasfresh",
-        project_root="/home/xinyu/projects/third_paper/tmp/cx-flow",
-        meta_data_path="/home/xinyu/projects/third_paper/dataset/Java/checkmarx-ltd cx-flow",
+        project_name=args.project_name,
+        project_root=args.project_root,
+        meta_data_path=args.meta_data_path,
         embeddings=embeddings,
     )
 
     # Load CSV data
-    scenarios_path = os.path.join(project_info["meta_data_path"], "scenarios.csv")
-    step_defs_path = os.path.join(project_info["meta_data_path"], "step_definitions.csv")
+    scenarios_path = os.path.join(project_info.meta_data_path, "scenarios.csv")
+    step_defs_path = os.path.join(project_info.meta_data_path, "step_definitions.csv")
     scenarios_df = pd.read_csv(scenarios_path)
     step_definitions_df = pd.read_csv(step_defs_path)
 
@@ -108,11 +109,12 @@ async def main():
     valid_steps_df = scenarios_df[scenarios_df["step_definition_id"] != -1] 
     valid_steps_df.drop_duplicates(subset=["step"], inplace=True)
 
+    # select a subset for testing only
     # LIMIT = 1
     # valid_steps_df = valid_steps_df[:LIMIT]
     # valid_steps_df = valid_steps_df[70:90]
-    valid_steps_df = valid_steps_df[6:9]
-    # SEED = 100
+    valid_steps_df = valid_steps_df[20:21]
+    # SEED = 114514
     # valid_steps_df = valid_steps_df.sample(n=5, random_state=SEED)
 
     # Turn into list of dict for iterating
@@ -136,11 +138,37 @@ async def main():
         else:
             final.append(res)
 
-    save_path = f"output/12_21.json"
-    # save_path = "baseline_results.json"
+    output_dir = os.path.join("output", "java", project_info.project_name)
+    os.makedirs(output_dir, exist_ok=True)
+    save_path = os.path.join(output_dir, "results_01_03.json")
+    # save_path = os.path.join(output_dir, "baseline_results.json")
+
     with open(save_path, "w", encoding="utf-8") as f:
         json.dump(final, f, indent=2, ensure_ascii=False)
     logging.info(f"All valid steps processed. Results saved to {save_path}.")
+
+
+def parse_args():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--project_name",
+        type=str,
+        required=True
+    )
+    parser.add_argument(
+        "--project_root",
+        type=str,
+        required=True
+    )
+    parser.add_argument(
+        "--meta_data_path",
+        type=str,
+        required=True
+    )
+
+    return parser.parse_args()
+
 
 # ====== Run script ======
 if __name__ == "__main__":

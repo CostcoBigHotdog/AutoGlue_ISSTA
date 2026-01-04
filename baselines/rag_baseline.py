@@ -10,7 +10,6 @@ from langchain_core.messages import HumanMessage
 from langsmith import traceable
 from typing import List
 
-import shared_states
 from shared_states import BDDRuntimeContext
 from multi_agents.agents import DeveloperResponse   # using the same structured response
 
@@ -64,11 +63,11 @@ class BM25State(MessagesState):
 # ====== 单节点：BM25 Few-shot 生成 ======
 async def run_bm25_baseline(state: BM25State, runtime: ToolRuntime[BDDRuntimeContext]):
     gt = runtime.context
-    step_text = gt["step"]
-    step_def_id = gt["step_definition_id"]
+    step_text = gt.step
+    step_def_id = gt.step_definition_id
 
     # ====== 加载数据路径（完全复用 shared_states） ======
-    meta_path = shared_states.ProjectInfo.meta_data_path
+    meta_path = runtime.context.project_info.meta_data_path
     scenarios_path = os.path.join(meta_path, "scenarios.csv")
     step_defs_path = os.path.join(meta_path, "step_definitions.csv")
 
@@ -115,7 +114,7 @@ Only output the Java step definition code (annotation + method), nothing else.""
 
     structured = DeveloperResponse(
         result=response.content,
-        reason="Generated using BM25 few-shot retrieval baseline."
+        explanation="Generated using BM25 few-shot retrieval baseline."
     )
 
     return {

@@ -43,7 +43,7 @@ behavior_interpreter_agent = create_agent(
         agent_tools.view_step_definition_for_gherkin_step
     ],
     middleware=[
-        ToolCallLimitMiddleware(run_limit=30, exit_behavior='continue'),
+        ToolCallLimitMiddleware(run_limit=8, exit_behavior='continue'),
     ],
     context_schema=BDDRuntimeContext,
     system_prompt="""
@@ -78,7 +78,7 @@ bdd_retriever = create_agent(
         agent_tools.semantic_search_step_definitions
     ],
     middleware=[
-        ToolCallLimitMiddleware(run_limit=30, exit_behavior='continue'),
+        ToolCallLimitMiddleware(run_limit=8, exit_behavior='continue'),
     ],
     context_schema=BDDRuntimeContext,
     system_prompt="""
@@ -87,7 +87,7 @@ You have access to the following tools to assist you:
 - semantic_search_gherkin_steps: Search for similar Gherkin steps in the project to find reusable implementations.
 - semantic_search_step_definitions: Search for relevant step definitions in the project to find reusable implementations.
 
-Return the relevant information to help generate the step definition code.
+Return the selected Gherkin steps and step definitions as few-shot examples that are most useful for guiding step definition generation.
 
 Guidelines:
 - Do not be exhaustive, only return the most relevant results that can help generate the step definition code. Do not return information that is not directly relevant.
@@ -124,7 +124,9 @@ project_retriever = create_agent(
         agent_tools.look_up_symbol_code
     ],
     middleware=[
-        ToolCallLimitMiddleware(run_limit=30, exit_behavior='continue'),
+        ToolCallLimitMiddleware(tool_name="get_project_structure", run_limit=1, exit_behavior='continue'),
+        ToolCallLimitMiddleware(tool_name="read_file_symbol_tree", run_limit=8, exit_behavior='continue'),
+        ToolCallLimitMiddleware(tool_name="look_up_symbol_code", run_limit=20, exit_behavior='continue'),
     ],
     context_schema=BDDRuntimeContext,
     system_prompt="""
@@ -140,8 +142,7 @@ Guidelines:
 - When you want to view the concrete code for a specific symbol, or if obvious keywords appear in the request, use look_up_symbol_code to find the corresponding code snippets.
 - Do not be exhaustive, only check the relevant files and symbols.
 
-Return the useful code snippets that developer can use to generate the step definition code.
-In BDD, there are often higher-level helper functions that assist step definition implementation. You should find the simplest, most reliable APIs instead of reinventing the wheel.
+Return the useful code snippets that developer can use to generate the step definition code, prefer the minimal implementations that clearly fulfill the requirements.
 Do not generate step definition code yourself.
 """
 )
@@ -152,7 +153,6 @@ async def call_project_retriever(request: str, runtime: ToolRuntime[BDDRuntimeCo
     logging.info(">>> calling Project retriever")
     response = await project_retriever.ainvoke(
         {"messages": [HumanMessage(content=request)]},
-        {"recursion_limit": 100},
         context = runtime.context
     )
 
@@ -177,6 +177,10 @@ developer_agent = create_agent(
         call_bdd_retriever,
         call_project_retriever,
     ],
+    middleware=[
+        ToolCallLimitMiddleware(tool_name="call_bdd_retriever",run_limit=1, exit_behavior='continue'),
+        ToolCallLimitMiddleware(tool_name="call_project_retriever",run_limit=1, exit_behavior='continue'),
+    ],
     context_schema=BDDRuntimeContext,
     system_prompt="""
 You are a developer working in Behavior-Driven Development (BDD). Your task is to write a Java step definition that implements a given Gherkin step.
@@ -186,14 +190,15 @@ You have access to the following agents to assist you:
 - call_project_retriever: use this to inspect the project codebase for relevant APIs, classes, and symbols.
 
 Guidelines:
-- Favor the simplest, most reliable APIs and minimal implementations that clearly fulfill the step intent.
+- First use call_bdd_retriever to find similar Gherkin steps and step definitions that can be use as few-shot examples. Then use call_project_retriever to explore the project codebase to check for relevant code snippets and APIs.
+- Only select the minimal implementations that clearly fulfill the step role.
 - Output only the step definition code: the step annotation (e.g., @Given, @When, @Then) plus the method signature and method body. Do NOT include imports, package or class declarations, comments, or any extra text.
-- Be concise and produce a short reason for your choices in the structured response.
+- Produce a short reason for your choices in the structured response.
 """,
     response_format=DeveloperResponse,
 )
 async def run_developer(state: BDDState, runtime: ToolRuntime[BDDRuntimeContext]):
-    response = await developer_agent.ainvoke({"messages": state["messages"]}, {"recursion_limit": 100}, context=runtime.context)
+    response = await developer_agent.ainvoke({"messages": state["messages"]}, context=runtime.context)
     logging.info(
         "Message within developer\n" +
         "\n".join(m.pretty_repr() for m in response["messages"])

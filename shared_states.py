@@ -2,6 +2,7 @@ import os
 from typing_extensions import TypedDict
 from typing import Any
 from dotenv import load_dotenv
+from dataclasses import dataclass
 
 from langchain_chroma import Chroma
 from langchain_openai import OpenAIEmbeddings
@@ -17,8 +18,8 @@ embeddings = OpenAIEmbeddings(
     base_url="https://openrouter.ai/api/v1",
 )
 
-
-class ProjectInfo(TypedDict):
+@dataclass
+class ProjectInfo:
     # project path
     project_name: str
     project_root: str
@@ -31,7 +32,8 @@ class ProjectInfo(TypedDict):
 
 
 # The current target step ground truth information
-class BDDRuntimeContext(TypedDict):
+@dataclass
+class BDDRuntimeContext:
     # ground truth info
     feature: str
     scenario: str   
@@ -48,7 +50,7 @@ class BDDRuntimeContext(TypedDict):
     project_info: ProjectInfo
 
 
-def build_project_context(project_name: str, project_root: str, meta_data_path: str, embeddings):
+def build_project_context(project_name: str, project_root: str, meta_data_path: str, embeddings) -> ProjectInfo:
     steps_vector_db_dir = meta_data_path + "/steps_vector_db"
     glue_code_vector_db_dir = meta_data_path + "/glue_code_vector_db"
 
@@ -64,12 +66,12 @@ def build_project_context(project_name: str, project_root: str, meta_data_path: 
         embedding_function=embeddings,
     )
 
-    return {
-        "project_name": project_name,
-        "project_root": project_root,
-        "meta_data_path": meta_data_path,
-        "project_symbol_path": meta_data_path + "/project_symbols.csv",
-        "steps_vectorstore": steps_vectorstore,
-        "glue_code_vectorstore": glue_code_vectorstore,
-    }
+    return ProjectInfo(
+        project_name=project_name,
+        project_root=project_root,
+        meta_data_path=meta_data_path,
+        project_symbol_path=os.path.join(meta_data_path, "project_symbols.csv"),
+        steps_vectorstore=steps_vectorstore,
+        glue_code_vectorstore=glue_code_vectorstore,
+    )
 
