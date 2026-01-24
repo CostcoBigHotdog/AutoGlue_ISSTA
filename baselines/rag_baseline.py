@@ -38,7 +38,7 @@ def retrieve_similar_steps(
     query: str,
     exclude_id: int,
     df: pd.DataFrame,
-    top_k: int = 5,
+    top_k: int = 3,
 ):
     query_tokens = query.split()
     scores = bm25.get_scores(query_tokens)
@@ -48,6 +48,8 @@ def retrieve_similar_steps(
     for idx in ranked_indices:
         step_id = int(df.iloc[idx]["step_definition_id"])
         if step_id == exclude_id:
+            continue
+        if step_id == -1:
             continue
         results.append(df.iloc[idx])
         if len(results) >= top_k:
@@ -82,7 +84,7 @@ async def run_bm25_baseline(state: BM25State, runtime: ToolRuntime[BDDRuntimeCon
     # ====== BM25 检索 ======
     bm25, corpus = build_bm25(scenarios_df)
     similar_rows = retrieve_similar_steps(
-        bm25, corpus, step_text, step_def_id, scenarios_df, top_k=5
+        bm25, corpus, step_text, step_def_id, scenarios_df, top_k=3
     )
 
     # ====== few-shot 组装 ======
