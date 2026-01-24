@@ -4,7 +4,7 @@ import logging
 import os
 
 import shared_states
-from shared_states import GroundTruthType
+from shared_states import BDDRuntimeContext
 
 
 def connect_project_db():
@@ -12,7 +12,7 @@ def connect_project_db():
     return sqlite3.connect(shared_states.ProjectInfo.project_symbol_database_path)
 
 
-def extract_code_from_range_with_mask(gt: GroundTruthType, abs_file_path: str, start_line: int, end_line: int, context_lines: int = 0) -> str | None:
+def extract_code_from_range_with_mask(runtime: BDDRuntimeContext, abs_file_path: str, start_line: int, end_line: int, context_lines: int = 0) -> str | None:
     """
     Extract code from a file within the given JDTLS range.
     JDTLS/LSP: range.end is exclusive.
@@ -20,13 +20,13 @@ def extract_code_from_range_with_mask(gt: GroundTruthType, abs_file_path: str, s
     Skip lines that belong to the Ground Truth region.
     """
     try:
-        if gt is None:
+        if runtime is None:
             logging.error("Ground Truth is None, cannot extract snippet.")
             return None
 
         gt_file_path = os.path.join(
-            shared_states.ProjectInfo.project_root,
-            gt.get("file_path")
+            runtime.project_info.project_root,
+            runtime.file_path
         )
 
         with open(abs_file_path, "r", encoding="utf-8") as f:
@@ -40,7 +40,7 @@ def extract_code_from_range_with_mask(gt: GroundTruthType, abs_file_path: str, s
         for i in range(start_idx, end_idx):
             if (
                 abs_file_path == gt_file_path
-                and gt.get("start_line") <= i < gt.get("end_line")
+                and runtime.start_line <= i < runtime.end_line
             ):
                 continue
 
