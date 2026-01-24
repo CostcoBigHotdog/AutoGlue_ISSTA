@@ -11,25 +11,31 @@ from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 
 from shared_states import BDDRuntimeContext, build_project_context, embeddings
 
-from multi_agents.agents import invoke_langgraph
+# ====== settings ======
+# default
+# from multi_agents.agents import invoke_langgraph
+# save_file = "multi_agent.json"
 
 # baseline
 # from baselines.rag_baseline import invoke_langgraph
+# save_file = "rag_baseline_new.json"
+# from baselines.few_shot_baseline import invoke_langgraph
+# save_file = "few_shot_baseline.json"
+# from baselines.prompt_baseline import invoke_langgraph
+# save_file = "prompt_baseline.json"
 
+# ablation
+# from baselines.wo_project_ablation import invoke_langgraph
+# save_file = "wo_project_ablation.json"
+from baselines.wo_rag_ablation import invoke_langgraph
+save_file = "wo_rag_ablation.json"
+# from baselines.wo_interpreter_ablation import invoke_langgraph
+# save_file = "wo_interpreter_ablation.json"
 
-
-# ====== logging settings ======
-LOG_PATH = "logs/run_agents.log"
-logging.basicConfig(
-    filename=LOG_PATH,
-    filemode='w',
-    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    level=logging.INFO
-)
 
 
 # ====== Global concurrency limit ======
-SEM_LIMIT = 10
+SEM_LIMIT = 20
 semaphore = asyncio.Semaphore(SEM_LIMIT)
 
 
@@ -99,21 +105,30 @@ async def main():
         embeddings=embeddings,
     )
 
+    # logging settings
+    LOG_PATH = f"logs/run_agents_{project_info.project_name}.log"
+    logging.basicConfig(
+        filename=LOG_PATH,
+        filemode='w',
+        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+        level=logging.INFO
+    )
+
     # Load CSV data
     scenarios_path = os.path.join(project_info.meta_data_path, "scenarios.csv")
     step_defs_path = os.path.join(project_info.meta_data_path, "step_definitions.csv")
     scenarios_df = pd.read_csv(scenarios_path)
     step_definitions_df = pd.read_csv(step_defs_path)
 
-    # Only valid steps, drop duplicate step text
+    # Only valid steps, drop duplicate step text, drop duplicate step_definition_id
     valid_steps_df = scenarios_df[scenarios_df["step_definition_id"] != -1] 
     valid_steps_df.drop_duplicates(subset=["step"], inplace=True)
+    valid_steps_df = valid_steps_df.drop_duplicates(subset=["step_definition_id"])
 
     # select a subset for testing only
     # LIMIT = 1
     # valid_steps_df = valid_steps_df[:LIMIT]
     # valid_steps_df = valid_steps_df[70:90]
-    valid_steps_df = valid_steps_df[20:21]
     # SEED = 114514
     # valid_steps_df = valid_steps_df.sample(n=5, random_state=SEED)
 
@@ -140,8 +155,7 @@ async def main():
 
     output_dir = os.path.join("output", "java", project_info.project_name)
     os.makedirs(output_dir, exist_ok=True)
-    save_path = os.path.join(output_dir, "results_01_03.json")
-    # save_path = os.path.join(output_dir, "baseline_results.json")
+    save_path = os.path.join(output_dir, save_file)
 
     with open(save_path, "w", encoding="utf-8") as f:
         json.dump(final, f, indent=2, ensure_ascii=False)
