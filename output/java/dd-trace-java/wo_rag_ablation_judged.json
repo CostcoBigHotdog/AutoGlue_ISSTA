@@ -1,0 +1,47 @@
+[
+  {
+    "step": "Given a calculator I just turned on",
+    "step_definition_id": 1188,
+    "ground_truth_code": "  @Given(\"a calculator I just turned on\")\n  public void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n  }",
+    "generated_code": "@Given(\"a calculator I just turned on\")\npublic void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n}",
+    "explanation": "Matches existing project step implementations: it creates a fresh Calculator instance (calc field) to represent a newly powered-on calculator. This is minimal and consistent with other step defs found in the codebase.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue method is identical to the ground-truth: it initializes a new Calculator instance for the 'just turned on' state. It correctly implements the Gherkin step semantics, uses the appropriate API, and has no missing or incorrect behavior."
+  },
+  {
+    "step": "Given the previous entries:\n| first | second | operation |\n| 1 | 1 | + |\n| 2 | 1 | + |",
+    "step_definition_id": 1196,
+    "ground_truth_code": "  @Given(\"the previous entries:\")\n  public void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n      calc.push(entry.first);\n      calc.push(entry.second);\n      calc.push(entry.operation);\n    }\n  }",
+    "generated_code": "@Given(\"the previous entries:\")\npublic void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n        calc.push(entry.getFirst());\n        calc.push(entry.getSecond());\n        calc.push(entry.getOperation());\n    }\n}",
+    "explanation": "This step accepts a Cucumber DataTable mapped to List<Entry> (POJO with getters). It seeds the Calculator instance (calc) by pushing each row's first, second, and operation in order so subsequent steps see the prior entries.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated code implements the same semantics as the ground truth: it iterates the Entry list and pushes first, second, and operation for each entry. Using getters instead of direct field access is equivalent and appropriate in Java (and often preferable). No behavior is missing or incorrect."
+  },
+  {
+    "step": "Given a flaky calculator I just turned on",
+    "step_definition_id": 1198,
+    "ground_truth_code": "  @Given(\"a flaky calculator I just turned on\")\n  public void a_flaky_calculator_I_just_turned_on() {\n    calc = new Calculator(++flakyCounter < 3);\n  }",
+    "generated_code": "@Given(\"a flaky calculator I just turned on\")\npublic void a_flaky_calculator_I_just_turned_on() {\n  calc = new Calculator(true);\n}",
+    "explanation": "Instantiates the test Calculator in its \"broken/flaky\" mode by passing true to the constructor. This sets up a reproducible flaky calculator instance in the scenario context (matches existing project Calculator API).",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated code always constructs the Calculator as flaky (new Calculator(true)), whereas the ground-truth step makes the calculator flaky only for the first two creations using ++flakyCounter < 3. This changes the step semantics: it omits incrementing/checking flakyCounter and will keep the calculator flaky every time, breaking scenarios that expect it to stop being flaky after a couple of attempts. Fix: replicate the ground-truth logic (e.g., calc = new Calculator(++flakyCounter < 3)); also ensure flakyCounter is a field with appropriate initialization/thread-safety if needed."
+  },
+  {
+    "step": "And I add <a> and <b>",
+    "step_definition_id": 1189,
+    "ground_truth_code": "  @When(\"I add {int} and {int}\")\n  public void adding(int arg1, int arg2) {\n    calc.push(arg1);\n    calc.push(arg2);\n    calc.push(\"+\");\n  }",
+    "generated_code": "@And(\"I add {int} and {int}\")\npublic void i_add_and(int a, int b) {\n    calc.push(a);\n    calc.push(b);\n    calc.push(\"+\");\n}",
+    "explanation": "Use Cucumber expression with {int} to match scenario outline placeholders <a> and <b>. Reuse the existing Calculator helper (calc) by pushing the two integers then the \"+\" operator, matching the project's established pattern for calculator steps and keeping the implementation minimal.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step matches the Gherkin text and implements the same behavior as the ground-truth: it pushes the two integers and the \"+\" operator onto calc. Using @And is acceptable for matching an \"And\" step (Cucumber step annotations are interchangeable for matching), so there is no missing or incorrect behavior."
+  },
+  {
+    "step": "Then the result is <c>",
+    "step_definition_id": 1190,
+    "ground_truth_code": "  @Then(\"the result is {int}\")\n  public void the_result_is(double expected) {\n    assertEquals(expected, calc.value());\n  }",
+    "generated_code": "@Then(\"the result is (.+)\")\npublic void the_result_is(String expected) {\n    Object actual = calc.value();\n    if (actual instanceof Number) {\n        try {\n            double exp = Double.parseDouble(expected);\n            org.junit.Assert.assertEquals(exp, ((Number) actual).doubleValue(), 1e-6);\n        } catch (NumberFormatException e) {\n            org.junit.Assert.fail(\"Expected a numeric value but got: \" + expected);\n        }\n    } else {\n        org.junit.Assert.assertEquals(expected, String.valueOf(actual));\n    }\n}",
+    "explanation": "I used a single String parameter (regex \".+\") so the step can accept Example Outline placeholders like <c> without requiring quotes. The code retrieves the prior result via the existing calc.value() (matching the project's CalculatorSteps pattern) and attempts numeric comparison when the actual is a Number, otherwise compares as strings. Assertions use fully-qualified JUnit calls to avoid adding imports.",
+    "llm_judge_score": 4.0,
+    "llm_judge_rationale": "The generated glue captures the main intent: it compares the expected value to calc.value(), parsing numeric expected strings and comparing numeric actuals (using a small delta). It also tolerantly handles non-numeric actuals by comparing string forms. Differences from the ground-truth: the step binding uses a loose regex instead of the {int} expression and takes the expected as String rather than a numeric parameter; comparison uses a tolerance (1e-6) rather than exact equality. These are reasonable/harmless deviations but not an exact one-to-one match, so this is a high-quality partial/exact match."
+  }
+]

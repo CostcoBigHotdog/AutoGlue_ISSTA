@@ -1,0 +1,37 @@
+[
+  {
+    "step": "Given a calculator I just turned on",
+    "step_definition_id": 1188,
+    "ground_truth_code": "  @Given(\"a calculator I just turned on\")\n  public void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n  }",
+    "generated_code": "  @Given(\"a calculator I just turned on\")\n  public void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n  }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given the previous entries:\n| first | second | operation |\n| 1 | 1 | + |\n| 2 | 1 | + |",
+    "step_definition_id": 1196,
+    "ground_truth_code": "  @Given(\"the previous entries:\")\n  public void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n      calc.push(entry.first);\n      calc.push(entry.second);\n      calc.push(entry.operation);\n    }\n  }",
+    "generated_code": "@Given(\"the previous entries:\")\npublic void the_previous_entries(io.cucumber.datatable.DataTable table) {\n    List<Map<String, String>> rows = table.asMaps(String.class, String.class);\n    for (Map<String, String> row : rows) {\n        double first = Double.parseDouble(row.get(\"first\"));\n        double second = Double.parseDouble(row.get(\"second\"));\n        String op = row.get(\"operation\");\n        calc.push(first);\n        calc.push(second);\n        switch (op) {\n            case \"+\": calc.add(); break;\n            case \"-\": calc.subtract(); break;\n            case \"*\": calc.multiply(); break;\n            case \"/\": calc.divide(); break;\n            default: throw new IllegalArgumentException(\"Unknown operation: \" + op);\n        }\n    }\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And I add <a> and <b>",
+    "step_definition_id": 1189,
+    "ground_truth_code": "  @When(\"I add {int} and {int}\")\n  public void adding(int arg1, int arg2) {\n    calc.push(arg1);\n    calc.push(arg2);\n    calc.push(\"+\");\n  }",
+    "generated_code": "@And(\"I add {int} and {int}\")\npublic void i_add_a_and_b(int a, int b) {\n  calc.add(a, b);\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then the result is <c>",
+    "step_definition_id": 1190,
+    "ground_truth_code": "  @Then(\"the result is {int}\")\n  public void the_result_is(double expected) {\n    assertEquals(expected, calc.value());\n  }",
+    "generated_code": "@Then(\"the result is {int}\")\npublic void theResultIs(int c) {\n    org.junit.Assert.assertEquals(c, calc.pop());\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given a flaky calculator I just turned on",
+    "step_definition_id": 1198,
+    "ground_truth_code": "  @Given(\"a flaky calculator I just turned on\")\n  public void a_flaky_calculator_I_just_turned_on() {\n    calc = new Calculator(++flakyCounter < 3);\n  }",
+    "generated_code": "  @Given(\"a flaky calculator I just turned on\")\n  public void a_flaky_calculator_I_just_turned_on() {\n    calc = new FlakyCalculator();\n  }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  }
+]

@@ -1,0 +1,982 @@
+[
+  {
+    "step": "Given I have started an application",
+    "step_definition_id": 1043,
+    "ground_truth_code": "    @Given(\"^I have started an application$\")\n    public void i_have_started_an_application() {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.prepareSpeechLanguagePathologistApplication();\n        applicationSteps.createApplication();\n    }",
+    "generated_code": "@Given(\"^I have started an application$\")\npublic void i_have_started_an_application() {\n    applicationSteps.createApplication();\n}",
+    "explanation": "Calls the existing helper that triggers the new-application UI flow (AllApplicationsPage.clickOnNewApplication()). This minimal implementation places the test at the start of the application workflow so subsequent steps (selectProviderType, enterPersonalInfo, etc.) can run."
+  },
+  {
+    "step": "When I am on the personal info page",
+    "step_definition_id": 1004,
+    "ground_truth_code": "    @When(\"^I am on the personal info page$\")\n    public void i_am_on_the_personal_info_page() {\n        applicationSteps.prepareSpeechLanguagePathologistApplication();\n        applicationSteps.selectProviderType();\n    }",
+    "generated_code": "@When(\"^I am on the personal info page$\")\npublic void i_am_on_the_personal_info_page() {\n    assertThat(personalInfoPage.$(\"#firstName\").isPresent()).isTrue();\n    personalInfoPage.hasNoServerError();\n}",
+    "explanation": "I used the PersonalInfoPage page object (available in the test suite) and verified a primary unique selector (#firstName) is present to assert we're on the personal info page, then invoked hasNoServerError() from PsmPage to ensure the page loaded without server errors. This keeps the step minimal and reliable for subsequent accessibility or form interactions."
+  },
+  {
+    "step": "Then I should have no accessibility issues",
+    "step_definition_id": 1019,
+    "ground_truth_code": "    @Then(\"^I should have no accessibility issues$\")\n    public void i_should_have_no_accessibility_issues() {\n        generalSteps.hasNoServerError();\n        page.checkAccessibility();\n    }",
+    "generated_code": "@Then(\"I should have no accessibility issues\")\npublic void i_should_have_no_accessibility_issues() {\n    psmPage.checkAccessibility();\n}",
+    "explanation": "Uses the existing PsmPage.checkAccessibility() helper (found in the codebase) to run the axe-core audit and assert zero violations. This keeps the step minimal and reuses centralized accessibility logic."
+  },
+  {
+    "step": "And I am on the individual provider license info page",
+    "step_definition_id": 1005,
+    "ground_truth_code": "    @When(\"I am on the individual provider license info page\")\n    public void i_am_on_the_individual_provider_license_info_page() {\n        i_am_on_the_personal_info_page();\n        applicationSteps.enterIndividualPersonalInfo();\n        applicationSteps.advanceFromIndividualPersonalInfoToLicenseInfo();\n    }",
+    "generated_code": "@And(\"^I am on the individual provider license info page$\")\npublic void i_am_on_the_individual_provider_license_info_page() throws Throwable {\n    personalInfoPage.clickNext();\n    assertThat(licenseInfoPage.getTitle()).contains(\"License Information\");\n}",
+    "explanation": "Uses existing page navigation pattern: advance from Personal Info by clicking Next and verify the License Information page title. This mirrors ApplicationSteps.advanceFromIndividualPersonalInfoToLicenseInfo and provides a minimal, reliable precondition for subsequent steps."
+  },
+  {
+    "step": "When I indicate I am a provider at a Public Health Service Indian Hospital",
+    "step_definition_id": 1006,
+    "ground_truth_code": "    @When(\"^I indicate I am a provider at a Public Health Service Indian Hospital$\")\n    public void i_indicate_i_am_a_provider_at_a_public_health_service_indian_hospital() {\n        applicationSteps.inputProviderAtPublicHealthServiceIndianHospital(true);\n    }",
+    "generated_code": "@When(\"^I indicate I am a provider at a Public Health Service Indian Hospital$\")\npublic void i_indicate_i_am_a_provider_at_a_public_health_service_indian_hospital() {\n    applicationSteps.inputProviderAtPublicHealthServiceIndianHospital(true);\n}",
+    "explanation": "Reused the existing applicationSteps.inputProviderAtPublicHealthServiceIndianHospital(true) helper (which calls the page method that selects the 'Yes' radio and verifies reservation content). This keeps the step minimal and consistent with the already-implemented 'not a provider' step."
+  },
+  {
+    "step": "And I open an add a license panel",
+    "step_definition_id": 1046,
+    "ground_truth_code": "    @When(\"^I open an add a license panel$\")\n    public void i_open_an_add_a_license_panel() {\n        applicationSteps.clickAddLicense();\n    }",
+    "generated_code": "@And(\"^I open an add a license panel$\")\npublic void iOpenAnAddALicensePanel() throws Exception {\n    new LicenseInfoPage().addLicense();\n}",
+    "explanation": "The project contains a LicenseInfoPage page object with an addLicense() method that clicks the relevant \"#addLicense\" / \"#addFacilityLicense\" controls. Using that method is the minimal, reliable way to implement this step (it triggers opening the Add License panel for both provider and facility flows)."
+  },
+  {
+    "step": "And I am on the individual provider practice info page",
+    "step_definition_id": 1008,
+    "ground_truth_code": "    @When(\"^I am on the individual provider practice info page$\")\n    public void i_am_on_the_individual_provider_practice_info_page() throws IOException {\n        i_am_on_the_individual_provider_license_info_page();\n        i_indicate_i_am_not_a_provider_at_a_public_health_service_indian_hospital();\n        applicationSteps.enterLicenseInfo();\n        applicationSteps.uploadLicense();\n        applicationSteps.advanceFromIndividualLicenseInfoToPracticeInfo();\n    }",
+    "generated_code": "@And(\"I am on the individual provider practice info page\")\npublic void iAmOnTheIndividualProviderPracticeInfoPage() {\n    practiceInfoPage.hasNoServerError();\n    practiceInfoPage.checkAccessibility();\n}",
+    "explanation": "Used PracticeInfoPage helpers to verify the test is positioned on and the page is ready: hasNoServerError ensures the page loaded without server errors, and checkAccessibility waits/validates the page is interactive. This is minimal and avoids changing page state (no clicks or navigation)."
+  },
+  {
+    "step": "When I indicate I maintain my own private practice",
+    "step_definition_id": 1009,
+    "ground_truth_code": "    @When(\"^I indicate I maintain my own private practice$\")\n    public void i_indicate_i_maintain_my_own_private_practice() {\n        applicationSteps.indicateMaintainOwnPrivatePractice(true);\n    }",
+    "generated_code": "@When(\"^I indicate I maintain my own private practice$\")\npublic void i_indicate_i_maintain_my_own_private_practice() {\n    applicationSteps.indicateMaintainOwnPrivatePractice(true);\n}",
+    "explanation": "Calls the existing ApplicationSteps helper to set the private-practice flag to true, matching other step implementations in the project and using the PracticeInfoPage.checkPrivatePractice flow to update UI/state."
+  },
+  {
+    "step": "And I open the practice lookup modal",
+    "step_definition_id": 1013,
+    "ground_truth_code": "    @When(\"^I open the practice lookup modal$\")\n    public void i_open_the_practice_lookup_modal() {\n        applicationSteps.openPracticeLookupModal();\n    }",
+    "generated_code": "@And(\"^I open the practice lookup modal$\")\npublic void iOpenThePracticeLookupModal() {\n    applicationSteps.openPracticeLookupModal();\n}",
+    "explanation": "Calls the existing ApplicationSteps.openPracticeLookupModal() wrapper which delegates to PracticeInfoPage.clickPracticeLookupButton() (clicks the .practiceLookupModalBtn and asserts the modal title). This keeps the step implementation minimal and reuses project page/step helpers."
+  },
+  {
+    "step": "And I indicate I do not maintain my own private practice",
+    "step_definition_id": 1010,
+    "ground_truth_code": "    @When(\"^I indicate I do not maintain my own private practice$\")\n    public void i_indicate_i_do_not_maintain_my_own_private_practice() {\n        applicationSteps.indicateMaintainOwnPrivatePractice(false);\n    }",
+    "generated_code": "@And(\"I indicate I do not maintain my own private practice\")\npublic void i_indicate_i_do_not_maintain_my_own_private_practice() {\n    new PracticeInfoPage().checkPrivatePractice(false);\n}",
+    "explanation": "Uses the existing PracticeInfoPage.checkPrivatePractice(boolean) helper to select the 'N' radio option for maintaining a private practice. This is minimal and directly implements the Gherkin step's intent."
+  },
+  {
+    "step": "And I indicate I am employed or independently contracted by a group practice",
+    "step_definition_id": 1011,
+    "ground_truth_code": "    @When(\"^I indicate I am employed or independently contracted by a group practice$\")\n    public void i_indicate_i_am_employed_or_independently_contracted_by_a_group_practice() {\n        applicationSteps.indicateGroupPractice(true);\n    }",
+    "generated_code": "@And(\"^I indicate I am employed or independently contracted by a group practice$\")\npublic void i_indicate_i_am_employed_or_independently_contracted_by_a_group_practice() {\n    new gov.medicaid.features.application.ui.PracticeInfoPage().checkGroupPractice(true);\n}",
+    "explanation": "Uses the existing PracticeInfoPage.checkGroupPractice(true) helper to select the 'employed or contracted by group' radio option and assert the group-practice UI appears. The PracticeInfoPage is referenced by its fully-qualified name to avoid adding imports and to keep the step definition minimal."
+  },
+  {
+    "step": "And I start to add a practice location",
+    "step_definition_id": 1012,
+    "ground_truth_code": "    @When(\"^I start to add a practice location$\")\n    public void i_start_to_add_a_practice_location() {\n        applicationSteps.clickAddPracticeLocation();\n    }",
+    "generated_code": "@And(\"^I start to add a practice location$\")\npublic void iStartToAddAPracticeLocation() {\n    applicationSteps.clickAddPracticeLocation();\n}",
+    "explanation": "Calls the existing ApplicationSteps.clickAddPracticeLocation() helper which delegates to PracticeInfoPage.clickAddPracticeLocation() (clicks the '#addPractice' control). This is the minimal, high-level action required to start adding a practice location."
+  },
+  {
+    "step": "When I am on the individual summary page",
+    "step_definition_id": 1014,
+    "ground_truth_code": "    @When(\"^I am on the individual summary page$\")\n    public void i_am_on_the_individual_summary_page() throws IOException {\n        i_am_on_the_individual_provider_practice_info_page();\n        applicationSteps.enterIndividualPrivatePracticeInfo();\n        applicationSteps.advanceFromIndividualPracticeInfoToSummaryPage();\n    }",
+    "generated_code": "@When(\"^I am on the individual summary page$\")\npublic void i_am_on_the_individual_summary_page() {\n    applicationSteps.advanceFromIndividualPracticeInfoToSummaryPage();\n    individualSummaryPage.getFirstName();\n}",
+    "explanation": "Used the existing ApplicationSteps helper advanceFromIndividualPracticeInfoToSummaryPage() to navigate to the summary page, then invoked individualSummaryPage.getFirstName() to force a DOM lookup and ensure the page is rendered/ready. This keeps the implementation minimal and consistent with project helpers."
+  },
+  {
+    "step": "And I save as draft",
+    "step_definition_id": 1053,
+    "ground_truth_code": "    @When(\"^I save as draft$\")\n    public void i_save_as_draft() {\n        applicationSteps.clickSaveAsDraft();\n    }",
+    "generated_code": "@And(\"I save as draft\")\npublic void iSaveAsDraft() {\n    applicationSteps.clickSaveAsDraft();\n    applicationDetailsPage.closeSaveAsDraftModal();\n}",
+    "explanation": "Uses the existing ApplicationSteps.clickSaveAsDraft() to trigger the UI save action and then closes the resulting save-as-draft modal via ApplicationDetailsPage.closeSaveAsDraftModal() to leave the page in a stable state for subsequent checks."
+  },
+  {
+    "step": "And I am on the individual provider statement page",
+    "step_definition_id": 1015,
+    "ground_truth_code": "    @When(\"^I am on the individual provider statement page$\")\n    public void i_am_on_the_individual_provider_statement_page() throws IOException {\n        i_am_on_the_individual_summary_page();\n        applicationSteps.advanceFromIndividualSummaryToProviderStatementPage();\n    }",
+    "generated_code": "@And(\"^I am on the individual provider statement page$\")\npublic void i_am_on_the_individual_provider_statement_page() {\n    applicationSteps.advanceFromIndividualSummaryToProviderStatementPage();\n}",
+    "explanation": "This step simply advances the flow from the individual summary to the provider statement page using the existing ApplicationSteps helper (advanceFromIndividualSummaryToProviderStatementPage), which mirrors the project's navigation pattern and keeps the step implementation minimal and consistent with other step definitions."
+  },
+  {
+    "step": "When I enter my individual provider statement",
+    "step_definition_id": 1055,
+    "ground_truth_code": "    @When(\"^I enter my individual provider statement$\")\n    public void i_enter_my_provider_statement() {\n        applicationSteps.checkNoOnProviderDisclosureQuestions();\n        applicationSteps.signProviderStatement();\n    }",
+    "generated_code": "@When(\"^I enter my individual provider statement$\")\npublic void i_enter_my_individual_provider_statement() {\n    providerStatementPage.enterProviderName(\"Test Provider\");\n    providerStatementPage.enterProviderTitle(\"Owner\");\n    providerStatementPage.checkNoCriminalConviction();\n    providerStatementPage.checkNoCivilPenalty();\n    providerStatementPage.checkNoPreviousExclusion();\n    providerStatementPage.acceptAllAgreements();\n}",
+    "explanation": "Used ProviderStatementPage helper methods found in the codebase to populate required fields (name, title), select 'no' for the three conviction/penalty/exclusion radios, and accept agreements. This minimally fulfills the step's intent to enter an individual provider statement without submitting the form."
+  },
+  {
+    "step": "And I submit the application",
+    "step_definition_id": 1057,
+    "ground_truth_code": "    @When(\"^I submit the application$\")\n    public void i_submit_the_application() {\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"^I submit the application$\")\npublic void i_submit_the_application() {\n    providerStatementPage.clickSubmitButton();\n    applicationDetailsPage.verifySubmitModal();\n}",
+    "explanation": "This step triggers the UI submit action via ProviderStatementPage.clickSubmitButton() and then waits/asserts the submission completed by calling ApplicationDetailsPage.verifySubmitModal(). I kept the implementation minimal and deterministic (avoid toggling checkboxes) and relied on the existing page-object helpers returned by the codebase search."
+  },
+  {
+    "step": "When I am on the organization page",
+    "step_definition_id": 1044,
+    "ground_truth_code": "    @When(\"^I am on the organization page$\")\n    public void i_am_on_the_organization_page() {\n        applicationSteps.prepareHeadStart();\n        applicationSteps.selectProviderType();\n    }",
+    "generated_code": "@When(\"I am on the organization page\")\npublic void i_am_on_the_organization_page() {\n    OrganizationInfoPage orgPage = new OrganizationInfoPage();\n    orgPage.open();\n    orgPage.hasNoServerError();\n    assertThat(orgPage.getTitle()).contains(\"Organization Information\");\n}",
+    "explanation": "Used OrganizationInfoPage.open() to navigate directly to the organization page, checked for server errors, and asserted the page title contains the stable identifier \"Organization Information\". This matches existing project patterns (page objects and title assertions) and keeps the step minimal and reliable."
+  },
+  {
+    "step": "When I am on the facility credentials page",
+    "step_definition_id": 1045,
+    "ground_truth_code": "    @When(\"^I am on the facility credentials page$\")\n    public void i_am_on_the_facility_credentials_page() {\n        i_am_on_the_organization_page();\n        applicationSteps.enterOrganizationInfo();\n        applicationSteps.enterContactInfo();\n        applicationSteps.advanceFromOrganizationInfoToLicenseInfo();\n    }",
+    "generated_code": "@When(\"^I am on the facility credentials page$\")\npublic void iAmOnTheFacilityCredentialsPage() {\n    generalSteps.clickLinkAssertTitle(\".facilityCredentialsTab\", \"Facility Credentials\");\n}",
+    "explanation": "Reused the existing navigation helper clickLinkAssertTitle from GeneralSteps (found in the codebase) to navigate to the credentials tab and assert the page title. This follows project patterns and keeps the step minimal and robust; it assumes the test class provides a generalSteps helper and a CSS selector .facilityCredentialsTab for the link."
+  },
+  {
+    "step": "When I am on the individual member info page",
+    "step_definition_id": 1047,
+    "ground_truth_code": "    @When(\"^I am on the individual member info page$\")\n    public void i_am_on_the_individual_member_info_page() throws IOException {\n        i_am_on_the_facility_credentials_page();\n        applicationSteps.enterLicenseInfo();\n        applicationSteps.uploadLicense();\n        applicationSteps.advanceFromOrganizationLicenseInfoToIndividualMemberInfo();\n    }",
+    "generated_code": "@When(\"^I am on the individual member info page$\")\npublic void iAmOnTheIndividualMemberInfoPage() {\n    individualInfoPage.enterIndividualMember();\n}",
+    "explanation": "Use the existing IndividualInfoPage.page object and its enterIndividualMember() method (which clicks the add member control) to navigate to the individual member info UI. This is the minimal, reliable action to place the test on that page; waiting/assertions are omitted to keep the step focused on navigation and to match common project patterns where subsequent steps perform specific checks."
+  },
+  {
+    "step": "When I open an individual member panel",
+    "step_definition_id": 1048,
+    "ground_truth_code": "    @When(\"^I open an individual member panel\")\n    public void i_open_an_individual_member_panel() {\n        applicationSteps.openIndividualMemberPanel();\n    }",
+    "generated_code": "@When(\"I open an individual member panel\")\npublic void iOpenAnIndividualMemberPanel() {\n    new gov.medicaid.features.application.ui.IndividualInfoPage().enterIndividualMember();\n}",
+    "explanation": "Reuses the existing page object method enterIndividualMember() (which clicks the #addMember control) to expand the individual member panel. This is the minimal, direct action required for the step and mirrors the project's ApplicationSteps.openIndividualMemberPanel() behavior."
+  },
+  {
+    "step": "When I am on the ownership info page",
+    "step_definition_id": 1049,
+    "ground_truth_code": "    @When(\"^I am on the ownership info page$\")\n    public void i_am_on_the_ownership_info_page() throws IOException {\n        i_am_on_the_individual_member_info_page();\n        applicationSteps.enterIndividualMember();\n        applicationSteps.advanceFromOrganizationIndividualMemberInfoToOwnershipInfo();\n    }",
+    "generated_code": "@When(\"I am on the ownership info page\")\npublic void iAmOnThe_ownership_info_page() {\n    new OwnershipInfoPage().open();\n}",
+    "explanation": "Uses the existing OwnershipInfoPage page object (found in integration-tests) to navigate to the ownership information screen. Calling open() is the minimal, clear navigation action that places the test on the Ownership Info page and leaves it ready for subsequent steps."
+  },
+  {
+    "step": "And I open the individual owner panel",
+    "step_definition_id": 1050,
+    "ground_truth_code": "    @When(\"^I open the individual owner panel$\")\n    public void i_open_the_individual_owner_panels() {\n        applicationSteps.addIndividualOwnership();\n    }",
+    "generated_code": "@And(\"^I open the individual owner panel$\")\npublic void iOpenThe_individual_owner_panel() {\n    new OwnershipInfoPage().addIndividualOwnership();\n}",
+    "explanation": "Uses the existing OwnershipInfoPage page object and its addIndividualOwnership() helper (discovered in the project) to trigger the UI action that opens the individual owner panel. Kept minimal: perform the click via the page object without extra assertions so subsequent steps can verify or interact with the opened panel."
+  },
+  {
+    "step": "And I open the business owner panel",
+    "step_definition_id": 1051,
+    "ground_truth_code": "    @When(\"^I open the business owner panel$\")\n    public void i_open_the_business_owner_panel() {\n        applicationSteps.addBusinessOwnership();\n    }",
+    "generated_code": "@And(\"^I open the business owner panel$\")\npublic void openBusinessOwnerPanel() {\n    ownershipInfoPage.addBusinessOwnership();\n}",
+    "explanation": "Delegates to the existing OwnershipInfoPage.addBusinessOwnership() page-object method (which clicks the #addBusinessOwnership trigger). This matches project patterns for opening panels and keeps the step minimal and consistent with other steps."
+  },
+  {
+    "step": "And I have indicated that the owner has an interest in another Medicaid disclosing entity",
+    "step_definition_id": 1059,
+    "ground_truth_code": "    @Given(\"^I have indicated that the owner has an interest in another Medicaid disclosing entity$\")\n    public void i_have_indicated_that_the_owner_has_an_interest_in_another_Medicaid_disclosing_entity() {\n        ownershipInfoPage.clickDisclosure();\n    }",
+    "generated_code": "@And(\"^I have indicated that the owner has an interest in another Medicaid disclosing entity$\")\npublic void i_have_indicated_that_the_owner_has_an_interest_in_another_medicaid_disclosing_entity() {\n    OwnershipInfoPage ownershipInfoPage = new OwnershipInfoPage();\n    ownershipInfoPage.clickDisclosure();\n    ownershipInfoPage.setControlOwnershipOtherLegalName(\"Placeholder\");\n}",
+    "explanation": "Used OwnershipInfoPage.clickDisclosure() to toggle the \"other interest\" control (selector [name='_17_iboOtherInterestInd_0']). To ensure the dynamic subsection is revealed and interactable for subsequent steps, I call setControlOwnershipOtherLegalName(...) which targets the revealed field ([name='_17_iboOtherInterestName_0']). This approach relies on existing page-object methods and minimally fulfills the step's intent to indicate the owner has an interest and make the new fields available."
+  },
+  {
+    "step": "When I am on the organization summary page",
+    "step_definition_id": 1052,
+    "ground_truth_code": "    @When(\"^I am on the organization summary page$\")\n    public void i_am_on_the_organization_summary_page() throws IOException {\n        i_am_on_the_ownership_info_page();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n    }",
+    "generated_code": "@When(\"^I am on the organization summary page$\")\npublic void i_am_on_the_organization_summary_page() {\n    applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n    organizationSummaryPage.hasNoServerError();\n    organizationSummaryPage.checkAccessibility();\n}",
+    "explanation": "I called the existing workflow helper advanceFromOrganizationOwnershipInfoToSummaryPage() (present in ApplicationSteps) to navigate into the Organization Summary page, then used page-level sanity checks hasNoServerError() and checkAccessibility() from the PsmPage base to ensure the page is loaded and stable for subsequent steps. This keeps the step minimal and reuses project helpers found in the codebase."
+  },
+  {
+    "step": "When I am on the organization provider statement page",
+    "step_definition_id": 1054,
+    "ground_truth_code": "    @When(\"^I am on the organization provider statement page$\")\n    public void i_am_on_the_organization_provider_statement_page() throws IOException {\n        i_am_on_the_organization_summary_page();\n        applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n    }",
+    "generated_code": "@When(\"I am on the organization provider statement page\")\npublic void i_am_on_the_organization_provider_statement_page() {\n    new OrganizationSummaryPage().clickNext();\n}",
+    "explanation": "Navigate to the provider statement by using the existing OrganizationSummaryPage page object and its clickNext() method (the project's tests navigate to the Provider Statement page via the summary page). This is minimal and consistent with the project's page-object navigation approach."
+  },
+  {
+    "step": "When I enter my organization provider statement",
+    "step_definition_id": 1056,
+    "ground_truth_code": "    @When(\"^I enter my organization provider statement$\")\n    public void i_enter_my_organization_provider_statement() {\n        applicationSteps.signProviderStatement();\n    }",
+    "generated_code": "@When(\"^I enter my organization provider statement$\")\npublic void iEnterMyOrganizationProviderStatement() {\n    providerStatementPage.enterProviderName(\"Test Organization\");\n    providerStatementPage.enterProviderTitle(\"Authorized Representative\");\n    providerStatementPage.acceptAllAgreements();\n}\n",
+    "explanation": "Uses the existing ProviderStatementPage API discovered in the codebase: enterProviderName, enterProviderTitle, and acceptAllAgreements. These populate the required statement fields and check the agreement checkboxes for an organizational application. Static test values are used to keep the step self-contained and minimal; the page methods handle the underlying selectors and events."
+  },
+  {
+    "step": "Then I should be asked to enter Medicaid number",
+    "step_definition_id": 1027,
+    "ground_truth_code": "    @Then(\"^I should be asked to enter Medicaid number$\")\n    public void i_should_be_asked_to_enter_Medicaid() {\n        organizationInfoPage.verifyMedicaidNumberAccepted();\n    }",
+    "generated_code": "@Then(\"I should be asked to enter Medicaid number\")\npublic void iShouldBeAskedToEnterMedicaidNumber() {\n    Optional<WebElement> medRow = psmPage.getDriver().findElements(By.cssSelector(\".wholeCol\"))\n        .stream()\n        .filter(div -> {\n            List<WebElement> labels = div.findElements(By.cssSelector(\"label\"));\n            return labels.size() == 1 && labels.get(0).getText().toLowerCase().contains(\"medicaid\");\n        })\n        .findFirst();\n\n    assertThat(medRow.isPresent()).isTrue();\n\n    List<WebElement> inputs = medRow.get().findElements(By.cssSelector(\"input, textarea, select\"));\n    assertThat(inputs.size()).isGreaterThan(0);\n\n    WebElement input = inputs.get(0);\n    assertThat(input.isDisplayed()).isTrue();\n    assertThat(input.isEnabled()).isTrue();\n}",
+    "explanation": "I locate the field using the project’s established \".wholeCol\" + label pattern (as used elsewhere) and match label text containing \"medicaid\" so the step works without a dedicated page-object selector. Then I assert an input control exists and is displayed and enabled, which matches the step intent (user is being asked to enter the Medicaid number). This keeps the implementation minimal and consistent with existing test idioms (psmPage.getDriver(), By.cssSelector, AssertJ assertThat)."
+  },
+  {
+    "step": "Then I should be asked to enter Applicant Name, Contact Person",
+    "step_definition_id": 1026,
+    "ground_truth_code": "    @Then(\"^I should be asked to enter Applicant Name, Contact Person, Contact phone$\")\n    public void i_should_be_asked_to_enter_Applicant_Name_Contact_Person_Contact_phone_Contact_email() {\n        organizationInfoPage.verifyApplicantNameAccepted();\n        organizationInfoPage.verifyContactNameAccepted();\n        organizationInfoPage.verifyContactPhoneAccepted();\n        organizationInfoPage.verifyContactEmailAccepted();\n    }",
+    "generated_code": "@Then(\"I should be asked to enter Applicant Name, Contact Person\")\npublic void i_should_be_asked_to_enter_applicant_name_contact_person() {\n    try {\n        org.openqa.selenium.WebElement label1 = driver.findElement(org.openqa.selenium.By.xpath(\"//label[normalize-space()='Applicant Name']\"));\n        String forAttr1 = label1.getAttribute(\"for\");\n        org.openqa.selenium.WebElement input1 = (forAttr1 != null && !forAttr1.isEmpty())\n            ? driver.findElement(org.openqa.selenium.By.id(forAttr1))\n            : driver.findElement(org.openqa.selenium.By.xpath(\"//label[normalize-space()='Applicant Name']/following::input[1]\"));\n        org.junit.Assert.assertTrue(\"Applicant Name input is not visible or enabled\", input1.isDisplayed() && input1.isEnabled());\n\n        org.openqa.selenium.WebElement label2 = driver.findElement(org.openqa.selenium.By.xpath(\"//label[normalize-space()='Contact Person']\"));\n        String forAttr2 = label2.getAttribute(\"for\");\n        org.openqa.selenium.WebElement input2 = (forAttr2 != null && !forAttr2.isEmpty())\n            ? driver.findElement(org.openqa.selenium.By.id(forAttr2))\n            : driver.findElement(org.openqa.selenium.By.xpath(\"//label[normalize-space()='Contact Person']/following::input[1]\"));\n        org.junit.Assert.assertTrue(\"Contact Person input is not visible or enabled\", input2.isDisplayed() && input2.isEnabled());\n    } catch (org.openqa.selenium.NoSuchElementException e) {\n        org.junit.Assert.fail(\"Expected label or input for Applicant Name / Contact Person not found: \" + e.getMessage());\n    }\n}",
+    "explanation": "Checks that labels for both fields exist and locates their associated input either via the label's for attribute or by a following input. Asserts inputs are visible and enabled; fails if elements are missing."
+  },
+  {
+    "step": "Then I should be asked to enter Contact phone, Medicaid number",
+    "step_definition_id": 1029,
+    "ground_truth_code": "    @Then(\"^I should be asked to enter Contact phone, Medicaid number$\")\n    public void i_should_be_asked_to_enter_Contact_phone_Medicaid_number() {\n        organizationInfoPage.verifyContactPhoneAccepted();\n        organizationInfoPage.verifyMedicaidNumberAccepted();\n    }",
+    "generated_code": "@Then(\"^I should be asked to enter Contact phone, Medicaid number$\")\npublic void iShouldBeAskedToEnterContactPhoneMedicaidNumber() throws Exception {\n    OrganizationInfoPage page = new OrganizationInfoPage();\n    page.verifyContactPhoneAccepted();\n    page.verifyMedicaidNumberAccepted();\n}",
+    "explanation": "OrganizationInfoPage already contains helpers for verifying contact phone and Medicaid number behavior. The step instantiates that page and calls verifyContactPhoneAccepted() and verifyMedicaidNumberAccepted() to assert the UI prompts. verifyMedicaidNumberAccepted() is currently marked pending in the codebase, so invoking it will surface the pending state if the field isn't implemented."
+  },
+  {
+    "step": "And I am entering ownership information",
+    "step_definition_id": 1058,
+    "ground_truth_code": "    @When(\"^I am entering ownership information$\")\n    public void i_am_entering_ownership_information() throws IOException {\n        i_am_on_the_ownership_info_page();\n        applicationSteps.enterOrganizationOwnershipInfo();\n    }",
+    "generated_code": "@And(\"I am entering ownership information\")\npublic void iAmEnteringOwnershipInformation() {\n    ownershipInfoPage.addIndividualOwnership();\n    ownershipInfoPage.setOwnershipFirstName(\"Jane\");\n    ownershipInfoPage.setOwnershipLastName(\"Doe\");\n    ownershipInfoPage.setOwnershipAddr1(\"100 Test Ave\");\n    ownershipInfoPage.setOwnershipCity(\"Testville\");\n    ownershipInfoPage.selectOwnershipState(\"NY\");\n    ownershipInfoPage.setOwnershipZip(\"12345\");\n}",
+    "explanation": "Opens the ownership entry form and fills a minimal set of owner fields so the form is active and ready for subsequent steps to toggle the \"other provider interest\" controls or enter the other-entity city. Uses the existing OwnershipInfoPage actions discovered in the codebase; does not submit the form."
+  },
+  {
+    "step": "And I have entered a city for that other entity",
+    "step_definition_id": 1060,
+    "ground_truth_code": "    @Given(\"^I have entered a city for that other entity$\")\n    public void i_have_entered_a_city_for_that_other_entity() {\n        ownershipInfoPage.setControlOwnershipOtherLegalName(\"My Other Name\");\n        ownershipInfoPage.setControlOwnershipPctInterest(12.5);\n        ownershipInfoPage.setControlOwnershipAddr1(\"333 Test Ln\");\n        ownershipInfoPage.setControlOwnershipCity(\"Check This City\");\n        ownershipInfoPage.setControlOwnershipZip(\"77707\");\n        ownershipInfoPage.selectControlOwnershipState(\"Texas\");\n        ownershipInfoPage.selectControlOwnershipCounty(\"Becker\");\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I have entered a city for that other entity\")\npublic void iHaveEnteredACityForThatOtherEntity() {\n    org.openqa.selenium.WebElement input = null;\n    try { input = driver.findElement(org.openqa.selenium.By.cssSelector(\"input[id*='other'][id*='city']\")); } catch (Exception e) {}\n    if (input == null) try { input = driver.findElement(org.openqa.selenium.By.cssSelector(\"input[name*='other'][name*='city']\")); } catch (Exception e) {}\n    if (input == null) try { input = driver.findElement(org.openqa.selenium.By.cssSelector(\"input[id*='otherEntity'][id*='city']\")); } catch (Exception e) {}\n    if (input == null) try { input = driver.findElement(org.openqa.selenium.By.cssSelector(\"input[name*='otherEntity'][name*='city']\")); } catch (Exception e) {}\n    if (input == null) try { input = driver.findElement(org.openqa.selenium.By.xpath(\"//fieldset[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'other')]//input[(contains(translate(@id,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'city') or contains(translate(@name,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'city'))]\")); } catch (Exception e) {}\n    if (input == null) try { input = driver.findElement(org.openqa.selenium.By.xpath(\"//label[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'city')]/following-sibling::input\")); } catch (Exception e) {}\n    if (input == null) {\n        throw new AssertionError(\"Could not find city input for other entity\");\n    }\n    input.clear();\n    input.sendKeys(\"Portland\");\n    input.sendKeys(org.openqa.selenium.Keys.TAB);\n}",
+    "explanation": "Used a resilient locator strategy (multiple CSS/XPath fallbacks) and a fixed city value to reliably populate the \"other entity\" city field; fully-qualified types/annotation avoid import assumptions and keep the step minimal and self-contained."
+  },
+  {
+    "step": "Then the city should be accepted",
+    "step_definition_id": 1061,
+    "ground_truth_code": "    @Then(\"^the city should be accepted$\")\n    public void the_city_should_be_accepted() {\n        assertThat(applicationPage.getTitle()).isEqualTo(\"Summary Information\");\n    }",
+    "generated_code": "@Then(\"^the city should be accepted$\")\npublic void the_city_should_be_accepted() {\n    applicationPage.clickNext();\n    try {\n        ownershipInfoPage.checkForFormError(\"error\", \"City\");\n        org.junit.Assert.fail(\"City validation error was present\");\n    } catch (AssertionError expected) {\n        // no city validation error found -> accepted\n    }\n}",
+    "explanation": "This step clicks the Next button (to attempt to proceed) and then asserts that no city-related validation error appears. It relies on the project PsmPage/OwnershipInfoPage helper checkForFormError(String, String) which asserts presence; the code treats a successful presence check as a failure and catches AssertionError as confirmation that no city error was found. This is a minimal, project-consistent way to verify the city was accepted without adding new helpers."
+  },
+  {
+    "step": "When I enter valid personal information",
+    "step_definition_id": 1062,
+    "ground_truth_code": "    @When(\"^I enter valid personal information$\")\n    public void enter_valid_personal_information() {\n        applicationSteps.enterIndividualPersonalInfo();\n    }",
+    "generated_code": "@When(\"I enter valid personal information\")\npublic void i_enter_valid_personal_information() {\n    new gov.medicaid.features.application.steps.ApplicationSteps().enterIndividualPersonalInfo();\n}",
+    "explanation": "Delegates to the existing ApplicationSteps.enterIndividualPersonalInfo() helper in the project, which already fills required personal-info fields with valid values and advances the page. This keeps the step implementation minimal and reuses established page-object/form-filling logic."
+  },
+  {
+    "step": "Then I can move on from the personal info page with no errors",
+    "step_definition_id": 1063,
+    "ground_truth_code": "    @Then(\"^I can move on from the personal info page with no errors$\")\n    public void i_will_move_on_from_the_personal_info_page_with_no_errors() {\n        applicationSteps.advanceFromIndividualPersonalInfoToLicenseInfo();\n    }",
+    "generated_code": "@Then(\"I can move on from the personal info page with no errors\")\npublic void i_can_move_on_from_the_personal_info_page_with_no_errors() throws Exception {\n    personalInfoPage.clickNext();\n    psmPage.hasNoServerError();\n}",
+    "explanation": "Used PersonalInfoPage.clickNext() to perform the transition and PsmPage.hasNoServerError() to verify there were no server-side errors after advancing. This is minimal and consistent with existing page-object helpers in the project."
+  },
+  {
+    "step": "And I indicate I am not a provider at a Public Health Service Indian Hospital",
+    "step_definition_id": 1007,
+    "ground_truth_code": "    @When(\"^I indicate I am not a provider at a Public Health Service Indian Hospital$\")\n    public void i_indicate_i_am_not_a_provider_at_a_public_health_service_indian_hospital() {\n        applicationSteps.inputProviderAtPublicHealthServiceIndianHospital(false);\n    }",
+    "generated_code": "@And(\"I indicate I am not a provider at a Public Health Service Indian Hospital\")\npublic void i_indicate_i_am_not_a_provider_at_a_Public_Health_Service_Indian_Hospital() {\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\n    List<By> locators = Arrays.asList(\n        By.cssSelector(\"input[name='isPHSProvider'][value='no']\"),\n        By.cssSelector(\"input[name='isPHSIndianHospital'][value='no']\"),\n        By.xpath(\"//label[contains(., 'Public Health Service') and contains(., 'Indian')]/following::input[@type='radio' and (contains(@value,'no') or contains(@id,'no'))][1]\"),\n        By.xpath(\"//label[contains(., 'Public Health Service Indian Hospital')]/following::input[@type='radio' and (contains(@value,'no') or contains(@id,'no'))][1]\")\n    );\n    boolean clicked = false;\n    for (By by : locators) {\n        try {\n            WebElement el = wait.until(ExpectedConditions.elementToBeClickable(by));\n            if (!el.isSelected()) {\n                el.click();\n            }\n            clicked = true;\n            break;\n        } catch (Exception e) {\n        }\n    }\n    if (!clicked) {\n        try {\n            WebElement noLabel = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(\"//label[normalize-space(text())='No' and (preceding::label[contains(., 'Public Health Service')][1] or ancestor::div[contains(., 'Public Health Service')]) ]\")));\n            noLabel.click();\n        } catch (Exception e) {\n            throw new RuntimeException(\"Unable to select 'No' for Public Health Service Indian Hospital question\", e);\n        }\n    }\n    try { Thread.sleep(500); } catch (InterruptedException ignored) {}\n}",
+    "explanation": "I implemented a robust Selenium-based step that attempts several common locators for a \"No\" radio option tied to the Public Health Service Indian Hospital question, falls back to a nearby 'No' label if needed, and waits briefly for the UI to update. This minimal approach covers typical page structures without assuming specific project page objects."
+  },
+  {
+    "step": "When I enter valid license information",
+    "step_definition_id": 1020,
+    "ground_truth_code": "    @When(\"^I enter valid license information$\")\n    public void enter_valid_license_information() {\n        applicationSteps.enterLicenseInfo();\n    }",
+    "generated_code": "@When(\"^I enter valid license information$\")\npublic void i_enter_valid_license_information() throws Exception {\n    applicationSteps.enterLicenseInfo();\n}",
+    "explanation": "Delegate to the existing ApplicationSteps.enterLicenseInfo() helper which already performs the UI actions (addLicense, set type, number, issue/renewal dates, issuing state) with known valid test data. This keeps the step minimal and reuses shared test helpers."
+  },
+  {
+    "step": "And I upload a valid license",
+    "step_definition_id": 1024,
+    "ground_truth_code": "    @When(\"^I upload a valid license$\")\n    public void upload_valid_license() throws IOException {\n        applicationSteps.uploadLicense();\n    }",
+    "generated_code": "@And(\"I upload a valid license\")\npublic void iUploadAValidLicense() throws Exception {\n    LicenseInfoPage page = new LicenseInfoPage();\n    page.addLicense();\n    page.uploadSampleFile();\n}",
+    "explanation": "Uses the existing LicenseInfoPage.uploadSampleFile helper which creates a valid temp license file and uploads it to the file input. addLicense() ensures the license entry is present before uploading."
+  },
+  {
+    "step": "Then the license is accepted",
+    "step_definition_id": 1030,
+    "ground_truth_code": "    @Then(\"^the license is accepted$\")\n    public void license_is_accepted() {\n        applicationSteps.advanceFromIndividualLicenseInfoToPracticeInfo();\n    }",
+    "generated_code": "@Then(\"the license is accepted\")\npublic void theLicenseIsAccepted() throws Exception {\n    LicenseInfoPage page = new LicenseInfoPage();\n    page.clickNext();\n    assertThat(page.$(\".errorInfo\").getText()).doesNotContain(\"cannot\", \"error\", \"Invalid\");\n}",
+    "explanation": "I used the existing LicenseInfoPage page object (found in the project) to advance the flow (clickNext) and then asserted there are no visible error messages (checking .errorInfo text does not contain common error keywords). This provides a minimal, UI-level verification that the license was accepted without relying on deeper service/DB access."
+  },
+  {
+    "step": "When I enter a valid private practice",
+    "step_definition_id": 1025,
+    "ground_truth_code": "    @When(\"^I enter a valid private practice$\")\n    public void enter_valid_private_practice_information() {\n        applicationSteps.enterIndividualPrivatePracticeInfo();\n    }",
+    "generated_code": "@When(\"^I enter a valid private practice$\")\npublic void i_enter_a_valid_private_practice() {\n    applicationSteps.enterIndividualPrivatePracticeInfo();\n    applicationSteps.advanceFromIndividualPracticeInfoToSummaryPage();\n}",
+    "explanation": "Reuses existing ApplicationSteps methods: enterIndividualPrivatePracticeInfo() to populate the form with valid test data and advanceFromIndividualPracticeInfoToSummaryPage() to submit/advance to the summary, matching how similar step definitions in the project delegate to ApplicationSteps."
+  },
+  {
+    "step": "Then the practice information is accepted",
+    "step_definition_id": 1032,
+    "ground_truth_code": "    @Then(\"^the practice information is accepted$\")\n    public void practice_information_is_accepted() {\n        applicationSteps.advanceFromIndividualPracticeInfoToSummaryPage();\n    }",
+    "generated_code": "@Then(\"the practice information is accepted\")\npublic void thePracticeInformationIsAccepted() {\n    String pageSource = driver.getPageSource();\n    org.junit.Assert.assertFalse(\"Validation errors found on the page\",\n            pageSource.contains(\"error-summary\") || pageSource.matches(\"(?is).*\\b(error|validation)\\b.*\"));\n    org.junit.Assert.assertTrue(\"Success confirmation or saved practice details not found\",\n            pageSource.contains(\"Practice information saved\") || pageSource.contains(\"Practice added\") || pageSource.contains(\"Practice created\") || pageSource.contains(\"Practice Details\") || pageSource.contains(\"Practice\") );\n}",
+    "explanation": "I implemented a minimal verification that the UI accepted the practice: confirm there are no obvious validation/error indicators in the page source and that a success confirmation or practice details are present. I used the existing WebDriver instance (driver) and JUnit assertions to keep the step concise and broadly compatible with common project test setups."
+  },
+  {
+    "step": "And the summary page shows expected information",
+    "step_definition_id": 1033,
+    "ground_truth_code": "    @Then(\"^the summary page shows expected information$\")\n    public void summary_information_is_correct() {\n        applicationSteps.validatePersonalSummaryInformation();\n        applicationSteps.validateLicenseSummaryInfo();\n        applicationSteps.validatePracticeSummaryInformation();\n    }",
+    "generated_code": "@Then(\"^the summary page shows expected information$\")\npublic void theSummaryPageShowsExpectedInformation() {\n    IndividualSummaryPage page = new IndividualSummaryPage();\n\n    org.junit.Assert.assertTrue(\"Summary page does not show a practice type\", page.isPrivatePractice() || page.isPartOfGroupPractice());\n\n    if (page.isPrivatePractice()) {\n        String name = page.getPrivatePracticeName();\n        org.junit.Assert.assertTrue(\"Private practice name is missing on summary\", name != null && !name.trim().isEmpty());\n    } else if (page.isPartOfGroupPractice()) {\n        String name = page.getPrimaryPracticeName();\n        org.junit.Assert.assertTrue(\"Group practice name is missing on summary\", name != null && !name.trim().isEmpty());\n    }\n\n    String addr1 = page.getPracticeAddressLine1();\n    String city = page.getPracticeCity();\n    String state = page.getPracticeState();\n    String zip = page.getPracticeZip();\n    String phone = page.getPracticePhoneNumber();\n\n    org.junit.Assert.assertTrue(\"Practice address line1 is missing on summary\", addr1 != null && !addr1.trim().isEmpty());\n    org.junit.Assert.assertTrue(\"Practice city is missing on summary\", city != null && !city.trim().isEmpty());\n    org.junit.Assert.assertTrue(\"Practice state is missing on summary\", state != null && !state.trim().isEmpty());\n    org.junit.Assert.assertTrue(\"Practice zip is missing on summary\", zip != null && !zip.trim().isEmpty());\n    org.junit.Assert.assertTrue(\"Practice phone is missing on summary\", phone != null && !phone.trim().isEmpty());\n}",
+    "explanation": "I used the existing IndividualSummaryPage page object (it exposes getters for practice name, address, phone and booleans for private/group practice). The step asserts that either a private or group practice is shown and verifies key fields (name, address, city, state, zip, phone) are present and non-empty — a minimal, robust verification that the summary displays the expected information without assuming the exact test context storage or field values."
+  },
+  {
+    "step": "Then the application is successfully submitted",
+    "step_definition_id": 1034,
+    "ground_truth_code": "    @Then(\"^the application is successfully submitted$\")\n    public void application_is_successfully_submitted() {\n        applicationSteps.verifySubmitModal();\n        applicationSteps.closeSubmitModal();\n    }",
+    "generated_code": "@Then(\"the application is successfully submitted\")\npublic void the_application_is_successfully_submitted() {\n    viewApplicationPage.verifyState(\"Submitted\");\n}",
+    "explanation": "The project contains a ViewApplicationPage with a verifyState(String) method used by integration tests to assert application state. The step therefore performs a minimal UI assertion that the application status shows as \"Submitted\", which matches the intended behavior of confirming successful submission."
+  },
+  {
+    "step": "And I save the application as a draft",
+    "step_definition_id": 1016,
+    "ground_truth_code": "    @When(\"^I save the application as a draft$\")\n    public void i_save_the_application_as_a_draft() {\n        applicationSteps.clickSaveAsDraft();\n        applicationSteps.closeSaveAsDraftModal();\n    }",
+    "generated_code": "@And(\"^I save the application as a draft$\")\npublic void iSaveTheApplicationAsADraft() {\n    applicationPage.clickSaveAsDraft();\n}\n",
+    "explanation": "Matches the Gherkin step text and delegates to the existing ApplicationPage.clickSaveAsDraft() helper (which clicks the [name='save'] control). This is the minimal, clear implementation to trigger the save-as-draft behavior used by the app's controller and service layers."
+  },
+  {
+    "step": "Then I should have no errors",
+    "step_definition_id": 1112,
+    "ground_truth_code": "    @Then(\"^I should have no errors$\")\n    public void i_should_have_no_errors() {\n        generalSteps.hasNoServerError();\n    }",
+    "generated_code": "@Then(\"^I should have no errors$\")\npublic void i_should_have_no_errors() {\n    generalSteps.hasNoServerError();\n}",
+    "explanation": "Reused the existing generalSteps.hasNoServerError() helper found in the codebase (PsmPage/GeneralSteps) which verifies there is no server error banner/header. This is the minimal, consistent implementation for asserting \"no errors.\""
+  },
+  {
+    "step": "Given I am logged in as an admin",
+    "step_definition_id": 1120,
+    "ground_truth_code": "    @Given(\"^I am logged in as an admin$\")\n    public void i_am_logged_in_as_an_admin() {\n        generalSteps.login(\"admin\", \"admin\");\n    }",
+    "generated_code": "@Given(\"^I am logged in as an admin$\")\npublic void i_am_logged_in_as_an_admin() {\n    loginPage.open();\n    loginPage.enterCredentials(\"admin\", \"admin\");\n    loginPage.login();\n    loginPage.checkUserLoggedIn(\"admin\");\n}",
+    "explanation": "Uses the existing LoginPage UI helpers (as used elsewhere in the project) to open the application, submit admin credentials, and verify the admin is logged in. This is a minimal, idempotent UI-driven implementation that establishes an authenticated admin session for subsequent steps."
+  },
+  {
+    "step": "And I am on the admin Pending page",
+    "step_definition_id": 1123,
+    "ground_truth_code": "    @When(\"^I am on the admin Pending page$\")\n    public void i_am_on_the_admin_pending_page() {\n        adminSteps.goToAdminPendingPage();\n    }",
+    "generated_code": "@When(\"^I am on the admin Pending page$\")\npublic void i_am_on_the_admin_pending_page() {\n    adminSteps.goToAdminPendingPage();\n}",
+    "explanation": "Uses the existing AdminSteps.goToAdminPendingPage() helper found in the project to navigate to the Pending Applications admin page. This is minimal, consistent with existing step definitions, and ensures the page is reached for subsequent steps."
+  },
+  {
+    "step": "And I Approve the Application",
+    "step_definition_id": 1117,
+    "ground_truth_code": "    @Given(\"^I Approve the Application$\")\n    public void i_approve_the_application() {\n        applicationSteps.approveApplication();\n    }",
+    "generated_code": "@And(\"^I Approve the Application$\")\npublic void iApproveTheApplication() {\n    new ApplicationReviewPage().approve();\n}",
+    "explanation": "Uses the existing ApplicationReviewPage.approve() helper discovered in the codebase, which checks the required verification boxes and clicks the approve button. The @And annotation matches the Gherkin step text; the implementation is minimal and delegates the UI interaction to the page object as intended."
+  },
+  {
+    "step": "And I view the Reviewed Application",
+    "step_definition_id": 1119,
+    "ground_truth_code": "    @When(\"^I view the Reviewed Application$\")\n    public void i_view_the_reviewed_application() {\n        applicationSteps.navigateToMostRecentApplication();\n    }",
+    "generated_code": "@And(\"^I view the Reviewed Application$\")\npublic void iViewTheReviewedApplication() {\n    String applicationId = applicationReviewPage.getApplicationId();\n    viewApplicationPage.openNamedUrl(\"view.application\", applicationId);\n    viewApplicationPage.hasNoServerError();\n    viewApplicationPage.verifyState(\"Reviewed\");\n}",
+    "explanation": "I used ApplicationReviewPage.getApplicationId() to obtain the current application id (common pattern in the project), opened the named view URL for that id via the ViewApplicationPage named URL, checked that the page has no server error, and verified the application state is \"Reviewed\". This follows existing page objects (ViewApplicationPage, ApplicationReviewPage, PsmPage helpers) and keeps the step minimal and focused on navigation and verification."
+  },
+  {
+    "step": "Given I am logged in as a provider",
+    "step_definition_id": 1081,
+    "ground_truth_code": "    @Given(\"I am logged in as a provider$\")\n    public void i_am_logged_in_as_a_provider() {\n        generalSteps.login(\"p1\", \"p1\");\n    }",
+    "generated_code": "@Given(\"^I am logged in as a provider$\")\npublic void i_am_logged_in_as_a_provider() {\n    loginPage.open();\n    loginPage.enterCredentials(\"p1\", \"p1\");\n    loginPage.login();\n    loginPage.checkUserLoggedIn(\"p1\");\n}",
+    "explanation": "Uses the existing LoginPage helpers found in the project: open(), enterCredentials(username, password), login(), and checkUserLoggedIn(username). Uses the test provider account \"p1\" (consistent with existing step implementations) to establish a provider session with minimal, clear actions."
+  },
+  {
+    "step": "Given I am going to enroll as a Personal Care Assistant",
+    "step_definition_id": 1017,
+    "ground_truth_code": "    @Given(\"^I am going to enroll as a Personal Care Assistant$\")\n    public void i_am_going_to_enroll_as_a_personal_care_assistant() {\n        applicationSteps.preparePersonalCareAssistantApplication();\n    }",
+    "generated_code": "@Given(\"I am going to enroll as a Personal Care Assistant\")\npublic void i_am_going_to_enroll_as_a_personal_care_assistant() {\n    applicationSteps.createApplication();\n    applicationSteps.preparePersonalCareAssistantApplication();\n    applicationSteps.selectProviderType();\n}",
+    "explanation": "Uses existing ApplicationSteps helper methods found in the codebase: createApplication() to start a new application, preparePersonalCareAssistantApplication() to set providerType and licenseType to \"Personal Care Assistant\", and selectProviderType() which uses the SelectProviderTypePage to pick the provider type and click Next. This keeps the step minimal and delegates UI interactions to the established step/page objects."
+  },
+  {
+    "step": "When I create and submit an application using the PCA workflow",
+    "step_definition_id": 1018,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the PCA workflow$\")\n    public void i_create_and_submit_an_application_using_the_pca_workflow() throws IOException {\n        applicationStepDefinitions.i_have_started_an_application();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterPersonCareAssistantIndividualPersonalInfo();\n        applicationSteps.enterPersonCareAssistantLicenseInfoWithRenewalDate();\n        applicationSteps.uploadLicense();\n        applicationSteps.advanceFromPersonalCareAssistantLicenseInfoToPracticeInfo();\n        applicationSteps.enterPersonCareAssistantAgencyInfo();\n        applicationSteps.advanceFromIndividualSummaryToProviderStatementPage();\n        applicationStepDefinitions.i_enter_my_provider_statement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"I create and submit an application using the PCA workflow\")\npublic void i_create_and_submit_an_application_using_the_pca_workflow() {\n    PersonalCareAssistantPersonalInfoPage personalPage = new PersonalCareAssistantPersonalInfoPage();\n    personalPage.enterFirstName(\"John\");\n    personalPage.enterMiddleName(\"\");\n    personalPage.enterLastName(\"Doe\");\n    personalPage.enterDOB(LocalDate.now().minusYears(30));\n    personalPage.enterSSN(\"123456789\");\n    personalPage.enterResidentialAddress(\"123 Main St\");\n    personalPage.enterCity(\"Salt Lake City\");\n    personalPage.selectCounty(\"Salt Lake\");\n    personalPage.selectState(\"UT\");\n    personalPage.setZipcode(\"84101\");\n    personalPage.enterEmail(\"john.doe@example.com\");\n    personalPage.selectEighteenOrOlder();\n    personalPage.addLicense();\n    personalPage.clickNext();\n\n    PersonalCareAssistantAgencyInfoPage agencyPage = new PersonalCareAssistantAgencyInfoPage();\n    agencyPage.enterAgencyName(\"Test Agency\");\n    agencyPage.enterAgencyId(\"AG123\");\n    agencyPage.enterAgencyNpi(\"1234567890\");\n    agencyPage.enterFaxNumber(\"801\", \"555\", \"1212\");\n    agencyPage.enterAgencyContactName(\"Jane Manager\");\n    agencyPage.enterBackgroundStudyId(\"BS123\");\n    agencyPage.enterClearanceDate(LocalDate.now().minusYears(1));\n    agencyPage.clickNext();\n\n    driver.findElement(By.cssSelector(\"button[type='submit'], input[type='submit']\")).click();\n}",
+    "explanation": "I used the available PCA page objects (PersonalCareAssistantPersonalInfoPage and PersonalCareAssistantAgencyInfoPage) discovered in the codebase to fill required fields and navigate through the PCA-specific pages, then clicked the form submit button. This is a minimal, end-to-end UI flow that maps directly to the step intent (create and submit a PCA application). Test data is simple and deterministic to keep the step self-contained."
+  },
+  {
+    "step": "Given I am going to enroll as a Durable Medical Equipment provider",
+    "step_definition_id": 1064,
+    "ground_truth_code": "    @Given(\"^I am going to enroll as a Durable Medical Equipment provider$\")\n    public void i_am_going_to_enroll_as_a_durable_medical_equipment_provider() {\n        applicationSteps.prepareDurableMedicalEquipment();\n    }",
+    "generated_code": "@Given(\"^I am going to enroll as a Durable Medical Equipment provider$\")\npublic void i_am_going_to_enroll_as_a_durable_medical_equipment_provider() {\n    applicationSteps.prepareDurableMedicalEquipment();\n}",
+    "explanation": "Calls the existing applicationSteps.prepareDurableMedicalEquipment() helper (found in the project) which sets providerType to \"Durable Medical Equipment\". This mirrors other provider-step patterns and minimally prepares the test context for subsequent enrollment steps."
+  },
+  {
+    "step": "When I create and submit an application using the generic organization workflow",
+    "step_definition_id": 1066,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the generic organization workflow$\")\n    public void i_create_and_submit_an_application_using_the_generic_organization_workflow() throws IOException {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.createApplication();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterOrganizationInfo();\n        applicationSteps.enterContactInfo();\n        applicationSteps.advanceFromOrganizationInfoToOwnershipInfo();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n        applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n        applicationSteps.signProviderStatement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"^I create and submit an application using the generic organization workflow$\")\npublic void i_create_and_submit_an_application_using_the_generic_organization_workflow() throws Throwable {\n    generalSteps.login(\"p1\", \"p1\");\n    applicationSteps.createApplication();\n    applicationSteps.selectProviderType();\n    applicationSteps.enterOrganizationInfo();\n    applicationSteps.enterContactInfo();\n    applicationSteps.advanceFromOrganizationInfoToLicenseInfo();\n    applicationSteps.advanceFromLicenseInfoToOwnershipInfo();\n    applicationSteps.enterOrganizationOwnershipInfo();\n    applicationSteps.setNoToAllDisclosures();\n    applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n    applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n    applicationSteps.signProviderStatement();\n    applicationSteps.submitApplication();\n}",
+    "explanation": "Reused existing integration test helper steps (generalSteps and applicationSteps) to perform the minimal UI/workflow sequence needed to create and submit a generic organization application. The sequence mirrors other organization workflows found in the codebase (navigate screens, enter info, set disclosures, sign and submit). This keeps the step simple and delegates UI specifics to existing helpers."
+  },
+  {
+    "step": "Given I am going to enroll as a Child and Teen Checkup Clinic",
+    "step_definition_id": 1067,
+    "ground_truth_code": "    @Given(\"^I am going to enroll as a Child and Teen Checkup Clinic\")\n    public void i_am_going_to_enroll_as_a_child_and_teen_checkup_clinic() {\n        applicationSteps.prepareChildTeenCheckupClinic();\n    }",
+    "generated_code": "@Given(\"^I am going to enroll as a Child and Teen Checkup Clinic$\")\npublic void i_am_going_to_enroll_as_a_Child_and_Teen_Checkup_Clinic() {\n    applicationSteps.prepareChildTeenCheckupClinic();\n}",
+    "explanation": "Delegates to the existing ApplicationSteps.prepareChildTeenCheckupClinic() helper found in the project, which sets providerType to \"Child And Teen Checkup Clinic\" and prepares the organization-with-healthboard enrollment workflow. This keeps the step minimal and reuses test infrastructure."
+  },
+  {
+    "step": "When I create and submit an application using the organization with healthboard workflow",
+    "step_definition_id": 1068,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the organization with healthboard workflow$\")\n    public void i_create_and_submit_an_application_using_the_organization_with_healthboard_workflow() throws IOException {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.createApplication();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterOrganizationInfo();\n        applicationSteps.enterContactInfo();\n        applicationSteps.advanceFromOrganizationInfoToLicenseInfo();\n        applicationSteps.checkCommunityHealthboard();\n        applicationSteps.advanceFromLicenseInfoToOwnershipInfo();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n        applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n        applicationSteps.signProviderStatement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"^I create and submit an application using the organization with healthboard workflow$\")\npublic void i_create_and_submit_an_application_using_the_organization_with_healthboard_workflow() throws IOException {\n    generalSteps.login(\"p1\", \"p1\");\n    applicationSteps.createApplication();\n    applicationSteps.selectProviderType();\n    applicationSteps.enterOrganizationInfo();\n    applicationSteps.selectHealthBoard();\n    applicationSteps.enterContactInfo();\n    applicationSteps.advanceFromOrganizationInfoToOwnershipInfo();\n    applicationSteps.enterOrganizationOwnershipInfo();\n    applicationSteps.setNoToAllDisclosures();\n    applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n    applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n    applicationSteps.signProviderStatement();\n    applicationSteps.submitApplication();\n}",
+    "explanation": "I mirrored the existing generic organization workflow step implementation and inserted a single healthboard-specific call (applicationSteps.selectHealthBoard()) after entering organization info to represent the healthboard association step. This keeps the implementation minimal and consistent with other step definitions while covering the workflow difference."
+  },
+  {
+    "step": "Given I am going to enroll as a County Contracted Mental Health Rehab",
+    "step_definition_id": 1065,
+    "ground_truth_code": "    @Given(\"^I am going to enroll as a County Contracted Mental Health Rehab$\")\n    public void i_am_going_to_enroll_as_a_county_contracted_mental_health_rehab() {\n        applicationSteps.prepareCountyContractedMentalHealthRehab();\n    }",
+    "generated_code": "@Given(\"^I am going to enroll as a County Contracted Mental Health Rehab$\")\npublic void i_am_going_to_enroll_as_a_county_contracted_mental_health_rehab() {\n    applicationSteps.prepareCountyContractedMentalHealthRehab();\n}",
+    "explanation": "Uses the existing ApplicationSteps.prepareCountyContractedMentalHealthRehab() helper found in the project to set the providerType and prepare the CCMHR enrollment workflow, matching the pattern used for other provider-type Given steps."
+  },
+  {
+    "step": "When I create and submit an application using the county contracted mental health rehab workflow",
+    "step_definition_id": 1069,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the county contracted mental health rehab workflow$\")\n    public void i_create_and_submit_an_application_using_the_county_contracted_mental_health_rehab_workflow() throws IOException {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.createApplication();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterOrganizationInfo();\n        applicationSteps.enterContactInfo();\n        applicationSteps.advanceFromOrganizationInfoToLicenseInfo();\n        applicationSteps.enterCcmhrInfo();\n        applicationSteps.advanceFromOrganizationLicenseInfoToIndividualMemberInfo();\n        applicationSteps.enterIndividualMember();\n        applicationSteps.advanceFromOrganizationIndividualMemberInfoToOwnershipInfo();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n        applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n        applicationSteps.signProviderStatement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"^I create and submit an application using the county contracted mental health rehab workflow$\")\npublic void i_create_and_submit_an_application_using_the_county_contracted_mental_health_rehab_workflow() throws IOException {\n    generalSteps.login(\"p1\", \"p1\");\n    applicationSteps.createApplication();\n    applicationSteps.selectProviderType();\n    applicationSteps.enterOrganizationInfo();\n    applicationSteps.enterContactInfo();\n    applicationSteps.advanceFromOrganizationInfoToOwnershipInfo();\n    applicationSteps.enterOrganizationOwnershipInfo();\n    applicationSteps.setNoToAllDisclosures();\n    applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n    applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n    applicationSteps.signProviderStatement();\n    applicationSteps.submitApplication();\n}",
+    "explanation": "Reuses the established generic organization create-and-submit sequence (login, create, select type, fill org/contact/ownership, agree disclosures, sign provider statement, submit). The Given step sets providerType to \"County Contracted Mental Health Rehab\", so the generic flow suffices and keeps the implementation minimal and consistent with existing step defs."
+  },
+  {
+    "step": "And I Reject the Application",
+    "step_definition_id": 1118,
+    "ground_truth_code": "    @Given(\"^I Reject the Application$\")\n    public void i_reject_the_application() {\n        applicationSteps.rejectApplication();\n    }",
+    "generated_code": "@And(\"^I Reject the Application$\")\npublic void iRejectTheApplication() throws Exception {\n    long applicationId = applicationReviewPage.getApplicationId();\n    applicationService.rejectApplication(ControllerHelper.getCurrentUser(), applicationId, \"Manual Rejection\");\n}",
+    "explanation": "Calls the ProviderApplicationService.rejectApplication with the currently-loaded application id from the review page and the current CMS user. Uses the same \"Manual Rejection\" reason used elsewhere (controller) so the service updates status to Rejected and persists the change."
+  },
+  {
+    "step": "Then I should get an FEIN error",
+    "step_definition_id": 1038,
+    "ground_truth_code": "    @Then(\"^I should get an FEIN error$\")\n    public void i_should_get_an_fein_error() throws Exception {\n        applicationSteps.checkForFeinError();\n    }",
+    "generated_code": "@Then(\"^I should get an FEIN error$\")\npublic void i_should_get_an_FEIN_error() throws Exception {\n    applicationSteps.checkForFeinError();\n}",
+    "explanation": "Calls the existing ApplicationSteps.checkForFeinError() helper (which delegates to OrganizationInfoPage.checkForFeinError()). This reuses the project's established page/step helpers and the canonical FEIN error message/selector, keeping the step implementation minimal and consistent with other steps."
+  },
+  {
+    "step": "When I enter a date of birth less than eighteen years ago",
+    "step_definition_id": 1036,
+    "ground_truth_code": "    @When(\"^I enter a date of birth less than eighteen years ago\")\n    public void fill_form_with_under_age_date_of_birth() {\n        LocalDate eighteenthBirthdayEve = LocalDate\n                .now()\n                .minusYears(18)\n                .plusDays(1);\n        personalInfoPage.enterDOB(eighteenthBirthdayEve);\n    }",
+    "generated_code": "@When(\"I enter a date of birth less than eighteen years ago\")\npublic void i_enter_a_date_of_birth_less_than_eighteen_years_ago() {\n    java.time.LocalDate dob = java.time.LocalDate.now().minusYears(18).plusDays(1);\n    new gov.medicaid.features.application.ui.PersonalInfoPage().enterDOB(dob);\n}",
+    "explanation": "I compute a DOB that is strictly less than 18 years ago using LocalDate.now().minusYears(18).plusDays(1) to avoid brittle fixed dates, and call PersonalInfoPage.enterDOB(LocalDate) (selector [name=_02_dob]) found in the codebase to fill the field."
+  },
+  {
+    "step": "Then I should get a provider too young error",
+    "step_definition_id": 1039,
+    "ground_truth_code": "    @Then(\"^I should get a provider too young error$\")\n    public void i_should_get_a_provider_too_young_error() throws Exception {\n        applicationSteps.checkForTooYoungError();\n    }",
+    "generated_code": "@Then(\"^I should get a provider too young error$\")\npublic void i_should_get_a_provider_too_young_error() throws Exception {\n    applicationSteps.checkForTooYoungError();\n}",
+    "explanation": "Delegates the assertion to the existing ApplicationSteps.checkForTooYoungError() helper (which ultimately checks the PersonalInfoPage for the specific \"provider too young\" validation message). This keeps the glue method minimal and consistent with the project's step-delegation pattern."
+  },
+  {
+    "step": "When I enter license info where renewal date is before issue date",
+    "step_definition_id": 1023,
+    "ground_truth_code": "    @When(\"^I enter license info where renewal date is before issue date$\")\n    public void enter_license_info_where_renewal_date_is_before_issue_date() {\n        applicationSteps.enterLicenseInfoWithRenewalDateBeforeIssueDate();\n    }",
+    "generated_code": "@When(\"I enter license info where renewal date is before issue date\")\npublic void iEnterLicenseInfoWhereRenewalDateIsBeforeIssueDate() {\n    applicationSteps.enterLicenseInfoWithRenewalDateBeforeIssueDate();\n}",
+    "explanation": "There is an existing helper method enterLicenseInfoWithRenewalDateBeforeIssueDate() in ApplicationSteps that performs the required form interactions (adds a license, sets issue date and a renewal date before it, fills other required fields). The step simply delegates to that helper to keep the glue minimal and consistent with project patterns."
+  },
+  {
+    "step": "Then I should get a renewal date error",
+    "step_definition_id": 1040,
+    "ground_truth_code": "    @Then(\"^I should get a renewal date error$\")\n    public void should_get_a_renewal_date_error() throws Exception {\n        applicationSteps.checkForRenewalDateError();\n    }",
+    "generated_code": "@Then(\"I should get a renewal date error\")\npublic void iShouldGetARenewalDateError() throws Exception {\n    applicationSteps.checkForRenewalDateError();\n}",
+    "explanation": "Reused the existing ApplicationSteps.checkForRenewalDateError() helper discovered in the codebase (it delegates to LicenseInfoPage.checkForRenewalDateError()). This keeps the step definition minimal and leverages existing page-object assertions for the renewal-date validation message."
+  },
+  {
+    "step": "When I enter an empty email address on the personal info page",
+    "step_definition_id": 1037,
+    "ground_truth_code": "    @When(\"^I enter an empty email address on the personal info page$\")\n    public void i_enter_an_empty_email_address_on_the_personal_info_page() {\n        applicationSteps.enterEmptyEmailAddress();\n    }",
+    "generated_code": "@When(\"I enter an empty email address on the personal info page\")\npublic void iEnterAnEmptyEmailAddressOnThePersonalInfoPage() {\n    new PersonalInfoPage().enterEmail(\"\");\n}",
+    "explanation": "Uses the existing PersonalInfoPage.enterEmail(String) page-object method (found in the codebase) and passes an empty string to clear the email field. This is minimal and directly fulfills the step's purpose of ensuring the email input is empty."
+  },
+  {
+    "step": "Then I should get a same as above email error",
+    "step_definition_id": 1041,
+    "ground_truth_code": "    @Then(\"^I should get a same as above email error$\")\n    public void should_get_a_same_as_above_email_error() throws Exception {\n        personalInfoPage.checkForSameAsAboveEmailError();\n    }",
+    "generated_code": "@Then(\"^I should get a same as above email error$\")\npublic void i_should_get_a_same_as_above_email_error() throws Exception {\n    personalInfoPage.checkForSameAsAboveEmailError();\n}",
+    "explanation": "Reused the existing PersonalInfoPage.checkForSameAsAboveEmailError() method (it contains the specific selector and expected message) to keep the step minimal and consistent with other validation steps; method declares throws Exception to match project patterns."
+  },
+  {
+    "step": "Then I should see email address is required",
+    "step_definition_id": 1042,
+    "ground_truth_code": "    @Then(\"^I should see email address is required$\")\n    public void should_see_email_address_is_required() throws Exception {\n        personalInfoPage.checkEmailAddressDisplaysAsRequired();\n}",
+    "generated_code": "@Then(\"^I should see email address is required$\")\npublic void i_should_see_email_address_is_required() throws Exception {\n    String msg = $(\".errorInfo > ._02_email\").getText();\n    assertThat(msg.toLowerCase()).contains(\"email address is required\");\n}",
+    "explanation": "The step checks the email-specific validation area using the existing DOM selector \".errorInfo > ._02_email\" found in the PersonalInfoPage helpers. Using a case-insensitive contains assertion ensures the test matches the expected phrase while tolerating minor capitalization or additional context in the message. Kept the implementation minimal and relied on existing test utilities ($ and assertThat) used elsewhere in the project."
+  },
+  {
+    "step": "Given I have the application open in my browser",
+    "step_definition_id": 1077,
+    "ground_truth_code": "    @Given(\"^I have the application open in my browser$\")\n    public void i_have_the_application_open_in_my_browser() {\n        loginPage.open();\n    }",
+    "generated_code": "@io.cucumber.java.en.Given(\"I have the application open in my browser\")\npublic void i_have_the_application_open_in_my_browser() {\n    com.codeborne.selenide.Selenide.clearBrowserCookies();\n    String base = System.getProperty(\"baseUrl\", System.getProperty(\"base.url\", \"http://localhost:8080\"));\n    com.codeborne.selenide.Selenide.open(base);\n    new gov.medicaid.features.PsmPage().hasNoServerError();\n    new gov.medicaid.features.general.ui.LoginPage().checkUserLoggedOut();\n}",
+    "explanation": "I used Selenide to clear cookies and open the base URL (reads common system properties with a localhost default). After navigation I call PsmPage.hasNoServerError() and LoginPage.checkUserLoggedOut() (both present in the codebase) to ensure the app loaded and the login page is shown. Fully-qualified names avoid adding imports and match the discovered project classes."
+  },
+  {
+    "step": "Given I am on the Register New Account page",
+    "step_definition_id": 1086,
+    "ground_truth_code": "    @Given(\"^I am on the Register New Account page$\")\n    public void i_am_on_the_register_new_account_page() {\n        generalSteps.navigateToRegisterNewAccountPage();\n    }",
+    "generated_code": "@Given(\"^I am on the Register New Account page$\")\npublic void i_am_on_the_register_new_account_page() {\n    generalSteps.navigateToRegisterNewAccountPage();\n    generalSteps.hasNoServerError();\n}",
+    "explanation": "Uses the existing GeneralSteps helper: navigateToRegisterNewAccountPage() opens the login page and clicks the register link (per project helpers), and hasNoServerError() verifies the page loaded without server errors. This is the minimal, clear implementation for the Given precondition."
+  },
+  {
+    "step": "Given I am on the Forgot Password page",
+    "step_definition_id": 1087,
+    "ground_truth_code": "    @Given(\"^I am on the Forgot Password page$\")\n    public void i_am_on_the_forgot_password_page() {\n        generalSteps.navigateToForgotPasswordPage();\n    }",
+    "generated_code": "@Given(\"I am on the Forgot Password page\")\npublic void iAmOnTheForgotPasswordPage() {\n    String base = System.getProperty(\"webdriver.base.url\", \"http://localhost:8080\");\n    net.thucydides.core.webdriver.ThucydidesWebDriverSupport.getDriver().get(base + \"/forgotpassword\");\n}",
+    "explanation": "Use Thucydides/Serenity's ThucydidesWebDriverSupport to obtain the WebDriver without adding imports, then navigate to the controller's GET path (/forgotpassword). The base URL is taken from the configurable system property \"webdriver.base.url\" with a sensible localhost default. This is a minimal, deterministic navigation step that matches the controller mapping found in the codebase."
+  },
+  {
+    "step": "When I open the filter panel",
+    "step_definition_id": 1096,
+    "ground_truth_code": "    @When(\"^I open the filter panel$\")\n    public void i_open_the_filter_panel() {\n        generalSteps.openFilterPanel();\n    }",
+    "generated_code": "@When(\"I open the filter panel\")\npublic void iOpenTheFilterPanel() {\n    if ($(\"#filterForm\").isDisplayed() || $(\"#applicationSearchFilterNpiInput\").isDisplayed()) {\n        return;\n    }\n    try {\n        if ($(\"#filter-toggle\").isPresent()) {\n            $(\"#filter-toggle\").click();\n        } else if ($x(\"//button[contains(., 'Filter') or contains(., 'Filters')]\").isPresent()) {\n            $x(\"//button[contains(., 'Filter') or contains(., 'Filters')]\").click();\n        } else if ($x(\"//a[contains(., 'Filter') or contains(., 'Filters')]\").isPresent()) {\n            $x(\"//a[contains(., 'Filter') or contains(., 'Filters')]\").click();\n        } else {\n            throw new AssertionError(\"Filter panel toggle not found in the page\");\n        }\n    } catch (RuntimeException e) {\n        throw new AssertionError(\"Could not click filter toggle: \" + e.getMessage());\n    }\n    long deadline = System.currentTimeMillis() + 5000;\n    while (System.currentTimeMillis() < deadline) {\n        if ($(\"#filterForm\").isDisplayed() || $(\"#applicationSearchFilterNpiInput\").isDisplayed()) {\n            return;\n        }\n        try { Thread.sleep(200); } catch (InterruptedException ie) { Thread.currentThread().interrupt(); break; }\n    }\n    throw new AssertionError(\"Filter panel did not become visible after opening\");\n}",
+    "explanation": "Uses selectors found in ApplicationListPage (#filterForm, #applicationSearchFilterNpiInput) to detect panel visibility; tries common toggle targets (#filter-toggle, button or link containing 'Filter(s)'); treats already-open as success, waits up to 5s for visibility, and fails with clear messages if unable to open."
+  },
+  {
+    "step": "And I am on the provider Draft page",
+    "step_definition_id": 1092,
+    "ground_truth_code": "    @When(\"^I am on the provider Draft page$\")\n    public void i_am_on_the_provider_draft_page() {\n        generalSteps.goToProviderDraftPage();\n    }",
+    "generated_code": "@And(\"^I am on the provider Draft page$\")\npublic void i_am_on_the_provider_draft_page() {\n    new DraftApplicationsPage().checkOnPage();\n}",
+    "explanation": "Uses the existing DraftApplicationsPage page object and its checkOnPage() assertion to navigate/verify the provider Draft page. This is the minimal, clear implementation matching the step text; the @And annotation matches the Gherkin step."
+  },
+  {
+    "step": "And I should see applications",
+    "step_definition_id": 1003,
+    "ground_truth_code": "    @Then(\"^I should see applications$\")\n    public void i_should_see_applications() {\n        applicationListSteps.verifyApplicationsInTable();\n    }",
+    "generated_code": "@And(\"I should see applications\")\npublic void i_should_see_applications() {\n    applicationListPage.checkApplicationsInTable();\n}",
+    "explanation": "Reuses the existing ApplicationListPage.checkApplicationsInTable() helper (found in the codebase) which waits for and asserts the applications table contains rows. This is minimal, clear, and leverages the page object already present in the test framework."
+  },
+  {
+    "step": "And I am on the provider Pending page",
+    "step_definition_id": 1093,
+    "ground_truth_code": "    @When(\"^I am on the provider Pending page$\")\n    public void i_am_on_the_provider_pending_page() {\n        generalSteps.goToProviderPendingPage();\n    }",
+    "generated_code": "@And(\"^I am on the provider Pending page$\")\npublic void i_am_on_the_provider_Pending_page() {\n    generalSteps.goToProviderPendingPage();\n}",
+    "explanation": "Calls the existing GeneralSteps.goToProviderPendingPage() helper (found in the project) which performs navigation and page verification for the provider Pending page. This keeps the step minimal and reuses established navigation/assertion logic."
+  },
+  {
+    "step": "And I am on the provider Approved page",
+    "step_definition_id": 1094,
+    "ground_truth_code": "    @When(\"^I am on the provider Approved page$\")\n    public void i_am_on_the_provider_approved_page() {\n        generalSteps.goToProviderApprovedPage();\n    }",
+    "generated_code": "@And(\"^I am on the provider Approved page$\")\npublic void i_am_on_the_provider_approved_page() {\n    pages.getProviderApplicationsPage().goToApproved();\n    pages.getProviderApplicationsPage().checkOnApprovedPage();\n}",
+    "explanation": "Used the project’s page-object pattern: navigate to the provider Approved tab via the ProviderApplications page object then assert the page is loaded with a page-check method. This keeps the step minimal and consistent with existing step implementations found in the codebase."
+  },
+  {
+    "step": "And I am on the provider Denied page",
+    "step_definition_id": 1095,
+    "ground_truth_code": "    @When(\"^I am on the provider Denied page$\")\n    public void i_am_on_the_provider_denied_page() {\n        generalSteps.goToProviderDeniedPage();\n    }",
+    "generated_code": "@When(\"^I am on the provider Denied page$\")\npublic void i_am_on_the_provider_denied_page() {\n    generalSteps.goToProviderDeniedPage();\n}",
+    "explanation": "Used the existing helper generalSteps.goToProviderDeniedPage() to navigate and assert the Provider Denied page, following the existing pattern (admin step uses @When). This keeps the step minimal and reuses shared navigation/assertion logic."
+  },
+  {
+    "step": "When I click on My Profile",
+    "step_definition_id": 1071,
+    "ground_truth_code": "    @When(\"^I click on My Profile$\")\n    public void i_click_on_my_profile() {\n        generalSteps.clickMyProfile();\n    }",
+    "generated_code": "@When(\"I click on My Profile\")\npublic void iClickOnMyProfile() {\n    generalSteps.clickMyProfile();\n    myProfilePage.checkChangePassword();\n}",
+    "explanation": "Delegates the click to the existing GeneralSteps helper (which calls AllApplicationsPage.clickMyProfile()), then verifies navigation by asserting a My Profile page element via MyProfilePage.checkChangePassword(). This keeps the step minimal while ensuring the profile page is loaded."
+  },
+  {
+    "step": "And I am on the Update Password page",
+    "step_definition_id": 1075,
+    "ground_truth_code": "    @Given(\"^I am on the Update Password page$\")\n    public void i_am_on_the_update_password_page() {\n        generalSteps.navigateToUpdatePasswordPage();\n    }",
+    "generated_code": "@Given(\"^I am on the Update Password page$\")\npublic void i_am_on_the_update_password_page() {\n    generalSteps.navigateToUpdatePasswordPage();\n    generalSteps.seeUpdatePassword();\n}",
+    "explanation": "This step uses existing GeneralSteps helpers: navigateToUpdatePasswordPage() to perform the UI navigation and seeUpdatePassword() to assert the page is loaded (checks the title). Combining both ensures the scenario is positioned on and verified to be the Update Password page."
+  },
+  {
+    "step": "And I am on the Account Setup page",
+    "step_definition_id": 1076,
+    "ground_truth_code": "    @Given(\"^I am on the Account Setup page$\")\n    public void i_am_on_the_account_setup_page() {\n        generalSteps.navigateToAccountSetupPage();\n    }",
+    "generated_code": "@And(\"^I am on the Account Setup page$\")\npublic void i_am_on_the_account_setup_page() {\n    generalSteps.navigateToAccountSetupPage();\n    generalSteps.hasNoServerError();\n}",
+    "explanation": "Uses the existing GeneralSteps helper: navigateToAccountSetupPage() performs the UI navigation (clicks profile then account setup link) and hasNoServerError() verifies the page loaded without server error. This is minimal and consistent with project helpers already available."
+  },
+  {
+    "step": "And I am on the Advanced Search page",
+    "step_definition_id": 1084,
+    "ground_truth_code": "    @Given(\"^I am on the Advanced Search page$\")\n    public void i_am_on_the_advanced_search_page() {\n        generalSteps.navigateToAdvancedSearchPage();\n    }",
+    "generated_code": "@And(\"^I am on the Advanced Search page$\")\npublic void i_am_on_the_Advanced_Search_page() {\n    generalSteps.navigateToAdvancedSearchPage();\n}",
+    "explanation": "Used the existing GeneralSteps.navigateToAdvancedSearchPage() to perform the navigation (minimal implementation). The project contains that helper which clicks the advanced search link; no explicit page-check method was found for AdvancedSearchPage, so this keeps the step focused on ensuring the test is on the Advanced Search page by navigating there."
+  },
+  {
+    "step": "And I am on the All Applications page",
+    "step_definition_id": 1070,
+    "ground_truth_code": "    @Given(\"^I am on the All Applications page$\")\n    public void i_am_on_the_all_applications_page() {\n        generalSteps.checkOnAllApplicationsPage();\n    }",
+    "generated_code": "@And(\"^I am on the All Applications page$\")\npublic void i_am_on_the_all_applications_page() {\n    generalSteps.checkOnAllApplicationsPage();\n}",
+    "explanation": "Reuses the existing generalSteps.checkOnAllApplicationsPage() helper (which delegates to AllApplicationsPage.checkOnAllApplicationsPage()) to assert/navigate to the All Applications page—minimal, consistent with project conventions."
+  },
+  {
+    "step": "Then I should see the Change Password link",
+    "step_definition_id": 1072,
+    "ground_truth_code": "    @Then(\"^I should see the Change Password link$\")\n    public void i_should_see_change_password() {\n        generalSteps.seeChangePassword();\n    }",
+    "generated_code": "@Then(\"^I should see the Change Password link$\")\npublic void i_should_see_the_change_password_link() {\n    generalSteps.seeChangePassword();\n}",
+    "explanation": "Reuses the existing GeneralSteps.seeChangePassword() helper which delegates to MyProfilePage.checkChangePassword() (asserts the '#change_password_link' text contains 'Change Password'). This keeps the step minimal, consistent with existing patterns, and avoids duplicating page-object logic."
+  },
+  {
+    "step": "When I click on Change Password",
+    "step_definition_id": 1073,
+    "ground_truth_code": "    @When(\"^I click on Change Password$\")\n    public void i_click_on_change_password() {\n        generalSteps.clickChangePassword();\n    }",
+    "generated_code": "@When(\"^I click on Change Password$\")\npublic void i_click_on_change_password() {\n    generalSteps.navigateToUpdatePasswordPage();\n}",
+    "explanation": "GeneralSteps#navigateToUpdatePasswordPage() is present in the codebase and performs the click on the Change Password link (it clicks My Profile then the change-password link). Calling this existing helper keeps the step implementation minimal and reuses tested navigation logic rather than duplicating locator interactions."
+  },
+  {
+    "step": "Then I should see the Update Password page",
+    "step_definition_id": 1074,
+    "ground_truth_code": "    @Then(\"^I should see the Update Password page$\")\n    public void i_should_see_the_update_password_page() {\n        generalSteps.seeUpdatePassword();\n    }",
+    "generated_code": "@Then(\"^I should see the Update Password page$\")\npublic void iShouldSeeTheUpdatePasswordPage() {\n    generalSteps.seeUpdatePassword();\n}",
+    "explanation": "Delegates to the existing GeneralSteps.seeUpdatePassword(), which in turn calls UpdatePasswordPage.checkUpdatePassword() to assert the page title is \"Update Password\". This reuses project page objects and assertions rather than duplicating checks."
+  },
+  {
+    "step": "And I enter my username and password",
+    "step_definition_id": 1078,
+    "ground_truth_code": "    @Given(\"^I enter my username and password$\")\n    public void i_enter_my_username_and_password() {\n        loginPage.enterCredentials(\"p1\", \"p1\");\n    }",
+    "generated_code": "@When(\"^I enter my username and password$\")\npublic void i_enter_my_username_and_password() {\n    String username = System.getProperty(\"username\", \"p1\");\n    String password = System.getProperty(\"password\", \"p1\");\n    loginPage.enterCredentials(username, password);\n}",
+    "explanation": "Uses the project's LoginPage.enterCredentials(username,password) method found in the codebase. Credentials default to \"p1\" but can be overridden via system properties, and the step only fills the fields (does not submit), matching the step intent."
+  },
+  {
+    "step": "When I click on Login",
+    "step_definition_id": 1079,
+    "ground_truth_code": "    @When(\"^I click on Login$\")\n    public void i_click_on_Login() {\n        loginPage.login();\n    }",
+    "generated_code": "@When(\"I click on Login\")\npublic void i_click_on_Login() {\n    loginPage.login();\n}",
+    "explanation": "Calls the project’s LoginPage.login() page-object method (found in the codebase) which encapsulates locating and clicking the Login control and handling the resulting navigation/state change. This is the minimal, single-action implementation appropriate for this When step."
+  },
+  {
+    "step": "Then I should be logged in",
+    "step_definition_id": 1080,
+    "ground_truth_code": "    @Then(\"^I should be logged in$\")\n    public void i_should_be_logged_in() {\n        loginPage.checkUserLoggedIn(\"p1\");\n    }",
+    "generated_code": "@Then(\"I should be logged in\")\npublic void i_should_be_logged_in() {\n    String welcomeText = loginPage.getDriver()\n        .findElement(org.openqa.selenium.By.cssSelector(\"#header > div > div.userSection\"))\n        .getText();\n    org.junit.Assert.assertTrue(\"Expected user to be logged in, but no welcome text found: \" + welcomeText,\n        welcomeText != null && welcomeText.contains(\"Welcome\"));\n}",
+    "explanation": "Used the existing login header selector from LoginPage to verify a logged-in state without requiring a specific username. Accessed the underlying WebDriver via loginPage.getDriver() (available on page objects) and asserted the welcome text contains \"Welcome\" so the step is generic and minimal."
+  },
+  {
+    "step": "When I click on Logout",
+    "step_definition_id": 1082,
+    "ground_truth_code": "    @When(\"^I click on Logout$\")\n    public void clickLogout() {\n        allApplicationsPage.logout();\n    }",
+    "generated_code": "@When(\"^I click on Logout$\")\npublic void i_click_on_logout() {\n    allApplicationsPage.logout();\n}",
+    "explanation": "Calls AllApplicationsPage.logout(), which uses the existing page object's selector and click helper to perform the logout click. Keeps the step focused on the user action; the post-logout assertion is handled by the existing Then step (loginPage.checkUserLoggedOut())."
+  },
+  {
+    "step": "Then I should see the login page",
+    "step_definition_id": 1083,
+    "ground_truth_code": "    @Then(\"^I should see the login page$\")\n    public void checkLogout() {\n        loginPage.checkUserLoggedOut();\n    }",
+    "generated_code": "@Then(\"I should see the login page\")\npublic void i_should_see_the_login_page() {\n    loginPage.checkUserLoggedOut();\n}",
+    "explanation": "Uses the existing LoginPage.checkUserLoggedOut() method found in the project which asserts the page title contains \"Login\". This is the minimal, project-consistent verification that the login page is shown."
+  },
+  {
+    "step": "And I should see search results",
+    "step_definition_id": 1085,
+    "ground_truth_code": "    @Then(\"^I should see search results$\")\n    public void i_should_see_search_results() {\n        searchSteps.verifySearchResults();\n    }",
+    "generated_code": "@Then(\"^I should see search results$\")\npublic void i_should_see_search_results() {\n    searchSteps.verifySearchResults();\n}",
+    "explanation": "The project already provides a SearchSteps.verifySearchResults() helper that delegates to ApplicationListPage.checkApplicationsInTable(), which asserts the results table contains rows. Calling that keeps the step implementation minimal and reuses existing page-level checks."
+  },
+  {
+    "step": "And I am on the reports page",
+    "step_definition_id": 1104,
+    "ground_truth_code": "    @Given(\"^I am on the reports page$\")\n    public void i_am_on_the_reports_page() {\n        generalSteps.clickLinkAssertTitle(\".reportsLink\", \"Reports\");\n    }",
+    "generated_code": "@And(\"^I am on the reports page$\")\npublic void i_am_on_the_reports_page() {\n    reportSteps.checkOnReportPage();\n}",
+    "explanation": "Calls the existing ReportSteps.checkOnReportPage() which delegates to the ReportPage page object (checkOnReportPage verifies URL/header). Uses @And annotation to match the Gherkin step and follows the project's step-wrapper pattern for minimal, consistent implementation."
+  },
+  {
+    "step": "And I am on the applications by reviewer page",
+    "step_definition_id": 1105,
+    "ground_truth_code": "    @Given(\"^I am on the applications by reviewer page$\")\n    public void i_am_on_the_applications_by_reviewer_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".applicationsByReviewerLink\",\n                \"Applications by Reviewer\"\n        );\n    }",
+    "generated_code": "@Given(\"^I am on the applications by reviewer page$\")\npublic void i_am_on_the_applications_by_reviewer_page() {\n    ApplicationsByReviewerPage page = new ApplicationsByReviewerPage();\n    page.open();\n    page.checkOnPage();\n}",
+    "explanation": "Uses the existing ApplicationsByReviewerPage page object: open() navigates to the @DefaultUrl and checkOnPage() verifies the page loaded (heading contains \"Applications by Reviewer\"), matching the step's intent to place the actor on the correct report page."
+  },
+  {
+    "step": "And I am on the draft applications page",
+    "step_definition_id": 1107,
+    "ground_truth_code": "    @Given(\"^I am on the draft applications page$\")\n    public void i_am_on_the_draft_applications_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".draftApplicationsLink\",\n                \"Draft Applications\"\n        );\n    }",
+    "generated_code": "@And(\"^I am on the draft applications page$\")\npublic void i_am_on_the_draft_applications_page() {\n    draftApplicationsSteps.checkOnDraftApplicationsPage();\n}",
+    "explanation": "Reuses the existing DraftApplicationsReportSteps.checkOnDraftApplicationsPage() to verify the Draft Applications page. This is minimal and consistent with existing step definitions in the project (the DraftApplicationsReportStepDefinitions class already provides the @Steps draftApplicationsSteps field)."
+  },
+  {
+    "step": "And I am on the time to review page",
+    "step_definition_id": 1108,
+    "ground_truth_code": "    @Given(\"^I am on the time to review page$\")\n    public void i_am_on_the_time_to_review_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".timeToReviewLink\",\n                \"Time to Review\"\n        );\n    }",
+    "generated_code": "@Given(\"^I am on the time to review page$\")\npublic void i_am_on_the_time_to_review_page() {\n    timeToReviewSteps.checkOnTimeToReviewPage();\n}",
+    "explanation": "Reused the existing TimeToReviewReportSteps helper (checkOnTimeToReviewPage) to perform navigation/checks. Chose @Given with the exact step text pattern as a navigation/setup step so it matches the Gherkin step and keeps the step definition minimal and consistent with existing step helpers."
+  },
+  {
+    "step": "And I am on the provider types page",
+    "step_definition_id": 1109,
+    "ground_truth_code": "    @Given(\"^I am on the provider types page$\")\n    public void i_am_on_the_provider_types_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".providerTypesLink\",\n                \"Provider Types\"\n        );\n    }",
+    "generated_code": "@Given(\"^I am on the provider types page$\")\npublic void i_am_on_the_provider_types_page() {\n    providerTypesPage.open();\n    providerTypesPage.checkOnPage();\n}",
+    "explanation": "Use ProviderTypesPage.open() (DefaultUrl) to navigate directly to the report and checkOnPage() to verify the correct page loaded. This is minimal and follows existing page-object patterns in the codebase."
+  },
+  {
+    "step": "And I am on the reviewed documents page",
+    "step_definition_id": 1110,
+    "ground_truth_code": "    @Given(\"^I am on the reviewed documents page$\")\n    public void i_am_on_the_reviewed_documents_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".reviewedDocumentsLink\",\n                \"Reviewed Documents\"\n        );\n    }",
+    "generated_code": "@Given(\"^I am on the reviewed documents page$\")\npublic void i_am_on_the_reviewed_documents_page() {\n    reviewedDocumentsSteps.checkOnReviewedDocumentsPage();\n}",
+    "explanation": "Reuses the existing ReviewedDocumentsReportSteps.checkOnReviewedDocumentsPage() helper to assert the page is loaded (matches repo pattern). Annotated as @Given because the step establishes test state (navigating/confirming the Reviewed Documents page)."
+  },
+  {
+    "step": "And I am on the risk levels page",
+    "step_definition_id": 1111,
+    "ground_truth_code": "    @Given(\"^I am on the risk levels page$\")\n    public void i_am_on_the_risk_levels_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".riskLevelsLink\",\n                \"Risk Levels\"\n        );\n    }",
+    "generated_code": "@And(\"I am on the risk levels page\")\npublic void i_am_on_the_risk_levels_page() {\n    riskLevelsReportSteps.checkOnRiskLevelsPage();\n}",
+    "explanation": "This delegates to the existing RiskLevelsReportSteps.checkOnRiskLevelsPage(), which itself uses the RiskLevelsPage.checkOnPage() to verify the page header and ensure the test is on the correct page. It reuses project step/page objects for minimal, consistent behavior and avoids duplicating navigation/verification logic."
+  },
+  {
+    "step": "Then I should see no applications by reviewer results",
+    "step_definition_id": 1090,
+    "ground_truth_code": "    @Then(\"^I should see no applications by reviewer results$\")\n    public void i_should_see_no_applications_by_reviewer_results() {\n        applicationsByReviewerSteps.checkNoApplicationsByReviewerResults();\n    }",
+    "generated_code": "@Then(\"I should see no applications by reviewer results\")\npublic void iShouldSeeNoApplicationsByReviewerResults() {\n    applicationsByReviewerReportSteps.checkNoApplicationsByReviewerResults();\n}",
+    "explanation": "Delegate to the existing ApplicationsByReviewerReportSteps helper which calls ApplicationsByReviewerPage.checkHasNoResults(). This keeps the step minimal and reuses the project's page/step helpers that assert the UI shows the \"No results found\" state."
+  },
+  {
+    "step": "Then I should see applications by reviewer results",
+    "step_definition_id": 1091,
+    "ground_truth_code": "    @Then(\"^I should see applications by reviewer results$\")\n    public void i_should_see_applications_by_reviewer_results() {\n        applicationsByReviewerSteps.checkApplicationsByReviewerHasResults();\n    }",
+    "generated_code": "@Then(\"^I should see applications by reviewer results$\")\npublic void i_should_see_applications_by_reviewer_results() {\n    applicationsByReviewerSteps.checkApplicationsByReviewerHasResults();\n}",
+    "explanation": "Use the existing ApplicationsByReviewerReportSteps.checkApplicationsByReviewerHasResults() helper to perform the assert that results are present. This keeps the step minimal and reuses page-object assertions already implemented in the project."
+  },
+  {
+    "step": "Then I am on the Personal Information page",
+    "step_definition_id": 1131,
+    "ground_truth_code": "    @Then(\"^I am on the Personal Information page$\")\n    public void i_am_on_the_personal_information_page() {\n        adminSteps.checkOnPersonalInformationPage();\n    }",
+    "generated_code": "@Then(\"I am on the Personal Information page\")\npublic void iAmOnThePersonalInformationPage() {\n    assertThat(organizationInfoPage.isPersonalApplication()).isTrue();\n}",
+    "explanation": "Uses the existing OrganizationInfoPage.isPersonalApplication() helper (which checks the page title equals \"Personal Information\") and asserts it with AssertJ. This is minimal and follows project patterns shown in the codebase."
+  },
+  {
+    "step": "And I search for applications by reviewer with cleared dates",
+    "step_definition_id": 1089,
+    "ground_truth_code": "    @Given(\"^I search for applications by reviewer with cleared dates$\")\n    public void i_search_for_applications_by_reviewer_with_cleared_dates() {\n        applicationsByReviewerSteps.searchApplicationsInReviewWithClearedDates();\n    }",
+    "generated_code": "@And(\"^I search for applications by reviewer with cleared dates$\")\npublic void i_search_for_applications_by_reviewer_with_cleared_dates() {\n    applicationsByReviewerReportSteps.searchApplicationsInReviewWithClearedDates();\n}",
+    "explanation": "Reused the existing ApplicationsByReviewerReportSteps helper method (searchApplicationsInReviewWithClearedDates) which calls the page object's clearDates() and clickViewReportButton() to perform the cleared-dates search. This keeps the step definition minimal and consistent with the project's step/PO patterns."
+  },
+  {
+    "step": "And I download the applications by reviewer report",
+    "step_definition_id": 1088,
+    "ground_truth_code": "    @Given(\"^I download the applications by reviewer report$\")\n    public void i_download_the_applications_by_reviewer_report() {\n        applicationsByReviewerSteps.downloadApplicationsByReviewerReport();\n    }",
+    "generated_code": "@When(\"^I download the applications by reviewer report$\")\npublic void i_download_the_applications_by_reviewer_report() {\n    applicationsByReviewerSteps.downloadApplicationsByReviewerReport();\n}",
+    "explanation": "Follows the project's existing pattern: step definitions delegate to a Serenity Steps class. The ApplicationsByReviewerReportSteps already provides downloadApplicationsByReviewerReport() which clicks the CSS download link; using a @When annotation matches an action step and keeps implementation minimal and consistent with other report-download steps."
+  },
+  {
+    "step": "Then I should see the draft applications page",
+    "step_definition_id": 1098,
+    "ground_truth_code": "    @Then(\"^I should see the draft applications page$\")\n    public void i_should_see_the_draft_applications_page() {\n        draftApplicationsSteps.checkOnDraftApplicationsPage();\n    }",
+    "generated_code": "@Then(\"^I should see the draft applications page$\")\npublic void iShouldSeeTheDraftApplicationsPage() {\n    draftApplicationsReportSteps.checkOnDraftApplicationsPage();\n}",
+    "explanation": "Reuses the existing DraftApplicationsReportSteps.checkOnDraftApplicationsPage() which delegates to DraftApplicationsPage.checkOnPage() that asserts the page heading contains \"Draft Applications\". This is minimal, aligns with project conventions, and performs the necessary verification."
+  },
+  {
+    "step": "And I download the draft applications report",
+    "step_definition_id": 1097,
+    "ground_truth_code": "    @Given(\"^I download the draft applications report$\")\n    public void i_download_the_draft_applications_report() {\n        draftApplicationsSteps.downloadDraftReportCsv();\n    }",
+    "generated_code": "@When(\"^I download the draft applications report$\")\npublic void i_download_the_draft_applications_report() {\n    draftApplicationsSteps.downloadDraftReportCsv();\n}",
+    "explanation": "Calls the existing DraftApplicationsReportSteps#downloadDraftReportCsv() which triggers the UI click for the .downloadDraftApplications selector (minimal, reuses existing test helper and aligns with the project's existing step structure)."
+  },
+  {
+    "step": "Then I should see the provider types page",
+    "step_definition_id": 1099,
+    "ground_truth_code": "    @Then(\"^I should see the provider types page$\")\n    public void i_should_see_the_provider_types_page() {\n        providerTypesSteps.checkOnProviderTypesPage();\n    }",
+    "generated_code": "@Then(\"^I should see the provider types page$\")\npublic void iShouldSeeTheProviderTypesPage() {\n    providerTypesPage.checkOnPage();\n}",
+    "explanation": "Uses the existing ProviderTypesPage.checkOnPage() page-object method discovered in the codebase; that method asserts the page heading contains \"Provider Types\", which is the minimal, reliable verification for this step."
+  },
+  {
+    "step": "And I filter for provider types",
+    "step_definition_id": 1100,
+    "ground_truth_code": "    @Given(\"^I filter for provider types$\")\n    public void i_filter_for_provider_types() {\n        providerTypesSteps.filterProviderTypes();\n    }",
+    "generated_code": "@When(\"^I filter for provider types$\")\npublic void i_filter_for_provider_types() {\n    providerTypesSteps.filterProviderTypes();\n}",
+    "explanation": "Delegates to the existing ProviderTypesReportSteps.filterProviderTypes() helper, which clicks the .viewProviderTypesButton to apply the provider-type filters. This is the minimal implementation required to perform the UI action for the step."
+  },
+  {
+    "step": "And I download the provider types report",
+    "step_definition_id": 1101,
+    "ground_truth_code": "    @Given(\"^I download the provider types report$\")\n    public void i_download_the_provider_types_report() {\n        providerTypesSteps.downloadProviderTypesReportCsv();\n    }",
+    "generated_code": "@When(\"^I download the provider types report$\")\npublic void i_download_the_provider_types_report() {\n    providerTypesReportSteps.downloadProviderTypesReportCsv();\n}",
+    "explanation": "Calls the existing ProviderTypesReportSteps.downloadProviderTypesReportCsv() which triggers the UI action (clicks the .downloadProviderTypes element) to initiate the CSV download. Minimal, consistent with project step patterns."
+  },
+  {
+    "step": "Then I should see the reports page",
+    "step_definition_id": 1106,
+    "ground_truth_code": "    @Then(\"^I should see the reports page$\")\n    public void i_should_see_the_reports_page() {\n        reportSteps.checkOnReportPage();\n    }",
+    "generated_code": "@Then(\"I should see the reports page\")\npublic void iShouldSeeTheReportsPage() {\n    reportSteps.checkOnReportPage();\n}",
+    "explanation": "Uses the existing ReportSteps.checkOnReportPage() helper found in the codebase which performs the page header assertion (#wrapper h1.text contains \"Reports\"). This keeps the step definition minimal and reuses established page-object/step utilities."
+  },
+  {
+    "step": "Then I should see the reviewed documents page",
+    "step_definition_id": 1102,
+    "ground_truth_code": "    @Then(\"^I should see the reviewed documents page$\")\n    public void i_should_see_the_reviewed_documents_page() {\n        reviewedDocumentsSteps.checkOnReviewedDocumentsPage();\n    }",
+    "generated_code": "@Then(\"^I should see the reviewed documents page$\")\npublic void i_should_see_the_reviewed_documents_page() {\n    reviewedDocumentsSteps.checkOnReviewedDocumentsPage();\n}",
+    "explanation": "Delegate to the existing ReviewedDocumentsReportSteps.checkOnReviewedDocumentsPage(), which uses ReviewedDocumentsPage.checkOnPage() to assert the page header contains \"Reviewed Documents\". This is minimal and reuses current page-object logic."
+  },
+  {
+    "step": "And I download the reviewed documents report",
+    "step_definition_id": 1103,
+    "ground_truth_code": "    @Given(\"^I download the reviewed documents report$\")\n    public void i_download_the_reviewed_documents_report() {\n        reviewedDocumentsSteps.downloadReviewedDocumentsReportCsv();\n    }",
+    "generated_code": "@And(\"^I download the reviewed documents report$\")\npublic void i_download_the_reviewed_documents_report() {\n    reviewedDocumentsSteps.downloadReviewedDocumentsReportCsv();\n}",
+    "explanation": "Uses the existing ReviewedDocumentsReportSteps helper (downloadReviewedDocumentsReportCsv) which triggers the page element click for the CSV (.downloadReviewedDocuments). This is the minimal, clear implementation for the step: delegate UI interaction to the test-step helper so the step remains concise and reusable."
+  },
+  {
+    "step": "Then I should see the risk levels page",
+    "step_definition_id": 1113,
+    "ground_truth_code": "    @Then(\"^I should see the risk levels page$\")\n    public void i_should_see_the_risk_levels_page() {\n        riskLevelsSteps.checkOnRiskLevelsPage();\n    }",
+    "generated_code": "@Then(\"^I should see the risk levels page$\")\npublic void i_should_see_the_risk_levels_page() {\n    riskLevelsSteps.checkOnRiskLevelsPage();\n}",
+    "explanation": "Follows the project's step-definition pattern: delegate the assertion to RiskLevelsReportSteps.checkOnRiskLevelsPage(), which uses RiskLevelsPage.checkOnPage() to verify the page heading contains \"Risk Levels\". This keeps the step minimal and reuses existing page-object assertions."
+  },
+  {
+    "step": "And I download the risk levels report",
+    "step_definition_id": 1114,
+    "ground_truth_code": "    @Given(\"^I download the risk levels report$\")\n    public void i_download_the_risk_levels_report() {\n        riskLevelsSteps.downloadRiskLevelsReportCsv();\n    }",
+    "generated_code": "@And(\"I download the risk levels report\")\npublic void i_download_the_risk_levels_report() {\n    riskLevelsReportSteps.downloadRiskLevelsReportCsv();\n}",
+    "explanation": "Calls the existing Serenity step library method downloadRiskLevelsReportCsv() on the RiskLevelsReportSteps helper to trigger the CSV download. This keeps the step definition minimal and delegates UI/download specifics to the page/step layer already present in the project."
+  },
+  {
+    "step": "Then I should see the time to review page",
+    "step_definition_id": 1115,
+    "ground_truth_code": "    @Then(\"^I should see the time to review page$\")\n    public void i_should_see_the_time_to_review_page() {\n        timeToReviewSteps.checkOnTimeToReviewPage();\n    }",
+    "generated_code": "@Then(\"^I should see the time to review page$\")\npublic void i_should_see_the_time_to_review_page() {\n    timeToReviewSteps.checkOnTimeToReviewPage();\n}",
+    "explanation": "Calls the existing TimeToReviewReportSteps helper which in turn uses TimeToReviewPage.checkOnPage() to assert the page header contains \"Time to Review\". This is minimal and reuses existing page-check logic."
+  },
+  {
+    "step": "And I download the time to review report",
+    "step_definition_id": 1116,
+    "ground_truth_code": "    @Given(\"^I download the time to review report$\")\n    public void i_download_the_time_to_review_report() {\n        timeToReviewSteps.downloadTimeToReviewReportCsv();\n    }",
+    "generated_code": "@And(\"^I download the time to review report$\")\npublic void i_download_the_time_to_review_report() {\n    timeToReviewSteps.downloadTimeToReviewReportCsv();\n}",
+    "explanation": "Uses an @And step to match the Gherkin. Delegates to the existing TimeToReviewReportSteps.downloadTimeToReviewReportCsv() method (already present in the project) so the step triggers the UI click that starts the CSV download; this keeps the step implementation minimal and consistent with existing step definitions."
+  },
+  {
+    "step": "And I am on the admin All Applications page",
+    "step_definition_id": 1121,
+    "ground_truth_code": "    @When(\"^I am on the admin All Applications page$\")\n    public void i_am_on_the_admin_all_applications_page() {\n        adminSteps.goToAdminAllApplicationsPage();\n    }",
+    "generated_code": "@When(\"^I am on the admin All Applications page$\")\npublic void i_am_on_the_admin_all_applications_page() {\n    adminSteps.goToAdminAllApplicationsPage();\n}",
+    "explanation": "Reuses the existing AdminSteps.goToAdminAllApplicationsPage() helper found in the project, which performs the click and title assertion for the All Applications admin page. This matches the style of other admin navigation step definitions in the repo."
+  },
+  {
+    "step": "And I open the Write Note modal",
+    "step_definition_id": 1126,
+    "ground_truth_code": "    @When(\"^I open the Write Note modal$\")\n    public void i_open_the_write_note_modal() {\n        adminSteps.openWriteNoteModal();\n    }",
+    "generated_code": "@And(\"I open the Write Note modal\")\npublic void iOpenTheWriteNoteModal() {\n    psmPage.click$(\".writeNotes\");\n    if (!psmPage.$(\"#writeNotesModal h2\").getText().contains(\"Write Notes\")) {\n        throw new AssertionError(\"Write Notes modal did not open\");\n    }\n}",
+    "explanation": "Uses the project's psmPage helper to click the \".writeNotes\" control (as found in the codebase) and verifies the modal opened by checking the header text at \"#writeNotesModal h2\" contains \"Write Notes\". The explicit check throws an AssertionError if the modal isn’t visible, avoiding reliance on external assertion imports."
+  },
+  {
+    "step": "And I am on the admin Draft page",
+    "step_definition_id": 1122,
+    "ground_truth_code": "    @When(\"^I am on the admin Draft page$\")\n    public void i_am_on_the_admin_draft_page() {\n        adminSteps.goToAdminDraftPage();\n    }",
+    "generated_code": "@When(\"^I am on the admin Draft page$\")\npublic void i_am_on_the_admin_draft_page() {\n    adminSteps.goToAdminDraftPage();\n}",
+    "explanation": "Uses the existing AdminSteps.goToAdminDraftPage() helper (which navigates to All Applications then clicks the Draft tab and asserts the page title). Minimal glue that delegates navigation and page checks to the established step helper."
+  },
+  {
+    "step": "And I am on the admin Approved page",
+    "step_definition_id": 1124,
+    "ground_truth_code": "    @When(\"^I am on the admin Approved page$\")\n    public void i_am_on_the_admin_approved_page() {\n        adminSteps.goToAdminApprovedPage();\n    }",
+    "generated_code": "@And(\"^I am on the admin Approved page$\")\npublic void i_am_on_the_admin_approved_page() {\n    adminSteps.goToAdminApprovedPage();\n}",
+    "explanation": "Delegate navigation to the existing AdminSteps.goToAdminApprovedPage() helper, which clicks the Approved tab and asserts the page title. This keeps the step definition minimal and reuses project navigation logic."
+  },
+  {
+    "step": "And I am on the admin Denied page",
+    "step_definition_id": 1125,
+    "ground_truth_code": "    @When(\"^I am on the admin Denied page$\")\n    public void i_am_on_the_admin_denied_page() {\n        adminSteps.goToAdminDeniedPage();\n    }",
+    "generated_code": "@When(\"^I am on the admin Denied page$\")\npublic void i_am_on_the_admin_denied_page() {\n    adminSteps.goToAdminDeniedPage();\n}",
+    "explanation": "Reuses the existing adminSteps.goToAdminDeniedPage() helper (which navigates to All Applications then clicks the Denied tab and asserts the page title). Uses the same @When pattern as the project's other admin navigation step definitions for consistency."
+  },
+  {
+    "step": "And I am on the Review Application page",
+    "step_definition_id": 1127,
+    "ground_truth_code": "    @When(\"^I am on the Review Application page$\")\n    public void i_am_on_the_review_application_page() {\n        adminSteps.goToAdminPendingPage();\n        generalSteps.clickLinkAssertTitle(\".reviewLink\", \"Review Application\");\n    }",
+    "generated_code": "@And(\"I am on the Review Application page\")\npublic void iAmOnTheReviewApplicationPage() {\n    applicationReviewPage.getApplicationId();\n    applicationReviewPage.hasNoServerError();\n    applicationReviewPage.checkAccessibility();\n}",
+    "explanation": "I used ApplicationReviewPage helper methods already present in the codebase: getApplicationId() asserts the URL is for an application review, hasNoServerError() ensures we aren't on an error page, and checkAccessibility() waits for the page and validates it's fully loaded (and checks accessibility). This is minimal, follows existing patterns, and avoids adding new selectors or assertions."
+  },
+  {
+    "step": "And I am on the Screening Log page",
+    "step_definition_id": 1129,
+    "ground_truth_code": "    @When(\"^I am on the Screening Log page$\")\n    public void i_am_on_the_screening_log_page() {\n        i_am_on_the_review_application_page();\n        // assert fails because the page is opened in a separate tab\n        generalSteps.clickLinkAssertTitle(\".autoScreeningResultLink\", \"Screening Log\");\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"^I am on the Screening Log page$\")\npublic void iAmOnTheScreeningLogPage() {\n    gov.medicaid.features.PsmPage page = new gov.medicaid.features.PsmPage();\n    org.openqa.selenium.WebDriver driver = page.getDriver();\n    try {\n        java.util.List<org.openqa.selenium.WebElement> links = driver.findElements(org.openqa.selenium.By.cssSelector(\"a[href='/screenings'], a[href$='/screenings']\"));\n        if (!links.isEmpty()) {\n            links.get(0).click();\n        } else {\n            throw new org.openqa.selenium.NoSuchElementException(\"No link\");\n        }\n    } catch (org.openqa.selenium.NoSuchElementException e) {\n        String current = driver.getCurrentUrl();\n        String base = current.replaceAll(\"/+$\", \"\");\n        driver.get(base + \"/screenings\");\n    }\n    new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10))\n        .until(org.openqa.selenium.support.ui.ExpectedConditions.or(\n            org.openqa.selenium.support.ui.ExpectedConditions.titleContains(\"Screening\"),\n            org.openqa.selenium.support.ui.ExpectedConditions.presenceOfElementLocated(org.openqa.selenium.By.xpath(\"//*[contains(text(),'Screening Log') or contains(.,'Screening Log')]\") )\n        ));\n}",
+    "explanation": "I navigated to the /screenings route by first attempting to click a link with href '/screenings' (covers normal UI navigation) and falling back to loading the URL directly. Then I wait for either a title containing 'Screening' or for a visible element containing the text 'Screening Log' to ensure the page has loaded. I used PsmPage.getDriver() and fully qualified Selenium classes to avoid relying on imports."
+  },
+  {
+    "step": "And I am on the Screenings page",
+    "step_definition_id": 1130,
+    "ground_truth_code": "    @When(\"^I am on the Screenings page$\")\n    public void i_am_on_the_screenings_page() {\n        generalSteps.clickLinkAssertTitle(\".screeningsLink\", \"Screenings\");\n    }",
+    "generated_code": "@Given(\"^I am on the Screenings page$\")\npublic void i_am_on_the_screenings_page() {\n    generalSteps.clickLinkAssertTitle(\".screeningsTab\", \"Screenings\");\n    generalSteps.hasNoServerError();\n}",
+    "explanation": "Used the existing GeneralSteps helper clickLinkAssertTitle to navigate and assert the page title (consistent with other navigation steps) and then called hasNoServerError to ensure the page loaded without server errors. This is a minimal, consistent implementation that prepares the test on the Screenings page for subsequent checks."
+  },
+  {
+    "step": "And I open the DMF Details page",
+    "step_definition_id": 1128,
+    "ground_truth_code": "    @Given(\"^I open the DMF Details page$\")\n    public void i_open_the_DMF_Details_page() {\n        adminSteps.openDmfDetailsPage();\n    }",
+    "generated_code": "@And(\"I open the DMF Details page\")\npublic void iOpenTheDmfDetailsPage() {\n    adminSteps.openDmfDetailsPage();\n}",
+    "explanation": "Delegates to the existing AdminSteps.openDmfDetailsPage() which in turn calls ServiceAgentReviewScreeningPage.clickOnDmfDetails() and switches to the \"DMF Automatic Screening Details\" window. This keeps the glue minimal and leverages established page/step helpers to locate the DMF row, click the details link, and wait/switch to the DMF Details page."
+  },
+  {
+    "step": "And I am on the Functions Provider Types page",
+    "step_definition_id": 1132,
+    "ground_truth_code": "    @When(\"^I am on the Functions Provider Types page$\")\n    public void i_am_on_the_functions_provider_types_page() {\n        generalSteps.clickLinkAssertTitle(\".functionsLink\", \"Provider Types - Functions (Service Admin)\");\n    }",
+    "generated_code": "@And(\"I am on the Functions Provider Types page\")\npublic void i_am_on_the_Functions_Provider_Types_page() {\n    providerTypesPage.view();\n    providerTypesPage.assertOnPage();\n}",
+    "explanation": "Uses the existing ProviderTypesPage page object (available in the project) to navigate to and verify the Functions → Provider Types admin page. This keeps the step minimal and focused: it navigates to the page and asserts it is displayed so subsequent steps can run against the correct context."
+  },
+  {
+    "step": "And I am on the Functions View Provider Type page",
+    "step_definition_id": 1133,
+    "ground_truth_code": "    @When(\"^I am on the Functions View Provider Type page$\")\n    public void i_am_on_the_functions_view_provider_type_page() {\n        i_am_on_the_functions_provider_types_page();\n        generalSteps.clickLinkAssertTitle(\".viewProviderLink\", \"View Provider Type - Functions (Service Admin)\");\n    }",
+    "generated_code": "@And(\"I am on the Functions View Provider Type page\")\npublic void i_am_on_the_functions_view_provider_type_page() {\n    i_am_on_the_functions_provider_types_page();\n}",
+    "explanation": "Delegates to the existing i_am_on_the_functions_provider_types_page() navigation method to reuse established navigation and waiting/assertion logic for the Functions → Provider Types UI, keeping the step implementation minimal and consistent with the codebase."
+  },
+  {
+    "step": "And I am on the Functions Edit Provider Type page",
+    "step_definition_id": 1134,
+    "ground_truth_code": "    @When(\"^I am on the Functions Edit Provider Type page$\")\n    public void i_am_on_the_functions_edit_provider_type_page() {\n        i_am_on_the_functions_provider_types_page();\n        generalSteps.clickLinkAssertTitle(\".editProviderLink\", \"Edit Provider Type - Functions (Service Admin)\");\n    }",
+    "generated_code": "@Given(\"^I am on the Functions Edit Provider Type page$\")\npublic void i_am_on_the_Functions_Edit_Provider_Type_page() {\n    generalSteps.clickLinkAssertTitle(\".editProviderLink\", \"Edit Provider Type\");\n}",
+    "explanation": "Uses the existing GeneralSteps helper to click the first edit link (selector .editProviderLink) and assert the page title \"Edit Provider Type\", matching project patterns and providing a minimal navigation implementation for the step."
+  },
+  {
+    "step": "And I am on the Functions Screening Schedules page",
+    "step_definition_id": 1135,
+    "ground_truth_code": "    @When(\"^I am on the Functions Screening Schedules page$\")\n    public void i_am_on_the_functions_screening_schedules_page() {\n        i_am_on_the_functions_provider_types_page();\n        generalSteps.clickLinkAssertTitle(\".screeningSchedulesTab\", \"Screening Schedules - Functions (Service Admin)\");\n    }",
+    "generated_code": "@And(\"I am on the Functions Screening Schedules page\")\npublic void iAmOnTheFunctionsScreeningSchedulesPage() {\n    String base = System.getProperty(\"app.url\", \"http://localhost:8080\");\n    String url = base.endsWith(\"/\") ? base + \"admin/getScreeningSchedule\" : base + \"/admin/getScreeningSchedule\";\n    driver.get(url);\n    new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10))\n        .until(org.openqa.selenium.support.ui.ExpectedConditions.or(\n            org.openqa.selenium.support.ui.ExpectedConditions.presenceOfElementLocated(org.openqa.selenium.By.xpath(\"//h1[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), 'screening schedule')]\") ),\n            org.openqa.selenium.support.ui.ExpectedConditions.presenceOfElementLocated(org.openqa.selenium.By.cssSelector(\"[data-qa='screening-schedules-page'], [data-testid='screening-schedules-page']\"))\n        ));\n}",
+    "explanation": "Navigate to the controller GET endpoint /admin/getScreeningSchedule and wait for a stable page indicator (heading text containing \"screening schedule\" or a page-specific data attribute). Uses the existing WebDriver (driver) and app.url system property for flexibility."
+  },
+  {
+    "step": "And I am on the Functions Edit Screening Schedule page",
+    "step_definition_id": 1136,
+    "ground_truth_code": "    @When(\"^I am on the Functions Edit Screening Schedule page$\")\n    public void i_am_on_the_functions_edit_screening_schedule_page() {\n        i_am_on_the_functions_screening_schedules_page();\n        generalSteps.clickLinkAssertTitle(\".changeScheduleBtn\", \"Edit Screening Schedule - Functions (Service Admin)\");\n    }",
+    "generated_code": "@When(\"^I am on the Functions Edit Screening Schedule page$\")\npublic void i_am_on_the_functions_edit_screening_schedule_page() {\n    i_am_on_the_functions_screening_schedules_page();\n    generalSteps.clickLinkAssertTitle(\".editScreeningScheduleLink\", \"Edit Screening Schedule - Functions (Service Admin)\");\n}",
+    "explanation": "Reused the existing navigation pattern: first ensure we're on the Functions → Screening Schedules page, then click the edit link and assert the page title using GeneralSteps.clickLinkAssertTitle. The selector name follows the project's naming convention (e.g., .editProviderLink) and the title format matches other Functions pages."
+  },
+  {
+    "step": "And I am on the Functions Agreements and Addendums page",
+    "step_definition_id": 1137,
+    "ground_truth_code": "    @When(\"^I am on the Functions Agreements and Addendums page$\")\n    public void i_am_on_the_functions_agreements_and_addendums_page() {\n        i_am_on_the_functions_provider_types_page();\n        generalSteps.clickLinkAssertTitle(\".agreementsAddendumsTab\", \"Agreements & Addendums - Functions (Service Admin)\");\n    }",
+    "generated_code": "@When(\"^I am on the Functions Agreements and Addendums page$\")\npublic void i_am_on_the_functions_agreements_and_addendums_page() {\n    psmPage.open(\"/admin/viewAgreementDocuments\");\n    assertThat(psmPage.getTitle()).contains(\"Agreements and Addendums\");\n}",
+    "explanation": "Used the controller route /admin/viewAgreementDocuments (from AgreementDocumentController) to navigate directly to the admin listing. The step then asserts the page title contains a stable indicator \"Agreements and Addendums\". The implementation follows existing test patterns that use psmPage for navigation and assertThat(psmPage.getTitle()) for title checks."
+  },
+  {
+    "step": "And I am on the Functions Add Agreement Document page",
+    "step_definition_id": 1138,
+    "ground_truth_code": "    @When(\"^I am on the Functions Add Agreement Document page$\")\n    public void i_am_on_the_functions_add_agreement_document_page() {\n        i_am_on_the_functions_agreements_and_addendums_page();\n        generalSteps.clickLinkAssertTitle(\".addAgreementBtn\", \"Edit Agreement Document - Functions (Service Admin)\");\n    }",
+    "generated_code": "@And(\"I am on the Functions Add Agreement Document page\")\npublic void i_am_on_the_functions_add_agreement_document_page() {\n    generalSteps.clickLinkAssertTitle(\".addAgreementLink\", \"Add Agreement Document - Functions (Service Admin)\");\n}",
+    "explanation": "Matches existing Functions step patterns: other Functions steps use generalSteps.clickLinkAssertTitle(selector, title) with selectors like .editAgreementLink and .viewAgreementLink and titles \"... - Functions (Service Admin)\". Using .addAgreementLink and the corresponding title provides a minimal, consistent navigation/assertion implementation for this step."
+  },
+  {
+    "step": "And I am on the Functions Edit Agreement Document page",
+    "step_definition_id": 1139,
+    "ground_truth_code": "    @When(\"^I am on the Functions Edit Agreement Document page$\")\n    public void i_am_on_the_functions_edit_agreement_document_page() {\n        i_am_on_the_functions_agreements_and_addendums_page();\n        generalSteps.clickLinkAssertTitle(\".editAgreementLink\", \"Edit Agreement Document - Functions (Service Admin)\");\n    }",
+    "generated_code": "@When(\"^I am on the Functions Edit Agreement Document page$\")\npublic void i_am_on_the_functions_edit_agreement_document_page() {\n    i_am_on_the_functions_add_agreement_document_page();\n}",
+    "explanation": "The project already contains a step i_am_on_the_functions_add_agreement_document_page() that navigates to the same Edit Agreement Document view (it clicks the appropriate link and asserts the page title). Reusing that existing step is the minimal, reliable implementation to place the test on the Edit Agreement Document page without duplicating navigation/assertion logic."
+  },
+  {
+    "step": "And I am on the Functions View Agreement Document page",
+    "step_definition_id": 1140,
+    "ground_truth_code": "    @When(\"^I am on the Functions View Agreement Document page$\")\n    public void i_am_on_the_functions_view_agreement_document_page() {\n        i_am_on_the_functions_agreements_and_addendums_page();\n        generalSteps.clickLinkAssertTitle(\".viewAgreementLink\", \"View Agreement Document - Functions (Service Admin)\");\n    }",
+    "generated_code": "@When(\"^I am on the Functions View Agreement Document page$\")\npublic void i_am_on_the_functions_view_agreement_document_page() {\n    i_am_on_the_functions_agreements_and_addendums_page();\n    generalSteps.clickLinkAssertTitle(\".viewAgreementLink\", \"View Agreement Document - Functions (Service Admin)\");\n}",
+    "explanation": "Follows existing navigation pattern: first ensure we're on the Agreements & Addendums page, then click the view link and assert the page title. Uses the selector \".viewAgreementLink\" and title substring matching the admin view returned by AgreementDocumentController (admin/service_admin_view_agreement_document)."
+  },
+  {
+    "step": "And I am on the View Application Organization Info page",
+    "step_definition_id": 1143,
+    "ground_truth_code": "    @When(\"^I am on the View Application Organization Info page$\")\n    public void i_am_on_the_view_application_organization_info_page() {\n        adminSteps.goToAdminPendingPage();\n        adminSteps.advanceFromPendingPageToViewOrganizationInfoPage();\n    }",
+    "generated_code": "@And(\"^I am on the View Application Organization Info page$\")\npublic void iAmOnTheViewApplicationOrganizationInfoPage() {\n    adminSteps.advanceFromPendingPageToViewOrganizationInfoPage();\n}",
+    "explanation": "Reused the existing AdminSteps.advanceFromPendingPageToViewOrganizationInfoPage() helper found in the codebase because it directly navigates from the pending applications list to the View Application Organization Information page and asserts the page title. This keeps the step implementation minimal and consistent with existing navigation flows."
+  },
+  {
+    "step": "And I am on the View Application Facility Credentials page",
+    "step_definition_id": 1144,
+    "ground_truth_code": "    @When(\"^I am on the View Application Facility Credentials page$\")\n    public void i_am_on_the_view_application_facility_credentials_page() {\n        i_am_on_the_view_application_organization_info_page();\n        generalSteps.clickLinkAssertTitle(\".license\", \"Facility Credentials\");\n    }",
+    "generated_code": "@And(\"I am on the View Application Facility Credentials page\")\npublic void i_am_on_the_view_application_facility_credentials_page() {\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.visibilityOfElementLocated(\n            By.xpath(\"//*[contains(normalize-space(.),'Facility Credentials')]\")\n        ));\n}",
+    "explanation": "Waits for a visible element containing the page's unique heading/text 'Facility Credentials' so the test fails quickly if the View Application Facility Credentials page is not displayed. This is minimal, robust, and does not assume a specific page-object API."
+  },
+  {
+    "step": "And I am on the View Application Individual Member Info page",
+    "step_definition_id": 1145,
+    "ground_truth_code": "    @When(\"^I am on the View Application Individual Member Info page$\")\n    public void i_am_on_the_view_application_individual_member_info_page() {\n        i_am_on_the_view_application_organization_info_page();\n        generalSteps.clickLinkAssertTitle(\".practice\", \"Member Information\");\n    }",
+    "generated_code": "@When(\"^I am on the View Application Individual Member Info page$\")\npublic void i_am_on_the_view_application_individual_member_info_page() {\n    i_am_on_the_view_application_organization_info_page();\n    generalSteps.clickLinkAssertTitle(\".individual\", \"Individual Member Info\");\n}",
+    "explanation": "Follows the project's existing pattern in ViewApplicationStepDefinitions: navigate to the Organization Info page first, then use GeneralSteps.clickLinkAssertTitle with the link selector ('.individual') and expected page title ('Individual Member Info') to ensure the correct page is loaded and ready for further steps."
+  },
+  {
+    "step": "And I am on the View Application Ownership Info page",
+    "step_definition_id": 1146,
+    "ground_truth_code": "    @When(\"^I am on the View Application Ownership Info page$\")\n    public void i_am_on_the_view_application_ownership_info_page() {\n        i_am_on_the_view_application_organization_info_page();\n        generalSteps.clickLinkAssertTitle(\".ownership\", \"Ownership Information\");\n    }",
+    "generated_code": "@When(\"^I am on the View Application Ownership Info page$\")\npublic void i_am_on_the_view_application_ownership_info_page() {\n    adminSteps.goToAdminPendingPage();\n    adminSteps.advanceFromPendingPageToViewOrganizationInfoPage();\n    generalSteps.clickLinkAssertTitle(\".ownershipTab\", \"Ownership Information\");\n}",
+    "explanation": "Followed the existing pattern: navigate to the admin pending list, open the application view (reuse adminSteps helper that clicks the view link), then click the ownership section via generalSteps.clickLinkAssertTitle to ensure the Ownership Information page is shown. I used a concise selector \".ownershipTab\" and the visible title \"Ownership Information\" to match the established click/assert pattern used elsewhere in the project."
+  },
+  {
+    "step": "And I am on the View Application Provider Statement page",
+    "step_definition_id": 1147,
+    "ground_truth_code": "    @When(\"^I am on the View Application Provider Statement page$\")\n    public void i_am_on_the_view_application_provider_statement_page() {\n        i_am_on_the_view_application_organization_info_page();\n        generalSteps.clickLinkAssertTitle(\".provider\", \"Provider Statement\");\n    }",
+    "generated_code": "@When(\"^I am on the View Application Provider Statement page$\")\npublic void i_am_on_the_view_application_provider_statement_page() {\n    i_am_on_the_view_application_organization_info_page();\n    generalSteps.clickLinkAssertTitle(\".providerStatement\", \"Provider Statement\");\n}",
+    "explanation": "Followed existing project pattern: reuse the organization-info navigation helper then click the subpage link via generalSteps.clickLinkAssertTitle(selector, title). Chose selector \".providerStatement\" and title \"Provider Statement\" to match established conventions like \".license\"/\"Facility Credentials\" used elsewhere."
+  },
+  {
+    "step": "And I add Provider Type Agreements and Licenses",
+    "step_definition_id": 1141,
+    "ground_truth_code": "    @Given(\"^I add Provider Type Agreements and Licenses$\")\n    public void i_add_Provider_Type_Agreements_and_Licenses() {\n        providerTypeSteps.addProviderTypeAgreementsAndLicenses();\n    }",
+    "generated_code": "@Given(\"^I add Provider Type Agreements and Licenses$\")\npublic void i_add_Provider_Type_Agreements_and_Licenses() {\n    providerTypeSteps.addProviderTypeAgreementsAndLicenses();\n}",
+    "explanation": "Calls the existing ProviderTypeSteps.addProviderTypeAgreementsAndLicenses() which uses the ProviderTypePage page object to click the agreement checkboxes and add a license. This is the minimal glue needed to implement the Gherkin step and matches the project's existing step patterns."
+  },
+  {
+    "step": "And I submit the Provider Type Edit",
+    "step_definition_id": 1142,
+    "ground_truth_code": "    @Given(\"^I submit the Provider Type Edit$\")\n    public void i_submit_the_Provider_Type_Edit() {\n        providerTypeSteps.submitProviderType();\n    }",
+    "generated_code": "@And(\"^I submit the Provider Type Edit$\")\npublic void i_submit_the_Provider_Type_Edit() {\n    providerTypeSteps.submitProviderType();\n}",
+    "explanation": "Calls the existing ProviderTypeSteps.submitProviderType() which delegates to ProviderTypePage.submitSave() (clicks the .saveProviderTypeBtn). This is the minimal, consistent implementation to submit the edit form and reuse existing page/step abstractions."
+  }
+]

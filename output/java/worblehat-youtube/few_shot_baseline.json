@@ -1,0 +1,142 @@
+[
+  {
+    "step": "Given an empty library",
+    "step_definition_id": 62,
+    "ground_truth_code": "    @Given(\"an empty library\")\n    public void emptyLibrary() {\n        bookService.deleteAllBooks();\n    }",
+    "generated_code": "@Given(\"an empty library\")\npublic void an_empty_library() {\n    borrowingRepository.deleteAll();\n    bookRepository.deleteAll();\n    storyContext.putObject(\"LAST_INSERTED_BOOKS\", Collections.emptyList());\n    storyContext.putObject(\"LAST_INSERTED_BOOK\", null);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When a librarian adds a book with \"<isbn>\", \"<title>\", \"<author>\", <edition>, \"<year>\", and \"<description>\"",
+    "step_definition_id": 75,
+    "ground_truth_code": "  @When(\"a librarian adds a book with {string}, {string}, {string}, {int}, {string}, and {string}\")\n  public void whenABookIsAdded(\n      String isbn, String title, String author, Integer edition, String year, String description) {\n    insertAndSubmitBook(isbn, title, author, edition, year, description);\n  }",
+    "generated_code": "@When(\"a librarian adds a book with {string}, {string}, {string}, {int}, {string}, and {string}\")\npublic void aLibrarianAddsABookWith(String isbn, String title, String author, int edition, String year, String description) {\n    Book book = new Book();\n    book.setIsbn(isbn);\n    book.setTitle(title);\n    book.setAuthor(author);\n    book.setEdition(edition);\n    book.setYear(year);\n    book.setDescription(description);\n\n    // store the created book in the story context for later assertions\n    storyContext.setObject(\"LAST_INSERTED_BOOK\", book);\n\n    // persist the book or invoke the application flow to add it if available\n    if (bookRepository != null) {\n        bookRepository.save(book);\n    }\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the booklist contains a book with all the properties from the last inserted book",
+    "step_definition_id": 56,
+    "ground_truth_code": "  @Then(\"the booklist contains a book with all the properties from the last inserted book\")\n  public void justAsLastInserted() {\n    Book lastInserted = (Book) storyContext.getObject(\"LAST_INSERTED_BOOK\");\n    seleniumAdapter.gotoPage(Page.BOOKLIST);\n    HtmlBookList htmlBookList = seleniumAdapter.getTableContent(PageElement.BOOK_LIST);\n    HtmlBook htmlBook = htmlBookList.getBookByIsbn(lastInserted.getIsbn());\n    assertThat(lastInserted.getTitle(), containsString(htmlBook.getTitle()));\n    assertThat(lastInserted.getAuthor(), containsString(htmlBook.getAuthor()));\n    assertThat(\n        lastInserted.getYearOfPublication(), is(Integer.parseInt(htmlBook.getYearOfPublication())));\n    assertThat(lastInserted.getEdition(), containsString(htmlBook.getEdition().toString()));\n    assertThat(lastInserted.getDescription(), containsString(htmlBook.getDescription()));\n  }",
+    "generated_code": "@Then(\"the booklist contains a book with all the properties from the last inserted book\")\npublic void the_booklist_contains_book_with_all_properties_from_last_inserted_book() {\n    seleniumAdapter.gotoPage(Page.BOOKLIST);\n    HtmlBookList htmlBookList = seleniumAdapter.getTableContent(PageElement.BOOK_LIST);\n\n    Book lastInserted = (Book) storyContext.getObject(\"LAST_INSERTED_BOOK\");\n    HtmlBook htmlBook = htmlBookList.getBookByIsbn(lastInserted.getIsbn());\n\n    assertThat(htmlBook.getIsbn(), is(lastInserted.getIsbn()));\n    assertThat(htmlBook.getTitle(), is(lastInserted.getTitle()));\n    assertThat(htmlBook.getAuthor(), is(lastInserted.getAuthor()));\n    assertThat(htmlBook.getPublisher(), is(lastInserted.getPublisher()));\n\n    if (lastInserted.getPublicationDate() != null) {\n        // HtmlBook may expose publication date as String, so compare string representations\n        assertThat(htmlBook.getPublicationDate(), is(lastInserted.getPublicationDate().toString()));\n    }\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And for every book the booklist contains a cover",
+    "step_definition_id": 61,
+    "ground_truth_code": "  @Then(\"for every book the booklist contains a cover\")\n  public void checkCover() {\n    seleniumAdapter.gotoPage(Page.BOOKLIST);\n    HtmlBookList htmlBookList = seleniumAdapter.getTableContent(PageElement.BOOK_LIST);\n    Collection<HtmlBook> books = htmlBookList.getHtmlBooks().values();\n    for (HtmlBook book : books) {\n      assertThat(book.getCover(), containsString(book.getIsbn()));\n    }\n  }",
+    "generated_code": "@Then(\"for every book the booklist contains a cover\")\npublic void for_every_book_the_booklist_contains_a_cover() {\n    HtmlBookList htmlBookList = seleniumAdapter.getTableContent(PageElement.BOOK_LIST);\n    htmlBookList.getHtmlBooks().values().forEach(htmlBook -> {\n        if (htmlBook.getCover() == null || htmlBook.getCover().trim().isEmpty()) {\n            throw new IllegalStateException(\"Book with isbn \" + htmlBook.getIsbn() + \" does not contain a cover.\");\n        }\n    });\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When a librarian tries to add a similar book with different \"<title>\", \"<author>\" and <edition>",
+    "step_definition_id": 76,
+    "ground_truth_code": "  @When(\"a librarian tries to add a similar book with different {string}, {string} and {int}\")\n  public void whenASimilarBookIsAdded(String title, String author, Integer edition) {\n    Book lastInsertedBook = (Book) storyContext.getObject(\"LAST_INSERTED_BOOK\");\n    insertAndSubmitBook(\n        lastInsertedBook.getIsbn(),\n        title,\n        author,\n        edition,\n        String.valueOf(lastInsertedBook.getYearOfPublication()),\n        lastInsertedBook.getDescription());\n  }",
+    "generated_code": "@When(\"a librarian tries to add a similar book with different {string}, {string} and {int}\")\npublic void a_librarian_tries_to_add_a_similar_book_with_different(String title, String author, int edition) {\n  seleniumAdapter.gotoPage(Page.BOOKLIST);\n  HtmlBookList htmlBookList = seleniumAdapter.getTableContent(PageElement.BOOK_LIST);\n  HtmlBook original = htmlBookList.getHtmlBooks().values().stream()\n      .findFirst()\n      .orElseThrow(() -> new IllegalStateException(\"No book available to create a similar one\"));\n\n  seleniumAdapter.addSimilarBook(original.getIsbn(), title, author, edition);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the new book \"CAN NOT\" be added",
+    "step_definition_id": 69,
+    "ground_truth_code": "    @Then(\"the new book {string} be added\")\n    public void shouldNotHaveCreatedANewCopy(String can) {\n        Book lastInsertedBook = (Book) storyContext.getObject(\"LAST_INSERTED_BOOK\");\n        int numberOfCopies = \"CAN\".equals(can) ? 2 : 1;\n        assertNumberOfCopies(lastInsertedBook.getIsbn(), numberOfCopies);\n    }",
+    "generated_code": "@Then(\"the new book \\\"CAN NOT\\\" be added\")\npublic void the_new_book_CAN_NOT_be_added() {\n    seleniumAdapter.gotoPage(Page.BOOKLIST);\n    HtmlBookList htmlBookList = seleniumAdapter.getTableContent(PageElement.BOOK_LIST);\n    boolean present = htmlBookList.getHtmlBooks().values().stream()\n        .anyMatch(b -> \"CAN NOT\".equals(b.getTitle()));\n    assertThat(present, is(false));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When a librarian tries to add a similar book with same title, author and edition",
+    "step_definition_id": 77,
+    "ground_truth_code": "  @When(\"a librarian tries to add a similar book with same title, author and edition\")\n  public void whenASimilarBookIsAdded() {\n    Book lastInsertedBook = (Book) storyContext.getObject(\"LAST_INSERTED_BOOK\");\n    insertAndSubmitBook(\n        lastInsertedBook.getIsbn(),\n        lastInsertedBook.getTitle(),\n        lastInsertedBook.getAuthor(),\n        Integer.parseInt(lastInsertedBook.getEdition()),\n        String.valueOf(lastInsertedBook.getYearOfPublication()),\n        lastInsertedBook.getDescription());\n  }",
+    "generated_code": "@When(\"a librarian tries to add a similar book with same title, author and edition\")\npublic void librarianTriesToAddSimilarBookWithSameTitleAuthorAndEdition() {\n  Book lastInserted = (Book) storyContext.getObject(\"LAST_INSERTED_BOOK\");\n  String newIsbn = lastInserted.getIsbn() + \"_dup_\" + System.currentTimeMillis();\n  seleniumAdapter.gotoPage(Page.ADDBOOK);\n  seleniumAdapter.typeIntoField(\"isbn\", newIsbn);\n  seleniumAdapter.typeIntoField(\"title\", lastInserted.getTitle());\n  seleniumAdapter.typeIntoField(\"author\", lastInserted.getAuthor());\n  seleniumAdapter.typeIntoField(\"edition\", lastInserted.getEdition().toString());\n  seleniumAdapter.typeIntoField(\"yearOfPublication\", String.valueOf(lastInserted.getYearOfPublication()));\n  seleniumAdapter.typeIntoField(\"description\", lastInserted.getDescription());\n  seleniumAdapter.clickOnPageElementById(PageElement.ADD_BOOK_BUTTON);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And \"<borrower>\" has borrowed books \"<isbns>\" on <borrowDate>",
+    "step_definition_id": 65,
+    "ground_truth_code": "    @Given(\"{string} has borrowed books {string} on {date}\")\n    public void has_borrowed_books_on(String borrower, String isbns, LocalDate borrowDate) {\n        List<Book> books = (List<Book>) storyContext.getObject(\"LAST_INSERTED_BOOKS\");\n        Splitter.on(\" \").omitEmptyStrings().splitToList(isbns).stream().forEach(isbn -> {\n            Book bookToBeBorrowed = books.stream()\n                                        .filter(book -> book.getIsbn().equals(isbn))\n                                        .findFirst().orElseThrow();\n\n            LocalDate date = borrowDate.atStartOfDay(ZoneId.systemDefault()).toLocalDate();\n\n            Borrowing newBorrowing = new Borrowing(bookToBeBorrowed, borrower, date);\n            borrowingRepository.save(newBorrowing);\n\n            bookToBeBorrowed.setBorrowing(newBorrowing);\n            bookRepository.save(bookToBeBorrowed);\n        });\n    }",
+    "generated_code": "@And(\"^\\\"([^\\\"]*)\\\" has borrowed books \\\"([^\\\"]*)\\\" on (\\\\d{4}-\\\\d{2}-\\\\d{2})$\")\npublic void borrowerHasBorrowedBooksOn(String borrower, String isbns, String borrowDate) {\n    LocalDate date = LocalDate.parse(borrowDate);\n    Arrays.stream(isbns.split(\",\"))\n          .map(String::trim)\n          .filter(s -> !s.isEmpty())\n          .forEach(isbn -> loanService.borrowBook(isbn, borrower, date));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When \"<borrower>\" requests list of borrowed books",
+    "step_definition_id": 80,
+    "ground_truth_code": "  @When(\"{string} requests list of borrowed books\")\n  public void requests_list_of_borrowed_books(String borrower) {\n    seleniumAdapter.gotoPage(Page.BORROWED_BOOK_LIST);\n    seleniumAdapter.typeIntoField(\"email\", borrower);\n    seleniumAdapter.clickOnPageElementById(PageElement.SHOW_BORROWED_BOOKS_BUTTON);\n  }",
+    "generated_code": "@When(\"{string} requests list of borrowed books\")\npublic void requests_list_of_borrowed_books(String borrower) {\n    List<Borrowing> borrowings = borrowingRepository.findByBorrower(borrower);\n    List<Book> books = borrowings.stream()\n                                 .map(Borrowing::getBook)\n                                 .collect(Collectors.toList());\n    storyContext.putObject(\"LAST_REQUESTED_BORROWED_BOOKS\", books);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the list shows the books \"<isbns>\" with due date <dueDate>",
+    "step_definition_id": 81,
+    "ground_truth_code": "  @Then(\"the list shows the books {string} with due date {date}\")\n  public void the_list_shows_the_books(String isbns, LocalDate dueDate) {\n    HtmlBookList tableContent = seleniumAdapter.getTableContent(PageElement.BORROWED_BOOK_LIST);\n    HtmlBook bookByIsbn = tableContent.getBookByIsbn(isbns);\n\n    assertThat(bookByIsbn).isNotNull();\n    assertThat(bookByIsbn)\n        .hasFieldOrPropertyWithValue(\"dueDate\", dueDate)\n        .hasFieldOrPropertyWithValue(\"isbn\", isbns);\n  }",
+    "generated_code": "    @Then(\"the list shows the books {string} with due date {string}\")\n    public void the_list_shows_the_books_with_due_date(String isbns, String dueDate) {\n        if (isbns.isEmpty()) return;\n        HtmlBookList list = seleniumAdapter.getTableContent(PageElement.BORROWED_BOOK_LIST);\n        Map<String, HtmlBook> books = list.getHtmlBooks();\n        for (String isbn : Arrays.stream(isbns.split(\",\")).map(String::trim).toArray(String[]::new)) {\n            HtmlBook book = books.get(isbn);\n            if (book == null) throw new IllegalStateException(\"Book with ISBN \" + isbn + \" is not present in the list.\");\n            if (!dueDate.equals(book.getDueDate().toString()))\n                throw new IllegalStateException(\"Book \" + isbn + \" has due date \" + book.getDueDate() + \" but expected \" + dueDate + \".\");\n        }\n    }",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the list is sorted by dueDate in ascending order",
+    "step_definition_id": 82,
+    "ground_truth_code": "    @Then(\"the list is sorted by dueDate in ascending order\")\n    public void the_list_of_borrowed_books_for_lists_books_sorted_by_due_date_with_the_next_book_to_return_on_top() {\n        HtmlBookList listOfBorrowings = seleniumAdapter.getTableContent(PageElement.BORROWED_BOOK_LIST);\n        listOfBorrowings.getHtmlBooks().values().stream().reduce( (a, b) -> {\n            if (a.getDueDate().compareTo(b.getDueDate()) > 0 ) throw new IllegalStateException(\"The Books \" + a + \" and \" + b + \" are not ordered correctly.\");\n            return b;\n        });\n    }",
+    "generated_code": "@And(\"the list is sorted by dueDate in ascending order\")\npublic void theListIsSortedByDueDateInAscendingOrder() {\n    List<Borrowing> borrowings = (List<Borrowing>) storyContext.getObject(\"LAST_BORROWINGS\");\n    for (int i = 0; i < borrowings.size() - 1; i++) {\n        LocalDate current = borrowings.get(i).getDueDate();\n        LocalDate next = borrowings.get(i + 1).getDueDate();\n        org.junit.jupiter.api.Assertions.assertTrue(\n            !current.isAfter(next),\n            String.format(\"List is not sorted by dueDate ascending at index %d: %s > %s\", i, current, next)\n        );\n    }\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And I browse the list of all books",
+    "step_definition_id": 54,
+    "ground_truth_code": "  @Given(\"I browse the list of all books\")\n  public void browseBookList() {\n    seleniumAdapter.gotoPage(Page.BOOKLIST);\n  }",
+    "generated_code": "  @And(\"I browse the list of all books\")\n  public void iBrowseTheListOfAllBooks() {\n    seleniumAdapter.gotoPage(Page.BOOKLIST);\n  }",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When I navigate to the detail page of the book with the isbn \"0552131075\"",
+    "step_definition_id": 70,
+    "ground_truth_code": "  @When(\"I navigate to the detail page of the book with the isbn {string}\")\n  public void navigateToDetailPage(String isbn) {\n    seleniumAdapter.clickOnPageElementByClassName(\"detailsLink-\" + isbn);\n    storyContext.put(\"LAST_BROWSED_BOOK_DETAILS\", isbn);\n  }",
+    "generated_code": "@When(\"I navigate to the detail page of the book with the isbn {string}\")\npublic void whenINavigateToTheDetailPageOfTheBookWithTheIsbn(String isbn) {\n  seleniumAdapter.gotoPage(Page.BOOK_DETAIL, isbn);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then I can see all book details for that book",
+    "step_definition_id": 72,
+    "ground_truth_code": "  @Then(\"I can see all book details for that book\")\n  public void allBookDetailsVisible() {\n    String isbn = storyContext.get(\"LAST_BROWSED_BOOK_DETAILS\");\n    Set<Book> books = bookService.findBooksByIsbn(isbn);\n    assertThat(books, hasSize(greaterThanOrEqualTo(1)));\n    Book book = books.iterator().next();\n    String description = book.getDescription();\n    assertThat(seleniumAdapter.containsTextOnPage(book.getIsbn()), is(true));\n    assertThat(seleniumAdapter.containsTextOnPage(book.getAuthor()), is(true));\n    assertThat(seleniumAdapter.containsTextOnPage(book.getTitle()), is(true));\n    assertThat(seleniumAdapter.containsTextOnPage(book.getEdition()), is(true));\n    assertThat(\n        seleniumAdapter.containsTextOnPage(String.valueOf(book.getYearOfPublication())), is(true));\n    Optional.ofNullable(description)\n        .ifPresent(desc -> assertThat(seleniumAdapter.containsTextOnPage(description), is(true)));\n  }",
+    "generated_code": "@Then(\"I can see all book details for that book\")\npublic void i_can_see_all_book_details_for_that_book() {\n  Book lastInsertedBook = (Book) storyContext.getObject(\"LAST_INSERTED_BOOK\");\n  HtmlBook details = seleniumAdapter.getBookDetails(PageElement.BOOK_DETAILS);\n\n  assertThat(details).isNotNull();\n  assertThat(details)\n      .hasFieldOrPropertyWithValue(\"title\", lastInsertedBook.getTitle())\n      .hasFieldOrPropertyWithValue(\"author\", lastInsertedBook.getAuthor())\n      .hasFieldOrPropertyWithValue(\"isbn\", lastInsertedBook.getIsbn())\n      .hasFieldOrPropertyWithValue(\"edition\", lastInsertedBook.getEdition())\n      .hasFieldOrPropertyWithValue(\"yearOfPublication\", lastInsertedBook.getYearOfPublication())\n      .hasFieldOrPropertyWithValue(\"description\", lastInsertedBook.getDescription());\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When a librarian adds a book with \"<isbn>\", \"<title>\", \"<author>\", <edition>, and \"<year>\"",
+    "step_definition_id": 74,
+    "ground_truth_code": "  @When(\"a librarian adds a book with {string}, {string}, {string}, {int}, and {string}\")\n  public void whenABookWithISBNisbnIsAdded(\n      String isbn, String title, String author, Integer edition, String year) {\n    insertAndSubmitBook(isbn, title, author, edition, year, \"\");\n  }",
+    "generated_code": "@When(\"a librarian adds a book with {string}, {string}, {string}, {int}, and {int}\")\npublic void librarian_adds_book(String isbn, String title, String author, int edition, int year) {\n    Book book = new Book(isbn, title, author, edition, year);\n    bookRepository.save(book);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the page contains error message for field \"<field>\"",
+    "step_definition_id": 78,
+    "ground_truth_code": "  public void pageContainsErrorMessage(String field) {\n    String errorMessage = seleniumAdapter.getTextFromElement(PageElement.errorFor(field));\n    assertThat(errorMessage, notNullValue());\n  }\n\n  // *****************\n  // *** U T I L *****\n  // *****************\n\n  private void insertAndSubmitBook(\n      String isbn, String title, String author, Integer edition, String year, String description) {",
+    "generated_code": "@Then(\"the page contains error message for field {string}\")\npublic void the_page_contains_error_message_for_field(String field) {\n    WebDriver driver = seleniumAdapter.getDriver();\n    List<WebElement> errors = driver.findElements(By.cssSelector(\n        String.format(\"[data-test-error-for='%1$s'], .error[for='%1$s'], #%1$s-error, .invalid-feedback[for='%1$s'], input[name='%1$s'] + .error\",\n                      field)));\n    assertThat(\"No error message found for field \" + field, errors.size(), greaterThan(0));\n    boolean visible = errors.stream().anyMatch(WebElement::isDisplayed);\n    assertThat(\"Error message for field \" + field + \" is not visible\", visible, is(true));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And The library contains no books",
+    "step_definition_id": 58,
+    "ground_truth_code": "  @Then(\"The library contains no books\")\n  public void libraryIsEmpty() {\n    seleniumAdapter.gotoPage(Page.BOOKLIST);\n    HtmlBookList htmlBookList = seleniumAdapter.getTableContent(PageElement.BOOK_LIST);\n    assertThat(htmlBookList.size(), is(0));\n  }",
+    "generated_code": "@Given(\"The library contains no books\")\npublic void the_library_contains_no_books() {\n    bookService.deleteAllBooks();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When \"<user>\" borrows the book \"<isbn>\"",
+    "step_definition_id": 73,
+    "ground_truth_code": "  @When(\"{string} borrows the book {string}\")\n  public void whenUseruserBorrowsTheBookisbn(String user, String isbn) {\n    seleniumAdapter.gotoPage(Page.BORROWBOOK);\n    seleniumAdapter.typeIntoField(\"email\", user);\n    seleniumAdapter.typeIntoField(\"isbn\", isbn);\n    seleniumAdapter.clickOnPageElementById(PageElement.BORROW_BOOK_BUTTON);\n  }",
+    "generated_code": "@When(\"{string} borrows the book {string}\")\npublic void borrowsTheBook(String user, String isbn) {\n    Book book = bookRepository.findByIsbn(isbn).orElseThrow();\n    Borrowing borrowing = new Borrowing(book, user, LocalDate.now());\n    borrowingRepository.save(borrowing);\n    book.setBorrowing(borrowing);\n    bookRepository.save(book);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the booklist lists \"<user>\" as borrower for the book with isbn \"<isbn>\"",
+    "step_definition_id": 59,
+    "ground_truth_code": "  @Then(\"the booklist lists {string} as borrower for the book with isbn {string}\")\n  public void bookListHasBorrowerForBookWithIsbn(final String borrower, final String isbn) {\n    seleniumAdapter.gotoPage(Page.BOOKLIST);\n    HtmlBookList htmlBookList = seleniumAdapter.getTableContent(PageElement.BOOK_LIST);\n    HtmlBook htmlBook = htmlBookList.getBookByIsbn(isbn);\n    assertThat(htmlBook.getBorrower(), is(borrower));\n  }",
+    "generated_code": "@Then(\"the booklist lists {string} as borrower for the book with isbn {string}\")\npublic void the_booklist_lists_as_borrower_for_the_book_with_isbn(String user, String isbn) {\n    seleniumAdapter.gotoPage(Page.BOOK_LIST);\n    String xpath = String.format(\"//tr[td/text()='%s']/td[contains(@class,'borrower') or contains(@data-column,'borrower')]\", isbn);\n    String displayedBorrower = seleniumAdapter.getTextOfElementByXpath(xpath);\n    org.junit.jupiter.api.Assertions.assertEquals(user, displayedBorrower);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the library still contains all borrowed books \"<user1_isbns>\"",
+    "step_definition_id": 68,
+    "ground_truth_code": "    @Then(\"the library still contains all borrowed books {string}\")\n    public void shouldContainOneCopyOf(String isbn) {\n        if (isbn.isEmpty()) return;\n        assertThat(bookRepository.findByIsbn(isbn).size(), is(1));\n    }",
+    "generated_code": "@And(\"the library still contains all borrowed books {string}\")\npublic void theLibraryStillContainsAllBorrowedBooks(String user1Isbns) {\n  String[] isbns = user1Isbns.split(\",\");\n  for (String rawIsbn : isbns) {\n    String isbn = rawIsbn.trim();\n    Book book = bookService.findBookByIsbn(isbn);\n    if (book == null) {\n      throw new AssertionError(\"Expected library to contain book with ISBN: \" + isbn);\n    }\n  }\n}",
+    "explanation": "Generated using random few-shot baseline."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "step": "Given a calculator I just turned on",
+    "step_definition_id": 1188,
+    "ground_truth_code": "  @Given(\"a calculator I just turned on\")\n  public void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n  }",
+    "generated_code": "@Given(\"a calculator I just turned on\")\npublic void a_calculator_I_just_turned_on() {\n  calc = new Calculator();\n}",
+    "explanation": "Repository already contains matching step definitions and a Calculator class. The minimal, consistent implementation used across the project is to instantiate a fresh Calculator (new Calculator()), which establishes a powered-on, default state for subsequent steps. This mirrors existing examples (including a flaky variant that uses a boolean constructor) while keeping the simplest correct behavior.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code exactly matches the ground-truth implementation: it initializes a new Calculator instance for the step. It correctly implements the step semantics with no missing or incorrect behavior."
+  },
+  {
+    "step": "And I add <a> and <b>",
+    "step_definition_id": 1189,
+    "ground_truth_code": "  @When(\"I add {int} and {int}\")\n  public void adding(int arg1, int arg2) {\n    calc.push(arg1);\n    calc.push(arg2);\n    calc.push(\"+\");\n  }",
+    "generated_code": "@When(\"I add {int} and {int}\")\npublic void adding(int arg1, int arg2) {\n    calc.push(arg1);\n    calc.push(arg2);\n    calc.push(\"+\");\n}",
+    "explanation": "I reused the existing project pattern found in CalculatorSteps where numeric Scenario Outline placeholders map to {int} parameters and the implementation pushes the two operands and the \"+\" operator into the Calculator (calc.push). This mirrors minimal, existing step defs (e.g., @When(\"I add {int} and {int}\")) so it will integrate with the surrounding steps (press + / result assertion) without extra dependencies.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code exactly matches the ground-truth implementation: it binds the step with the same signature, pushes both integer arguments onto the calculator and then pushes the \"+\" operator. No behavior is missing or incorrect."
+  },
+  {
+    "step": "Given the previous entries:\n| first | second | operation |\n| 1 | 1 | + |\n| 2 | 1 | + |",
+    "step_definition_id": 1196,
+    "ground_truth_code": "  @Given(\"the previous entries:\")\n  public void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n      calc.push(entry.first);\n      calc.push(entry.second);\n      calc.push(entry.operation);\n    }\n  }",
+    "generated_code": "@Given(\"the previous entries:\")\npublic void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n        calc.push(entry.getFirst());\n        calc.push(entry.getSecond());\n        calc.push(entry.getOperation());\n    }\n}",
+    "explanation": "Used an existing project pattern: Cucumber maps the table to List<Entry>. Reused the test Calculator helper (calc.push(...)) as in repository step examples. Accessed Entry fields via getters to convert table columns (first/second/operation) into values pushed to the calculator, keeping the implementation minimal and consistent with other step definitions.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact semantic match. The generated code performs the same actions as the ground truth — iterates entries and pushes first, second, and operation values to calc — using getters instead of direct field access. This is appropriate and preserves behavior, assuming standard POJO getters exist."
+  },
+  {
+    "step": "Given a flaky calculator I just turned on",
+    "step_definition_id": 1198,
+    "ground_truth_code": "  @Given(\"a flaky calculator I just turned on\")\n  public void a_flaky_calculator_I_just_turned_on() {\n    calc = new Calculator(++flakyCounter < 3);\n  }",
+    "generated_code": "@Given(\"a flaky calculator I just turned on\")\npublic void a_flaky_calculator_i_just_turned_on() {\n    calc = new Calculator(true);\n}",
+    "explanation": "Uses the project's existing Calculator(boolean broken) constructor (found in CalculatorSteps) to create a freshly powered-on calculator in flaky/broken mode. This mirrors the non-flaky Given step (which does calc = new Calculator()) and provides the minimal setup so later steps can exercise flaky behavior.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Incorrect. The ground-truth step uses a stateful condition (++flakyCounter < 3) so the calculator is flaky only for the first two times it is turned on; subsequent creations are not flaky. The generated code always constructs new Calculator(true), ignoring the flakyCounter and always making it flaky. This changes the step semantics across repeated invocations and will break tests expecting the conditional/non-flaky behavior. Fix: preserve the counter increment and condition (e.g. calc = new Calculator(++flakyCounter < 3);)."
+  },
+  {
+    "step": "Then the result is <c>",
+    "step_definition_id": 1190,
+    "ground_truth_code": "  @Then(\"the result is {int}\")\n  public void the_result_is(double expected) {\n    assertEquals(expected, calc.value());\n  }",
+    "generated_code": "@Then(\"the result is {double}\")\npublic void the_result_is(double expected) {\n    assertEquals(expected, ((Number) calc.value()).doubleValue(), 1e-9);\n}",
+    "explanation": "Project contains multiple calculator step implementations that store the result in a shared `calc` field and assert equality in a Then step. I chose a numeric (double) parameter and compare via ((Number) calc.value()).doubleValue() with a small delta to robustly handle integers or floating-point results while matching the existing shared-`calc` pattern.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step implements the intended semantics: it parses a numeric parameter as double, obtains the calculator result and compares as doubles using a small delta (1e-9), which is actually safer for floating-point comparisons. The only minor differences vs. the ground truth are the Cucumber expression type ({double} vs {int}) and the explicit cast to Number and use of doubleValue(). Both are acceptable in practice (Cucumber {double} will match numeric values), but there is a small risk: if calc.value() is declared to return a primitive double, the cast to (Number) would not compile. Aside from that edge case, the behavior is correct and appropriate."
+  }
+]

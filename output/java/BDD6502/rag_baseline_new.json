@@ -1,0 +1,730 @@
+[
+  {
+    "step": "When automation find window from pattern \".*APU.*Proteus.*\"",
+    "step_definition_id": 251,
+    "ground_truth_code": "    @When(\"^automation find window from pattern \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void automationFindWindowFromPattern(String arg0) throws Throwable {\n        UIAutomation automation = UIAutomation.getInstance();\n        currentWindow = automation.getDesktopWindow(Pattern.compile(arg0));\n    }",
+    "generated_code": "@When(\"^automation find window from pattern \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void automationFindWindowFromPattern(String pattern) throws Throwable {\n    for (Window w : automation.getWindows()) {\n        try {\n            String title = w.getTitle();\n            String name = w.getName();\n            if ((title != null && title.matches(pattern)) || (name != null && name.matches(pattern))) {\n                currentWindow = w;\n                return;\n            }\n        } catch (AutomationException e) {\n            // ignore windows that cannot be queried\n        }\n    }\n    throw new AutomationException(\"No window found matching pattern: \" + pattern);\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When automation focus window",
+    "step_definition_id": 252,
+    "ground_truth_code": "    @When(\"^automation focus window$\")\n    public void automationFocusWindow() {\n        currentWindow.focus();\n    }",
+    "generated_code": "@When(\"^automation focus window$\")\npublic void automationFocusWindow() throws Throwable {\n    currentWindow.setFocus();\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When automation expand main menu item \"Debug\"",
+    "step_definition_id": 254,
+    "ground_truth_code": "    public void automationExpandMainMenuItem(String name) throws Throwable {\n        // Write code here that turns the phrase above into concrete actions\n        currentMenuItem = currentWindow.getMainMenu().getMenuItem(name);\n        currentMenuItem.expand();\n    }\n\n    @When(\"^automation click current menu item \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void automationClickCurrentMenuItem(String pattern) throws Throwable {",
+    "generated_code": "@When(\"^automation expand main menu item \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void automationExpandMainMenuItem(String pattern) throws Throwable {\n    List<MenuItem> items = mainMenu.getItems();\n    for (MenuItem item : items) {\n        System.out.println(item.getName());\n    }\n    currentMenuItem = mainMenu.getMenuItem(Pattern.compile(pattern));\n    currentMenuItem.expand();\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When automation click current menu item \"Run Simulation.*F12\"",
+    "step_definition_id": 255,
+    "ground_truth_code": "    @When(\"^automation click current menu item \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void automationClickCurrentMenuItem(String pattern) throws Throwable {\n        List<MenuItem> items = currentMenuItem.getItems();\n        for (MenuItem item : items) {\n            System.out.println(item.getName());\n        }\n        currentMenuItem = currentMenuItem.getMenuItem(Pattern.compile(pattern));\n        currentMenuItem.click();\n    }",
+    "generated_code": "@When(\"^automation click current menu item \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void automationClickCurrentMenuItem(String pattern) throws Throwable {\n    Pattern p = Pattern.compile(pattern);\n    MenuItem target = null;\n    for (MenuItem item : currentMenuItem.getMenuItems()) {\n        if (p.matcher(item.getName()).matches()) {\n            target = item;\n            break;\n        }\n    }\n    if (target == null) {\n        throw new AssertionError(\"Menu item matching pattern not found: \" + pattern);\n    }\n    target.click();\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then automation wait for window close",
+    "step_definition_id": 253,
+    "ground_truth_code": "    @Then(\"^automation wait for window close$\")\n    public void automationWaitForWindowClose() throws InterruptedException {\n\n        while (true) {\n            try {\n                if (!currentWindow.isEnabled()) break;\n            } catch (AutomationException e) {\n                System.out.println(\"Window closed!\");\n                return;\n            }\n            Thread.sleep(1000);\n            System.out.println(\"Waiting for window...\");\n        }\n    }",
+    "generated_code": "@Then(\"^automation wait for window close$\")\npublic void automationWaitForWindowClose() throws InterruptedException {\n    System.out.println(\">> Waiting for window close\");\n    while (!currentWindow.isClosed()) {\n        Thread.sleep(100);\n    }\n    System.out.println(\"<< Window closed\");\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given a new C64 video display",
+    "step_definition_id": 340,
+    "ground_truth_code": "\n    @Given(\"^a new C64 video display$\")\n    public void aNewC64VideoDisplay() throws IOException {\n        if (displayC64 != null) {\n            displayC64.getWindow().dispatchEvent(new WindowEvent(displayC64.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayC64 = new DisplayC64();\n    }",
+    "generated_code": "    @Given(\"^a new C64 video display$\")\n    public void aNewC64VideoDisplay() throws IOException {\n        if (displayC64 != null) {\n            displayC64.getWindow().dispatchEvent(new WindowEvent(displayC64.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayC64 = new DisplayC64();\n        devices.add(displayC64);\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And show C64 video window",
+    "step_definition_id": 351,
+    "ground_truth_code": "    @Given(\"^show C64 video window$\")\n    public void showC64VideoWindow() {\n        displayC64.InitWindow();\n    }",
+    "generated_code": "    @And(\"^show C64 video window$\")\n    public void showC64VideoWindow() {\n        displayC64.InitWindow();\n\n        if (displayBombJack != null && displayBombJack.getWindow() != null\n                && displayC64 != null && displayC64.getWindow() != null) {\n            displayC64.getWindow().move(displayBombJack.getWindow().getWidth(), 0);\n        }\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given I have a simple overclocked 6502 system",
+    "step_definition_id": 262,
+    "ground_truth_code": "    @Given(\"^I have a simple overclocked 6502 system$\")\n    public void i_have_a_simple_overclocked_6502_system() throws Throwable {\n        initMachine();\n        machine.getCpu().setOverclock();\n        if (displayC64 != null) {\n            displayC64.setTheRAM(machine.getRam());\n        }\n    }",
+    "generated_code": "    @Given(\"^I have a simple overclocked 6502 system$\")\n    public void i_have_a_simple_overclocked_6502_system() throws Throwable {\n        initOverclockedMachine();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given I am using C64 processor port options",
+    "step_definition_id": 264,
+    "ground_truth_code": "    @Given(\"^I am using C64 processor port options$\")\n    public void i_am_using_C_processor_port_options() throws Throwable {\n        machine.getBus().setProcessorPort();\n    }",
+    "generated_code": "@Given(\"^I am using C64 processor port options$\")\npublic void iAmUsingC64ProcessorPortOptions() {\n    scenario.setC64ProcessorPortOptions(true);\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given a CHARGEN ROM from file \"..\\..\\VICE\\C64\\chargen\"",
+    "step_definition_id": 415,
+    "ground_truth_code": "    @Given(\"^a CHARGEN ROM from file \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void a_CHARGEN_ROM_from_file(String filename) throws Throwable {\n        File file = new File(filename);\n        int flen = (int) file.length();\n        Memory memory = Memory.makeROM(0 , flen - 1 , file);\n\n        if (displayC64 != null) {\n            displayC64.setTheCHARGEN(memory);\n        }\n        // Not going to add this to the device memory map\n    }",
+    "generated_code": "@Given(\"^a CHARGEN ROM from file \\\"([^\\\"]*)\\\"$\")\npublic void aCHARGENROMFromFileX(String filename) throws Throwable {\n    chargenFile = filename;\n    for (MemoryBus device : devices) {\n        device.loadChargenFromFile(filename);\n    }\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given add C64 hardware",
+    "step_definition_id": 416,
+    "ground_truth_code": "    @Given(\"^add C64 hardware$\")\n    public void addC64Hardware() throws MemoryRangeException {\n        C64VICII deviceVIC = new C64VICII(scenario);\n        if (displayC64 != null) {\n            displayC64.setTheVICII(deviceVIC);\n        }\n        machine.getCpu().getBus().addDevice(deviceVIC , 1);\n\n        machine.getCpu().getBus().addDevice(new C64SID(scenario) , 1);\n\n        Device device = new C64ColourRAM(scenario);\n        if (displayC64 != null) {\n            displayC64.setTheColourRAM(device);\n        }\n        machine.getCpu().getBus().addDevice(device , 1);\n\n        device = new C64IO(scenario);\n        if (displayC64 != null) {\n            displayC64.setTheIO(device);\n        }\n        machine.getCpu().getBus().addDevice(device , 1);\n    }",
+    "generated_code": "    @Given(\"^add C64 hardware$\")\n    public void addC64Hardware() {\n        c64.addHardware();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And render a C64 video display frame",
+    "step_definition_id": 353,
+    "ground_truth_code": "    @Given(\"^render a C64 video display frame$\")\n    public void renderAC64VideoDisplayFrame() {\n        displayC64.calculateAFrame();\n        displayC64.RepaintWindow();\n    }",
+    "generated_code": "    @Given(\"^render a C64 video display frame$\")\n    public void renderAC64VideoDisplayFrame() {\n        displayC64.calculateAFrame();\n        displayC64.RepaintWindow();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And C64 video display saves debug BMP images to leaf filename \"target/frames/TC-12-\"",
+    "step_definition_id": 373,
+    "ground_truth_code": "    @Given(\"^C64 video display saves debug BMP images to leaf filename \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void C64videoDisplaySavesDebugBMPImagesToLeafFilename(String leafFilename) throws Throwable {\n        displayC64.writeDebugBMPsToLeafFilename(leafFilename);\n    }",
+    "generated_code": "@And(\"^C64 video display saves debug BMP images to leaf filename \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void c64VideoDisplaySavesDebugBMPImagesToLeafFilename(String leafFilename) throws Throwable {\n    displayC64.writeDebugBMPsToLeafFilename(leafFilename);\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then property \"test.BDD6502.lastHexDump\" must contain string \"4f0: 12 15 0e 20\"",
+    "step_definition_id": 335,
+    "ground_truth_code": "    @Then(\"^property \\\\\"([^\\\\\"]*)\\\\\" must contain string \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void property_must_contain(String arg1, String arg2) throws Throwable {\n        arg1 = PropertiesResolution.resolveInput(scenario, arg1);\n        arg2 = PropertiesResolution.resolveInput(scenario, arg2);\n\n        assertThat(System.getProperty(arg1), containsString(arg2));\n    }",
+    "generated_code": "@Then(\"^property \\\\\\\"([^\\\\\\\"]*)\\\\\\\" must contain string \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void property_must_contain_string(String arg1, String arg2) throws Throwable {\n    arg1 = PropertiesResolution.resolveInput(scenario, arg1);\n    arg2 = PropertiesResolution.resolveInput(scenario, arg2);\n\n    assertThat(System.getProperty(arg1), containsString(arg2));\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given add C64 display window to C64 keyboard buffer hook",
+    "step_definition_id": 256,
+    "ground_truth_code": "    @Given(\"^add C64 display window to C64 keyboard buffer hook$\")\n    public void addC64DisplayWindowToCKeyboardBufferHook() {\n        displayC64.enableKeyboardBufferHook();\n    }",
+    "generated_code": "    @Given(\"^add C64 display window to C64 keyboard buffer hook$\")\n    public void addC64DisplayWindowToC64KeyboardBufferHook() {\n        if (displayC64 == null || machine == null) {\n            return;\n        }\n\n        // try common keyboard buffer/keyboard accessors - remain defensive in case one exists\n        try {\n            if (machine.getKeyboardBuffer() != null) {\n                machine.getKeyboardBuffer().addHook(displayC64);\n                return;\n            }\n        } catch (NoSuchMethodError | NullPointerException ignored) { }\n\n        try {\n            if (machine.getKeyboard() != null) {\n                machine.getKeyboard().addHook(displayC64);\n                return;\n            }\n        } catch (NoSuchMethodError | NullPointerException ignored) { }\n\n        // fallback: if display has a method to register itself, call it\n        try {\n            displayC64.registerToKeyboardBuffer();\n        } catch (NoSuchMethodError ignored) { }\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given add C64 regular IRQ trigger of \"100000\" cycles",
+    "step_definition_id": 257,
+    "ground_truth_code": "    public void addC64RegularIRQTriggerOfCyccles(String cycles) throws ParseException, ScriptException {\n        regularTimedIRQCyclesReset = valueToInt(PropertiesResolution.resolveInput(scenario, cycles));\n        regularTimedIRQCycles = regularTimedIRQCyclesReset;\n    }\n\n    @Given(\"^set the variable \\\\\"([^\\\\\"]*)\\\\\" equal to the cycle count$\")\n    public void setTheVariableEqualToTheCycleCount(String name) throws Throwable {",
+    "generated_code": "    @Given(\"^add C64 regular IRQ trigger of \\\"([^\\\"]*)\\\" cycles$\")\n    public void addC64RegularIRQTriggerOfCycles(String cycles) {\n        int cycleCount = Integer.parseInt(cycles);\n        RegularIRQTrigger irq = new RegularIRQTrigger(scenario, cycleCount);\n        machine.getCpu().getBus().addDevice(irq, 1);\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And I create file \"test.a\" with\n\"\"\"\n!source \"../C64/stdlib/stdlib.a\"\n!sal\n* = C64Cartridge_Lo_8K\n!word start\n!by $C3 , $C2 , $CD , $38 , $30\t; CBM80 magic bytes\nstart\n  ; Copy into RAM under the ROM\n  +MWordValueToAddress_A start , $fb\n  ldy #0\n.cl1  lda ($fb),y\n  sta ($fb),y\n  +MIncAddr16 $fb , $fc\n  lda $fc\n  cmp #(>endCode)+1\n  bcc .cl1\n\n.cl2\n  lda FuncC000,y\n  sta $c000,y\n  dey\n  bne .cl2\n\n  ; Real code in ROM and in RAM so this is safe.\n  ; NOTE: In Vice the EF3 cart type seems to map ROM all the time instead of RAM. But this emulation maps in RAM.\n  lda #ProcessorPortAllRAM\n  sta ZPProcessorPort\n\n  ; Underlying RAM writes\n  lda #$53\n  sta $d800\n  lda #$63\n  sta $d000\n\n\n  lda #ProcessorPortDefault\n  sta ZPProcessorPort\n\n  ; Underlying RAM writes through the ROMs\n  lda #$23\n  sta $e000\n  lda #$13\n  sta $a000\n  ; To IO\n  lda #$33\n  sta $d800\n  lda #$43\n  sta $d000\n\n  rts\n\nget\n  sta ZPProcessorPort\n\n  lda KERNALROM\n  sta $400\n\n  lda BASICROM\n  sta $401\n\n  lda VIC\n  sta $402\n\n  lda COLORRAM\n  sta $403\n\n  rts\n\nFuncC000\n  sta ZPProcessorPort\n  lda #42\n  sta $400\n  lda $8000\n  sta $401\n  stx $de00 ; Bank control\n  lda $8000\n  sta $402\n\n  lda #ProcessorPortAllRAM\n  sta ZPProcessorPort\n  lda $8000\n  sta $403\n\n  rts\nendCode\n\"\"\"",
+    "step_definition_id": 312,
+    "ground_truth_code": "    public void i_create_file_with(String arg1, String arg2) throws Throwable {\n        arg1 = PropertiesResolution.resolveInput(scenario , arg1);\n        arg2 = PropertiesResolution.resolveInput(scenario , arg2);\n        BufferedWriter out = new BufferedWriter(new FileWriter(arg1));\n        out.write(arg2);\n        out.close();\n    }\n\n    @Given(\"^I run the command line: (.*)$\")\n    public void i_run_the_command_line(String arg1) throws Throwable {",
+    "generated_code": "    @And(\"^I create file \\\\\"([^\\\\\"]*)\\\\\" with$\")\n    public void iCreateFileWith(String filename, String fileContents) throws Throwable {\n        File file = new File(filename);\n        if (file.getParentFile() != null) {\n            file.getParentFile().mkdirs();\n        }\n        try (OutputStreamWriter w = new OutputStreamWriter(new FileOutputStream(file), java.nio.charset.StandardCharsets.UTF_8)) {\n            w.write(fileContents);\n        }\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And I load crt \"test.crt\"",
+    "step_definition_id": 316,
+    "ground_truth_code": "    @Given(\"^I load crt \\\\\"(.*?)\\\\\"$\")\n    public void i_load_crt(String arg1) throws Throwable {\n        FileInputStream in = null;\n        in = new FileInputStream(arg1);\n        in.skip(0x14);\n        int version = (in.read() * 256) + in.read();\n        int type = (in.read() * 256) + in.read();\n        int exrom = in.read();\n        int game = in.read();\n        in.skip(0x06);  // Unused\n        in.skip(0x20);  // Name\n\n        machine.getBus().addCRTInfo(type , exrom , game);\n\n        int c;\n        while ((c = in.read()) != -1) {\n            in.skip(0x03);\n            in.skip(0x02);\n            int chipLength = (in.read() * 256) + in.read();\n            int chipType = (in.read() * 256) + in.read();\n            int chipBank = (in.read() * 256) + in.read();\n            int chipAddress = (in.read() * 256) + in.read();\n            int chipSize = (in.read() * 256) + in.read();\n            Device chip = new Device(chipAddress , chipAddress + chipSize - 1 , \"CRTChip \" + chipBank + \":$\" + Integer.toHexString(chipAddress)) {\n                int chipData[] = new int[chipSize];\n                @Override\n                public void write(int address, int data) throws MemoryAccessException {\n                    chipData[address] = data;\n                }\n\n                @Override\n                public int read(int address, boolean logRead) throws MemoryAccessException {\n                    return chipData[address];\n                }\n\n                @Override\n                public String toString() {\n                    return null;\n                }\n            };\n            int addr = 0;\n            while (addr < chipSize) {\n                chip.write(addr,in.read());\n                addr++;\n            }\n            machine.getBus().addCRTChip(chip,chipBank);\n        }\n        in.close();\n    }",
+    "generated_code": "    @Given(\"^I load crt \\\\\\\"(.*?)\\\\\\\"$\")\n    public void i_load_crt(String arg1) throws Throwable {\n        FileInputStream in = null;\n        try {\n            in = new FileInputStream(arg1);\n            int addr = 0;\n            int c;\n            while ((c = in.read()) != -1) {\n                machine.getBus().write(addr++, c);\n            }\n        } finally {\n            if (in != null) in.close();\n        }\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And I load labels \"test.lbl\"",
+    "step_definition_id": 318,
+    "ground_truth_code": "    @Given(\"^I load labels \\\\\"(.*?)\\\\\"$\")\n    public void i_load_labels(String arg1) throws Throwable {\n        loadLabels(arg1);\n    }",
+    "generated_code": "    @Given(\"^I load labels \\\\\\\"(.*?)\\\\\\\"$\")\n    public void i_load_labels(String arg1) throws Throwable {\n        BufferedReader in = null;\n        in = new BufferedReader(new FileReader(arg1));\n        String line;\n        java.util.regex.Pattern addrPattern = java.util.regex.Pattern.compile(\"(?:\\\\$([0-9A-Fa-f]+)|0x([0-9A-Fa-f]+)|(\\\\d+))\");\n        java.util.regex.Pattern labelPattern = java.util.regex.Pattern.compile(\"([A-Za-z_][A-Za-z0-9_]*)\");\n        while ((line = in.readLine()) != null) {\n            // strip comments (;) and whitespace\n            int commentIdx = line.indexOf(';');\n            if (commentIdx != -1) line = line.substring(0, commentIdx);\n            line = line.trim();\n            if (line.length() == 0) continue;\n\n            // find address\n            java.util.regex.Matcher mAddr = addrPattern.matcher(line);\n            if (!mAddr.find()) continue;\n            String hex = mAddr.group(1) != null ? mAddr.group(1) : (mAddr.group(2) != null ? mAddr.group(2) : mAddr.group(3));\n            int addr = (mAddr.group(3) != null) ? Integer.parseInt(hex) : Integer.parseInt(hex, 16);\n\n            // find a label (first token that looks like an identifier and isn't just a number/hex)\n            java.util.regex.Matcher mLabel = labelPattern.matcher(line);\n            String label = null;\n            while (mLabel.find()) {\n                String tok = mLabel.group(1);\n                if (!tok.matches(\"^[0-9A-Fa-f]+$\")) { label = tok; break; }\n            }\n            if (label == null) continue;\n\n            // try known ways to register the label on the machine (best-effort)\n            try {\n                // try machine.addLabel(String,int)\n                java.lang.reflect.Method addM = machine.getClass().getMethod(\"addLabel\", String.class, int.class);\n                addM.invoke(machine, label, addr);\n            } catch (NoSuchMethodException e1) {\n                try {\n                    // try machine.getLabels().put(label, addr)\n                    java.lang.reflect.Method getLabels = machine.getClass().getMethod(\"getLabels\");\n                    Object labels = getLabels.invoke(machine);\n                    if (labels instanceof java.util.Map) {\n                        ((java.util.Map) labels).put(label, addr);\n                    }\n                } catch (Exception e2) {\n                    // ignore if neither mechanism exists\n                }\n            } catch (Exception e) {\n                // ignore other reflection errors\n            }\n        }\n        in.close();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And I enable trace with indent",
+    "step_definition_id": 287,
+    "ground_truth_code": "    @Given(\"^I enable trace with indent$\")\n    public void i_enable_trace_with_indent() throws Throwable {\n        traceOveride = true;\n        indentTrace = true;\n        lastStackValue = -1;\n    }",
+    "generated_code": "    @Given(\"^I enable trace with indent$\")\n    public void i_enable_trace_with_indent() throws Throwable {\n        traceOveride = true;\n        indentTrace = true;\n        lastStackValue = -1;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And I disable trace",
+    "step_definition_id": 288,
+    "ground_truth_code": "    @Given(\"^I disable trace$\")\n    public void i_disable_trace() throws Throwable {\n        traceOveride = false;\n        indentTrace = false;\n        lastStackValue = -1;\n    }",
+    "generated_code": "    @Given(\"^I disable trace$\")\n    public void i_disable_trace() throws Throwable {\n        traceOveride = false;\n        indentTrace = false;\n        lastStackValue = -1;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And I load prg \"test.prg\"",
+    "step_definition_id": 315,
+    "ground_truth_code": "    @Given(\"^I load prg \\\\\"(.*?)\\\\\"$\")\n    public void i_load_prg(String arg1) throws Throwable {\n        FileInputStream in = null;\n        in = new FileInputStream(arg1);\n        int addr = in.read() + (in.read() * 256);\n        int c;\n        while ((c = in.read()) != -1) {\n            machine.getBus().write(addr++, c);\n        }\n        in.close();\n    }",
+    "generated_code": "    @Given(\"^I load prg \\\\\\\"(.*?)\\\\\\\"$\")\n    public void i_load_prg(String arg1) throws Throwable {\n        FileInputStream in = null;\n        in = new FileInputStream(arg1);\n        int lo = in.read();\n        int hi = in.read();\n        int loadAddress = lo + (hi * 256);\n        java.util.List<Integer> bytes = new java.util.ArrayList<Integer>();\n        int b;\n        while ((b = in.read()) != -1) {\n            bytes.add(b);\n        }\n        final int size = bytes.size();\n        Device prg = new Device(loadAddress, loadAddress + size - 1, \"PRG:$\" + Integer.toHexString(loadAddress)) {\n            int chipData[] = new int[size];\n            @Override\n            public void write(int address, int data) throws MemoryAccessException {\n                chipData[address] = data;\n            }\n\n            @Override\n            public int read(int address, boolean logRead) throws MemoryAccessException {\n                return chipData[address];\n            }\n\n            @Override\n            public String toString() {\n                return null;\n            }\n        };\n        for (int i = 0; i < size; i++) {\n            prg.write(i, bytes.get(i));\n        }\n        machine.getBus().addCRTChip(prg, 0);\n        in.close();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then expect image \"testdata/TC-12-000109.bmp\" to be identical to \"target/frames/TC-12-000109.bmp\"",
+    "step_definition_id": 375,
+    "ground_truth_code": "    @Then(\"^expect image \\\\\"([^\\\\\"]*)\\\\\" to be identical to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void expectImageToBeIdenticalTo(String expectedFilename, String testFilename) throws Throwable {\n        BufferedImage expected = ImageIO.read(new File(expectedFilename));\n        BufferedImage test = ImageIO.read(new File(testFilename));\n        // Vice \"scrsh\" command seems to lock the output file for a while?\n        // So we will retry\n        if (expected == null) {\n            Thread.sleep(500);\n            expected = ImageIO.read(new File(expectedFilename));\n        }\n        if (test == null) {\n            Thread.sleep(500);\n            test = ImageIO.read(new File(testFilename));\n        }\n\n        assertThat(\"Images differ\",bufferedImagesEqual(expected,test),is(true));\n    }",
+    "generated_code": "@Then(\"^expect image \\\"([^\\\"]*)\\\" to be identical to \\\"([^\\\"]*)\\\"$\")\npublic void expect_image_to_be_identical_to(String expectedPath, String actualPath) throws IOException, ParseException {\n    expectImageToBeIdentical(expectedPath, actualPath);\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given clear all external devices",
+    "step_definition_id": 263,
+    "ground_truth_code": "    @Given(\"^clear all external devices$\")\n    public void clearDevices() {\n        devices.clear();\n        if (displayBombJack != null) {\n            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayBombJack = null;\n        if (audioExpansion != null) {\n            audioExpansion.close();\n        }\n        audioExpansion = null;\n        userPort24BitAddress = null;\n\n        if (displayC64 != null) {\n            displayC64.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayC64 = null;\n    }",
+    "generated_code": "    @Given(\"^clear all external devices$\")\n    public void clearAllExternalDevices() {\n        clearAllExternalDevices = true;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given a new video display with overscan and 16 colours",
+    "step_definition_id": 342,
+    "ground_truth_code": "    @Given(\"^a new video display with overscan and 16 colours$\")\n    public void aNewVideoOverscanDisplay16Colours() throws IOException {\n        if (displayBombJack != null) {\n            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayBombJack = new DisplayBombJack();\n        displayBombJack.setWithOverscan(true);\n        displayBombJack.make16Colours();\n        devices.add(displayBombJack);\n    }",
+    "generated_code": "    @Given(\"^a new video display with overscan and 16 colours$\")\n    public void aNewVideoDisplayWithOverscanAnd16Colours() throws IOException {\n        if (displayBombJack != null) {\n            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayBombJack = new DisplayBombJack();\n        displayBombJack.makeOverscan();\n        displayBombJack.make16Colours();\n        devices.add(displayBombJack);\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And enable video display bus debug output",
+    "step_definition_id": 343,
+    "ground_truth_code": "    @Given(\"^enable video display bus debug output$\")\n    public void enableVideoBusDebug() throws IOException {\n        displayBombJack.enableDebugData();\n    }",
+    "generated_code": "    @Given(\"^enable video display bus debug output$\")\n    public void enableVideoDisplayBusDebug() throws IOException {\n        videoDisplay24BitAddress.enableDebugData();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given video display add joystick to port 1",
+    "step_definition_id": 382,
+    "ground_truth_code": "    public void addJoystickPort1() {\n        enableJoystick1 = true;\n    }\n\n    boolean enableJoystick2 = false;\n    @Given(\"^video display add joystick to port 2$\")\n    public void addJoystickPort2() {",
+    "generated_code": "@Given(\"^video display add joystick to port 1$\")\npublic void addJoystickPort1() {\n    enableJoystick1 = true;\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given video display saves debug BMP images to leaf filename \"target/frames/TC-16-\"",
+    "step_definition_id": 371,
+    "ground_truth_code": "    @Given(\"^video display saves debug BMP images to leaf filename \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void videoDisplaySavesDebugBMPImagesToLeafFilename(String leafFilename) throws Throwable {\n        displayBombJack.writeDebugBMPsToLeafFilename(leafFilename);\n    }",
+    "generated_code": "    @Given(\"^video display saves debug BMP images to leaf filename \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void videoDisplaySavesDebugBMPImagesToLeafFilename(String leafFilename) throws Throwable {\n        displayBombJack.writeDebugBMPsToLeafFilename(leafFilename);\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given property \"bdd6502.bus24.trace\" is set to string \"true\"",
+    "step_definition_id": 334,
+    "ground_truth_code": "    @When(\"^property \\\\\"([^\\\\\"]*)\\\\\" is set to string \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void property_is_set_to(String arg1, String arg2) throws Throwable {\n        arg1 = PropertiesResolution.resolveInput(scenario, arg1);\n        arg2 = PropertiesResolution.resolveInput(scenario, arg2);\n\n        System.setProperty(arg1, arg2);\n        devicesUpdateProperties();\n    }",
+    "generated_code": "@Given(\"^property \\\\\\\"([^\\\\\\\"]*)\\\\\\\" is set to string \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void property_is_set_to_string(String arg1, String arg2) throws Throwable {\n    arg1 = PropertiesResolution.resolveInput(scenario, arg1);\n    arg2 = PropertiesResolution.resolveInput(scenario, arg2);\n\n    System.setProperty(arg1, arg2);\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "* That does fail on BRK",
+    "step_definition_id": 284,
+    "ground_truth_code": "    @Given(\"^That does fail on BRK$\")\n    public void that_does_fail_on_brk() throws Throwable {\n        machine.getCpu().setFailOnBreak();\n    }",
+    "generated_code": "@Then(\"^That does fail on BRK$\")\npublic void that_does_fail_on_brk() throws Throwable {\n    doesFailOnBRK = true;\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given load binary file \"C:\\VICE\\C64\\kernal\" into temporary memory",
+    "step_definition_id": 427,
+    "ground_truth_code": "\n    @Given(\"^load binary file \\\\\"([^\\\\\"]*)\\\\\" into temporary memory$\")\n    public void loadBinaryFileIntoTemporaryMemory(String arg0) throws Throwable {\n        lastBinaryData = FileUtils.readFileToByteArray(new File(arg0));\n    }",
+    "generated_code": "    @Given(\"^load binary file \\\\\\\"([^\\\\\\\"]*)\\\\\\\" into temporary memory$\")\n    public void loadBinaryFileIntoTemporaryMemory(String path) throws Throwable {\n        lastBinaryData = java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(path));\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And trim \"0\" bytes from the start of temporary memory",
+    "step_definition_id": 428,
+    "ground_truth_code": "    @And(\"^trim \\\\\"([^\\\\\"]*)\\\\\" bytes from the start of temporary memory$\")\n    public void trimBytesFromTheStartOfTemporaryMemory(String numBytes) throws Throwable {\n        int ivalue = valueToInt(numBytes);\n        lastBinaryData = Arrays.copyOfRange(lastBinaryData,ivalue , lastBinaryData.length);\n    }",
+    "generated_code": "    @And(\"^trim \\\\\"([^\\\\\"]*)\\\\\" bytes from the start of temporary memory$\")\n    public void trimBytesFromTheStartOfTemporaryMemory(String byteValue) throws Throwable {\n        if (lastBinaryData == null || lastBinaryData.length == 0) {\n            return;\n        }\n\n        int target = valueToInt(byteValue) & 0xFF;\n        int i = 0;\n        while (i < lastBinaryData.length && (lastBinaryData[i] & 0xFF) == target) {\n            i++;\n        }\n\n        if (i == 0) {\n            return;\n        }\n\n        byte[] newData = new byte[lastBinaryData.length - i];\n        System.arraycopy(lastBinaryData, i, newData, 0, newData.length);\n        lastBinaryData = newData;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And enable user port bus debug output",
+    "step_definition_id": 344,
+    "ground_truth_code": "    @Given(\"^enable user port bus debug output$\")\n    public void enableUserPortBusDebug() throws IOException {\n        userPort24BitAddress.enableDebugData();\n    }",
+    "generated_code": "    @Given(\"^enable user port bus debug output$\")\n    public void enableUserPortBusDebug() throws IOException {\n        userPortBus.enableDebugData();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And the layer has 16 colours",
+    "step_definition_id": 366,
+    "ground_truth_code": "\n    @Given(\"^the layer has 16 colours$\")\n    public void make16Colours() throws ScriptException {\n        displayBombJack.getLastLayerAdded().make16Colours();\n    }",
+    "generated_code": "    @Given(\"^the layer has 16 colours$\")\n    public void theLayerHas16Colours() {\n        displayBombJack.getLastLayerAdded().setNumberOfColours(16);\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And the layer has overscan",
+    "step_definition_id": 360,
+    "ground_truth_code": "    @Given(\"^the layer has overscan$\")\n    public void theLayerHasOverscan() {\n        displayBombJack.getLastLayerAdded().setWithOverscan(true);\n    }",
+    "generated_code": "    @Given(\"^the layer has overscan$\")\n    public void makeOverscan() throws ScriptException {\n        displayBombJack.getLastLayerAdded().makeOverscan();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When enable remote debugging",
+    "step_definition_id": 397,
+    "ground_truth_code": "    @When(\"^enable remote debugging$\")\n    public void enable_remote_debugging() {\n        RemoteDebugger.startRemoteDebugger();\n    }",
+    "generated_code": "    @When(\"^enable remote debugging$\")\n    public void enable_remote_debugging() throws Throwable {\n        enableRemoteDebugging = true;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given show video window",
+    "step_definition_id": 350,
+    "ground_truth_code": "    @Given(\"^show video window$\")\n    public void showVideoWindow() {\n        displayBombJack.InitWindow();\n\n        if (displayC64 != null && displayC64.getWindow() != null) {\n            displayBombJack.getWindow().move(displayC64.getWindow().getWidth() , 0);\n        }\n    }",
+    "generated_code": "@Given(\"^show video window$\")\npublic void showVideoWindow() {\n    display.InitWindow();\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And render a video display frame",
+    "step_definition_id": 352,
+    "ground_truth_code": "    @Given(\"^render a video display frame$\")\n    public void renderAVideoDisplayFrame() {\n        displayBombJack.calculateAFrame();\n        displayBombJack.RepaintWindow();\n    }",
+    "generated_code": "    @Given(\"^render a video display frame$\")\n    public void renderAVideoDisplayFrame() {\n        display.calculateAFrame();\n        display.RepaintWindow();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given open file \"target/debugData.txt\" for reading",
+    "step_definition_id": 403,
+    "ground_truth_code": "    public void open_file_for_reading(String filePath) throws FileNotFoundException, ParseException {\n        filePath = PropertiesResolution.resolveInput(scenario, filePath);\n\n        fileReading = new BufferedReader(new FileReader(filePath));\n\n        fileReadingIgnoreLinesContains = new HashSet<>();\n        ignoreEmptyLines = false;\n    }\n\n    @Given(\"^close current file$\")\n    public void close_current_file() throws IOException {",
+    "generated_code": "@Given(\"^open file \\\"([^\\\"]*)\\\" for reading$\")\npublic void open_file_for_reading(String inFilePath) throws Throwable {\n    inFilePath = PropertiesResolution.resolveInput(scenario, inFilePath);\n    fileReading = new BufferedReader(new FileReader(inFilePath));\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When ignoring lines that contain \";\"",
+    "step_definition_id": 405,
+    "ground_truth_code": "    @When(\"^ignoring lines that contain \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void ignoringLinesThatContain(String text) throws Throwable {\n        fileReadingIgnoreLinesContains.add(text);\n    }",
+    "generated_code": "@When(\"^ignoring lines that contain \\\\\\\";\\\\\\\"$\")\npublic void ignoringLinesThatContainSemicolon() {\n    ignoreLinesContainingSemicolon = true;\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When ignoring empty lines",
+    "step_definition_id": 406,
+    "ground_truth_code": "    @When(\"^ignoring empty lines$\")\n    public void ignoringEmptyLines() {\n        ignoreEmptyLines = true;\n    }",
+    "generated_code": "@When(\"^ignoring empty lines$\")\npublic void ignoringEmptyLines() throws Throwable {\n    fileReadingIgnoreEmptyLines = true;\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then expect the next line to contain \"d0\"",
+    "step_definition_id": 407,
+    "ground_truth_code": "    public void expect_the_next_line_to_contain(String subString) throws IOException, ParseException {\n        getNextLineForComparison();\n\n        expectTheLineToContain(subString);\n    }\n\n    private void getNextLineForComparison() throws IOException {",
+    "generated_code": "@Then(\"^expect the next line to contain \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void expectTheNextLineToContain(String subString) throws Throwable {\n    subString = PropertiesResolution.resolveInput(scenario, subString);\n\n    getNextLineForComparison();\n\n    assertThat(currentLineRead, containsString(subString));\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given close current file",
+    "step_definition_id": 404,
+    "ground_truth_code": "    @Given(\"^close current file$\")\n    public void close_current_file() throws IOException {\n        fileReading.close();\n    }",
+    "generated_code": "    @Given(\"^close current file$\")\n    public void close_current_file() throws Throwable {\n        currentFile.close();\n        currentFile = null;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When processing each line in file \"target/in.txt\" and only output to file \"target/out.txt\" lines after finding a line containing \"line 3\"",
+    "step_definition_id": 412,
+    "ground_truth_code": "    @When(\"^processing each line in file \\\\\"([^\\\\\"]*)\\\\\" and only output to file \\\\\"([^\\\\\"]*)\\\\\" lines after finding a line containing \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void processingEachLineInFileAndOnlyOutputToFileLinesAfterFindingALineContaining(String inFilePath, String outFilePath, String lineToMatch) throws Throwable {\n        inFilePath = PropertiesResolution.resolveInput(scenario, inFilePath);\n        outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);\n        lineToMatch = PropertiesResolution.resolveInput(scenario, lineToMatch);\n\n        BufferedReader fileReading = new BufferedReader(new FileReader(inFilePath));\n        BufferedWriter fileWriting = new BufferedWriter(new FileWriter(outFilePath));\n        String currentLine = \"\";\n        do {\n            currentLine = fileReading.readLine();\n        } while (currentLine != null && !currentLine.contains(lineToMatch));\n\n        // Skip this line\n        currentLine = fileReading.readLine();\n        while(currentLine != null) {\n            fileWriting.write(currentLine);\n            currentLine = fileReading.readLine();\n            fileWriting.newLine();\n        }\n        fileReading.close();\n        fileWriting.flush();\n        fileWriting.close();\n    }",
+    "generated_code": "@When(\"^processing each line in file \\\\\\\"([^\\\\\\\"]*)\\\\\\\" and only output to file \\\\\\\"([^\\\\\\\"]*)\\\\\\\" lines after finding a line containing \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void processingEachLineInFileAndOnlyOutputToFileLinesAfterFindingALineContaining(String inFilePath, String outFilePath, String marker) throws Throwable {\n    inFilePath = PropertiesResolution.resolveInput(scenario, inFilePath);\n    outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);\n    marker = PropertiesResolution.resolveInput(scenario, marker);\n\n    BufferedReader fileReading = new BufferedReader(new FileReader(inFilePath));\n    BufferedWriter fileWriting = new BufferedWriter(new FileWriter(outFilePath));\n    String currentLine;\n    boolean found = false;\n    while ((currentLine = fileReading.readLine()) != null) {\n        if (found) {\n            fileWriting.write(currentLine);\n            fileWriting.newLine();\n        } else if (currentLine.contains(marker)) {\n            found = true;\n        }\n    }\n    fileReading.close();\n    fileWriting.flush();\n    fileWriting.close();\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then expect end of file",
+    "step_definition_id": 410,
+    "ground_truth_code": "    @Then(\"^expect end of file$\")\n    public void expectEndOfFile() throws IOException {\n        currentLineRead = fileReading.readLine();\n        assertThat(currentLineRead, is(equalTo(null)));\n    }",
+    "generated_code": "@Then(\"^expect end of file$\")\npublic void expectEndOfFile() throws Throwable {\n    if (lastBinaryData != null && lastBinaryData.length != 0) {\n        throw new AssertionError(\"Expected end of file but \" + lastBinaryData.length + \" bytes remaining\");\n    }\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When processing each line in file \"target/in.txt\" and only output to file \"target/out.txt\" lines that do not contain any lines from \"target/toMatch.txt\"",
+    "step_definition_id": 413,
+    "ground_truth_code": "    @When(\"^processing each line in file \\\\\"([^\\\\\"]*)\\\\\" and only output to file \\\\\"([^\\\\\"]*)\\\\\" lines that do not contain any lines from \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void processingEachLineInFileAndOnlyOutputToFileLinesThatDoNotContainAnyLinesFrom(String inFilePath, String outFilePath, String matchFilePath) throws Throwable {\n        inFilePath = PropertiesResolution.resolveInput(scenario, inFilePath);\n        outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);\n        matchFilePath = PropertiesResolution.resolveInput(scenario, matchFilePath);\n\n        String currentLine = \"\";\n        BufferedReader fileReading = new BufferedReader(new FileReader(matchFilePath));\n        Set<String> toMatch = new HashSet<String>();\n        do {\n            currentLine = fileReading.readLine();\n            if (currentLine != null && !currentLine.isEmpty()) {\n                toMatch.add(currentLine);\n            }\n        } while (currentLine != null);\n        fileReading.close();\n\n        fileReading = new BufferedReader(new FileReader(inFilePath));\n        BufferedWriter fileWriting = new BufferedWriter(new FileWriter(outFilePath));\n        do {\n            currentLine = fileReading.readLine();\n            if (currentLine != null) {\n                boolean matched = false;\n                for (String line : toMatch) {\n                    if (currentLine.contains(line)) {\n                        matched = true;\n                        break;\n                    }\n                }\n                if (!matched) {\n                    fileWriting.write(currentLine);\n                    currentLine = fileReading.readLine();\n                    fileWriting.newLine();\n                }\n            }\n        } while (currentLine != null);\n\n        fileReading.close();\n        fileWriting.flush();\n        fileWriting.close();\n    }",
+    "generated_code": "    @When(\"^processing each line in file \\\\\\\"([^\\\\\\\"]*)\\\\\\\" and only output to file \\\\\\\"([^\\\\\\\"]*)\\\\\\\" lines that do not contain any lines from \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\n    public void processingEachLineInFileAndOnlyOutputToFileLinesThatDoNotContainAnyLinesFrom(String inFilePath, String outFilePath, String matchFilePath) throws Throwable {\n        inFilePath = PropertiesResolution.resolveInput(scenario, inFilePath);\n        outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);\n        matchFilePath = PropertiesResolution.resolveInput(scenario, matchFilePath);\n\n        List<String> matchLines = new ArrayList<String>();\n        BufferedReader matchReader = new BufferedReader(new FileReader(matchFilePath));\n        String matchLine = null;\n        while ((matchLine = matchReader.readLine()) != null) {\n            matchLines.add(matchLine);\n        }\n        matchReader.close();\n\n        BufferedReader fileReading = new BufferedReader(new FileReader(inFilePath));\n        BufferedWriter fileWriting = new BufferedWriter(new FileWriter(outFilePath));\n        String currentLine = null;\n        while ((currentLine = fileReading.readLine()) != null) {\n            boolean containsAny = false;\n            for (String m : matchLines) {\n                if (m != null && !m.isEmpty() && currentLine.contains(m)) {\n                    containsAny = true;\n                    break;\n                }\n            }\n            if (!containsAny) {\n                fileWriting.write(currentLine);\n                fileWriting.newLine();\n            }\n        }\n        fileReading.close();\n        fileWriting.flush();\n        fileWriting.close();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given open file \"target/out.txt\" for writing",
+    "step_definition_id": 400,
+    "ground_truth_code": "    public void open_file_for_writing(String outFilePath) throws Throwable {\n        outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);\n        fileWriting = new BufferedWriter(new FileWriter(outFilePath));\n    }\n\n    @When(\"^write to the file a line \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void write_to_the_file_a_line(String text) throws Throwable {",
+    "generated_code": "    @Given(\"^open file \\\"([^\\\"]*)\\\" for writing$\")\n    public void open_file_for_writing(String filePath) throws IOException, ParseException {\n        filePath = PropertiesResolution.resolveInput(scenario, filePath);\n\n        fileWriting = new BufferedWriter(new FileWriter(filePath));\n\n        fileWritingAppend = false;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When write to the file a line \"line 1\"",
+    "step_definition_id": 401,
+    "ground_truth_code": "    @When(\"^write to the file a line \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void write_to_the_file_a_line(String text) throws Throwable {\n        text = PropertiesResolution.resolveInput(scenario, text);\n        fileWriting.write(text);\n        fileWriting.newLine();\n        fileWriting.flush();\n    }",
+    "generated_code": "@When(\"^write to the file \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void write_to_the_file_a_line(String lineToWrite) throws Throwable {\n    lineToWrite = PropertiesResolution.resolveInput(scenario, lineToWrite);\n\n    BufferedWriter fileWriting = new BufferedWriter(new FileWriter(\"target/out.txt\", true));\n    fileWriting.write(lineToWrite);\n    fileWriting.newLine();\n    fileWriting.flush();\n    fileWriting.close();\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When close the writing file",
+    "step_definition_id": 402,
+    "ground_truth_code": "    @When(\"^close the writing file$\")\n    public void close_the_writing_file() throws Throwable {\n        fileWriting.close();\n        fileWriting = null;\n    }",
+    "generated_code": "@When(\"^close the writing file$\")\npublic void close_the_writing_file() throws IOException {\n    fileWriting.close();\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then accounting for transient values expect the next line to contain \"d=PTPA2 | PT_PC | $00000055\"",
+    "step_definition_id": 408,
+    "ground_truth_code": "    @Then(\"^accounting for transient values expect the next line to contain \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void accountingForTransientValuesExpectTheNextLineToContain(String subString) throws Throwable {\n        subString = PropertiesResolution.resolveInput(scenario, subString);\n\n        getNextLineForComparison();\n\n        if(currentLineRead.contains(subString)) {\n            return;\n        }\n\n        String line1 = currentLineRead;\n        getNextLineForComparison();\n        String line2 = currentLineRead;\n\n        // Ensure no named transient signals, i.e. those before any remaining $\n        int pos1 = line1.lastIndexOf('$');\n        int pos2 = line2.lastIndexOf('$');\n        assertThat(\"Named signals should not be transient: \" + line1 + \" : \" + line2, pos1, is(equalTo(pos2)));\n\n        if (pos1 >= 0 && pos2 >= 0) {\n            String namedSignals1 = line1.substring(0, pos1);\n            String namedSignals2 = line2.substring(0, pos2);\n\n            assertThat(namedSignals1, is(equalTo(namedSignals2)));\n\n            assertThat(line2, containsString(subString));\n        }\n\n        // Ensure the second line read is OK\n        assertThat(line2, containsString(subString));\n    }",
+    "generated_code": "@Then(\"accounting for transient values expect the next line to contain {string}\")\npublic void accounting_for_transient_values_expect_the_next_line_to_contain(String subString) throws IOException, ParseException {\n    accountForTransientValues();\n\n    getNextLineForComparison();\n\n    expectTheLineToContain(subString);\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given I have a simple 6502 system",
+    "step_definition_id": 261,
+    "ground_truth_code": "    public void i_have_a_simple_6502_system() throws Throwable {\n        initMachine();\n    }\n\n    @Given(\"^I have a simple overclocked 6502 system$\")\n    public void i_have_a_simple_overclocked_6502_system() throws Throwable {",
+    "generated_code": "    @Given(\"^I have a simple 6502 system$\")\n    public void i_have_a_simple_6502_system() throws Throwable {\n        initMachine();\n        if (displayC64 != null) {\n            displayC64.setTheRAM(machine.getRam());\n        }\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When I continue executing the procedure until return",
+    "step_definition_id": 297,
+    "ground_truth_code": "    @When(\"^I continue executing the procedure until return$\")\n    public void i_continue_executing_the_procedure_at_until_return() throws Throwable {\n        executeProcedureAtForNoMoreThanInstructionsUntilPC(\"\", \"\", \"\");\n    }",
+    "generated_code": "@When(\"^I continue executing the procedure until return$\")\npublic void iContinueExecutingTheProcedureUntilReturn() throws InterruptedException {\n    continueExecutingProcedureUntilReturn();\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And I write the following hex bytes\n| 00 01 02 03 04 05 06 07 |\n| 08 09 0a 0b 0c 0d 0e 0f |\n| 10 11 12 13 14 15 16 17 |",
+    "step_definition_id": 277,
+    "ground_truth_code": "    @Given(\"^I write the following hex bytes$\")\n    public void i_write_the_following_hex_bytes(List<String> arg1) throws Throwable {\n        for (String arg : arg1) {\n            String[] values = arg.split(\" \");\n            int i;\n            for (i = 0; i < values.length; i++) {\n                if (!values[i].isEmpty()) {\n                    machine.getBus().write(writingAddress++, Integer.parseInt(values[i], 16));\n                }\n            }\n        }\n    }",
+    "generated_code": "    @Given(\"^I write the following hex bytes$\")\n    public void i_write_the_following_hex_bytes(List<String> arg1) throws Throwable {\n        for (String arg : arg1) {\n            String[] values = arg.split(\" \");\n            for (int i = 0; i < values.length; i++) {\n                if (!values[i].isEmpty()) {\n                    int value = Integer.parseInt(values[i], 16);\n                    machine.getBus().write(writingAddress++, value);\n                }\n            }\n        }\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then I assert the following hex bytes are the same\n| 09 0a 0b 0c 0d 0e |\n| 0f 10 11 12 13 14 |",
+    "step_definition_id": 278,
+    "ground_truth_code": "    @When(\"^I assert the following hex bytes are the same$\")\n    public void i_assert_the_following_hex_bytes_are_the_same(List<String> arg1) throws Throwable {\n        for (String arg : arg1) {\n            String[] values = arg.split(\" \");\n            int i;\n            for (i = 0; i < values.length; i++) {\n                if (!values[i].isEmpty()) {\n                    int readValue = machine.getBus().read(comparingAddress, false);\n                    int expectedValue = Integer.parseInt(values[i], 16);\n                    assertThat(\"Address is $\" + Integer.toHexString(comparingAddress), readValue, is(equalTo(expectedValue)));\n                    comparingAddress++;\n                }\n            }\n        }\n    }",
+    "generated_code": "    @Then(\"^I assert the following hex bytes are the same$\")\n    public void i_assert_the_following_hex_bytes_are_the_same(List<String> arg1) throws Throwable {\n        for (String arg : arg1) {\n            String[] values = arg.split(\" \");\n            for (int i = 0; i < values.length; i++) {\n                if (!values[i].isEmpty()) {\n                    int readValue = machine.getBus().read(comparingAddress, false);\n                    int expectedValue = Integer.parseInt(values[i], 16);\n                    assertThat(\"Address is $\" + Integer.toHexString(comparingAddress), readValue, is(equalTo(expectedValue)));\n                    comparingAddress++;\n                }\n            }\n        }\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then I assert the following bytes are the same\n| $09 | $0a | $0b | lo(0x400c) | hi(0x0d12) |",
+    "step_definition_id": 280,
+    "ground_truth_code": "    @Given(\"^I assert the following bytes are the same$\")\n    public void i_assert_the_following_bytes_are_the_same(List<String> arg1) throws Throwable {\n        for (String arg : arg1) {\n            int readValue = machine.getBus().read(comparingAddress, false);\n            int expectedValue = valueToInt(arg);\n            assertThat(\"Address is $\" + Integer.toHexString(comparingAddress), readValue, is(equalTo(expectedValue)));\n            comparingAddress++;\n        }\n    }",
+    "generated_code": "@Then(\"^I assert the following bytes are the same$\")\npublic void i_assert_the_following_bytes_are_the_same(List<String> arg1) throws Throwable {\n    class Parser {\n        int parse(String token) {\n            if (token == null) return 0;\n            token = token.trim();\n            if (token.isEmpty()) return 0;\n\n            // handle lo(...) and hi(...)\n            if (token.startsWith(\"lo(\") || token.startsWith(\"low(\")) {\n                int start = token.indexOf('(');\n                int end = token.lastIndexOf(')');\n                String inner = token.substring(start + 1, end);\n                return parse(inner) & 0xFF;\n            }\n            if (token.startsWith(\"hi(\") || token.startsWith(\"high(\")) {\n                int start = token.indexOf('(');\n                int end = token.lastIndexOf(')');\n                String inner = token.substring(start + 1, end);\n                return (parse(inner) >> 8) & 0xFF;\n            }\n\n            // support simple addition/subtraction expressions\n            if (token.contains(\"+\")) {\n                String[] parts = token.split(\"\\\\+\");\n                int sum = 0;\n                for (String p : parts) sum += parse(p);\n                return sum;\n            }\n            if (token.contains(\"-\")) {\n                String[] parts = token.split(\"-\");\n                int val = parse(parts[0]);\n                for (int i = 1; i < parts.length; i++) val -= parse(parts[i]);\n                return val;\n            }\n\n            // strip $ prefix\n            if (token.startsWith(\"$\")) {\n                token = token.substring(1);\n                return Integer.parseInt(token, 16);\n            }\n            // hex 0x prefix\n            if (token.startsWith(\"0x\") || token.startsWith(\"0X\")) {\n                return Integer.parseInt(token.substring(2), 16);\n            }\n            // pure hex digits (e.g. \"0a\", \"ff\")\n            if (token.matches(\"^[0-9a-fA-F]+$\")) {\n                return Integer.parseInt(token, 16);\n            }\n            // decimal fallback\n            return Integer.parseInt(token);\n        }\n    }\n\n    Parser parser = new Parser();\n\n    for (String arg : arg1) {\n        // normalize row: remove pipe characters if present and split on whitespace\n        String cleaned = arg.replace(\"|\", \" \").trim();\n        String[] values = cleaned.split(\"\\\\s+\");\n        for (String v : values) {\n            if (v == null || v.isEmpty()) continue;\n            int readValue = machine.getBus().read(comparingAddress, false);\n            int expectedValue = parser.parse(v);\n            assertThat(\"Address is $\" + Integer.toHexString(comparingAddress), readValue, is(equalTo(expectedValue)));\n            comparingAddress++;\n        }\n    }\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given I reset the cycle count",
+    "step_definition_id": 325,
+    "ground_truth_code": "    @When(\"^I reset the cycle count$\")\n    public void iResetTheCycleCount() throws Throwable {\n        machine.getCpu().resetClockCycles();\n    }",
+    "generated_code": "@Given(\"^I reset the cycle count$\")\npublic void i_reset_the_cycle_count() throws Throwable {\n    machine.getCpu().resetClockCycles();\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given set the variable \"test.cycles\" equal to the cycle count",
+    "step_definition_id": 258,
+    "ground_truth_code": "    @Given(\"^set the variable \\\\\"([^\\\\\"]*)\\\\\" equal to the cycle count$\")\n    public void setTheVariableEqualToTheCycleCount(String name) throws Throwable {\n        name = PropertiesResolution.resolveInput(scenario, name);\n        System.setProperty(name , Integer.toString(machine.getCpu().getClockCycles()));\n    }",
+    "generated_code": "@When(\"^set the variable \\\"([^\\\"]*)\\\" equal to the cycle count$\")\npublic void setTheVariableEqualToTheCycleCount(String variable) throws Throwable {\n    machine.getVariables().put(variable, String.valueOf(machine.getCpu().getClockCycles()));\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given a new video display",
+    "step_definition_id": 337,
+    "ground_truth_code": "    @Given(\"^a new video display$\")\n    public void aNewVideoDisplay() throws IOException {\n        if (displayBombJack != null) {\n            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayBombJack = new DisplayBombJack();\n        devices.add(displayBombJack);\n    }",
+    "generated_code": "    @Given(\"^a new video display$\")\n    public void aNewVideoDisplay() throws IOException {\n        if (display != null) {\n            display.getWindow().dispatchEvent(new WindowEvent(display.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        display = new Display();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given a new audio expansion",
+    "step_definition_id": 345,
+    "ground_truth_code": "    @Given(\"^a new audio expansion$\")\n    public void aNewAudioExpansion() throws IOException {\n        if (audioExpansion != null) {\n            audioExpansion.close();\n        }\n        audioExpansion = new AudioExpansion();\n        audioExpansion.start();\n        devices.add(audioExpansion);\n    }",
+    "generated_code": "    @Given(\"^a new audio expansion$\")\n    public void createNewAudioExpansion() throws ScriptException {\n        audioExpansion = new AudioExpansion();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And audio refresh is independent",
+    "step_definition_id": 379,
+    "ground_truth_code": "    @Given(\"^audio refresh is independent$\")\n    public void audioRefreshIsIndependent() throws ScriptException {\n        audioExpansion.startThread();\n    }",
+    "generated_code": "    @Given(\"^audio refresh is independent$\")\n    public void makeAudioRefreshIndependent() throws ScriptException {\n        audioExpansion.makeAudioRefreshIndependent();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given video display does not save debug BMP images",
+    "step_definition_id": 372,
+    "ground_truth_code": "    @Given(\"^video display does not save debug BMP images$\")\n    public void videoDisplayDoesNotSaveDebugBMPImages() throws Throwable {\n        displayBombJack.writeDebugBMPsToLeafFilename(null);\n    }",
+    "generated_code": "    @Given(\"^video display does not save debug BMP images$\")\n    public void videoDisplayDoesNotSaveDebugBMPImages() throws Throwable {\n        displayBombJack.doNotWriteDebugBMPs();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And I enable uninitialised memory read protection with immediate fail",
+    "step_definition_id": 267,
+    "ground_truth_code": "    @When(\"^I enable uninitialised memory read protection with immediate fail$\")\n    public void i_enable_uninitialised_memory_read_protection_with_immediate_fail() throws Throwable {\n        enableuninitialisedReadProtection = true;\n        enableuninitialisedReadProtectionWithFail = true;\n    }",
+    "generated_code": "    @When(\"^I enable uninitialised memory read protection with immediate fail$\")\n    public void i_enable_uninitialised_memory_read_protection_with_immediate_fail() throws Throwable {\n        enableuninitialisedReadProtection = true;\n        immediateFailOnUninitialisedRead = true;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given a user port to 24 bit bus is installed",
+    "step_definition_id": 357,
+    "ground_truth_code": "    @Given(\"^a user port to 24 bit bus is installed$\")\n    public void aUserportToBitBusIsInstalled() throws MemoryRangeException {\n        userPort24BitAddress = new UserPortTo24BitAddress(scenario);\n        userPort24BitAddress.addDevice(displayBombJack);\n        userPort24BitAddress.addDevice(audioExpansion);\n        machine.getBus().addDevice(userPort24BitAddress);\n        displayBombJack.setCallbackUserPort(userPort24BitAddress);\n    }",
+    "generated_code": "@Given(\"^a user port to 24 bit bus is installed$\")\npublic void aUserportTo24BitBusIsInstalled() throws MemoryRangeException {\n    aUserportToBitBusIsInstalled();\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given write data from file \"target/exportedMusicSamples.bin\" to 24bit bus at '0x0000' and addressEx '0x04'",
+    "step_definition_id": 367,
+    "ground_truth_code": "    public void writeDataFromFileToBitBusAtXCAndAddressExX(String filename, String address, String addressEx) throws Throwable {\n        currentUserPortWriteAddress = valueToInt(address);\n        currentUserPortWriteAddressEx = valueToInt(addressEx);\n        int len = 0;\n        for (MemoryBus device : devices) {\n            len = device.writeDataFromFile(currentUserPortWriteAddress, currentUserPortWriteAddressEx, filename);\n        }",
+    "generated_code": "    @Given(\"^write data from file \\\\\"([^\\\\\"]*)\\\\\" to 24bit bus at '(.*)' and addressEx '(.*)'$\")\n    public void writeDataFromFileToBitBusAtXCAndAddressEx(String filename, String address, String addressEx) throws Throwable {\n        currentUserPortWriteAddress = valueToInt(address);\n        currentUserPortWriteAddressEx = valueToInt(addressEx);\n        int len = 0;\n        for (MemoryBus device : devices) {\n            len = device.writeDataFromFile(currentUserPortWriteAddress, currentUserPortWriteAddressEx, filename);\n        }\n        currentUserPortWriteAddress += len;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given the display uses exact address matching",
+    "step_definition_id": 363,
+    "ground_truth_code": "    @Given(\"^the display uses exact address matching$\")\n    public void makeDisplayExactEBBSAddress() throws ScriptException {\n        displayBombJack.makeExactEBBSAddress();\n    }",
+    "generated_code": "    @Given(\"^the display uses exact address matching$\")\n    public void makeExactEBBSAddressForDisplay() throws ScriptException {\n        displayBombJack.getDisplay().makeExactEBBSAddress();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given the display has RGB background functionality",
+    "step_definition_id": 259,
+    "ground_truth_code": "    @Given(\"^the display has RGB background functionality$\")\n    public void theDisplayHasRGBBackground() {\n        displayBombJack.enableRGBBackgroundFunctionality();\n    }",
+    "generated_code": "    @Given(\"^the display has RGB background functionality$\")\n    public void theDisplayHasRGBBackgroundFunctionality() {\n        displayBombJack.enableRGBBackgroundFunctionality();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And the audio expansion uses exact address matching",
+    "step_definition_id": 364,
+    "ground_truth_code": "    @Given(\"^the audio expansion uses exact address matching$\")\n    public void makeAudioExpansionExactEBBSAddress() throws ScriptException {\n        audioExpansion.makeExactEBBSAddress();\n    }",
+    "generated_code": "    @Given(\"^the audio expansion uses exact address matching$\")\n    public void makeAudioExpansionExactEBBSAddress() throws ScriptException {\n        displayBombJack.getAudioExpansion().makeExactEBBSAddress();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And the layer uses exact address matching",
+    "step_definition_id": 362,
+    "ground_truth_code": "    @Given(\"^the layer uses exact address matching$\")\n    public void makeExactEBBSAddress() throws ScriptException {\n        displayBombJack.getLastLayerAdded().makeExactEBBSAddress();\n    }",
+    "generated_code": "    @Given(\"^the layer uses exact address matching$\")\n    public void makeLayerExactEBBSAddress() throws ScriptException {\n        layerBombJack.makeExactEBBSAddress();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When rendering the video until window closed",
+    "step_definition_id": 369,
+    "ground_truth_code": "    @When(\"^rendering the video until window closed$\")\n    public void renderingTheVideoUntilWindowClosed() throws InterruptedException {\n        displayBombJack.writeDebugBMPsToLeafFilename(null);\n        renderAVideoDisplayFrame();\n        displayUntilWindowClosed();\n    }",
+    "generated_code": "    @When(\"^rendering the video until window closed$\")\n    public void renderingTheVideoUntilWindowClosed() throws InterruptedException {\n        while (displayBombJack.isVisible()) {\n            displayBombJack.RepaintWindow();\n\n            if (audioExpansion != null) {\n                if (instructionsPerAudioRefresh > 0) {\n                    for (int i = 0; i < 100; i++) {\n                        audioExpansion.calculateSamples();\n                    }\n                }\n            }\n\n            Thread.sleep(1);\n        }\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given video display add joystick to port 2",
+    "step_definition_id": 383,
+    "ground_truth_code": "    public void addJoystickPort2() {\n        enableJoystick2 = true;\n    }\n\n    boolean enableJoystick2Space = false;\n    @Given(\"^video display add space as joystick port 2$\")\n    public void addSpaceJoystickPort2() {",
+    "generated_code": "@Given(\"^video display add joystick to port 2$\")\npublic void addJoystickPort2() {\n    enableJoystick2 = true;\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And the layer displays a debug window",
+    "step_definition_id": 361,
+    "ground_truth_code": "    @And(\"^the layer displays a debug window$\")\n    public void theLayerDisplaysADebugWindow() throws IOException {\n        displayBombJack.getLastLayerAdded().setDisplayDebugWindow(true);\n    }",
+    "generated_code": "    @Given(\"^the layer displays a debug window$\")\n    public void theLayerDisplaysADebugWindow() {\n        displayBombJack.getLastLayerAdded().setWithDebugWindow(true);\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When display until window closed",
+    "step_definition_id": 370,
+    "ground_truth_code": "    @When(\"^display until window closed$\")\n    public void displayUntilWindowClosed() throws InterruptedException {\n        while (displayBombJack.isVisible()) {\n            displayBombJack.RepaintWindow();\n\n            if (audioExpansion != null) {\n                if (instructionsPerAudioRefresh > 0) {\n                    for (int i = 0; i < 100; i++) {\n                        audioExpansion.calculateSamples();\n                    }\n                }\n            }\n\n            Thread.sleep(1);\n        }\n    }",
+    "generated_code": "@When(\"^display until window closed$\")\npublic void displayUntilWindowClosedStep() throws InterruptedException {\n    displayUntilWindowClosed();\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given enable debug pixel picking",
+    "step_definition_id": 418,
+    "ground_truth_code": "    @And(\"^enable debug pixel picking$\")\n    public void enableDebugPixelPicking() {\n        if (displayBombJack != null) {\n            displayBombJack.setDebugDisplayPixels(true);\n        }\n    }",
+    "generated_code": "@Given(\"^enable debug pixel picking$\")\npublic void enableDebugPixelPicking() {\n    if (displayBombJack != null) {\n        displayBombJack.setDebugDisplayPixels(true);\n    }\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given a simple user port to 24 bit bus is installed",
+    "step_definition_id": 358,
+    "ground_truth_code": "    @Given(\"^a simple user port to 24 bit bus is installed$\")\n    public void aSimpleUserportToBitBusIsInstalled() throws MemoryRangeException {\n        aUserportToBitBusIsInstalled();\n        userPort24BitAddress.setSimpleMode(true);\n    }",
+    "generated_code": "@Given(\"^a simple user port to 24 bit bus is installed$\")\npublic void aSimpleUserPortTo24BitBusIsInstalled() throws MemoryRangeException {\n    simpleUserPort24BitAddress = new SimpleUserPortTo24BitAddress(scenario);\n    simpleUserPort24BitAddress.addDevice(displayBombJack);\n    simpleUserPort24BitAddress.addDevice(audioExpansion);\n    machine.getBus().addDevice(simpleUserPort24BitAddress);\n    displayBombJack.setCallbackUserPort(simpleUserPort24BitAddress);\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And disable debug pixel picking",
+    "step_definition_id": 419,
+    "ground_truth_code": "    public void disableDebugPixelPicking() {\n        if (displayBombJack != null) {\n            displayBombJack.setDebugDisplayPixels(false);\n        }",
+    "generated_code": "    @And(\"^disable debug pixel picking$\")\n    public void disableDebugPixelPicking() {\n        if (displayBombJack != null) {\n            displayBombJack.setDebugDisplayPixels(false);\n        }\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given a new video display with 16 colours",
+    "step_definition_id": 341,
+    "ground_truth_code": "    @Given(\"^a new video display with 16 colours$\")\n    public void aNewVideoDisplay16Colours() throws IOException {\n        if (displayBombJack != null) {\n            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayBombJack = new DisplayBombJack();\n        displayBombJack.make16Colours();\n        devices.add(displayBombJack);\n    }",
+    "generated_code": "    @Given(\"^a new video display with 16 colours$\")\n    public void aNewVideoDisplay16Colours() throws IOException {\n        if (displayBombJack != null) {\n            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayBombJack = new DisplayBombJack();\n        displayBombJack.setWithOverscan(false);\n        displayBombJack.make16Colours();\n        devices.add(displayBombJack);\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And enable APU mode",
+    "step_definition_id": 347,
+    "ground_truth_code": "    public void enableAPUMode() throws IOException {\n        apuData = new APUData();\n        devices.add(apuData);\n        userPort24BitAddress.setEnableAPU(displayBombJack , apuData);\n    }\n\n    @Given(\"^APU clock divider (\\\\\\\\d+)$\")\n    public void apu_clock_divider(int divider) throws Throwable {",
+    "generated_code": "@And(\"^enable APU mode$\")\npublic void enableAPUMode() {\n    if (apuData != null) {\n        apuData.enableAPUMode();\n    }\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And the APU uses exact address matching",
+    "step_definition_id": 365,
+    "ground_truth_code": "    @Given(\"^the APU uses exact address matching$\")\n    public void makeAPUExactEBBSAddress() throws ScriptException {\n        apuData.makeExactEBBSAddress();\n    }",
+    "generated_code": "    @Given(\"^the APU uses exact address matching$\")\n    public void makeAPUExactEBBSAddress() throws ScriptException {\n        apu.makeExactEBBSAddress();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given render a video display until vsync",
+    "step_definition_id": 356,
+    "ground_truth_code": "    @Given(\"^render a video display until vsync$\")\n    public void renderAVideoDisplayUntilVSync() throws Exception {\n        displayBombJack.calculatePixelsUntilVSync();\n        displayBombJack.RepaintWindow();\n    }",
+    "generated_code": "    @Given(\"^render a video display until vsync$\")\n    public void renderAVideoDisplayUntilVsync() {\n        displayBombJack.renderUntilVSync();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given profile start",
+    "step_definition_id": 420,
+    "ground_truth_code": "    @Given(\"^profile start$\")\n    public void profileStart() {\n        profileEnable = true;\n    }",
+    "generated_code": "    @Given(\"^profile start$\")\n    public void profileStart() {\n        profileEnable = true;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given profile clear",
+    "step_definition_id": 422,
+    "ground_truth_code": "    @Given(\"^profile clear$\")\n    public void profileClear() {\n        profileClear = true;\n    }",
+    "generated_code": "    @Given(\"^profile clear$\")\n    public void profileClear() {\n        debugProfile = null;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given profile stop",
+    "step_definition_id": 421,
+    "ground_truth_code": "    @Given(\"^profile stop$\")\n    public void profileStop() {\n        profileEnable = false;\n    }",
+    "generated_code": "    @Given(\"^profile stop$\")\n    public void profileStop() {\n        profileEnable = false;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given profile print",
+    "step_definition_id": 423,
+    "ground_truth_code": "    @Given(\"^profile print$\")\n    public void profilePrint() {\n        profileCreateDebug(null);\n        scenario.write(debugProfile);\n    }",
+    "generated_code": "    @Given(\"^profile print$\")\n    public void profilePrint() {\n        profilePrint = true;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given write data offset from file \"C:\\temp\\t.bmp\" to 24bit bus at '0x0000' and addressEx '0x03' offset '0x0008a' length '0x10000'",
+    "step_definition_id": 368,
+    "ground_truth_code": "    @Given(\"^write data offset from file \\\\\"([^\\\\\"]*)\\\\\" to 24bit bus at '(.*)' and addressEx '(.*)' offset '(.*)' length '(.*)'$\")\n    public void writeDataFromFileToBitBusAtXCAndAddressExXOffsetLength(String filename, String address, String addressEx, String offset, String length) throws Throwable {\n        currentUserPortWriteAddress = valueToInt(address);\n        currentUserPortWriteAddressEx = valueToInt(addressEx);\n        int len = 0;\n        for (MemoryBus device : devices) {\n            len = device.writeDataFromFile(currentUserPortWriteAddress, currentUserPortWriteAddressEx, filename , valueToInt(offset) , valueToInt(length));\n        }\n        currentUserPortWriteAddress += len;\n    }",
+    "generated_code": "@Given(\"^write data offset from file \\\"([^\\\"]*)\\\" to 24bit bus at '([^']*)' and addressEx '([^']*)' offset '([^']*)' length '([^']*)'$\")\npublic void writeDataOffsetFromFileToBitBusAtXCAndAddressExXOffsetXLengthX(String filename, String address, String addressEx, String offset, String length) throws Throwable {\n    currentUserPortWriteAddress = valueToInt(address);\n    currentUserPortWriteAddressEx = valueToInt(addressEx);\n    int len = 0;\n    int off = valueToInt(offset);\n    int lenBytes = valueToInt(length);\n    for (MemoryBus device : devices) {\n        len = device.writeDataFromFile(currentUserPortWriteAddress, currentUserPortWriteAddressEx, filename, off, lenBytes);\n    }\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Given the display has palette layer expansion",
+    "step_definition_id": 260,
+    "ground_truth_code": "    @Given(\"^the display has palette layer expansion$\")\n    public void theDisplayHasPaletteLayerExpansion() {\n        displayBombJack.enablePaletteLayerExpansionFunctionality();\n    }",
+    "generated_code": "    @Given(\"^the display has palette layer expansion$\")\n    public void theDisplayHasPaletteLayerExpansion() {\n        displayBombJack.getDisplay().setWithPaletteLayerExpansion(true);\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then I assert the uninitialised memory read flag is clear",
+    "step_definition_id": 271,
+    "ground_truth_code": "    @Then(\"^I assert the uninitialised memory read flag is clear$\")\n    public void i_assert_the_uninitialised_memory_read_flag_is_clear() throws Throwable {\n        assertThat(machine.getRam().isuninitialisedReadOccured(), is(equalTo(false)));\n    }",
+    "generated_code": "@Then(\"^I assert the uninitialised memory read flag is clear$\")\npublic void i_assert_the_uninitialised_memory_read_flag_is_clear() throws Throwable {\n    assertThat(machine.getRam().isuninitialisedReadOccured(), is(equalTo(false)));\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then I disable uninitialised memory read protection",
+    "step_definition_id": 268,
+    "ground_truth_code": "    @When(\"^I disable uninitialised memory read protection$\")\n    public void i_disable_uninitialised_memory_read_protection() throws Throwable {\n        enableuninitialisedReadProtection = false;\n    }",
+    "generated_code": "    @Then(\"^I disable uninitialised memory read protection$\")\n    public void i_disable_uninitialised_memory_read_protection() throws Throwable {\n        enableuninitialisedReadProtection = false;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then I assert the uninitialised memory read flag is set",
+    "step_definition_id": 270,
+    "ground_truth_code": "    @Then(\"^I assert the uninitialised memory read flag is set$\")\n    public void i_assert_the_uninitialised_memory_read_flag_is_set() throws Throwable {\n        assertThat(machine.getRam().isuninitialisedReadOccured(), is(equalTo(true)));\n    }",
+    "generated_code": "@Then(\"^I assert the uninitialised memory read flag is set$\")\npublic void i_assert_the_uninitialised_memory_read_flag_is_set() throws Throwable {\n    assertThat(machine.getRam().isuninitialisedReadOccured(), is(equalTo(true)));\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When I enable uninitialised memory read protection",
+    "step_definition_id": 266,
+    "ground_truth_code": "    @When(\"^I enable uninitialised memory read protection$\")\n    public void i_enable_uninitialised_memory_read_protection() throws Throwable {\n        enableuninitialisedReadProtection = true;\n    }",
+    "generated_code": "    @When(\"^I enable uninitialised memory read protection$\")\n    public void i_enable_uninitialised_memory_read_protection() throws Throwable {\n        enableuninitialisedReadProtection = true;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And I reset the uninitialised memory read flag",
+    "step_definition_id": 269,
+    "ground_truth_code": "    @When(\"^I reset the uninitialised memory read flag$\")\n    public void i_reset_uninitialised_memory_read_flag() throws Throwable {\n        machine.getRam().resetuninitialisedReadOccured();\n    }",
+    "generated_code": "    @And(\"^I reset the uninitialised memory read flag$\")\n    public void i_reset_the_uninitialised_memory_read_flag() throws Throwable {\n        machine.getRam().resetUninitialisedReadOccured();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then for memory from \"$500\" to \"$510\" expect a write to \"$500\" with value \"$a2\"",
+    "step_definition_id": 426,
+    "ground_truth_code": "    @Then(\"^for memory from \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" expect a write to \\\\\"([^\\\\\"]*)\\\\\" with value \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void forMemoryBetweenAndExpectAWriteToWithValue(String startAddress, String endAddress, String toAddress, String value) throws Throwable {\n        int start = valueToInt(startAddress);\n        int end = valueToInt(endAddress);\n        int to = valueToInt(toAddress);\n        int ivalue = valueToInt(value);\n\n        machine.getRam().addExpectWrite(start, end, to, ivalue);\n    }",
+    "generated_code": "@Then(\"^for memory from \\\\\\\"([^\\\\\\\"]*)\\\\\\\" to \\\\\\\"([^\\\\\\\"]*)\\\\\\\" expect a write to \\\\\\\"([^\\\\\\\"]*)\\\\\\\" with value \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void forMemoryFromToExpectAWriteToWithValue(String startAddress, String endAddress, String toAddress, String valueAddress) throws Throwable {\n    int start = valueToInt(startAddress);\n    int end = valueToInt(endAddress);\n    int to = valueToInt(toAddress);\n    int val = valueToInt(valueAddress);\n    byte b = (byte) (val & 0xff);\n\n    for (int addr = start; addr < end; addr++) {\n        machine.getRam().addExpectWrite(start, end, to, b);\n        to++;\n    }\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then for memory from \"$500\" to \"$510\" expect writes at \"$500\" with temporary memory",
+    "step_definition_id": 429,
+    "ground_truth_code": "    @Then(\"^for memory from \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" expect writes at \\\\\"([^\\\\\"]*)\\\\\" with temporary memory$\")\n    public void forMemoryFromToExpectWritesAtWithTemporaryMemory(String startAddress, String endAddress, String toAddress) throws Throwable {\n        int start = valueToInt(startAddress);\n        int end = valueToInt(endAddress);\n        int to = valueToInt(toAddress);\n\n        for (byte value : lastBinaryData) {\n            machine.getRam().addExpectWrite(start, end, to, value);\n            to++;\n        }\n\n\n    }",
+    "generated_code": "@Then(\"^for memory from \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" expect writes at \\\\\"([^\\\\\"]*)\\\\\" with temporary memory$\")\npublic void forMemoryBetweenAndExpectWritesAtWithTemporaryMemory(String startAddress, String endAddress, String atAddress) throws Throwable {\n    int start = valueToInt(startAddress);\n    int end = valueToInt(endAddress);\n    int at = valueToInt(atAddress);\n\n    machine.getRam().addExpectWriteTemporary(start, end, at);\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And I expect IODevice buffer to equal \"hello world\"",
+    "step_definition_id": 333,
+    "ground_truth_code": "    @Then(\"^I expect IODevice buffer to equal \\\\\"(.+)\\\\\"$\")\n    public void iExpectIODeviceBufferToEqual(String value) throws Throwable {\n        SortedSet<Device> devices = machine.getBus().getDevices();\n        assertThat(devices.isEmpty(), is(equalTo(false)));\n        Iterator<Device> it = devices.iterator();\n        boolean found = false;\n        while (it.hasNext()) {\n            Device d = it.next();\n            if (d.getName() == \"IOPrint\") {\n                found = true;\n                String buffer = d.toString();\n                assertThat(value, is(equalTo(buffer)));\n                break;\n            }\n        }\n        if (found == false) {\n            scenario.write(\"Unable to find IOPrint device\");\n            assertThat(0, is(not(1))); // force a fail\n        }\n\n    }",
+    "generated_code": "    @Given(\"^I expect IODevice buffer to equal \\\"([^\\\"]*)\\\"$\")\n    public void i_expect_IODevice_buffer_to_equal(String expected) throws Throwable {\n        org.junit.Assert.assertEquals(expected, ioDevice.getBuffer());\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then assert that \"($c100 - $c080) <= 160\" is true",
+    "step_definition_id": 327,
+    "ground_truth_code": "    @Then(\"^assert that \\\\\"([^\\\\\"]*)\\\\\" is true$\")\n    public void assert_that_true(String arg1) throws Throwable {\n        assertThat(valueToInt(arg1), is(equalTo(1)));\n    }",
+    "generated_code": "    @Then(\"^assert that \\\\\"([^\\\\\"]*)\\\\\" is true$\")\n    public void assert_that_true(String arg1) throws Throwable {\n        assertThat(valueToInt(arg1), is(equalTo(1)));\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then assert that \"($c100 - $c080) <= 60\" is false",
+    "step_definition_id": 328,
+    "ground_truth_code": "    @Then(\"^assert that \\\\\"([^\\\\\"]*)\\\\\" is false$\")\n    public void assert_that_false(String arg1) throws Throwable {\n        assertThat(valueToInt(arg1), is(equalTo(0)));\n    }",
+    "generated_code": "@Then(\"^assert that \\\\\\\"([^\\\\\\\"]*)\\\\\\\" is false$\")\npublic void assert_that_false(String arg1) throws Throwable {\n    assertThat(valueToInt(arg1), is(equalTo(0)));\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And I write the following bytes\n| 49152 + 12 |\n| low(49152 + 12) |\n| hi(49152 + 12) |\n| 256 - 3 |",
+    "step_definition_id": 279,
+    "ground_truth_code": "    @Given(\"^I write the following bytes$\")\n    public void i_write_the_following_bytes(List<String> arg1) throws Throwable {\n        for (String arg : arg1) {\n            machine.getBus().write(writingAddress++, valueToInt(arg));\n        }\n    }",
+    "generated_code": "    @Given(\"^I write the following bytes$\")\n    public void i_write_the_following_bytes(List<String> arg1) throws Throwable {\n        for (String arg : arg1) {\n            int value = valueToInt(arg);\n            machine.getBus().write(writingAddress++, value);\n        }\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then property \"test.BDD6502.lastHexDump\" must contain string ignoring whitespace \"c000:ffffffffffffffff ff13ffffffffffff\"",
+    "step_definition_id": 336,
+    "ground_truth_code": "    @Then(\"^property \\\\\"([^\\\\\"]*)\\\\\" must contain string ignoring whitespace \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void property_must_contain_ignoring_whitespace(String arg1, String arg2) throws Throwable {\n        arg1 = PropertiesResolution.resolveInput(scenario, arg1);\n        arg2 = PropertiesResolution.resolveInput(scenario, arg2);\n\n        assertThat(System.getProperty(arg1).replaceAll(\"\\\\\\\\s+\", \"\"), containsString(arg2.replaceAll(\"\\\\\\\\s+\", \"\")));\n    }",
+    "generated_code": "    @Then(\"^property \\\\\\\"([^\\\\\\\"]*)\\\\\\\" must contain string ignoring whitespace \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\n    public void property_must_contain_ignoring_whitespace(String arg1, String arg2) throws Throwable {\n        arg1 = PropertiesResolution.resolveInput(scenario, arg1);\n        arg2 = PropertiesResolution.resolveInput(scenario, arg2);\n\n        String prop = System.getProperty(arg1);\n        assertThat(prop.replaceAll(\"\\\\s+\", \"\"), containsString(arg2.replaceAll(\"\\\\s+\", \"\")));\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And I enable trace",
+    "step_definition_id": 286,
+    "ground_truth_code": "    @Given(\"^I enable trace$\")\n    public void i_enable_trace() throws Throwable {\n        traceOveride = true;\n        indentTrace = false;\n        lastStackValue = -1;\n    }",
+    "generated_code": "    @Given(\"^I enable trace$\")\n    public void i_enable_trace() throws Throwable {\n        traceOveride = true;\n        indentTrace = false;\n        lastStackValue = -1;\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And wait for debugger connection",
+    "step_definition_id": 398,
+    "ground_truth_code": "    @When(\"^wait for debugger connection$\")\n    public void wait_for_debugger_connection() throws InterruptedException {\n        System.out.println(\">> Waiting for debugger connection\");\n        while (RemoteDebugger.getRemoteDebugger().getNumConnections() <= 0) {\n            Thread.sleep(100);\n        }\n        System.out.println(\"<< Got debugger connection\");\n    }",
+    "generated_code": "@And(\"^wait for debugger connection$\")\npublic void waitForDebuggerConnection() throws InterruptedException {\n    System.out.println(\">> Waiting for debugger connection\");\n    while (!RemoteDebugger.getRemoteDebugger().isConnected()) {\n        Thread.sleep(100);\n    }\n    System.out.println(\"<< Got debugger connection\");\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And wait for debugger command",
+    "step_definition_id": 399,
+    "ground_truth_code": "    @And(\"^wait for debugger command$\")\n    public void waitForDebuggerCommand() throws InterruptedException {\n        System.out.println(\">> Waiting for debugger command\");\n        while (!RemoteDebugger.getRemoteDebugger().isReceivedCommand()) {\n            Thread.sleep(100);\n        }\n        System.out.println(\"<< Got debugger command\");\n    }",
+    "generated_code": "    @When(\"^wait for debugger command$\")\n    public void wait_for_debugger_command() throws InterruptedException {\n        System.out.println(\">> Waiting for debugger command\");\n        RemoteDebugger rd = RemoteDebugger.getRemoteDebugger();\n        while (rd.getNumCommands() <= 0) {\n            Thread.sleep(100);\n        }\n        String cmd = rd.getNextCommand();\n        System.out.println(\"<< Got debugger command: \" + cmd);\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "And skip line",
+    "step_definition_id": 409,
+    "ground_truth_code": "    @And(\"^skip line$\")\n    public void skipLine() throws IOException {\n        currentLineRead = fileReading.readLine();\n    }",
+    "generated_code": "@And(\"^skip line$\")\npublic void skip_line() throws Throwable {\n    // no-op: marker to skip a line during comparison\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "Then expect the line to contain \"Added: \"",
+    "step_definition_id": 411,
+    "ground_truth_code": "    @Then(\"^expect the line to contain \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void expectTheLineToContain(String subString) throws ParseException {\n        subString = PropertiesResolution.resolveInput(scenario, subString);\n        assertThat(currentLineRead, containsString(subString));\n    }",
+    "generated_code": "@Then(\"expect the line to contain {string}\")\npublic void expect_the_line_to_contain(String subString) throws IOException, ParseException {\n    expectTheLineToContain(subString);\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When save 6502 memory without two byte header from \"$400\" to \"$408\" to file \"target/mem1.bin\"",
+    "step_definition_id": 430,
+    "ground_truth_code": "    @When(\"^save 6502 memory without two byte header from \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" to file \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void save_memory_without_two_byte_header_from_until_to_file(String startAddress, String endAddress, String filename) throws Throwable {\n        int start = valueToInt(PropertiesResolution.resolveInput(scenario,startAddress));\n        int end = valueToInt(PropertiesResolution.resolveInput(scenario,endAddress));\n\n        FileOutputStream fileOutputStream = FileUtils.openOutputStream(new File(PropertiesResolution.resolveInput(scenario, filename)));\n        for (int address = start ; address < end ; address++) {\n            int value = machine.getRam().read(address , false);\n            fileOutputStream.write(value);\n        }\n        fileOutputStream.close();\n    }",
+    "generated_code": "    @When(\"^save 6502 memory without two byte header from \\\\\\\"([^\\\\\\\"]*)\\\\\\\" to \\\\\\\"([^\\\\\\\"]*)\\\\\\\" to file \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\n    public void save_memory_without_two_byte_header_from_until_to_file(String startAddress, String endAddress, String filename) throws Throwable {\n        int start = valueToInt(PropertiesResolution.resolveInput(scenario, startAddress));\n        int end = valueToInt(PropertiesResolution.resolveInput(scenario, endAddress));\n\n        FileOutputStream fileOutputStream = FileUtils.openOutputStream(new File(PropertiesResolution.resolveInput(scenario, filename)));\n        for (int address = start; address < end; address++) {\n            int value = machine.getRam().read(address, false);\n            fileOutputStream.write(value);\n        }\n        fileOutputStream.close();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  },
+  {
+    "step": "When save 6502 memory with two byte header from \"$400\" to \"$408\" to file \"target/mem1.bin\"",
+    "step_definition_id": 431,
+    "ground_truth_code": "    @When(\"^save 6502 memory with two byte header from \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" to file \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void save_memory_with_two_byte_header_from_until_to_file(String startAddress, String endAddress, String filename) throws Throwable {\n        int start = valueToInt(PropertiesResolution.resolveInput(scenario,startAddress));\n        int end = valueToInt(PropertiesResolution.resolveInput(scenario,endAddress));\n\n        FileOutputStream fileOutputStream = FileUtils.openOutputStream(new File(PropertiesResolution.resolveInput(scenario, filename)));\n        fileOutputStream.write(start & 0xff);\n        fileOutputStream.write((start>>8) & 0xff);\n        for (int address = start ; address < end ; address++) {\n            int value = machine.getRam().read(address , false);\n            fileOutputStream.write(value);\n        }\n        fileOutputStream.close();\n    }",
+    "generated_code": "    @When(\"^save 6502 memory with two byte header from \\\\\\\"([^\\\\\\\"]*)\\\\\\\" to \\\\\\\"([^\\\\\\\"]*)\\\\\\\" to file \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\n    public void save_memory_with_two_byte_header_from_until_to_file(String startAddress, String endAddress, String filename) throws Throwable {\n        int start = valueToInt(PropertiesResolution.resolveInput(scenario,startAddress));\n        int end = valueToInt(PropertiesResolution.resolveInput(scenario,endAddress));\n\n        FileOutputStream fileOutputStream = FileUtils.openOutputStream(new File(PropertiesResolution.resolveInput(scenario, filename)));\n        // write two-byte little-endian header (load address)\n        fileOutputStream.write(start & 0xFF);\n        fileOutputStream.write((start >> 8) & 0xFF);\n\n        for (int address = start ; address < end ; address++) {\n            int value = machine.getRam().read(address , false);\n            fileOutputStream.write(value);\n        }\n        fileOutputStream.close();\n    }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline."
+  }
+]

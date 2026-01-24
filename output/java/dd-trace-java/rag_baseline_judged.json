@@ -1,0 +1,47 @@
+[
+  {
+    "step": "Given a calculator I just turned on",
+    "step_definition_id": 1188,
+    "ground_truth_code": "  @Given(\"a calculator I just turned on\")\n  public void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n  }",
+    "generated_code": "  @Given(\"a calculator I just turned on\")\n  public void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n  }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match to the ground truth: the step initializes a new Calculator instance as intended. Uses the appropriate API and contains no missing or incorrect behavior (assuming 'calc' is declared elsewhere)."
+  },
+  {
+    "step": "Then the result is <c>",
+    "step_definition_id": 1190,
+    "ground_truth_code": "  @Then(\"the result is {int}\")\n  public void the_result_is(double expected) {\n    assertEquals(expected, calc.value());\n  }",
+    "generated_code": "@Then(\"the result is {int}\")\npublic void theResultIs(int c) {\n    // TODO: implement verification using c\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline.",
+    "llm_judge_score": 1.0,
+    "llm_judge_rationale": "Mismatch — the generated step is unimplemented (contains only a TODO) and therefore does not perform the required verification. It never calls the calculator or asserts the result. The parameter is present but unused. Significant implementation is missing, so it would not satisfy the Gherkin step without manual completion."
+  },
+  {
+    "step": "Given the previous entries:\n| first | second | operation |\n| 1 | 1 | + |\n| 2 | 1 | + |",
+    "step_definition_id": 1196,
+    "ground_truth_code": "  @Given(\"the previous entries:\")\n  public void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n      calc.push(entry.first);\n      calc.push(entry.second);\n      calc.push(entry.operation);\n    }\n  }",
+    "generated_code": "@io.cucumber.java.en.Given(\"the previous entries:\")\npublic void the_previous_entries(io.cucumber.datatable.DataTable dataTable) {\n    java.util.List<java.util.Map<String, String>> rows = dataTable.asMaps(String.class, String.class);\n    System.out.println(\"Previous entries: \" + rows);\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline.",
+    "llm_judge_score": 1.0,
+    "llm_judge_rationale": "Mismatch: the generated step only converts the DataTable to maps and prints them, but does not implement the required behavior of pushing each entry's values into the calculator (calc.push(first), calc.push(second), calc.push(operation)). It neither uses the Entry type nor interacts with the system-under-test. To be correct it must iterate the rows and call calc.push(...) for each field (or accept List<Entry> as in the ground-truth)."
+  },
+  {
+    "step": "Given a flaky calculator I just turned on",
+    "step_definition_id": 1198,
+    "ground_truth_code": "  @Given(\"a flaky calculator I just turned on\")\n  public void a_flaky_calculator_I_just_turned_on() {\n    calc = new Calculator(++flakyCounter < 3);\n  }",
+    "generated_code": "  @Given(\"a flaky calculator I just turned on\")\n  public void a_flaky_calculator_I_just_turned_on() {\n    calc = new FlakyCalculator();\n  }",
+    "explanation": "Generated using BM25 few-shot retrieval baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Mismatch. The ground-truth step creates a Calculator with conditional flakiness tied to a shared flakyCounter (++flakyCounter < 3) so the first two created instances are flaky and later ones are not. The generated code always constructs a FlakyCalculator() and omits the flakyCounter logic (and even uses a different class), so it does not reproduce the intended conditional/temporal behavior. This would fail scenarios that rely on the counter-based transition from flaky to non-flaky. To fix, construct the same Calculator with the (++flakyCounter < 3) boolean or otherwise replicate the counter-based logic."
+  },
+  {
+    "step": "And I add <a> and <b>",
+    "step_definition_id": 1189,
+    "ground_truth_code": "  @When(\"I add {int} and {int}\")\n  public void adding(int arg1, int arg2) {\n    calc.push(arg1);\n    calc.push(arg2);\n    calc.push(\"+\");\n  }",
+    "generated_code": "@io.cucumber.java.en.And(\"I add {int} and {int}\")\npublic void i_add_and(int a, int b) {\n    int sum = a + b;\n}",
+    "explanation": "Generated using BM25 few-shot retrieval baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Mismatch: The generated step only computes a local int sum = a + b and does not interact with the project's calculator API (calc). The ground-truth implementation pushes the operands and the \"+\" operator onto calc to perform the addition and record state; the generated code neither uses calc nor stores or exposes the result. It therefore fails to implement the intended behavior and would not satisfy the step without substantial changes (adding calls to calc.push(arg) and calc.push(\"+\") or otherwise integrating with the test fixture). The annotation form is acceptable, but that does not make up for the missing API interactions."
+  }
+]

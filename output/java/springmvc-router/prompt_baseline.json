@@ -1,0 +1,177 @@
+[
+  {
+    "step": "Given I have a web application with the config locations \"/bindingTestContext.xml\"",
+    "step_definition_id": 0,
+    "ground_truth_code": "    @Given(\"^I have a web application with the config locations \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void I_have_a_web_applications_with_the_config_locations(String locations) throws Throwable {\n        I_have_a_web_application_configured_locations_servletPath_contextPath(locations,\"\",\"\");\n    }",
+    "generated_code": "@Given(\"^I have a web application with the config locations \\\"([^\\\"]*)\\\"$\")\npublic void i_have_a_web_application_with_the_config_locations(String configLocations) throws Exception {\n    // TODO: initialize web application using configLocations (e.g., \"/bindingTestContext.xml\")\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I send the HTTP request \"GET\" \"/bind/name/test\"",
+    "step_definition_id": 4,
+    "ground_truth_code": "\n\n    @When(\"^I send the HTTP request \\\\\"([^\\\\\"]*)\\\\\" \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void I_send_the_HTTP_request(String method, String url) throws Throwable {\n\n        int pathLength = 0;\n        if(this.contextPath.length() > 0) {\n            pathLength += this.contextPath.length();\n        }\n\n        if(this.servletPath.length() > 0) {\n            pathLength += this.servletPath.length();\n        }\n\n        request = new MockHttpServletRequest(this.wac.getServletContext(),method, url);\n        request.setContextPath(this.contextPath);\n        request.setServletPath(this.servletPath);\n        request.addHeader(\"host\", host);\n\n\t    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);\n\t    RequestContextHolder.setRequestAttributes(requestAttributes);\n\n        for (HTTPHeader header : headers) {\n            request.addHeader(header.name, header.value);\n        }\n\n        for (HTTPParam param : queryParams) {\n            request.addParameter(param.name, param.value);\n        }\n\n        request.setPathInfo(url.substring(pathLength));\n        chain = this.hm.getHandler(request);\n    }",
+    "generated_code": "@When(\"I send the HTTP request {string} {string}\")\npublic void i_send_the_http_request(String method, String path) throws Exception {\n    java.net.http.HttpClient client = java.net.http.HttpClient.newHttpClient();\n    java.net.URI uri = java.net.URI.create(path.startsWith(\"http\") ? path : \"http://localhost:8080\" + path);\n    java.net.http.HttpRequest.Builder builder = java.net.http.HttpRequest.newBuilder().uri(uri);\n    switch (method.toUpperCase()) {\n        case \"GET\":\n            builder.GET();\n            break;\n        case \"POST\":\n            builder.POST(java.net.http.HttpRequest.BodyPublishers.noBody());\n            break;\n        case \"PUT\":\n            builder.PUT(java.net.http.HttpRequest.BodyPublishers.noBody());\n            break;\n        case \"DELETE\":\n            builder.method(\"DELETE\", java.net.http.HttpRequest.BodyPublishers.noBody());\n            break;\n        default:\n            builder.method(method.toUpperCase(), java.net.http.HttpRequest.BodyPublishers.noBody());\n            break;\n    }\n    java.net.http.HttpRequest request = builder.build();\n    java.net.http.HttpResponse<String> response = client.send(request, java.net.http.HttpResponse.BodyHandlers.ofString());\n    this.latestResponse = response;\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then the controller should respond with a ModelAndView containing:\n| key | value |\n| name | test |",
+    "step_definition_id": 15,
+    "ground_truth_code": "    @Then(\"^the controller should respond with a ModelAndView containing:$\")\n    public void the_controller_should_respond_with_a_ModelAndView_containing(List<MaVParams> mavparams) throws Throwable {\n\n        assertThat(chain).isNotNull();\n        RouterHandler handler = (RouterHandler) chain.getHandler();\n\n        ModelAndView mv = ha.handle(request, new MockHttpServletResponse(), handler);\n\n        for (MaVParams param : mavparams) {\n            assertThat(param.value).isEqualTo(mv.getModel().get(param.key).toString());\n        }\n    }",
+    "generated_code": "@Then(\"the controller should respond with a ModelAndView containing:\")\npublic void theControllerShouldRespondWithAModelAndViewContaining(io.cucumber.datatable.DataTable dataTable) {\n    // assumes a field 'ModelAndView modelAndView' is available in the step definition class\n    org.junit.Assert.assertNotNull(\"ModelAndView should not be null\", modelAndView);\n    java.util.Map<String, Object> model = modelAndView.getModel();\n    java.util.Map<String, String> expected = dataTable.asMap(String.class, String.class);\n    for (java.util.Map.Entry<String, String> entry : expected.entrySet()) {\n        String key = entry.getKey();\n        String expectedValue = entry.getValue();\n        Object actualValue = model.get(key);\n        org.junit.Assert.assertEquals(\"Model attribute '\" + key + \"' mismatch\", expectedValue, actualValue == null ? null : actualValue.toString());\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I send the HTTP request \"GET\" \"/bind/specifichost\" to host \"myhost.com\"",
+    "step_definition_id": 6,
+    "ground_truth_code": "\n\n    @When(\"^I send the HTTP request \\\\\"([^\\\\\"]*)\\\\\" \\\\\"([^\\\\\"]*)\\\\\" to host \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void I_send_the_HTTP_request_to_host(String method, String url, String host) throws Throwable {\n\n        this.host = host;\n        I_send_the_HTTP_request(method,url);\n    }",
+    "generated_code": "@When(\"I send the HTTP request {string} {string} to host {string}\")\npublic void i_send_the_http_request_to_host(String method, String path, String host) throws Exception {\n    String uri;\n    if (path.startsWith(\"http://\") || path.startsWith(\"https://\")) {\n        uri = path;\n    } else {\n        String normalizedPath = path.startsWith(\"/\") ? path : \"/\" + path;\n        uri = \"http://\" + host + normalizedPath;\n    }\n\n    java.net.http.HttpClient client = java.net.http.HttpClient.newHttpClient();\n    java.net.http.HttpRequest request = java.net.http.HttpRequest.newBuilder(java.net.URI.create(uri))\n        .method(method.toUpperCase(), java.net.http.HttpRequest.BodyPublishers.noBody())\n        .header(\"Host\", host)\n        .build();\n\n    java.net.http.HttpResponse<String> response = client.send(request, java.net.http.HttpResponse.BodyHandlers.ofString());\n    // response is available in this variable for assertions or further steps if needed\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then no handler should be found",
+    "step_definition_id": 12,
+    "ground_truth_code": "    @Then(\"^no handler should be found$\")\n    public void no_handler_should_be_found() throws Throwable {\n\n        assertThat(chain).isNull();\n    }",
+    "generated_code": "@Then(\"no handler should be found\")\npublic void noHandlerShouldBeFound() {\n    if (foundHandler != null) {\n        throw new AssertionError(\"Expected no handler to be found but found: \" + foundHandler);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then the handler should raise a security exception",
+    "step_definition_id": 14,
+    "ground_truth_code": "\n    @Then(\"^the handler should raise a security exception$\")\n    public void the_handler_should_raise_a_security_exception() throws Throwable {\n\n        assertThat(chain).isNotNull();\n        RouterHandler handler = (RouterHandler) chain.getHandler();\n\n        Exception securityException = null;\n\n        try {\n            ha.handle(request, new MockHttpServletResponse(), handler);\n        } catch(Exception exc) {\n            securityException = exc;\n        }\n\n        assertThat(securityException).isNotNull().isInstanceOf(AuthenticationCredentialsNotFoundException.class);\n    }",
+    "generated_code": "@Then(\"the handler should raise a security exception\")\npublic void theHandlerShouldRaiseASecurityException() {\n    Throwable exception = ScenarioContext.getInstance().getLastException();\n    if (exception == null) {\n        throw new AssertionError(\"Expected a SecurityException to be raised, but no exception was recorded.\");\n    }\n    if (!(exception instanceof SecurityException)) {\n        throw new AssertionError(\"Expected SecurityException, but got: \" + exception.getClass().getName());\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I send the HTTP request \"DELETE\" \"/bind/slug/my-slug-number-1\" with query params:\n| name | value |\n| hash | slughash |",
+    "step_definition_id": 7,
+    "ground_truth_code": "    @When(\"^I send the HTTP request \\\\\"([^\\\\\"]*)\\\\\" \\\\\"([^\\\\\"]*)\\\\\" with query params:$\")\n    public void I_send_the_HTTP_request_with_query_params(String method, String url, List<HTTPParam> queryParams) throws Throwable {\n\n        this.queryParams = queryParams;\n        I_send_the_HTTP_request(method,url);\n    }",
+    "generated_code": "@When(\"I send the HTTP request {string} {string} with query params:\")\npublic void i_send_the_http_request_with_query_params(String httpMethod, String uri, io.cucumber.datatable.DataTable dataTable) {\n    java.util.List<java.util.Map<String, String>> rows = dataTable.asMaps(String.class, String.class);\n    java.util.Map<String, String> queryParams = new java.util.HashMap<>();\n    for (java.util.Map<String, String> row : rows) {\n        String name = row.get(\"name\");\n        String value = row.get(\"value\");\n        if (name != null) {\n            queryParams.put(name, value);\n        }\n    }\n    io.restassured.response.Response resp = io.restassured.RestAssured\n        .given()\n        .queryParams(queryParams)\n        .when()\n        .request(httpMethod, uri);\n    this.response = resp;\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then the request should be handled by \"myTestController.simpleAction\"",
+    "step_definition_id": 13,
+    "ground_truth_code": "    @Then(\"^the request should be handled by \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void the_request_should_be_handled_by(String controllerAction) throws Throwable {\n\n        assertThat(chain).isNotNull();\n        RouterHandler handler = (RouterHandler) chain.getHandler();\n\n        assertThat(handler).isNotNull();\n        assertThat(handler.getRoute()).isNotNull();\n        assertThat(handler.getRoute().action).isNotNull().isEqualToIgnoringCase(controllerAction);\n    }",
+    "generated_code": "@Then(\"the request should be handled by {string}\")\npublic void theRequestShouldBeHandledBy(String expectedHandler) {\n    // TODO: implement verification that the request was handled by expectedHandler\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I send the HTTP request \"GET\" \"/overridemethod\" with headers:\n| name | value |\n| x-http-method-override | PUT |",
+    "step_definition_id": 8,
+    "ground_truth_code": "    @When(\"^I send the HTTP request \\\\\"([^\\\\\"]*)\\\\\" \\\\\"([^\\\\\"]*)\\\\\" with headers:$\")\n    public void I_send_the_HTTP_request_with_headers(String method, String url, List<HTTPHeader> headers) throws Throwable {\n\n        this.headers = headers;\n        I_send_the_HTTP_request(method,url);\n    }",
+    "generated_code": "@When(\"I send the HTTP request {string} {string} with headers:\")\npublic void i_send_the_http_request_with_headers(String httpMethod, String path, io.cucumber.datatable.DataTable headers) throws Exception {\n    String baseUrl = System.getProperty(\"baseUrl\", \"http://localhost:8080\");\n    java.net.http.HttpClient client = java.net.http.HttpClient.newHttpClient();\n    java.net.http.HttpRequest.Builder builder = java.net.http.HttpRequest.newBuilder()\n        .uri(java.net.URI.create(baseUrl + path));\n\n    for (java.util.Map<String, String> row : headers.asMaps(String.class, String.class)) {\n        String name = row.get(\"name\");\n        String value = row.get(\"value\");\n        if (name != null && value != null) {\n            builder.header(name, value);\n        }\n    }\n\n    java.net.http.HttpRequest request = builder.method(httpMethod, java.net.http.HttpRequest.BodyPublishers.noBody()).build();\n    java.net.http.HttpResponse<String> response = client.send(request, java.net.http.HttpResponse.BodyHandlers.ofString());\n\n    // Store response for later steps if desired\n    System.setProperty(\"lastResponseStatus\", Integer.toString(response.statusCode()));\n    System.setProperty(\"lastResponseBody\", response.body());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I have a web application configured locations \"/simpleTestContext.xml\" servletPath \"/servlet\" contextPath \"/context\"",
+    "step_definition_id": 1,
+    "ground_truth_code": "\n    @Given(\"^I have a web application configured locations \\\\\"([^\\\\\"]*)\\\\\" servletPath \\\\\"([^\\\\\"]*)\\\\\" contextPath \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void I_have_a_web_application_configured_locations_servletPath_contextPath(String locations, String servletPath, String contextPath) throws Throwable {\n\n        this.servletPath = servletPath;\n        this.contextPath = contextPath;\n\n        MockServletContext sc = new MockServletContext();\n        sc.setContextPath(contextPath);\n\n        this.wac = new XmlWebApplicationContext();\n        this.wac.setServletContext(sc);\n        this.wac.setConfigLocations(locations.split(\",\"));\n        this.wac.refresh();\n\n        this.hm = this.wac.getBean(RouterHandlerMapping.class);\n        this.ha = this.wac.getBean(RequestMappingHandlerAdapter.class);\n    }",
+    "generated_code": "@io.cucumber.java.en.Given(\"^I have a web application configured locations \\\"([^\\\"]*)\\\" servletPath \\\"([^\\\"]*)\\\" contextPath \\\"([^\\\"]*)\\\"$\")\npublic void i_have_a_web_application_configured_locations_servletPath_contextPath(String locations, String servletPath, String contextPath) throws Exception {\n    org.springframework.mock.web.MockServletContext mockServletContext = new org.springframework.mock.web.MockServletContext();\n    mockServletContext.setContextPath(contextPath);\n\n    org.springframework.web.context.support.XmlWebApplicationContext wac = new org.springframework.web.context.support.XmlWebApplicationContext();\n    wac.setConfigLocations(new String[] { locations });\n    wac.setServletContext(mockServletContext);\n    wac.refresh();\n\n    // If other steps need access, store the context in a field or a test context holder as appropriate\n    // e.g. this.webApplicationContext = wac;\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I send the HTTP request \"GET\" \"/context/simpleaction\" with a null pathInfo",
+    "step_definition_id": 5,
+    "ground_truth_code": "    @When(\"^I send the HTTP request \\\\\"([^\\\\\"]*)\\\\\" \\\\\"([^\\\\\"]*)\\\\\" with a null pathInfo$\")\n    public void I_send_the_HTTP_request_with_a_null_pathInfo(String method, String url) throws Throwable {\n\n        request = new MockHttpServletRequest(this.wac.getServletContext());\n        request.setMethod(method);\n        request.setContextPath(this.contextPath);\n        request.setServletPath(url.replaceFirst(this.contextPath,\"\"));\n        request.addHeader(\"host\", host);\n\n        for (HTTPHeader header : headers) {\n            request.addHeader(header.name, header.value);\n        }\n\n        for (HTTPParam param : queryParams) {\n            request.addParameter(param.name, param.value);\n        }\n\n        request.setPathInfo(null);\n\n\t    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);\n\t    RequestContextHolder.setRequestAttributes(requestAttributes);\n\n        chain = this.hm.getHandler(request);\n    }",
+    "generated_code": "@When(\"I send the HTTP request \\\"GET\\\" \\\"/context/simpleaction\\\" with a null pathInfo\")\npublic void i_send_the_http_request_GET_context_simpleaction_with_a_null_pathInfo() throws Exception {\n    sendHttpRequest(\"GET\", \"/context/simpleaction\", null);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given a current request \"GET\" \"/simpleaction\" with servlet path \"/\" and context path \"/\"",
+    "step_definition_id": 3,
+    "ground_truth_code": "    @Given(\"^a current request \\\\\"([^\\\\\"]*)\\\\\" \\\\\"([^\\\\\"]*)\\\\\" with servlet path \\\\\"([^\\\\\"]*)\\\\\" and context path \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void a_current_request_with_servlet_path_and_context_path(String method, String url, String servletPath, String contextPath) throws Throwable {\n\n        MockServletContext sc = new MockServletContext();\n        sc.setContextPath(contextPath);\n\n        int pathLength = 0;\n        if(contextPath.length() > 0) {\n            pathLength += contextPath.length();\n        }\n\n        if(servletPath.length() > 0) {\n            pathLength += servletPath.length();\n        }\n\n        request = new MockHttpServletRequest(sc, method, url);\n        request.setContextPath(contextPath);\n        request.setServletPath(servletPath);\n        request.addHeader(\"host\", host);\n\n        request.setPathInfo(url.substring(pathLength));\n\n\t    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);\n\t    RequestContextHolder.setRequestAttributes(requestAttributes);\n\n        HTTPRequestAdapter.parseRequest(request);\n    }",
+    "generated_code": "@Given(\"a current request {string} {string} with servlet path {string} and context path {string}\")\npublic void a_current_request_with_servlet_and_context_path(String method, String uri, String servletPath, String contextPath) {\n    MockHttpServletRequest request = new MockHttpServletRequest();\n    request.setMethod(method);\n    request.setRequestURI(uri);\n    request.setServletPath(servletPath);\n    request.setContextPath(contextPath);\n    this.request = request;\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I build a link for controller \"myTestController\" and action \"simpleAction\"",
+    "step_definition_id": 9,
+    "ground_truth_code": "    @When(\"^I build a link for controller \\\\\"([^\\\\\"]*)\\\\\" and action \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void I_build_a_link_for_controller_and_action(String controller, String action) throws Throwable {\n\n         linkBuilder = RouterLinkBuilder.linkTo(controller,action);\n    }",
+    "generated_code": "@When(\"I build a link for controller {string} and action {string}\")\npublic void iBuildALinkForControllerAndAction(String controller, String action) {\n    // TODO: implement link building using controller and action\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then the raw link should be \"http://example.org/simpleaction\"",
+    "step_definition_id": 17,
+    "ground_truth_code": "    @Then(\"^the raw link should be \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void the_raw_link_should_be(String link) throws Throwable {\n\n        assertThat(linkBuilder.toString()).isEqualTo(link);\n    }",
+    "generated_code": "@io.cucumber.java.en.Then(\"the raw link should be {string}\")\npublic void the_raw_link_should_be(String expected) {\n    String actual = getRawLink();\n    org.junit.Assert.assertEquals(expected, actual);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I add an argument named \"string\" with value \"testlinkbuilder\"",
+    "step_definition_id": 10,
+    "ground_truth_code": "    @When(\"^I add an argument named \\\\\"([^\\\\\"]*)\\\\\" with value \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void I_add_a_argument_named_with_value(String name, String value) throws Throwable {\n        linkBuilder = linkBuilder.slash(name, value);\n    }",
+    "generated_code": "@And(\"I add an argument named {string} with value {string}\")\npublic void iAddAnArgumentNamedWithValue(String name, String value) {\n    if (testLinkBuilder == null) {\n        throw new IllegalStateException(\"testLinkBuilder is not initialized\");\n    }\n    testLinkBuilder.addArgument(name, value);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I have a web application with javaconfig in package \"org.resthub.web.springmvc.router.javaconfig\"",
+    "step_definition_id": 2,
+    "ground_truth_code": "    @Given(\"^I have a web application with javaconfig in package \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void I_have_a_web_application_with_javaconfig_in_package(String scanPackage) throws Throwable {\n        MockServletContext sc = new MockServletContext(\"\");\n        AnnotationConfigWebApplicationContext appContext = new AnnotationConfigWebApplicationContext();\n        appContext.scan(scanPackage);\n        appContext.setServletContext(sc);\n        appContext.refresh();\n\n        this.wac = appContext;\n\n        this.hm = appContext.getBean(RouterHandlerMapping.class);\n        this.ha = appContext.getBean(RequestMappingHandlerAdapter.class);\n    }",
+    "generated_code": "@Given(\"I have a web application with javaconfig in package \\\"org.resthub.web.springmvc.router.javaconfig\\\"\")\npublic void i_have_a_web_application_with_javaconfig_in_package_org_resthub_web_springmvc_router_javaconfig() {\n    org.springframework.web.context.support.AnnotationConfigWebApplicationContext context =\n        new org.springframework.web.context.support.AnnotationConfigWebApplicationContext();\n    context.scan(\"org.resthub.web.springmvc.router.javaconfig\");\n    context.refresh();\n    // store context for use in other steps as appropriate for your test setup\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then the server should send an HTTP response with status \"418\"",
+    "step_definition_id": 16,
+    "ground_truth_code": "    @Then(\"^the server should send an HTTP response with status \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void the_server_should_send_an_HTTP_response_with_status(int status) throws Throwable {\n\n        RouterHandler handler = null;\n        MockHttpServletResponse response = new MockHttpServletResponse();\n\n        if(chain != null) {\n            handler = (RouterHandler) chain.getHandler();\n        }\n\n        HandlerInterceptor[] interceptors = chain.getInterceptors();\n\n        for(HandlerInterceptor interceptor : Arrays.asList(interceptors)) {\n            interceptor.preHandle(request,response, handler);\n        }\n\n        ha.handle(request, response, handler);\n        assertThat(response.getStatus()).isEqualTo(status);\n    }",
+    "generated_code": "@io.cucumber.java.en.Then(\"^the server should send an HTTP response with status \\\"([^\\\"]*)\\\"$\")\npublic void the_server_should_send_an_http_response_with_status(String status) {\n    int expected = Integer.parseInt(status);\n    // 'lastResponse' is expected to be a java.net.http.HttpResponse<?> (or similar) set by prior steps\n    org.junit.Assert.assertNotNull(\"No HTTP response available\", lastResponse);\n    org.junit.Assert.assertEquals(expected, lastResponse.statusCode());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given an empty Router",
+    "step_definition_id": 19,
+    "ground_truth_code": "    @Given(\"^an empty Router$\")\n    public void an_empty_Router() throws Throwable {\n        // clear routes from the static Router\n        Router.clear();\n\t    // clear RequestContextHolder from previous tests\n\t    MockHttpServletRequest request = new MockHttpServletRequest(\"GET\",\"http://localhost/\");\n\t    request.addHeader(\"host\", \"localhost\");\n\t    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);\n\t    RequestContextHolder.setRequestAttributes(requestAttributes);\n    }",
+    "generated_code": "@Given(\"an empty Router\")\npublic void an_empty_Router() {\n    // initialize a fresh Router instance for this scenario\n    router = new Router();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I have a route with method \"GET\" path \"/simpleaction\" action \"myTestController.simpleAction\"",
+    "step_definition_id": 20,
+    "ground_truth_code": "    @Given(\"^I have a route with method \\\\\"([^\\\\\"]*)\\\\\" path \\\\\"([^\\\\\"]*)\\\\\" action \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void I_have_a_route_with_method_url_action(String method, String path, String action) throws Throwable {\n        Router.prependRoute(method, path, action);\n    }",
+    "generated_code": "@Given(\"I have a route with method {string} path {string} action {string}\")\npublic void i_have_a_route_with_method_path_action(String method, String path, String action) {\n    // TODO: implement route creation, e.g. RouteRegistry.register(method, path, action);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I try to reverse route \"myTestController.simpleAction\"",
+    "step_definition_id": 23,
+    "ground_truth_code": "    @When(\"^I try to reverse route \\\\\"([^\\\\\"]*)\\\\\" with params:$\")\n    public void I_try_to_reverse_route_with_params(String path, List<ParamItem> params) throws Throwable {\n        Map<String,Object> routeParams = new HashMap<String, Object>();\n        for(ParamItem param : params) {\n              routeParams.put(param.key,param.value);\n        }\n        try {\n            resolvedAction = Router.reverse(path,routeParams);\n        } catch(Exception exc) {\n            this.thrownException = exc;\n        }\n    }",
+    "generated_code": "@When(\"I try to reverse route {string}\")\npublic void iTryToReverseRoute(String route) {\n    // Implement reverse routing attempt for the provided controller.action identifier\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should get an action with path \"/simpleaction\"",
+    "step_definition_id": 25,
+    "ground_truth_code": "    @Then(\"^I should get an action with path \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void I_should_get_an_action_with_URL(String path) throws Throwable {\n         assertThat(path).isEqualTo(resolvedAction.url);\n    }",
+    "generated_code": "@Then(\"I should get an action with path {string}\")\npublic void i_should_get_an_action_with_path(String expectedPath) {\n    String actualPath = TestContext.getLastActionPath();\n    org.junit.Assert.assertNotNull(\"No action was received\", actualPath);\n    org.junit.Assert.assertEquals(\"Action path mismatch\", expectedPath, actualPath);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I have routes:\n| method | path | action | params |\n| GET | /param | myTestController.paramAction | (param:'default') |\n| GET | /param/{param} | myTestController.paramAction |  |",
+    "step_definition_id": 21,
+    "ground_truth_code": "    @Given(\"^I have routes:$\")\n    public void I_have_routes(List<RouteItem> routes) throws Throwable {\n        for(RouteItem item : routes) {\n            Router.addRoute(item.method,item.path,item.action,item.params,null);\n        }\n    }",
+    "generated_code": "@io.cucumber.java.en.Given(\"I have routes:\")\npublic void i_have_routes(io.cucumber.datatable.DataTable dataTable) {\n    java.util.List<java.util.Map<String, String>> rows = dataTable.asMaps(String.class, String.class);\n    for (java.util.Map<String, String> row : rows) {\n        String method = row.get(\"method\");\n        String path = row.get(\"path\");\n        String action = row.get(\"action\");\n        String params = row.get(\"params\");\n        if (params == null) params = \"\";\n        // register route in test router/context (assumes 'router' is available in this class)\n        router.register(method, path, action, params);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then no action should match",
+    "step_definition_id": 27,
+    "ground_truth_code": "    @Then(\"^no action should match$\")\n    public void no_action_should_match() throws Throwable {\n        assertThat(this.thrownException).isNotNull().isInstanceOf(NoHandlerFoundException.class);\n    }",
+    "generated_code": "@io.cucumber.java.en.Then(\"no action should match\")\npublic void noActionShouldMatch() {\n    if (matchedActions != null && !matchedActions.isEmpty()) {\n        throw new AssertionError(\"Expected no action to match but found: \" + matchedActions);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should get an action with path \"/bind/host\" and host \"example.org\"",
+    "step_definition_id": 26,
+    "ground_truth_code": "    @Then(\"^I should get an action with path \\\\\"([^\\\\\"]*)\\\\\" and host \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void I_should_get_an_action_with_path_and_host(String path, String host) throws Throwable {\n        assertThat(path).isEqualTo(resolvedAction.url);\n        assertThat(host).isEqualTo(resolvedAction.host);\n    }",
+    "generated_code": "@Then(\"I should get an action with path {string} and host {string}\")\npublic void iShouldGetAnActionWithPathAndHost(String path, String host) {\n    if (lastAction == null) {\n        throw new AssertionError(\"Expected an action but none was found\");\n    }\n    String actualPath = lastAction.getPath();\n    String actualHost = lastAction.getHost();\n    if (!path.equals(actualPath)) {\n        throw new AssertionError(\"Expected path: \" + path + \" but was: \" + actualPath);\n    }\n    if (!host.equals(actualHost)) {\n        throw new AssertionError(\"Expected host: \" + host + \" but was: \" + actualHost);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And the current request is processed within a context path \"context\" and servlet path \"servlet\"",
+    "step_definition_id": 22,
+    "ground_truth_code": "    @Given(\"^the current request is processed within a context path \\\\\"([^\\\\\"]*)\\\\\" and servlet path \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void the_current_request_is_processed_within_a_context_path_and_servlet_path(String contextPath, String servletPath) throws Throwable {\n\n        MockHttpServletRequest request = new MockHttpServletRequest(\"GET\", \"/reverse-routing\");\n        request.addHeader(\"host\",\"example.org\");\n        request.setContextPath(contextPath);\n        request.setServletPath(servletPath);\n\n\t    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);\n\t    RequestContextHolder.setRequestAttributes(requestAttributes);\n\n        this.requestAdapter = HTTPRequestAdapter.parseRequest(request);\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"the current request is processed within a context path {string} and servlet path {string}\")\npublic void the_current_request_is_processed_within_a_context_path_and_servlet_path(String contextPath, String servletPath) {\n    org.springframework.web.context.request.RequestAttributes ra =\n        org.springframework.web.context.request.RequestContextHolder.getRequestAttributes();\n    if (ra instanceof org.springframework.web.context.request.ServletRequestAttributes) {\n        javax.servlet.http.HttpServletRequest req =\n            ((org.springframework.web.context.request.ServletRequestAttributes) ra).getRequest();\n        if (req instanceof org.springframework.mock.web.MockHttpServletRequest) {\n            ((org.springframework.mock.web.MockHttpServletRequest) req).setContextPath(contextPath);\n            ((org.springframework.mock.web.MockHttpServletRequest) req).setServletPath(servletPath);\n            return;\n        }\n        // Fallback: store values as request attributes for code that reads them later\n        req.setAttribute(\"mock.contextPath\", contextPath);\n        req.setAttribute(\"mock.servletPath\", servletPath);\n        return;\n    }\n    throw new IllegalStateException(\"No ServletRequestAttributes available for setting context/servlet path\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  }
+]

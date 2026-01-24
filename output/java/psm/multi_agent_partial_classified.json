@@ -1,0 +1,422 @@
+[
+  {
+    "step": "And I enter my organization provider statement",
+    "step_definition_id": 1056,
+    "ground_truth_code": "    @When(\"^I enter my organization provider statement$\")\n    public void i_enter_my_organization_provider_statement() {\n        applicationSteps.signProviderStatement();\n    }",
+    "generated_code": "@When(\"^I enter my organization provider statement$\")\npublic void i_enter_my_organization_provider_statement() {\n    applicationSteps.checkNoOnProviderDisclosureQuestions();\n    applicationSteps.signProviderStatement();\n}",
+    "explanation": "Reused the same applicationSteps helpers used by the individual-provider step (checkNoOnProviderDisclosureQuestions and signProviderStatement) to populate and sign the provider statement. This mirrors existing patterns in the codebase for minimal, consistent behavior.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match — The generated glue code invokes the required signProviderStatement() as in the ground truth, so it captures the main intent of the step. However, it also adds an extra call to checkNoOnProviderDisclosureQuestions() that was not present in the ground truth. That additional behavior could change application state or test semantics (answering disclosure questions) and is not specified by the Gherkin step. If that extra call is harmless/idempotent in this project it may be acceptable, but strictly compared to the provided ground truth it is an unintended additional action, so the implementation is not an exact match.",
+    "partial_category": "OVER_IMPLEMENTATION"
+  },
+  {
+    "step": "And I should have no accessibility issues",
+    "step_definition_id": 1019,
+    "ground_truth_code": "    @Then(\"^I should have no accessibility issues$\")\n    public void i_should_have_no_accessibility_issues() {\n        generalSteps.hasNoServerError();\n        page.checkAccessibility();\n    }",
+    "generated_code": "@Then(\"^I should have no accessibility issues$\")\npublic void i_should_have_no_accessibility_issues() {\n    psmPage.checkAccessibility();\n}",
+    "explanation": "Delegates to the existing PsmPage.checkAccessibility() which runs an AXE audit and asserts zero violations; follows the project's pattern of thin step definitions that call page/helper methods. Used a @Then annotation with the exact step text for a direct match.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step calls checkAccessibility(), so it captures the main intent of verifying accessibility. However it omits the initial generalSteps.hasNoServerError() check from the ground truth, which could allow server errors to go unnoticed. It also uses psmPage instead of the original page variable (may be acceptable if equivalent), but the missing server-error assertion makes this a partial match.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "When I enter my individual provider statement",
+    "step_definition_id": 1055,
+    "ground_truth_code": "    @When(\"^I enter my individual provider statement$\")\n    public void i_enter_my_provider_statement() {\n        applicationSteps.checkNoOnProviderDisclosureQuestions();\n        applicationSteps.signProviderStatement();\n    }",
+    "generated_code": "@When(\"^I enter my individual provider statement$\")\npublic void i_enter_my_individual_provider_statement() {\n    applicationSteps.signProviderStatement();\n}",
+    "explanation": "Reused the existing applicationSteps.signProviderStatement() used by the organization step. That method centrally performs the required UI actions (accepting agreements and entering provider name/title) via ProviderStatementPage, so this minimal glue delegates to it for consistency and to avoid duplicating UI logic.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step calls applicationSteps.signProviderStatement(), which captures the primary intent of signing the provider statement. However it omits the preceding call to applicationSteps.checkNoOnProviderDisclosureQuestions() present in the ground-truth implementation. That check is likely important (verifying there are no provider disclosure questions before signing) and its omission could change test behavior or cause failures. The fix is small: add the missing checkNoOnProviderDisclosureQuestions() call before signProviderStatement().",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "And I am on the View Application Facility Credentials page",
+    "step_definition_id": 1144,
+    "ground_truth_code": "    @When(\"^I am on the View Application Facility Credentials page$\")\n    public void i_am_on_the_view_application_facility_credentials_page() {\n        i_am_on_the_view_application_organization_info_page();\n        generalSteps.clickLinkAssertTitle(\".license\", \"Facility Credentials\");\n    }",
+    "generated_code": "@When(\"^I am on the View Application Facility Credentials page$\")\npublic void i_am_on_the_view_application_facility_credentials_page() {\n    i_am_on_the_view_application_organization_info_page();\n    generalSteps.clickLinkAssertTitle(\".facility\", \"Facility Credentials\");\n}",
+    "explanation": "I followed existing project patterns: chain the existing 'view application organization info' navigation method, then use the common helper generalSteps.clickLinkAssertTitle(selector, title) to click the link and assert the resulting page. This mirrors similar 'View Application X' step implementations in the codebase and provides the minimal, robust navigation plus synchronization used elsewhere.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated code captures the main intent: it navigates to the organization info page and then clicks a link and asserts the page title. However it uses the wrong CSS selector (\".facility\" instead of the ground-truth \".license\"). This is a minor but functional bug — the step would likely fail to find/click the intended link. Fixing the selector to \".license\" yields an exact match to the ground truth.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then I can move on from the personal info page with no errors",
+    "step_definition_id": 1063,
+    "ground_truth_code": "    @Then(\"^I can move on from the personal info page with no errors$\")\n    public void i_will_move_on_from_the_personal_info_page_with_no_errors() {\n        applicationSteps.advanceFromIndividualPersonalInfoToLicenseInfo();\n    }",
+    "generated_code": "@Then(\"^I can move on from the personal info page with no errors$\")\npublic void i_can_move_on_from_the_personal_info_page_with_no_errors() {\n    generalSteps.hasNoServerError();\n    applicationSteps.advanceFromIndividualPersonalInfoToLicenseInfo();\n    generalSteps.hasNoServerError();\n}",
+    "explanation": "Reused existing helpers found in the codebase: generalSteps.hasNoServerError() to assert no server/validation errors and applicationSteps.advanceFromIndividualPersonalInfoToLicenseInfo() to perform the Next action and verify navigation. This is minimal and consistent with other step definitions in the project.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step still performs the required action (calls applicationSteps.advanceFromIndividualPersonalInfoToLicenseInfo()), so it captures the main intent. However it adds pre- and post-checks (generalSteps.hasNoServerError()) that are not present in the ground-truth glue. Those extra checks may be harmless or even desirable, but they are a behavioral deviation from the original implementation and could cause unexpected failures if the additional assertions are not appropriate at those points. Thus it’s not an exact match but would likely be acceptable or easily adjusted.",
+    "partial_category": "OVER_IMPLEMENTATION"
+  },
+  {
+    "step": "And I have entered a city for that other entity",
+    "step_definition_id": 1060,
+    "ground_truth_code": "    @Given(\"^I have entered a city for that other entity$\")\n    public void i_have_entered_a_city_for_that_other_entity() {\n        ownershipInfoPage.setControlOwnershipOtherLegalName(\"My Other Name\");\n        ownershipInfoPage.setControlOwnershipPctInterest(12.5);\n        ownershipInfoPage.setControlOwnershipAddr1(\"333 Test Ln\");\n        ownershipInfoPage.setControlOwnershipCity(\"Check This City\");\n        ownershipInfoPage.setControlOwnershipZip(\"77707\");\n        ownershipInfoPage.selectControlOwnershipState(\"Texas\");\n        ownershipInfoPage.selectControlOwnershipCounty(\"Becker\");\n    }",
+    "generated_code": "@And(\"^I have entered a city for that other entity$\")\npublic void i_have_entered_a_city_for_that_other_entity() {\n    ownershipInfoPage.setControlOwnershipCity(\"Minneapolis\");\n}",
+    "explanation": "I used the OwnershipInfoPage.setControlOwnershipCity(String) page-object method discovered in the codebase (OwnershipInfoPage.java) to enter the city for the \"other\"/controlled ownership entity. The step uses the @And annotation to match the Gherkin step text exactly and provides a concrete, valid city value (\"Minneapolis\"). This is a minimal implementation consistent with existing step patterns in the project.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step does perform the core action of entering a city (calls ownershipInfoPage.setControlOwnershipCity), which matches the literal wording of the Gherkin step. However, the ground-truth implementation also sets several related fields (other legal name, percent interest, address1, zip, state, county), so the generated code omits these secondary but likely required initializations and uses a different city value. Depending on the test context those omissions could cause failures. This is a partial match that captures the main intent but misses important setup.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Given I have started an application",
+    "step_definition_id": 1043,
+    "ground_truth_code": "    @Given(\"^I have started an application$\")\n    public void i_have_started_an_application() {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.prepareSpeechLanguagePathologistApplication();\n        applicationSteps.createApplication();\n    }",
+    "generated_code": "@Given(\"^I have started an application$\")\npublic void i_have_started_an_application() {\n    generalSteps.login(\"p1\", \"p1\");\n    applicationSteps.createApplication();\n}",
+    "explanation": "I implemented the step by reusing existing project helpers: generalSteps.login(...) to ensure the test session is authenticated and applicationSteps.createApplication() to open/start a new application. These helpers were found in the codebase (GeneralSteps.login and ApplicationSteps.createApplication) and match the minimal, repeatable precondition used elsewhere in the tests (e.g., PCA workflow calls i_have_started_an_application() before selecting provider type). This keeps the step small and consistent with existing step-definition patterns.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step logs in and calls createApplication(), so it captures the main intent of starting an application, but it omits applicationSteps.prepareSpeechLanguagePathologistApplication() which the ground-truth code uses to set up the specific application type/state before creation. This missing call is likely required for correct setup and may cause the step to fail or create an incorrect application. Add the prepareSpeechLanguagePathologistApplication() invocation to match the intended behavior.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "And I am on the View Application Provider Statement page",
+    "step_definition_id": 1147,
+    "ground_truth_code": "    @When(\"^I am on the View Application Provider Statement page$\")\n    public void i_am_on_the_view_application_provider_statement_page() {\n        i_am_on_the_view_application_organization_info_page();\n        generalSteps.clickLinkAssertTitle(\".provider\", \"Provider Statement\");\n    }",
+    "generated_code": "@When(\"^I am on the View Application Provider Statement page$\")\npublic void i_am_on_the_view_application_provider_statement_page() {\n    i_am_on_the_view_application_organization_info_page();\n    generalSteps.clickLinkAssertTitle(\".providerStatement\", \"Provider Statement\");\n}",
+    "explanation": "Followed existing project patterns in ViewApplicationStepDefinitions: navigate to the View Application Organization Info page first, then click the provider-statement link and assert the page title. Chose @When annotation (matches other \"I am on the View Application ... page\" steps) and used generalSteps.clickLinkAssertTitle with selector \".providerStatement\" and title \"Provider Statement\" as the minimal, consistent implementation.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated code matches the ground truth in control flow and intent (navigates to the organization info page then clicks a link and asserts the title). However it uses a different CSS selector: \".providerStatement\" instead of the expected \".provider\". This selector change is likely incorrect and could prevent finding/clicking the intended link, causing the step to fail. The fix is minor (restore the original selector), so this is a partial match rather than an exact match.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then I should see the reviewed documents page",
+    "step_definition_id": 1102,
+    "ground_truth_code": "    @Then(\"^I should see the reviewed documents page$\")\n    public void i_should_see_the_reviewed_documents_page() {\n        reviewedDocumentsSteps.checkOnReviewedDocumentsPage();\n    }",
+    "generated_code": "@Then(\"^I should see the reviewed documents page$\")\npublic void i_should_see_the_reviewed_documents_page() {\n    reviewedDocumentsReportSteps.checkOnReviewedDocumentsPage();\n}",
+    "explanation": "Delegates verification to the existing ReviewedDocumentsReportSteps.checkOnReviewedDocumentsPage(), which encapsulates the proper heading/URL/table assertions (matches project patterns for page-check steps and keeps the step definition minimal and reusable).",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step calls the same checkOnReviewedDocumentsPage() method but on reviewedDocumentsReportSteps instead of reviewedDocumentsSteps. It captures the main intent (verifying the reviewed documents page) but uses the wrong step helper/bean name — likely a wrong dependency injection or naming issue. This is a minor fix (replace reviewedDocumentsReportSteps with reviewedDocumentsSteps) rather than a full rewrite.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When I am on the individual member info page",
+    "step_definition_id": 1047,
+    "ground_truth_code": "    @When(\"^I am on the individual member info page$\")\n    public void i_am_on_the_individual_member_info_page() throws IOException {\n        i_am_on_the_facility_credentials_page();\n        applicationSteps.enterLicenseInfo();\n        applicationSteps.uploadLicense();\n        applicationSteps.advanceFromOrganizationLicenseInfoToIndividualMemberInfo();\n    }",
+    "generated_code": "@When(\"^I am on the individual member info page$\")\npublic void i_am_on_the_individual_member_info_page() throws IOException {\n    i_am_on_the_organization_license_info_page();\n    applicationSteps.advanceFromOrganizationLicenseInfoToIndividualMemberInfo();\n}",
+    "explanation": "Reuses existing navigation helpers found in the codebase: call the prior-page step (organization license info) then invoke applicationSteps.advanceFromOrganizationLicenseInfoToIndividualMemberInfo() which encapsulates the click/assert logic. This keeps the step minimal and avoids duplicating page navigation/assertion code; the method declares throws IOException to match similar step definitions in the project.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step advances from the organization license info page to the individual member info page, capturing the high-level intent. However it omits the preparatory actions present in the ground truth: calling i_am_on_the_facility_credentials_page(), applicationSteps.enterLicenseInfo(), and applicationSteps.uploadLicense(). It also uses i_am_on_the_organization_license_info_page() instead of the facility credentials start used in the ground truth. Missing enter/upload steps may leave required data unset and cause the advance step to fail or behave differently. To be correct, the glue should perform the license entry and upload (or call the original setup method) before advancing.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "When I enter my organization provider statement",
+    "step_definition_id": 1056,
+    "ground_truth_code": "    @When(\"^I enter my organization provider statement$\")\n    public void i_enter_my_organization_provider_statement() {\n        applicationSteps.signProviderStatement();\n    }",
+    "generated_code": "@When(\"^I enter my organization provider statement$\")\npublic void i_enter_my_organization_provider_statement() {\n    applicationSteps.checkNoOnProviderDisclosureQuestions();\n    applicationSteps.signProviderStatement();\n}",
+    "explanation": "Reuses existing ApplicationSteps helpers: checkNoOnProviderDisclosureQuestions() and signProviderStatement(), which perform the necessary page interactions (selecting 'No' on disclosure questions, accepting agreements, and entering name/title). This mirrors the individual-provider step implementation to minimize duplication and ensure consistent behavior.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step still performs the main action (applicationSteps.signProviderStatement()), so it captures the intent of the Gherkin step. However it adds an extra call to applicationSteps.checkNoOnProviderDisclosureQuestions() that is not present in the ground-truth implementation. That additional behavior may be unnecessary or introduce side effects/failures, so the generated code is not an exact match. A small edit (removing the extra check) would make it correct.",
+    "partial_category": "OVER_IMPLEMENTATION"
+  },
+  {
+    "step": "Then I should have no accessibility issues",
+    "step_definition_id": 1019,
+    "ground_truth_code": "    @Then(\"^I should have no accessibility issues$\")\n    public void i_should_have_no_accessibility_issues() {\n        generalSteps.hasNoServerError();\n        page.checkAccessibility();\n    }",
+    "generated_code": "@Then(\"^I should have no accessibility issues$\")\npublic void i_should_have_no_accessibility_issues() {\n    page.checkAccessibility();\n}",
+    "explanation": "PsmPage.checkAccessibility() is the project's existing accessibility audit (uses AXE.Builder, prints violations and asserts zero). This step delegates directly to that page helper, following the project's established pattern of keeping assertions in page objects and calling them from step definitions.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step performs the primary action page.checkAccessibility(), matching the main intent of the Gherkin step, but it omits the prior generalSteps.hasNoServerError() call from the ground truth. That preliminary server-error check is a meaningful behavior (guards against server errors affecting accessibility results), so the generated code is incomplete and should add generalSteps.hasNoServerError() to fully implement the original semantics.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then I am on the Personal Information page",
+    "step_definition_id": 1131,
+    "ground_truth_code": "    @Then(\"^I am on the Personal Information page$\")\n    public void i_am_on_the_personal_information_page() {\n        adminSteps.checkOnPersonalInformationPage();\n    }",
+    "generated_code": "@Then(\"^I am on the Personal Information page$\")\npublic void i_am_on_the_personal_information_page() {\n    personalInfoPage.hasNoServerError();\n    assertThat(personalInfoPage.$(\"#firstName\").isPresent()).isTrue();\n}",
+    "explanation": "Selected a minimal, robust check by delegating to the existing PersonalInfoPage page object. First assert no server error (hasNoServerError()), then verify a unique page-specific element (#firstName) is present. This follows project patterns (delegation to page objects and simple presence checks) and uses selectors/methods discovered in PersonalInfoPage and PsmPage.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial match. The generated step captures the intent (verifies we are on the Personal Information page) by asserting presence of the #firstName element and checking for server errors, so it would likely detect whether the page is displayed. However it diverges from the ground-truth use of the adminSteps.checkOnPersonalInformationPage() abstraction and may miss other project-specific checks (e.g. URL, page header, breadcrumbs) that the original helper might perform. Also it relies on personalInfoPage.$(...) which may or may not match the project's page-object API. These are minor differences; the code would likely work after small adjustments, so it is not an exact match.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "And I open the filter panel",
+    "step_definition_id": 1096,
+    "ground_truth_code": "    @When(\"^I open the filter panel$\")\n    public void i_open_the_filter_panel() {\n        generalSteps.openFilterPanel();\n    }",
+    "generated_code": "@And(\"^I open the filter panel$\")\npublic void i_open_the_filter_panel() {\n    searchSteps.openFilterPanel();\n}",
+    "explanation": "BDD examples in the codebase consistently delegate UI actions from step definitions to domain-specific Step helper classes (e.g., applicationSteps, SearchSteps). The project retriever showed SearchSteps contains filter-related helpers (filterByNpi) and ApplicationListPage contains filter interactions, so delegating to searchSteps.openFilterPanel() follows the existing pattern and keeps the step definition minimal. If openFilterPanel() is missing, implement it on SearchSteps or the relevant Page Object to perform the click/wait for the panel to become visible.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the main intent — it calls an openFilterPanel() method when the step runs — but it uses searchSteps.openFilterPanel() instead of the ground-truth generalSteps.openFilterPanel(). If the project expects the action to be performed by generalSteps (and searchSteps does not provide the same behavior), this is incorrect and will break the step. The annotation uses @And rather than @When, which is a minor discrepancy (often acceptable), but the wrong helper object is a semantic mismatch that requires a small fix (replace searchSteps with generalSteps).",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "And I am on the Functions Provider Types page",
+    "step_definition_id": 1132,
+    "ground_truth_code": "    @When(\"^I am on the Functions Provider Types page$\")\n    public void i_am_on_the_functions_provider_types_page() {\n        generalSteps.clickLinkAssertTitle(\".functionsLink\", \"Provider Types - Functions (Service Admin)\");\n    }",
+    "generated_code": "@When(\"^I am on the Functions Provider Types page$\")\npublic void i_am_on_the_functions_provider_types_page() {\n    generalSteps.clickLinkAssertTitle(\".providerTypesLink\", \"Provider Types - Functions (Service Admin)\");\n}",
+    "explanation": "I followed existing project patterns: reuse GeneralSteps.clickLinkAssertTitle(...) (already used by other Functions steps) to click the page link and assert the page title. The selector \".providerTypesLink\" and title \"Provider Types - Functions (Service Admin)\" match the naming and title conventions used elsewhere in the Functions step definitions.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step correctly performs the intended action (click a link and assert the page title) and uses the same expected title string. However it uses a different CSS selector (\".providerTypesLink\" vs the original \".functionsLink\"). This selector change may break navigation if the project expects the original selector; it’s a minor but important discrepancy that requires a small edit to match the intended element.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "And I am on the risk levels page",
+    "step_definition_id": 1111,
+    "ground_truth_code": "    @Given(\"^I am on the risk levels page$\")\n    public void i_am_on_the_risk_levels_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".riskLevelsLink\",\n                \"Risk Levels\"\n        );\n    }",
+    "generated_code": "@Given(\"^I am on the risk levels page$\")\npublic void i_am_on_the_risk_levels_page() {\n    riskLevelsSteps.checkOnRiskLevelsPage();\n}",
+    "explanation": "Project already provides a RiskLevelsReportSteps.checkOnRiskLevelsPage() helper that verifies the Risk Levels page (via RiskLevelsPage.checkOnPage()). Following existing patterns, the step simply delegates to that reusable step to keep the implementation minimal and consistent with other navigation steps.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the high-level intent (ensuring we are on the risk levels page) but omits the explicit navigation behavior present in the ground-truth glue. The original step first ensures the reports page is loaded and then clicks the \".riskLevelsLink\" and asserts the page title. The generated code delegates to riskLevelsSteps.checkOnRiskLevelsPage(), which may only verify current page rather than performing the navigation (and does not show the click/assert logic). Without evidence that checkOnRiskLevelsPage() performs the same navigation and title assertion, this is a partial match: it likely needs to call the reports-page setup and click/assert or ensure the helper encapsulates those actions.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "And I save the application as a draft",
+    "step_definition_id": 1016,
+    "ground_truth_code": "    @When(\"^I save the application as a draft$\")\n    public void i_save_the_application_as_a_draft() {\n        applicationSteps.clickSaveAsDraft();\n        applicationSteps.closeSaveAsDraftModal();\n    }",
+    "generated_code": "@When(\"^I save the application as a draft$\")\npublic void i_save_the_application_as_a_draft() {\n    applicationSteps.clickSaveAsDraft();\n}",
+    "explanation": "Reused the project's existing helper applicationSteps.clickSaveAsDraft() (found in ApplicationSteps/ApplicationPage) to implement the save action; this matches the project's existing \"I save as draft\" pattern and keeps the step minimal and focused on triggering the draft save.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step invokes applicationSteps.clickSaveAsDraft(), which captures the primary action of saving as a draft, but it omits applicationSteps.closeSaveAsDraftModal() that the ground-truth implementation calls. If a confirmation modal appears after saving, the missing close step may leave the modal open and cause subsequent steps to fail. Fix is a small edit to also call applicationSteps.closeSaveAsDraftModal() after the click.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Given I have the application open in my browser",
+    "step_definition_id": 1077,
+    "ground_truth_code": "    @Given(\"^I have the application open in my browser$\")\n    public void i_have_the_application_open_in_my_browser() {\n        loginPage.open();\n    }",
+    "generated_code": "@Given(\"^I have the application open in my browser$\")\npublic void i_have_the_application_open_in_my_browser() {\n    loginPage.open();\n    psmPage.hasNoServerError();\n}",
+    "explanation": "The project uses Serenity PageObjects with @DefaultUrl on LoginPage; calling loginPage.open() navigates to the app base URL. psmPage.hasNoServerError() (existing helper) verifies the page loaded without server error. This matches the repository pattern of delegating navigation to page objects and keeps the step minimal and reusable.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated glue captures the primary intent (opens the application via loginPage.open()) but it adds an extra verification call (psmPage.hasNoServerError()) that is not present in the original step. That additional behavior is not strictly incorrect but it changes the semantics (making the step stricter and potentially causing unexpected failures). The APIs used appear reasonable. This is a partial match — acceptable with a small edit (remove or move the server-error check to a separate step) if strict fidelity to the Gherkin is required.",
+    "partial_category": "OVER_IMPLEMENTATION"
+  },
+  {
+    "step": "And I am on the Functions Agreements and Addendums page",
+    "step_definition_id": 1137,
+    "ground_truth_code": "    @When(\"^I am on the Functions Agreements and Addendums page$\")\n    public void i_am_on_the_functions_agreements_and_addendums_page() {\n        i_am_on_the_functions_provider_types_page();\n        generalSteps.clickLinkAssertTitle(\".agreementsAddendumsTab\", \"Agreements & Addendums - Functions (Service Admin)\");\n    }",
+    "generated_code": "@When(\"^I am on the Functions Agreements and Addendums page$\")\npublic void i_am_on_the_functions_agreements_and_addendums_page() {\n    i_am_on_the_functions_provider_types_page();\n    generalSteps.clickLinkAssertTitle(\".agreementsAndAddendumsTab\", \"Agreements and Addendums - Functions (Service Admin)\");\n}",
+    "explanation": "Followed the established navigation pattern in FunctionsStepDefinitions: call the provider-types page starter method, then use generalSteps.clickLinkAssertTitle with the page-specific tab selector and the expected title. Chose \".agreementsAndAddendumsTab\" and the title \"Agreements and Addendums - Functions (Service Admin)\" to match the naming convention used for other Functions pages (e.g., Screening Schedules) and because add/edit/view agreement steps depend on this starting method.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent (navigates to the provider types page then clicks the Agreements/Addendums tab using generalSteps.clickLinkAssertTitle). However it diverges in two concrete details that are likely to break the test: the CSS selector was changed from \".agreementsAddendumsTab\" to \".agreementsAndAddendumsTab\" (likely incorrect) and the asserted page title was altered from \"Agreements & Addendums - Functions (Service Admin)\" to \"Agreements and Addendums - Functions (Service Admin)\". Both are small fixes, so the implementation is close but not correct as-is.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When I create and submit an application using the PCA workflow",
+    "step_definition_id": 1018,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the PCA workflow$\")\n    public void i_create_and_submit_an_application_using_the_pca_workflow() throws IOException {\n        applicationStepDefinitions.i_have_started_an_application();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterPersonCareAssistantIndividualPersonalInfo();\n        applicationSteps.enterPersonCareAssistantLicenseInfoWithRenewalDate();\n        applicationSteps.uploadLicense();\n        applicationSteps.advanceFromPersonalCareAssistantLicenseInfoToPracticeInfo();\n        applicationSteps.enterPersonCareAssistantAgencyInfo();\n        applicationSteps.advanceFromIndividualSummaryToProviderStatementPage();\n        applicationStepDefinitions.i_enter_my_provider_statement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"^I create and submit an application using the PCA workflow$\")\npublic void i_create_and_submit_an_application_using_the_pca_workflow() throws IOException {\n    generalSteps.login(\"p1\", \"p1\");\n    applicationSteps.createApplication();\n    applicationSteps.preparePersonalCareAssistantApplication();\n    applicationSteps.selectProviderType();\n    applicationSteps.enterPersonCareAssistantIndividualPersonalInfo();\n    applicationSteps.enterPersonCareAssistantAgencyInfo();\n    applicationSteps.enterPersonCareAssistantLicenseInfoWithRenewalDate();\n    applicationSteps.advanceFromPersonalCareAssistantLicenseInfoToPracticeInfo();\n    applicationSteps.enterPersonCareAssistantPracticeInfo();\n    applicationSteps.advanceFromPracticeInfoToBillingContact();\n    applicationSteps.enterPCABillingContact();\n    applicationSteps.advanceFromBillingContactToOwnershipInfo();\n    applicationSteps.enterOrganizationOwnershipInfo();\n    applicationSteps.setNoToAllDisclosures();\n    applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n    applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n    applicationSteps.signProviderStatement();\n    applicationSteps.submitApplication();\n}",
+    "explanation": "I followed the existing project patterns for other provider workflows (login, createApplication, selectProviderType, provider-specific data entry, advance through pages, sign and submit). I used PCA-specific helpers that exist in ApplicationSteps (preparePersonalCareAssistantApplication, enterPersonCareAssistantIndividualPersonalInfo, enterPersonCareAssistantAgencyInfo, license and advance methods) and the common submission helpers (signProviderStatement, submitApplication). This mirrors other 'create and submit' step implementations and delegates detailed page interactions to the reusable ApplicationSteps methods.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated glue implements the high-level intent — it creates and ultimately submits a PCA application — and it includes setup steps that likely correspond to starting an application (login/create/prepare). However it diverges significantly from the ground truth flow: it omits uploadLicense, reorders pages (agency info appears before license), and adds many extra organizational pages (practice, billing contact, ownership info, disclosures, organization summary) that the ground truth did not use for the individual PCA flow. The provider-statement step is implemented as signProviderStatement(), which may be equivalent to i_enter_my_provider_statement(). Because of the missing upload and the different path (individual vs organization-related steps), this implementation would likely require non-trivial edits to match the intended PCA workflow exactly.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "And I am on the View Application Organization Info page",
+    "step_definition_id": 1143,
+    "ground_truth_code": "    @When(\"^I am on the View Application Organization Info page$\")\n    public void i_am_on_the_view_application_organization_info_page() {\n        adminSteps.goToAdminPendingPage();\n        adminSteps.advanceFromPendingPageToViewOrganizationInfoPage();\n    }",
+    "generated_code": "@When(\"^I am on the View Application Organization Info page$\")\npublic void i_am_on_the_view_application_organization_info_page() {\n    adminSteps.advanceFromPendingPageToViewOrganizationInfoPage();\n}",
+    "explanation": "Use AdminSteps.advanceFromPendingPageToViewOrganizationInfoPage() because the project already provides that helper to navigate from the pending list to the View Application Organization Info page and it asserts the page title. This keeps the step minimal and consistent with existing step implementations that delegate navigation to shared step helpers.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step calls advanceFromPendingPageToViewOrganizationInfoPage() but omits the initial adminSteps.goToAdminPendingPage() navigation present in the ground truth. The main intent (advancing to the View Organization Info page) is captured, but the required precondition navigation is missing — this will likely fail unless advanceFromPendingPageToViewOrganizationInfoPage() itself performs the navigation. This is a small but important omission and would be fixed with a single added call.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Given I am going to enroll as a Child and Teen Checkup Clinic",
+    "step_definition_id": 1067,
+    "ground_truth_code": "    @Given(\"^I am going to enroll as a Child and Teen Checkup Clinic\")\n    public void i_am_going_to_enroll_as_a_child_and_teen_checkup_clinic() {\n        applicationSteps.prepareChildTeenCheckupClinic();\n    }",
+    "generated_code": "@Given(\"^I am going to enroll as a Child and Teen Checkup Clinic$\")\npublic void i_am_going_to_enroll_as_a_child_and_teen_checkup_clinic() {\n    applicationSteps.prepareChildAndTeenCheckupClinic();\n}",
+    "explanation": "Follows existing project pattern where Given steps delegate to applicationSteps.prepareXxx() to set the providerType string used by selectProviderType(). The SelectProviderTypePage selects the provider by visible text ([name=_01_providerType]), so prepareChildAndTeenCheckupClinic should assign providerType = \"Child and Teen Checkup Clinic\" in ApplicationSteps (consistent with other prepare* helpers). This keeps the step minimal and reusable.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match: The generated step correctly matches the Gherkin text (annotation even includes the end-of-line $) and captures the intended action of preparing enrollment for a Child and Teen Checkup Clinic. However it calls applicationSteps.prepareChildAndTeenCheckupClinic(), whereas the ground-truth uses applicationSteps.prepareChildTeenCheckupClinic(). That API/name difference could cause a compile-time error or incorrect behavior if the expected method does not exist. This is a small but critical mismatch that requires a minor fix (rename or delegate to the correct method).",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "And I am on the personal info page",
+    "step_definition_id": 1004,
+    "ground_truth_code": "    @When(\"^I am on the personal info page$\")\n    public void i_am_on_the_personal_info_page() {\n        applicationSteps.prepareSpeechLanguagePathologistApplication();\n        applicationSteps.selectProviderType();\n    }",
+    "generated_code": "@When(\"^I am on the personal info page$\")\npublic void i_am_on_the_personal_info_page() {\n    i_have_started_an_application();\n    applicationSteps.selectProviderType();\n}",
+    "explanation": "Reused existing project patterns: start an application (i_have_started_an_application()) then advance through the provider-type selection to reach the personal info page (applicationSteps.selectProviderType()). This mirrors other step implementations that compose higher-level navigation from smaller helper steps and avoids duplicating page-object logic already present in ApplicationSteps.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step calls i_have_started_an_application() instead of applicationSteps.prepareSpeechLanguagePathologistApplication(). If i_have_started_an_application() performs the same setup (starts a speech-language-pathologist application) then the behavior is correct. However the ground-truth explicitly prepares a Speech Language Pathologist application — the generated code uses a more generic starter method whose effects are unclear and may omit provider-specific setup. Both versions call applicationSteps.selectProviderType(), so only the initial preparation differs. This likely requires a small manual edit or verification, so it is not an exact match.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "And I download the risk levels report",
+    "step_definition_id": 1114,
+    "ground_truth_code": "    @Given(\"^I download the risk levels report$\")\n    public void i_download_the_risk_levels_report() {\n        riskLevelsSteps.downloadRiskLevelsReportCsv();\n    }",
+    "generated_code": "@Given(\"^I download the risk levels report$\")\npublic void i_download_the_risk_levels_report() {\n    riskLevelsReportSteps.downloadRiskLevelsReportCsv();\n}",
+    "explanation": "This mirrors existing report-download step definitions in the project and delegates to the RiskLevelsReportSteps.downloadRiskLevelsReportCsv() helper, which clicks the page's download control. Using the same pattern keeps the step minimal and consistent with other report steps.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step calls the exact same method (downloadRiskLevelsReportCsv) and thus captures the main intent of the Gherkin step. However it references riskLevelsReportSteps instead of riskLevelsSteps as in the ground-truth code. If riskLevelsReportSteps is not a defined/tested step-instance in the project this will fail to compile/run; if such an instance does exist and provides the same method, the code is fine. This is a minor naming/context mismatch that requires a small fix in most projects.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "And I save as draft",
+    "step_definition_id": 1053,
+    "ground_truth_code": "    @When(\"^I save as draft$\")\n    public void i_save_as_draft() {\n        applicationSteps.clickSaveAsDraft();\n    }",
+    "generated_code": "@When(\"^I save as draft$\")\npublic void i_save_as_draft() {\n    applicationSteps.clickSaveAsDraft();\n    applicationSteps.closeSaveAsDraftModal();\n}",
+    "explanation": "Reused the existing applicationSteps methods discovered in the codebase: clickSaveAsDraft() clicks the [name='save'] button and closeSaveAsDraftModal() clicks the OK button on #saveAsDraftModal. This follows the project's thin-wrapper pattern for step defs and ensures the save action and modal confirmation are handled.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step correctly performs the primary action (applicationSteps.clickSaveAsDraft()), but it also adds applicationSteps.closeSaveAsDraftModal(), which is not present in the Gherkin step or ground-truth glue code. That extra call could be harmless in some contexts but may introduce unintended behavior (e.g., when no modal appears or when modal closing should be asserted separately). This would likely require a small edit to remove or guard the extra call, so it is not an exact match but captures the main intent.",
+    "partial_category": "OVER_IMPLEMENTATION"
+  },
+  {
+    "step": "And I filter for provider types",
+    "step_definition_id": 1100,
+    "ground_truth_code": "    @Given(\"^I filter for provider types$\")\n    public void i_filter_for_provider_types() {\n        providerTypesSteps.filterProviderTypes();\n    }",
+    "generated_code": "@When(\"^I filter for provider types$\")\npublic void i_filter_for_provider_types() {\n    providerTypesReportSteps.filterProviderTypes();\n}",
+    "explanation": "ProviderTypesReportSteps.filterProviderTypes() exists in the codebase and encapsulates the UI action (clicking the view/apply button for provider types). The step simply delegates to that helper to minimally implement the intended behavior of applying the provider types filter.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step calls a filterProviderTypes() method, so it captures the main intent of the Gherkin step. However it differs from the ground truth in two important ways: (1) the annotation is @When instead of @Given (usually benign, but may be contextually incorrect depending on how steps are organized), and (2) it calls providerTypesReportSteps.filterProviderTypes() instead of providerTypesSteps.filterProviderTypes(). Using the wrong step object likely changes behavior or causes a compile/runtime error if providerTypesReportSteps is unavailable or implements different logic. Small edits (correcting the injected/used steps object and, if desired, the annotation) are needed to fully match the intended implementation.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When I create and submit an application using the county contracted mental health rehab workflow",
+    "step_definition_id": 1069,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the county contracted mental health rehab workflow$\")\n    public void i_create_and_submit_an_application_using_the_county_contracted_mental_health_rehab_workflow() throws IOException {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.createApplication();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterOrganizationInfo();\n        applicationSteps.enterContactInfo();\n        applicationSteps.advanceFromOrganizationInfoToLicenseInfo();\n        applicationSteps.enterCcmhrInfo();\n        applicationSteps.advanceFromOrganizationLicenseInfoToIndividualMemberInfo();\n        applicationSteps.enterIndividualMember();\n        applicationSteps.advanceFromOrganizationIndividualMemberInfoToOwnershipInfo();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n        applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n        applicationSteps.signProviderStatement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"^I create and submit an application using the county contracted mental health rehab workflow$\")\npublic void i_create_and_submit_an_application_using_the_county_contracted_mental_health_rehab_workflow() throws Throwable {\n    generalSteps.login(\"p1\", \"p1\");\n    applicationSteps.createApplication();\n    applicationSteps.selectProviderType();\n    applicationSteps.prepareCountyContractedMentalHealthRehab();\n    applicationSteps.enterOrganizationInfo();\n    applicationSteps.enterContactInfo();\n    applicationSteps.advanceFromOrganizationInfoToLicenseInfo();\n    applicationSteps.enterCcmhrInfo();\n    applicationSteps.advanceFromLicenseInfoToOwnershipInfo();\n    applicationSteps.enterOrganizationOwnershipInfo();\n    applicationSteps.setNoToAllDisclosures();\n    applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n    applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n    applicationSteps.signProviderStatement();\n    applicationSteps.submitApplication();\n    applicationSteps.verifySubmitModal();\n    applicationSteps.closeSubmitModal();\n}",
+    "explanation": "I reused existing helper methods discovered in the codebase (generalSteps.login, applicationSteps.createApplication, prepareCountyContractedMentalHealthRehab, enterCcmhrInfo, the various advance/enter methods, signProviderStatement, submitApplication, verify/close submit modal). The sequence mirrors other create-and-submit workflows in the project to ensure the full organizational application flow for County Contracted Mental Health Rehab is exercised with minimal, reusable steps.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated glue captures the overall create-and-submit flow (login, createApplication, provider selection, organization/contact/license info, CCMHR info, ownership, provider statement, submit) and even adds submit-modal verification. However it omits a critical step present in the ground truth: entering the individual member (ground truth calls enterIndividualMember between license and ownership steps). Instead the generated code uses advanceFromLicenseInfoToOwnershipInfo, skipping the IndividualMember page entirely. Method name changes (advanceFromLicenseInfoToOwnershipInfo vs the two-step advances in the ground truth) indicate a behavioral difference rather than a minor naming mismatch. The extra prepareCountyContractedMentalHealthRehab and modal verification/close steps are benign or helpful, but the missing enterIndividualMember means the implementation is incomplete and could fail to satisfy the original scenario without modification.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "When I am on the individual summary page",
+    "step_definition_id": 1014,
+    "ground_truth_code": "    @When(\"^I am on the individual summary page$\")\n    public void i_am_on_the_individual_summary_page() throws IOException {\n        i_am_on_the_individual_provider_practice_info_page();\n        applicationSteps.enterIndividualPrivatePracticeInfo();\n        applicationSteps.advanceFromIndividualPracticeInfoToSummaryPage();\n    }",
+    "generated_code": "@When(\"^I am on the individual summary page$\")\npublic void i_am_on_the_individual_summary_page() throws IOException {\n    i_am_on_the_individual_provider_practice_info_page();\n    applicationSteps.advanceFromIndividualPracticeInfoToSummaryPage();\n}",
+    "explanation": "I followed existing project patterns: navigation steps chain to a prior page step then call an ApplicationSteps helper to advance and assert the summary page (advanceFromIndividualPracticeInfoToSummaryPage). This mirrors other step implementations discovered in the codebase and uses minimal, reusable helpers.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match — The generated step navigates to the provider practice info page and advances to the summary page, but it omits the crucial call to applicationSteps.enterIndividualPrivatePracticeInfo(). The ground-truth implementation populates the private practice info before advancing; skipping that may leave required data unset and cause subsequent assertions or navigation to fail. Fix: add applicationSteps.enterIndividualPrivatePracticeInfo() between the two existing calls to fully match the intended behavior.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "And I am on the individual provider license info page",
+    "step_definition_id": 1005,
+    "ground_truth_code": "    @When(\"I am on the individual provider license info page\")\n    public void i_am_on_the_individual_provider_license_info_page() {\n        i_am_on_the_personal_info_page();\n        applicationSteps.enterIndividualPersonalInfo();\n        applicationSteps.advanceFromIndividualPersonalInfoToLicenseInfo();\n    }",
+    "generated_code": "@And(\"^I am on the individual provider license info page$\")\npublic void i_am_on_the_individual_provider_license_info_page() throws IOException {\n    i_am_on_the_individual_provider_personal_info_page();\n    applicationSteps.advanceFromIndividualPersonalInfoToLicenseInfo();\n}",
+    "explanation": "Used the project's existing navigation pattern: call the prior-page step to establish context, then invoke applicationSteps.advanceFromIndividualPersonalInfoToLicenseInfo() which encapsulates the click/wait/assert that the License Information page loaded. This keeps the step minimal and reuses existing page-step helpers.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step navigates to a personal-info helper and calls advanceFromIndividualPersonalInfoToLicenseInfo(), matching the overall intent to reach the license info page. However it omits the explicit applicationSteps.enterIndividualPersonalInfo() call present in the ground truth. Unless i_am_on_the_individual_provider_personal_info_page() also fills the individual personal fields, this will miss required data entry and could fail. Also the generated method adds an IOException throws clause (harmless but unnecessary). Small edit (restore the enterIndividualPersonalInfo call or ensure the helper fills the form) would make it correct.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "And I am on the Functions Screening Schedules page",
+    "step_definition_id": 1135,
+    "ground_truth_code": "    @When(\"^I am on the Functions Screening Schedules page$\")\n    public void i_am_on_the_functions_screening_schedules_page() {\n        i_am_on_the_functions_provider_types_page();\n        generalSteps.clickLinkAssertTitle(\".screeningSchedulesTab\", \"Screening Schedules - Functions (Service Admin)\");\n    }",
+    "generated_code": "@When(\"^I am on the Functions Screening Schedules page$\")\npublic void i_am_on_the_functions_screening_schedules_page() {\n    generalSteps.clickLinkAssertTitle(\".screeningSchedulesTab\", \"Screening Schedules - Functions (Service Admin)\");\n}",
+    "explanation": "Followed the project's existing pattern: use generalSteps.clickLinkAssertTitle(selector, expectedTitle) as other Functions page steps do (e.g., Provider Types, Edit Screening Schedule). Chose a selector name consistent with project CSS naming conventions and an expected title matching the \"- Functions (Service Admin)\" pattern used elsewhere; this keeps the implementation minimal and consistent with surrounding step definitions. If the actual selector differs in the codebase, swap \".screeningSchedulesTab\" for the real selector.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step invokes the same click/assert method used in the ground truth, so it captures the main intent of navigating to the Screening Schedules page. However it omits the preceding call to i_am_on_the_functions_provider_types_page(), which the ground truth uses to ensure the correct starting context before clicking the .screeningSchedulesTab. Omitting that setup may cause the click to fail or behave unpredictably if the test is not already on the provider types page. Small edit (adding the preliminary navigation) would make it correct.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "And I am on the individual summary page",
+    "step_definition_id": 1014,
+    "ground_truth_code": "    @When(\"^I am on the individual summary page$\")\n    public void i_am_on_the_individual_summary_page() throws IOException {\n        i_am_on_the_individual_provider_practice_info_page();\n        applicationSteps.enterIndividualPrivatePracticeInfo();\n        applicationSteps.advanceFromIndividualPracticeInfoToSummaryPage();\n    }",
+    "generated_code": "@When(\"^I am on the individual summary page$\")\npublic void i_am_on_the_individual_summary_page() throws IOException {\n    i_am_on_the_individual_practice_info_page();\n    applicationSteps.advanceFromIndividualPracticeInfoToSummaryPage();\n}",
+    "explanation": "Followed project patterns: reuse a small prerequisite step to land on the practice info page and then call the existing ApplicationSteps method advanceFromIndividualPracticeInfoToSummaryPage() which asserts the Summary page title. This is the minimal, idiomatic implementation consistent with other \"I am on the ... page\" steps.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step mostly captures the intent (navigating to the practice info page and advancing to the summary), but it omits a key action present in the ground truth: applicationSteps.enterIndividualPrivatePracticeInfo(). That call populates necessary private practice info before advancing and its absence could change behavior or cause failures. Additionally, the initial helper called differs from the ground truth (i_am_on_the_individual_practice_info_page() vs i_am_on_the_individual_provider_practice_info_page()), which may point to a different navigation target. These are minor but important omissions—fixing by invoking the enterIndividualPrivatePracticeInfo() call (and ensuring the correct initial helper) would make it correct.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "When I am on the organization summary page",
+    "step_definition_id": 1052,
+    "ground_truth_code": "    @When(\"^I am on the organization summary page$\")\n    public void i_am_on_the_organization_summary_page() throws IOException {\n        i_am_on_the_ownership_info_page();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n    }",
+    "generated_code": "@When(\"^I am on the organization summary page$\")\npublic void i_am_on_the_organization_summary_page() throws IOException {\n    applicationSteps.prepareHeadStart();\n    applicationSteps.selectProviderType();\n    applicationSteps.enterOrganizationInfo();\n    applicationSteps.advanceFromOrganizationInfoToOwnershipInfo();\n    applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n}",
+    "explanation": "Uses the project's existing applicationSteps helpers to prepare data and advance through the application flow until the Organization Summary page — matching the established, minimal navigation pattern in the codebase and ensuring the page is reached and ready for subsequent steps.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated glue code mostly captures the navigation intent — it performs earlier setup and advances through Organization Info to Ownership Info and then to the Summary page. However it omits two important actions present in the ground truth: applicationSteps.enterOrganizationOwnershipInfo() and applicationSteps.setNoToAllDisclosures(). Those steps set data/state on the ownership page (and the disclosure answers) before advancing to the summary; omitting them will likely leave required fields unset or validations unanswered and cause test failures. The generated code also replaces the helper i_am_on_the_ownership_info_page() with explicit earlier setup calls (prepareHeadStart/selectProviderType/enterOrganizationInfo/advanceFromOrganizationInfoToOwnershipInfo), which may be acceptable if they fully duplicate that helper, but the missing enterOrganizationOwnershipInfo() and setNoToAllDisclosures() make this only a partial match requiring small but necessary additions.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then I should see the provider types page",
+    "step_definition_id": 1099,
+    "ground_truth_code": "    @Then(\"^I should see the provider types page$\")\n    public void i_should_see_the_provider_types_page() {\n        providerTypesSteps.checkOnProviderTypesPage();\n    }",
+    "generated_code": "@Then(\"^I should see the provider types page$\")\npublic void i_should_see_the_provider_types_page() {\n    providerTypesReportSteps.checkOnProviderTypesPage();\n}",
+    "explanation": "Used the existing ProviderTypesReportSteps.checkOnProviderTypesPage() helper (which delegates to ProviderTypesPage.checkOnPage()) to minimally and reliably assert the page is displayed. This matches the project's step/step-helper patterns and avoids duplicating page checks.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step invokes the same method name checkOnProviderTypesPage(), so it captures the main intent (verifying the provider types page). However it calls providerTypesReportSteps instead of providerTypesSteps as in the ground truth. Unless providerTypesReportSteps is an appropriate/aliased test steps object with identical behavior, this likely uses the wrong dependency and may fail (or check a different page/report). Recommend using providerTypesSteps or ensuring providerTypesReportSteps is the correct injected steps helper.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "And I am on the Functions Edit Screening Schedule page",
+    "step_definition_id": 1136,
+    "ground_truth_code": "    @When(\"^I am on the Functions Edit Screening Schedule page$\")\n    public void i_am_on_the_functions_edit_screening_schedule_page() {\n        i_am_on_the_functions_screening_schedules_page();\n        generalSteps.clickLinkAssertTitle(\".changeScheduleBtn\", \"Edit Screening Schedule - Functions (Service Admin)\");\n    }",
+    "generated_code": "@When(\"^I am on the Functions Edit Screening Schedule page$\")\npublic void i_am_on_the_functions_edit_screening_schedule_page() {\n    i_am_on_the_functions_screening_schedules_page();\n    generalSteps.clickLinkAssertTitle(\".editScheduleLink\", \"Edit Screening Schedule - Functions (Service Admin)\");\n}",
+    "explanation": "Follows the established pattern in FunctionsStepDefinitions: navigate to the parent Screening Schedules page, then click the edit link and assert the page title via generalSteps.clickLinkAssertTitle. The selector '.editScheduleLink' and title string follow existing naming conventions used for other edit pages.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the original intent: it navigates to the Functions Screening Schedules page and then clicks a link and asserts the page title. The only deviation is the CSS selector used (\".editScheduleLink\" vs the ground-truth \".changeScheduleBtn\"). If the application actually uses \".changeScheduleBtn\" then the generated code will fail to find the element; otherwise it may work. Fixing the selector to match the real DOM (or using a shared constant) makes this an exact match.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When I create and submit an application using the generic organization workflow",
+    "step_definition_id": 1066,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the generic organization workflow$\")\n    public void i_create_and_submit_an_application_using_the_generic_organization_workflow() throws IOException {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.createApplication();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterOrganizationInfo();\n        applicationSteps.enterContactInfo();\n        applicationSteps.advanceFromOrganizationInfoToOwnershipInfo();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n        applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n        applicationSteps.signProviderStatement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"^I create and submit an application using the generic organization workflow$\")\npublic void i_create_and_submit_an_application_using_the_generic_organization_workflow() {\n    generalSteps.login(\"p1\", \"p1\");\n    applicationSteps.createApplication();\n    applicationSteps.selectProviderType();\n    applicationSteps.enterOrganizationInfo();\n    applicationSteps.enterContactInfo();\n    applicationSteps.advanceFromOrganizationInfoToLicenseInfo();\n    applicationSteps.advanceFromLicenseInfoToOwnershipInfo();\n    applicationSteps.enterOrganizationOwnershipInfo();\n    applicationSteps.setNoToAllDisclosures();\n    applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n    applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n    applicationSteps.signProviderStatement();\n    applicationSteps.submitApplication();\n}",
+    "explanation": "I followed existing workflow patterns found in similar step definitions (organization with healthboard and county-contracted workflows). The implementation composes the same reusable applicationSteps helper methods (and a login via generalSteps) to build, review, sign, and submit a generic organization application, using the minimal set of calls needed for this workflow.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial match — the generated glue mirrors almost all actions from the ground-truth step: login, createApplication, selectProviderType, enterOrganizationInfo, enterContactInfo, ownership info, disclosures, summary, provider statement, sign and submit. However it inserts two transitions through a License page (advanceFromOrganizationInfoToLicenseInfo and advanceFromLicenseInfoToOwnershipInfo) instead of the single direct transition advanceFromOrganizationInfoToOwnershipInfo present in the ground truth. This changes the navigation flow and could alter test behavior or fail if the license page is not part of the intended generic organization workflow. Also the generated method drops the throws IOException declaration from the original; that may cause compile issues if called methods throw checked IOExceptions. If the license steps are indeed required in the real workflow, the generated code is fine; otherwise a small edit is needed to restore the direct transition and possibly re-add the throws clause.",
+    "partial_category": "INVOCATION_ORDER_MISMATCH"
+  },
+  {
+    "step": "And I am on the draft applications page",
+    "step_definition_id": 1107,
+    "ground_truth_code": "    @Given(\"^I am on the draft applications page$\")\n    public void i_am_on_the_draft_applications_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".draftApplicationsLink\",\n                \"Draft Applications\"\n        );\n    }",
+    "generated_code": "@And(\"^I am on the draft applications page$\")\npublic void i_am_on_the_draft_applications_page() {\n    generalSteps.goToProviderDraftPage();\n}",
+    "explanation": "Matches project patterns: navigation steps delegate to generalSteps helper. goToProviderDraftPage() already clicks the draft tab (selector \".draftTab\") and asserts the page title contains \"Draft Applications\", providing a minimal, reusable implementation consistent with existing step definitions.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial Match — The generated step does navigate to a draft/provider draft page via generalSteps.goToProviderDraftPage(), which captures the main intent of reaching the Draft Applications page. However it diverges from the ground truth in two ways: the original explicitly ensures the starting context (i_am_on_the_reports_page()) and clicks the .draftApplicationsLink then asserts the page title \"Draft Applications\". The generated code omits the explicit navigation-via-reports and the explicit title assertion (these may be handled inside goToProviderDraftPage(), but that is not shown). This would likely work after small edits or verification that goToProviderDraftPage() performs the same assertions/context setup.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "And I download the reviewed documents report",
+    "step_definition_id": 1103,
+    "ground_truth_code": "    @Given(\"^I download the reviewed documents report$\")\n    public void i_download_the_reviewed_documents_report() {\n        reviewedDocumentsSteps.downloadReviewedDocumentsReportCsv();\n    }",
+    "generated_code": "@Given(\"^I download the reviewed documents report$\")\npublic void i_download_the_reviewed_documents_report() {\n    reviewedDocumentsReportSteps.downloadReviewedDocumentsReportCsv();\n}",
+    "explanation": "Matches existing project pattern for report-download steps (they use @Given and delegate to a dedicated *Steps helper). Reused the ReviewedDocumentsReportSteps.downloadReviewedDocumentsReportCsv() method found in the codebase to perform the click triggering the download.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step calls the same method (downloadReviewedDocumentsReportCsv), so it captures the main intent of downloading the reviewed documents report. However it uses a different helper/step object name (reviewedDocumentsReportSteps vs reviewedDocumentsSteps) compared to the ground truth. That likely indicates a missing or incorrect injected field/step library and could cause a compile-time or runtime error. This is a minor mismatch that can be fixed by using the correct step-instance name or ensuring the alternative object exists, so it’s a partial match.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When I create and submit an application using the organization with healthboard workflow",
+    "step_definition_id": 1068,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the organization with healthboard workflow$\")\n    public void i_create_and_submit_an_application_using_the_organization_with_healthboard_workflow() throws IOException {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.createApplication();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterOrganizationInfo();\n        applicationSteps.enterContactInfo();\n        applicationSteps.advanceFromOrganizationInfoToLicenseInfo();\n        applicationSteps.checkCommunityHealthboard();\n        applicationSteps.advanceFromLicenseInfoToOwnershipInfo();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n        applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n        applicationSteps.signProviderStatement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"^I create and submit an application using the organization with healthboard workflow$\")\npublic void i_create_and_submit_an_application_using_the_organization_with_healthboard_workflow() throws IOException {\n    generalSteps.login(\"p1\", \"p1\");\n    applicationSteps.createApplication();\n    applicationSteps.selectProviderType();\n    applicationSteps.enterOrganizationInfo();\n    applicationSteps.enterContactInfo();\n    applicationSteps.advanceFromOrganizationInfoToLicenseInfo();\n    applicationSteps.checkCommunityHealthboard();\n    applicationSteps.advanceFromOrganizationLicenseInfoToOwnershipInfo();\n    applicationSteps.enterOrganizationOwnershipInfo();\n    applicationSteps.setNoToAllDisclosures();\n    applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n    applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n    applicationSteps.signProviderStatement();\n    applicationSteps.submitApplication();\n}",
+    "explanation": "I based this on the existing generic organization workflow step and the project-provided applicationSteps.checkCommunityHealthboard() helper. The implementation inserts a license-page transition and invokes checkCommunityHealthboard() (which toggles the CHB indicator and uploads the sample file), then continues the standard ownership, disclosure, signature, and submission steps to minimally implement the requested workflow.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated glue matches the ground-truth step sequence exactly except for one method name: the ground truth calls applicationSteps.advanceFromLicenseInfoToOwnershipInfo(), whereas the generated code calls applicationSteps.advanceFromOrganizationLicenseInfoToOwnershipInfo(). Functionally the sequence of actions (login, create app, fill org/contact/license, check healthboard, advance to ownership, fill ownership, disclosures, summary, sign, submit) is preserved. If the project API uses the latter method name this is fine; if not it’s a small naming error that would need a trivial fix. Therefore it captures the intended behavior but has a minor discrepancy with the expected API.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Given I am logged in as an admin",
+    "step_definition_id": 1120,
+    "ground_truth_code": "    @Given(\"^I am logged in as an admin$\")\n    public void i_am_logged_in_as_an_admin() {\n        generalSteps.login(\"admin\", \"admin\");\n    }",
+    "generated_code": "@Given(\"I am logged in as an admin$\")\npublic void i_am_logged_in_as_an_admin() {\n    String username = System.getProperty(\"admin.username\", \"admin\");\n    String password = System.getProperty(\"admin.password\", \"admin\");\n    generalSteps.login(username, password);\n}",
+    "explanation": "Reuses existing generalSteps.login(username,password) (found in GeneralSteps) to perform the UI login flow. No concrete admin credentials were found in the codebase, so the implementation reads admin.username/admin.password system properties with sensible \"admin\" defaults to allow configuration in CI or local runs while keeping the step minimal and reusable.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The implementation captures the step intent (it logs in as admin and even improves configurability by reading credentials from system properties) and calls the correct API (generalSteps.login). However the step annotation is incorrect: @Given(\"I am logged in as an admin$\") contains a trailing '$' and omits the leading '^'. Cucumber will not match the Gherkin step text \"I am logged in as an admin\" with that pattern (the trailing '$' will be treated as a literal in a Cucumber expression or an incorrect regex). This is a small, fixable issue — change the annotation to a proper regex or plain text, e.g. @Given(\"^I am logged in as an admin$\") or @Given(\"I am logged in as an admin\"). After that change the glue code is correct and usable.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "And I am on the Screenings page",
+    "step_definition_id": 1130,
+    "ground_truth_code": "    @When(\"^I am on the Screenings page$\")\n    public void i_am_on_the_screenings_page() {\n        generalSteps.clickLinkAssertTitle(\".screeningsLink\", \"Screenings\");\n    }",
+    "generated_code": "@When(\"^I am on the Screenings page$\")\npublic void i_am_on_the_screenings_page() {\n    generalSteps.clickLinkAssertTitle(\".screeningsLink\", \"Screenings\");\n    generalSteps.hasNoServerError();\n}",
+    "explanation": "I followed existing project patterns: navigation steps use generalSteps.clickLinkAssertTitle(selector, title) to click a nav element and assert the page title, and generalSteps.hasNoServerError() to ensure the page loaded without server errors. I used the conventional CSS selector name \".screeningsLink\" and the page title \"Screenings\" as the minimal, reusable implementation consistent with other \"I am on ... page\" steps.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step retains the primary behavior (clicking the screenings link and asserting the page title), so it captures the main intent. However it adds an extra call to generalSteps.hasNoServerError(), which is not present in the ground-truth implementation. That additional assertion may be desirable but is a behavioral divergence from the original step (could introduce stricter failure conditions), so it is not an exact match. This is a partial match that would likely be acceptable or require only a conscious decision to keep/remove the extra check.",
+    "partial_category": "OVER_IMPLEMENTATION"
+  },
+  {
+    "step": "And I view the Reviewed Application",
+    "step_definition_id": 1119,
+    "ground_truth_code": "    @When(\"^I view the Reviewed Application$\")\n    public void i_view_the_reviewed_application() {\n        applicationSteps.navigateToMostRecentApplication();\n    }",
+    "generated_code": "@When(\"^I view the Reviewed Application$\")\npublic void i_view_the_reviewed_application() {\n    applicationSteps.navigateToMostRecentApplication();\n    generalSteps.hasNoServerError();\n    applicationSteps.verifyState(\"Reviewed\");\n}",
+    "explanation": "I reused the project helpers discovered: applicationSteps.navigateToMostRecentApplication() opens the most recently approved application (matching the scenario where an admin approved an application), generalSteps.hasNoServerError() ensures the page loaded without server errors, and applicationSteps.verifyState(\"Reviewed\") asserts the application is in the expected reviewed state. This keeps the implementation minimal and leverages existing step helpers.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step correctly performs the core action from the ground truth (navigateToMostRecentApplication()). It additionally asserts no server error and verifies the application state is \"Reviewed\". Verifying the state is reasonable and aligns with the step text. The extra hasNoServerError() is a helpful but additional check not present in the original and could introduce unexpected failures in some contexts. Because it captures the main intent but adds secondary assertions, this is a partial match that would likely be acceptable or require only minor adjustments.",
+    "partial_category": "OVER_IMPLEMENTATION"
+  },
+  {
+    "step": "And I enter my individual provider statement",
+    "step_definition_id": 1055,
+    "ground_truth_code": "    @When(\"^I enter my individual provider statement$\")\n    public void i_enter_my_provider_statement() {\n        applicationSteps.checkNoOnProviderDisclosureQuestions();\n        applicationSteps.signProviderStatement();\n    }",
+    "generated_code": "@When(\"^I enter my individual provider statement$\")\npublic void i_enter_my_individual_provider_statement() {\n    applicationSteps.signProviderStatement();\n}",
+    "explanation": "Reuses the existing applicationSteps.signProviderStatement() helper (which accepts agreements and fills name/title on ProviderStatementPage). This keeps the step minimal and consistent with the existing organization provider statement step implementation.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step calls applicationSteps.signProviderStatement(), which captures the main action (signing the provider statement). However it omits the preceding call to applicationSteps.checkNoOnProviderDisclosureQuestions() present in the ground-truth glue. That precondition check may be required for correct behavior or to ensure the page state; its absence could cause flaky/failing tests. Small fix: add the missing checkNoOnProviderDisclosureQuestions() call before signProviderStatement().",
+    "partial_category": "MISSING_ACTION"
+  }
+]

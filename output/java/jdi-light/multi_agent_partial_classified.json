@@ -1,0 +1,812 @@
+[
+  {
+    "step": "Given I open \"Home Page\" page",
+    "step_definition_id": 436,
+    "ground_truth_code": "    @Given(\"^I open \\\\\"([^\\\\\"]*)\\\\\"(?: page|)$\")\n    public void iOpen(String pageName) {\n        if (pageName.startsWith(\"http\")) {\n            WebPage.openUrl(pageName);\n            return;\n        }\n        getPage(pageName).shouldBeOpened();\n    }",
+    "generated_code": "@Given(\"^I open \\\"([^\\\"]*)\\\"(?: page|)$\")\npublic void iOpen(String pageName) {\n    getPage(pageName).shouldBeOpened();\n}",
+    "explanation": "Matches the project's existing pattern for opening named pages: resolve the human-readable name via getPage(pageName) and ensure the page is opened with shouldBeOpened(). The regex accepts the optional word \"page\" so it matches the step text exactly.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step implements the common case (opening a named page by calling getPage(pageName).shouldBeOpened()), but it omits the special-case handling for when the pageName is a URL (startsWith \"http\") and should call WebPage.openUrl(pageName). Thus it will work for non-URL page names but fail to open raw URLs. A small edit to add the URL branch would make it correct.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "When click on \"Github Link\"",
+    "step_definition_id": 439,
+    "ground_truth_code": "    @When(\"^(?:I |)click on \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void click(String name) {\n        getUI(name, IClickable.class).click();\n    }",
+    "generated_code": "@When(\"^(?:I |)click on \\\"([^\\\"]*)\\\"$\")\npublic void click(String name) {\n    getUI(name, HasClick.class).click();\n}",
+    "explanation": "Used the project's existing pattern: resolve the named UI element via getUI(name, HasClick.class) and call click(). This matches other step defs (click with JS, double/right click) found in the codebase and will handle the step \"When click on \"Github Link\"\" by name lookup and clicking the element.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step matches the Gherkin regex and calls getUI(name, ...).click(), so it captures the main intent (invoke click on the named UI element). However it requests HasClick.class instead of the ground-truth IClickable.class. If the project API defines IClickable as the expected interface (or the DI/lookup expects that type) this will cause a compile/runtime mismatch. If HasClick is an equivalent interface (or extends/aliases IClickable) the code is fine. Thus it’s a partial match that likely needs a small manual fix (use IClickable or ensure HasClick is compatible).",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Given I open \"Html5 Page\"",
+    "step_definition_id": 435,
+    "ground_truth_code": "    public void iMOpenSite() {\n        openUrl(getDomain());\n    }\n\n    @Given(\"^I open \\\\\"([^\\\\\"]*)\\\\\"(?: page|)$\")\n    public void iOpen(String pageName) {",
+    "generated_code": "@Given(\"^I open \\\\\\\"([^\\\\\\\"]*)\\\\\\\"(?: page|)$\")\npublic void iOpen(String pageName) {\n    if (pageName.startsWith(\"http\")) {\n        WebPage.openUrl(pageName);\n        return;\n    }\n    getPage(pageName).shouldBeOpened();\n}",
+    "explanation": "Reused the existing minimal implementation found in the project: treat values starting with \"http\" as direct URLs (call WebPage.openUrl) and otherwise resolve a named page via getPage(pageName).shouldBeOpened(). This matches how the codebase maps human-readable page names to page objects and keeps the step concise and robust.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step recognizer and general intent (open a page name or an absolute URL) are captured and the code sensibly handles http URLs. However it likely uses the wrong action for named pages: getPage(pageName).shouldBeOpened() asserts/waits that a page is open rather than navigating to it (the step name is 'I open ...'), so it may not perform navigation. Also it calls WebPage.openUrl(...) which may not match the project's openUrl API used in the ground truth (openUrl(getDomain())). These are small but important semantic differences — the step would need a minor fix (call the page open/navigation method instead of shouldBeOpened, and use the correct openUrl API) to be correct.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then in the \"Weather\" checklist checked elements are:\n| Hot option |\n| Cold |",
+    "step_definition_id": 491,
+    "ground_truth_code": "    @Then(\"in the \\\\\"([^\\\\\"]*)\\\\\" checklist checked elements are:$\")\n    public static void isCheckBoxesChecked(String name, DataTable values) {\n        checklist(name).is().checked(values.values());\n    }",
+    "generated_code": "@Then(\"^in the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" checklist checked elements are:$\")\npublic static void inChecklistCheckedElementsAre(String name, DataTable values) {\n    checklist(name).is().checked(values.values().toArray(new String[0]));\n}",
+    "explanation": "Reused the project's checklist(name).is().checked(...) assertion pattern seen in existing step-defs. The DataTable is converted to a String[] (matching other steps that pass values.values().toArray(...)), producing a minimal implementation that asserts the checklist's checked items equal the provided rows (order-insensitive per the project's assertion helper).",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the intent and uses the same fluent API chain (checklist(name).is().checked(...)). The only substantive difference is that the ground-truth passes List<String> (values.values()), while the generated code converts that list to a String[] via toArray. If the checked(...) method accepts varargs (String...) or a String[] this is functionally equivalent; if the API only accepts a List<String> the generated code will fail to compile. The Cucumber regex/annotation is fine. Overall this is a minor mismatch that can be fixed easily, so it is a partial match.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When click on \"Jdi Logo\"",
+    "step_definition_id": 439,
+    "ground_truth_code": "    @When(\"^(?:I |)click on \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void click(String name) {\n        getUI(name, IClickable.class).click();\n    }",
+    "generated_code": "@When(\"^(?:I |)click on \\\"([^\\\"]*)\\\"$\")\npublic void click(String name) {\n    getUI(name, HasClick.class).click();\n}",
+    "explanation": "Reused the project's established pattern for element actions: use getUI(name, HasClick.class).click() as seen in other click-related steps (jsClick, doubleClick, rightClick). The step annotation matches the existing click-on regex so it will handle the provided step text (\"click on \\\"Jdi Logo\\\"\"). This is minimal and consistent with project conventions.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated glue captures the main intent: it binds the same step regex, calls getUI(...) and invokes click(). However it requests HasClick.class instead of the original IClickable.class. If HasClick is not the exact project API expected (or lacks the same contract), this will cause a type mismatch or behavioral difference. This is a small but important divergence — likely a one-line fix to use IClickable — so the implementation is a partial match rather than an exact match.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Your Name\" label text equals to \"Your name:\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" label text equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void labelTextEquals(String name, String expected) {\n    label(name).has().text(expected);\n}",
+    "explanation": "Reused existing project pattern for label assertions (see similar steps using label(name).has().text(...)). Implemented a generic step matching the quoted name and expected text and delegating to the project's label(...) helper which provides a .has().text(...) assertion. This mirrors minimal, existing step implementations in the codebase for consistency and reuse.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it locates the named label and asserts its text equals the expected string. Differences vs. the ground truth are minor API variants: the ground truth uses getUI(..., HasLabel.class).label().has().text(equalTo(value)) with a Hamcrest matcher, while the generated code calls label(name).has().text(expected) and passes a String directly. If the project's DSL supports text(String) (common in many test DSLs) and label(name) is a valid accessor, this will work exactly. If the framework expects a Matcher (as in the ground truth), the generated code would need to wrap the string with equalTo(...). Therefore this is a partial match requiring a small edit in the unlikely case the text(...) method requires a Matcher.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When click with JS on \"[value*='Red Button']\"",
+    "step_definition_id": 444,
+    "ground_truth_code": "    @When(\"^(?:I |)click with JS on \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void jsClick(String name) {\n        getUI(name, HasClick.class).click(JS);\n    }",
+    "generated_code": "@When(\"^click with JS on \\\"([^\\\"]*)\\\"$\")\npublic void clickWithJSOn(String selector) {\n    WebElement el = getDriver().findElement(By.cssSelector(selector));\n    jsExecute(\"arguments[0].click();\", el);\n}",
+    "explanation": "Chose a minimal implementation that finds the target by CSS and invokes the project's existing jsExecute utility to perform a JavaScript click (arguments[0].click()). This matches project patterns (use of getDriver() and jsExecute) and ensures the click fires even if a normal WebDriver click would fail. If the element isn't present, the underlying findElement will throw and fail the step clearly.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step does perform a JavaScript click on the target element (finds element by CSS selector and executes arguments[0].click()), so it captures the main intent. However it diverges from the project-specific implementation: the ground-truth uses getUI(name, HasClick.class).click(JS) (which likely provides element lookup abstraction, waiting, and other behaviors), while the generated code directly uses getDriver().findElement(By.cssSelector(...)) and jsExecute, bypassing those wrappers. The regex also omits the optional \"I \" prefix present in the ground-truth pattern. These differences could miss project-specific edge cases (non-CSS identifiers, waits, error handling) and therefore require minor edits in a real project.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then in the \"Weather\" checklist checked elements are:\n| Hot option |\n| Sunny |",
+    "step_definition_id": 491,
+    "ground_truth_code": "    @Then(\"in the \\\\\"([^\\\\\"]*)\\\\\" checklist checked elements are:$\")\n    public static void isCheckBoxesChecked(String name, DataTable values) {\n        checklist(name).is().checked(values.values());\n    }",
+    "generated_code": "@Then(\"^in \\\"([^\\\"]*)\\\" checklist checked elements are:$\")\npublic static void inChecklistCheckedElementsAre(String name, DataTable values) {\n    List<String> expected = values.values();\n    checklist(name).is().checked(containsInAnyOrder(expected.toArray(new String[0])));\n}",
+    "explanation": "Used existing project patterns found in CheckListSteps: consume a Cucumber DataTable via values.values(), then reuse the checklist(name).is().checked(...) assertion style (similar to .is().checked(hasSize(...)) and .is().selected(...)). containsInAnyOrder provides an order-insensitive comparison of expected vs actual checked items, matching the step intent to assert which items are checked.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match: The generated step captures the main intent — asserting that the named checklist contains the listed checked elements — and even allows for any order by using containsInAnyOrder. However it differs from the ground-truth call that passes a List<String> directly to checked(...). If the checklist(...).is().checked(...) API expects a collection/varargs of strings (as in the ground truth) and does not accept a Hamcrest Matcher, the generated code will not compile or will be incorrect. Even if matchers are supported, the behavior is slightly different (explicitly unordered). Small edits (either removing the matcher or providing an overload that accepts a Matcher) would be needed to make it correct.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Logout\" does not appear",
+    "step_definition_id": 500,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" does not appear$\")\n    public void isNotAppear(String name) {\n        uiAssert(name).notAppear();\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" does not appear$\")\npublic void isNotAppear(String name) {\n    uiAssert(name).notAppear(0);\n}",
+    "explanation": "Reused the project's existing uiAssert(...) pattern and its notAppear(int) assertion seen in other step definitions. Implemented a zero-second wait to perform an immediate absence check (matching the step wording that specifies non-appearance without a duration) and kept the method minimal and consistent with existing steps.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated code preserves the step intent (assert that the named element does not appear) and the step definition regex is correct. However it calls uiAssert(name).notAppear(0) instead of notAppear() as in the ground truth. That extra int argument may change semantics (e.g. a timeout of 0 vs default wait) or may not compile if no such overload exists. This is a minor but important discrepancy that requires a small fix (remove the argument or use the correct overload) to fully match the intended behavior.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "And I open \"Html5 Page\" page",
+    "step_definition_id": 436,
+    "ground_truth_code": "    @Given(\"^I open \\\\\"([^\\\\\"]*)\\\\\"(?: page|)$\")\n    public void iOpen(String pageName) {\n        if (pageName.startsWith(\"http\")) {\n            WebPage.openUrl(pageName);\n            return;\n        }\n        getPage(pageName).shouldBeOpened();\n    }",
+    "generated_code": "@Given(\"^I open \\\\\\\"([^\\\\\\\"]*)\\\\\\\"(?: page|)$\")\npublic void iOpen(String pageName) {\n    getPage(pageName).shouldBeOpened();\n}",
+    "explanation": "Matches existing project pattern (JDISteps). It resolves the human-readable page name via getPage(pageName) and waits/asserts the page is opened with shouldBeOpened(), the minimal implementation used elsewhere in the codebase.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match: The generated step implements the primary behavior for named pages by calling getPage(pageName).shouldBeOpened(), which matches the ground truth for non-URL page names (e.g., \"Html5 Page\"). However it omits the special-case handling for page names that are full URLs (pageName.startsWith(\"http\")) where the ground truth calls WebPage.openUrl(pageName). Therefore it will fail for steps that pass an HTTP/HTTPS URL. A small fix to add the URL branch would make it a correct implementation.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Multi Dropdown\" selected value is \"Steam\"",
+    "step_definition_id": 550,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" selected value is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void theSelectedValueIs(String name, String value) {\n        selectAssert(name).selected(value);\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" selected value is \\\"([^\\\"]*)\\\"$\")\npublic void theSelectedValueIs(String name, String value) {\n    multiDropDown(name).is().checked(value);\n}",
+    "explanation": "Reused the project's existing multiDropDown(name) factory and the fluent .is().checked(...) assertion (seen in MultiDropDownSteps) to verify the provided value is selected. The annotation pattern matches the Gherkin step structure and follows established step-definition style in the codebase.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step does attempt to assert a value for the named control, so it captures the main intent. However it uses multiDropDown(name).is().checked(value) instead of the ground-truth selectAssert(name).selected(value). The use of is().checked(...) typically applies to checkboxes/radios, not to select/multi-select controls, so the API and method name are likely incorrect and could fail at runtime. This would require a small edit (use the select/multi-select assertion API or a .selected(...) method) to be correct.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When input \"simple text\" in \"#your-name[placeholder='Input name']\"",
+    "step_definition_id": 445,
+    "ground_truth_code": "    @When(\"^(?:I |)input \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void inputText(String value, String name) {\n        input(name).input(value);\n    }",
+    "generated_code": "@When(\"^(?:I |)input \\\"([^\\\"]*)\\\" in \\\"([^\\\"]*)\\\"$\")\npublic void inputIn(String value, String locator) {\n    input(locator).setText(value);\n}",
+    "explanation": "Reused the project's existing pattern (input(name).setText(value)) found in other step definitions. This keeps the implementation minimal and consistent with project helpers that resolve UI elements by string identifiers (works for named elements or selector-like strings). The step regex matches both \"input ...\" and \"I input ...\" variants.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated glue matches the Gherkin intent: the step regex, parameter order, and locator/value usage are correct, and it will set the text into the element identified by the locator. However, it uses input(locator).setText(value) instead of the project's original input(name).input(value). That is a minor API mismatch — if setText exists and behaves the same, this is fine; if not, it will fail to compile or behave differently. Method names and parameter names are otherwise acceptable. Overall a partial match that likely needs a small edit to use the project's expected API.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Autumn Week\" min equals to \"2018-W35\"",
+    "step_definition_id": 510,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" min equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void attributeMinEquals(String name, String date) {\n        dateTimeSelector(name).is().min(date);\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" min equals to \\\"([^\\\"]*)\\\"$\")\npublic void minEquals(String name, String value) {\n    isAssert(name).attr(\"min\", value);\n}",
+    "explanation": "Reused the project's existing generic attribute-assertion pattern (isAssert(name).attr(...)) found in BDDUtils/stepdefs. This keeps the implementation minimal and consistent with other attribute checks (no need for a component-specific API).",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent — asserting that the element’s min equals the given value — but it uses a generic attr(\"min\", value) assertion on isAssert(name) rather than the domain-specific dateTimeSelector(name).is().min(date) used in the ground truth. That may be fine if the test framework expects a raw attribute string, but it could miss date-specific handling/normalization or other semantics performed by .min(date). Because it may require a minor change depending on the API (use dateTimeSelector and .min(...) or ensure attr compares normalized values), this is not an exact match.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Booking Time\" text contains \"11\"",
+    "step_definition_id": 462,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextContains(String name, String value) {\n        label(name).has().text(containsString(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" text contains \\\"([^\\\"]*)\\\"$\")\npublic void textContains(String name, String value) {\n    textAssert(name).text(containsString(value));\n}",
+    "explanation": "Used the existing project pattern (JDISteps.textContains) which resolves a UI element by friendly name via textAssert(name) and asserts its text with Hamcrest containsString(value). This minimal implementation matches the project's conventions and directly satisfies the step \"Then the \\\"Booking Time\\\" text contains \\\"11\\\"\".",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it asserts that the named element’s text contains the provided substring and uses containsString(value). The step regex will match the given Gherkin text. However it diverges from the ground-truth API (label(...).has().text(...)) by calling textAssert(name).text(...), which may not exist or behave differently in the project’s test API. That is a minor API mismatch/implementation detail rather than a semantic error, so the snippet would likely need only a small edit to use the project’s actual assertion helper. Hence a partial match.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When input \"Coconut\" in \"Ice Cream\"",
+    "step_definition_id": 445,
+    "ground_truth_code": "    @When(\"^(?:I |)input \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void inputText(String value, String name) {\n        input(name).input(value);\n    }",
+    "generated_code": "@When(\"^(?:I |)input \\\"([^\\\"]*)\\\" in \\\"([^\\\"]*)\\\"$\")\npublic void inputIn(String value, String name) {\n    input(name).setText(value);\n}",
+    "explanation": "Uses the project's established pattern (input(name).setText(value)) discovered in existing step defs and BDDUtils. The regex matches the given Gherkin form and follows the project's optional \"I \" prefix style; setText is the canonical minimal action for setting a single-line input's value.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step correctly matches the Gherkin regex, parameter order, and overall intent (it obtains the input by name and sets the provided value). The only substantive difference is calling input(name).setText(value) instead of input(name).input(value) as in the ground truth. If the project API does not expose setText, this is an incorrect method call; if setText is a valid equivalent, the implementation is fine. Method name differences are irrelevant. Small edit (use the correct API method) would make this exact.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Your Name\" text equals to \"simple text\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" text equals to \\\"([^\\\"]*)\\\"$\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "Reused the project's existing generic step implementation that looks up the element by name and asserts its text via textAssert(name).text(value). This leverages the project's waiting/assertion helpers and directly covers the provided step (\"Your Name\" / \"simple text\").",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step does assert that a named element’s text equals the given value (textAssert(name).text(value)), so it captures the main intent of the Gherkin step. However it differs from the ground-truth implementation in important ways: the ground-truth targets a labeled UI element via getUI(name, HasLabel.class).label().has().text(equalTo(value)), whereas the generated code uses a generic textAssert helper and its annotation pattern omits the word \"label\". This may be acceptable if textAssert is implemented to target the same labeled component, but it is a semantic deviation from the ground-truth approach (no explicit HasLabel check, different matcher usage). Minor changes or confirmation of textAssert behavior would be needed to ensure full equivalence.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "When I open \"Contacts Page\" page",
+    "step_definition_id": 436,
+    "ground_truth_code": "    @Given(\"^I open \\\\\"([^\\\\\"]*)\\\\\"(?: page|)$\")\n    public void iOpen(String pageName) {\n        if (pageName.startsWith(\"http\")) {\n            WebPage.openUrl(pageName);\n            return;\n        }\n        getPage(pageName).shouldBeOpened();\n    }",
+    "generated_code": "@When(\"^I open \\\\\\\"([^\\\\\\\"]*)\\\\\\\" page$\")\npublic void iOpenPage(String pageName) {\n    getPage(pageName).shouldBeOpened();\n}",
+    "explanation": "This follows existing project patterns: use getPage(pageName).shouldBeOpened() (seen in JDI step examples) to resolve and open a named page. It’s minimal and relies on the project/JDI-provided page lookup and shouldBeOpened() check already used elsewhere in the codebase.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match — The generated step captures the main intent: it opens the named page by calling getPage(pageName).shouldBeOpened(), and the regex matches the provided Gherkin text. However it diverges from the ground truth in two ways: (1) it omits the special-case handling for page names that are URLs (the ground truth calls WebPage.openUrl when pageName starts with \"http\"), and (2) the regex is stricter (requires the trailing \" page\") whereas the ground-truth regex allowed an optional \" page\". The annotation difference (@When vs @Given) is only stylistic and not functionally important. These omissions mean this implementation would fail for URL inputs and is less flexible, so it is a partial but not exact match.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Html5 Page.Colors\" text equals to \"Red\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" text equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "Reused the project's existing generic step implementation that asserts exact text equality (textAssert(name).text(value)). This matches the project's patterns and is the minimal correct glue for the given Gherkin step.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step matches the Gherkin text and clearly attempts the same assertion (that the named element’s text equals the given value). However it uses a different API: the ground-truth specifically targets a label via getUI(..., HasLabel.class).label().has().text(equalTo(value)), while the generated code calls textAssert(name).text(value). If textAssert(name).text(value) is implemented to target the same UI element and perform an equality check, this is fine. If not (e.g. it targets a different component type, or uses a different comparison semantics), it could be incorrect. Overall it captures the main intent but may need a small API adjustment or verification of textAssert behavior.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Ice Cream\" text equals to \"Coconut\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" text equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "Reused the project's existing generic implementation found in JDISteps.java: it delegates to textAssert(name).text(value), which uses the project's UI assertion helpers to verify exact text equality. This is the minimal, consistent implementation for the given step.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial Match: The generated step handler captures the main intent — asserting that the named element’s text equals the expected value — and the regex will match the provided Gherkin step. However it differs from the ground-truth implementation in important ways: the ground-truth specifically targets a UI label via getUI(..., HasLabel.class).label().has().text(equalTo(value)), whereas the generated code uses a generic textAssert(name).text(value) helper. That may be fine if textAssert performs a strict equality assertion, but it could be a semantic mismatch if textAssert has different behavior (e.g. sets text, returns a value, or uses a different comparison). Also the ground-truth enforces the element has label capability; the generated code does not. These differences mean the generated code likely needs verification or minor edits to ensure it uses the correct project API and asserts equality in the same way.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "And the \"Html5 Page.Colors\" contains \"Yellow\" radio button",
+    "step_definition_id": 558,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" contains \\\\\"([^\\\\\"]*)\\\\\" radio button$\")\n    public void theContainsRadioButton(String name, String value) {\n        radioButtons(name).is().values(hasItem(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" contains \\\\\\\"([^\\\\\\\"]*)\\\\\\\" radio button$\")\npublic void theContainsRadioButton(String name, String value) {\n    radioButtons(name).has().values(hasItem(value));\n}",
+    "explanation": "Used the project's existing naming and regex conventions (same pattern as other radio steps). Chose radioButtons(name).has().values(hasItem(value)) to assert the option exists without checking enabled/disabled state, matching similar usages in the codebase.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the main intent — it asserts that the named radio-button group contains a radio with the given value — and the step signature/parameters are correct. However it uses .has().values(...) instead of the original .is().values(...). If the project's DSL expects .is() (as in the ground-truth) then .has() may be the wrong API (or not exist), causing a compile-time or behavioral difference. This is a small API mismatch that is easily fixed, so this is a partial match rather than an exact implementation.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the lines in the \"Text Area\" are equal\n| test 111 11 1 |\n| test2 |\n| test 3 |",
+    "step_definition_id": 603,
+    "ground_truth_code": "    @Then(\"^the lines in the \\\\\"([^\\\\\"]*)\\\\\" are equal$\")\n    public void linesInTextAreaAreEqual(String name, DataTable providedLines) {\n        List<String> fixedLines = providedLines.values().stream().map(s -> {\n            if (s == null) {\n                return \"\";\n            } else {\n                return s;\n            }\n        }).collect(Collectors.toList());\n        textArea(name).has().lines(fixedLines);\n    }",
+    "generated_code": "@Then(\"^the lines in the \\\"([^\\\"]*)\\\" are equal$\")\npublic void theLinesInAreEqual(String name, DataTable values) {\n    List<String> expected = values.asList(String.class);\n    textArea(name).has().lines(expected.toArray(new String[0]));\n}",
+    "explanation": "I reused the project's TextArea API (textArea(name).has().lines(...)) discovered in the codebase and converted the single-column DataTable to a List<String> using DataTable.asList(String.class). This produces a minimal, order-sensitive exact comparison of the textarea lines to the Gherkin table rows, matching existing project patterns.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it reads the table lines into a list of strings and asserts the text area lines equal the expected. However, it differs in two minor but practical ways from the ground truth: (1) the ground truth passes a List<String> to lines(...), while the generated code converts the list to a String[] — this may be fine if lines(...) has a varargs/array overload but will fail to compile if it only accepts a List. (2) the ground truth maps potential null table entries to empty strings; the generated code uses DataTable.asList(...) and does not perform that mapping (though for typical non-null Gherkin cells this is unlikely to matter). These are small issues that would likely require a minor edit depending on the textArea API, so this is a partial match.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When click on \"Blue Button\"",
+    "step_definition_id": 439,
+    "ground_truth_code": "    @When(\"^(?:I |)click on \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void click(String name) {\n        getUI(name, IClickable.class).click();\n    }",
+    "generated_code": "@When(\"^(?:I |)click on \\\"([^\\\"]*)\\\"$\")\npublic void click(String name) {\n    getUI(name, HasClick.class).click();\n}",
+    "explanation": "Reused the established project pattern from JDISteps.java: locate the UI element via getUI(name, HasClick.class) and invoke click(). This matches existing click/doubleClick/rightClick step implementations and provides a minimal, consistent action for the step.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step preserves the intent: the same Cucumber regexp and a click(name) method that retrieves a UI element and calls click(). However it requests HasClick.class instead of the original IClickable.class. If HasClick is an equivalent interface exposing click(), this is fine; otherwise it will cause a type/behavior mismatch or compile error. Overall it captures the main behavior but may require a small fix (use IClickable or a compatible interface).",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Volume\" attribute \"max\" equals to \"100\"",
+    "step_definition_id": 472,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" attribute \\\\\"([^\\\\\"]*)\\\\\" equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void attributeEquals(String name, String attrName, String attrValue) {\n        isAssert(name).attr(attrName, attrValue);\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" attribute \\\"([^\\\"]*)\\\" equals to \\\"([^\\\"]*)\\\"$\")\npublic void attributeEquals(String name, String attrName, String value) {\n    isAssert(name).attr(attrName, equalTo(value));\n}",
+    "explanation": "I chose a generic attribute assertion using the existing isAssert(name).attr(...) pattern (seen in JDISteps). The step matches the project style (uses \"equals to\" wording like other steps) and uses equalTo(...) matcher to compare the attribute string value exactly, which fits the \"max\" = \"100\" check.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step preserves the intended semantics (it asserts that the named attribute equals the given value). However it replaces the plain String expected value with a Hamcrest matcher equalTo(value). This is acceptable only if isAssert(...).attr(...) has an overload that accepts a Matcher; if it expects a raw String the code will not compile. The change also introduces an external Hamcrest dependency. Functionally correct in many test APIs, but may require a minor edit (use plain value or ensure Matcher overload/import) — hence a partial match.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"[value*='Red Button']\" text equals to \"Big Red Button-Input\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" text equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void textEquals(String name, String value) {\n    try {\n        textAssert(name).text(value);\n    } catch (AssertionError e) {\n        isAssert(name).attr(\"value\", value);\n    }\n}",
+    "explanation": "Reuses the project's existing \"the \"<name>\" text equals to \"<value>\"\" step pattern. It first asserts visible text via textAssert(name).text(value) (works for general elements) and falls back to asserting the value attribute via isAssert(name).attr(\"value\", value) to handle input elements (matching the selector [value*='Red Button']). This keeps the implementation minimal and consistent with existing BDDUtils/JDISteps helpers.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent — it attempts to assert the element's text via textAssert(name).text(value) and the step regex will match the Gherkin. However it deviates from the ground-truth behavior in important ways: it swallows an AssertionError and then checks the element's \"value\" attribute as a fallback (isAssert(name).attr(\"value\", value)), which is not equivalent to asserting a label's visible text and may hide real failures. It also does not use the project’s label/HasLabel API as in the ground truth. With small edits (remove the catch or rethrow, and/or assert label text rather than attribute), the code would be correct.",
+    "partial_category": "CONDITION_MISMATCH"
+  },
+  {
+    "step": "Then the \"Autumn Week\" text equals to \"2018-W40\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" text equals to \\\"([^\\\"]*)\\\"$\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "Reused the existing project pattern for \"the \"<name>\" text equals to \"<value>\"\" which delegates to textAssert(name).text(value). This covers both visible text and input-value-backed controls via the project's assertion helpers and matches the provided Gherkin step exactly.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step matches the provided Gherkin and clearly intends to assert that the named element’s text equals the expected value (textAssert(name).text(value)). However it differs from the ground-truth implementation which explicitly targets a HasLabel UI element and uses a Hamcrest equality matcher (getUI(..., HasLabel.class).label().has().text(equalTo(value))). The generated code likely works if textAssert(...).text(...) performs an equality check and can handle label elements, but that behavior is not guaranteed from the snippet. Therefore it captures the main intent but may miss the explicit label-typing or exact-match semantics of the original—needs minor verification/adjustment in some contexts.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When input \"Input text\" in \"Your Name\"",
+    "step_definition_id": 445,
+    "ground_truth_code": "    @When(\"^(?:I |)input \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void inputText(String value, String name) {\n        input(name).input(value);\n    }",
+    "generated_code": "@When(\"^(?:I |)input \\\\\\\"([^\\\\\\\"]*)\\\\\\\" in \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void inputInField(String value, String name) {\n    input(name).setText(value);\n}",
+    "explanation": "Matches the project's existing pattern for set-text steps and reuses the input(name).setText(...) helper found in the codebase. The regex allows optional leading 'I ' and correctly escapes quotes to capture the text and field name.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial Match. The generated step definition correctly matches the Gherkin (regex, parameters and order are correct) and clearly implements the intended intent (entering text into a named input). The only substantive difference is the API call: the ground-truth uses input(name).input(value) while the generated uses input(name).setText(value). If setText(...) exists and behaves equivalently in the project API this is fine; otherwise it will either not compile or change behavior. Method name differences are irrelevant. Recommend aligning the call to the project API (use input(...).input(...) if that is the expected method) to make it an exact match.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Text Area\" text matches to \".*jedi power\"",
+    "step_definition_id": 463,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text matches to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextMatchRegex(String name, String regex) {\n        label(name).has().text(matchesPattern(regex));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" text matches to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void textMatchRegex(String name, String regex) {\n    textAssert(name).text(matchesPattern(regex));\n}",
+    "explanation": "Reused the existing project pattern from JDISteps: it looks up the element via textAssert(name) and asserts with matchesPattern(regex). This is the minimal, canonical implementation for a \"text matches regex\" Then-step in the codebase.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it asserts that the named element’s text matches the provided regex using matchesPattern(regex). The step annotation also matches the provided Gherkin step. However it uses textAssert(name).text(...) instead of the project API used in the ground truth (label(name).has().text(...)) and omits the intermediate .has() call. That may be fine if a textAssert helper exists, but could be an API mismatch in many projects. Small edits (adjusting to the actual project helper or adding .has()) would make this an exact match.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Red Button\" text equals to \"Big Red Button-Input\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" text equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "Reused the project's existing minimal pattern for text equality steps (found in JDISteps). It uses the BDD utility textAssert(name).text(value) DSL, which matches the project's conventions and handles both plain-string and matcher-based assertions. This keeps the implementation minimal and consistent with other step definitions.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial Match. The generated step regex matches the Gherkin and the implementation clearly attempts to assert that the named element’s text equals the expected value (textAssert(name).text(value)), so it captures the main intent. However it differs from the ground-truth approach which explicitly retrieves a HasLabel UI component and uses a matcher-based equality check. The generated code uses a different API (textAssert) and doesn’t explicitly ensure the element has a label capability or use an equality matcher; depending on the project helpers this may be fine, but it could also assert the wrong property or be less strict. Minor adjustments or verification of textAssert semantics would be needed for full correctness.",
+    "partial_category": "CONDITION_MISMATCH"
+  },
+  {
+    "step": "Then the \"Disabled File Input\" text equals to \"\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" text equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "This reuses the project's established pattern for text equality checks (textAssert(name).text(value)) and the same step-regex used elsewhere. It's the minimal implementation required to assert the Disabled File Input's displayed text equals the expected string (\"\" in the scenario).",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step pattern correctly matches the provided Gherkin and performs a text equality assertion, so it captures the main intent. However it diverges from the ground-truth implementation which explicitly asserts the component's label (using HasLabel and label().has().text(equalTo(...))). The generated code calls textAssert(name).text(value) which likely asserts the element's own text rather than its label; if textAssert does not target the label, this will be incorrect. Because of that potential semantic difference (and the change from \"label text\" to just \"text\"), the implementation may require a small fix to target the label specifically to fully match the intended behavior.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Blue Button\" text equals to \"BIG BLUE BUTTON\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" text equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "Repository already contains a generic step that matches this Gherkin pattern. call_bdd_retriever returned the existing step pattern and implementation, and call_project_retriever confirmed textAssert(name).text(...) is the project helper that resolves a named UI element and asserts its visible text. I reused that minimal, idiomatic implementation to keep the step concise and consistent with the codebase.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step correctly matches the Gherkin line and expresses the same high-level intent: assert that the named UI element’s text equals the given value. However it uses a different API (textAssert(name).text(value)) than the ground-truth (getUI(..., HasLabel.class).label().has().text(equalTo(value))). That may be acceptable if textAssert(name).text(value) performs an equality assertion, but the generated code does not enforce that the target implements HasLabel and it omits the explicit matcher usage (equalTo). Because of these API differences and the uncertainty whether textAssert.text performs the same checks/semantics, this is a partial match that likely needs a quick verification or tiny adjustment.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Your Name\" text equals to \"Lorem\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"the {string} text equals to {string}\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "Reused the project's existing text-assert helper (textAssert(name).text(...)) as shown in prior step-definitions. I used a Cucumber expression (the {string} text equals to {string}) for a minimal, clear implementation that directly matches the Gherkin step and delegates assertion to the shared utility.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it asserts that the named UI element’s text equals the given value. It matches the Gherkin step pattern and calls a (presumably) assertion helper textAssert(name).text(value), which likely performs an equality check. However, it deviates from the ground-truth implementation that explicitly targets a labeled UI element via getUI(name, HasLabel.class).label().has().text(equalTo(value)) and uses an explicit matcher (equalTo). The generated code relies on an assumed helper method whose exact semantics are not shown—if textAssert.text(...) does not perform an exact-equality assertion (or does not operate on the same UI/label API), the behavior could differ. Small adjustments or verification of textAssert semantics would be needed to guarantee exact parity.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Ice Cream\" placeholder equals to \"Ice cream\"",
+    "step_definition_id": 466,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" placeholder equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void placeholderEquals(String name, String placeholder) {\n        isAssert(name).attr(\"placeholder\", placeholder);\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\"]*)\\\" placeholder equals to \\\"([^\\\"]*)\\\"$\")\npublic void placeholderEqualsTo(String name, String value) {\n    isAssert(name).attr(\"placeholder\", equalTo(value));\n}",
+    "explanation": "Reused existing project patterns: locate the control via isAssert(name) (from BDDUtils) and assert its placeholder attribute. This matches other placeholder/assertion steps found (placeholderContains, placeholderMatchRegex) and uses Hamcrest equalTo for exact equality as required.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step matches the Gherkin intent (it targets the \"placeholder\" attribute for the given element name) and the step regex and parameters are fine. However it passes a Hamcrest Matcher (equalTo(value)) rather than the raw String used in the ground-truth implementation. If isAssert(...).attr(...) expects a String (as in the ground truth) this will not compile or behave incorrectly; if attr is overloaded to accept a Matcher then the code is fine. Also equalTo requires the appropriate static import. Small edits (use the raw string or ensure Matcher-compatible overload and imports) would make this exact.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Given I open \"Contact Form Page\"",
+    "step_definition_id": 435,
+    "ground_truth_code": "    public void iMOpenSite() {\n        openUrl(getDomain());\n    }\n\n    @Given(\"^I open \\\\\"([^\\\\\"]*)\\\\\"(?: page|)$\")\n    public void iOpen(String pageName) {",
+    "generated_code": "@Given(\"^I open \\\"([^\\\\\"]*)\\\"(?: page|)$\")\npublic void iOpen(String pageName) {\n    if (pageName.startsWith(\"http\")) {\n        WebPage.openUrl(pageName);\n        return;\n    }\n    getPage(pageName).shouldBeOpened();\n}",
+    "explanation": "Matches the existing project pattern found in JDISteps: handle absolute URLs with WebPage.openUrl(pageName) and resolve named pages via getPage(pageName).shouldBeOpened(). This keeps the implementation minimal and consistent with the framework used in the repository.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step largely captures the main intent: it handles both absolute URLs and named pages. It routes URL strings to an openUrl call and otherwise resolves the named page. However, it uses WebPage.openUrl (a static call) which may not match the project API used in the ground truth (openUrl(getDomain()) was an instance/static helper in the original), and it calls getPage(pageName).shouldBeOpened() rather than explicitly opening the page. Depending on the framework, shouldBeOpened may only assert that the page is open (not navigate to it), so this could fail to perform the actual navigation expected by \"I open ...\". These differences are minor if shouldBeOpened performs navigation and WebPage.openUrl exists, but otherwise require changes—hence a partial match.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "When I open \"Bootstrap Page\" page",
+    "step_definition_id": 436,
+    "ground_truth_code": "    @Given(\"^I open \\\\\"([^\\\\\"]*)\\\\\"(?: page|)$\")\n    public void iOpen(String pageName) {\n        if (pageName.startsWith(\"http\")) {\n            WebPage.openUrl(pageName);\n            return;\n        }\n        getPage(pageName).shouldBeOpened();\n    }",
+    "generated_code": "@When(\"^I open \\\"([^\\\"]*)\\\"(?: page|)$\")\npublic void iOpen(String pageName) {\n    getPage(pageName).shouldBeOpened();\n}",
+    "explanation": "Reused the project's existing step pattern for opening pages and the established page-resolver call getPage(pageName).shouldBeOpened() (as seen in JDISteps). This keeps the implementation minimal, consistent with other steps, and works for the provided step text (\"Bootstrap Page\") and any other page name.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent for named pages (e.g., \"Bootstrap Page\") by calling getPage(pageName).shouldBeOpened(), so it will work for typical page names. However it omits the special-case behavior in the ground-truth implementation that handles pageName values starting with \"http\" by calling WebPage.openUrl(pageName). As a result, the generated code will fail to open raw URLs and therefore does not fully implement the original step semantics. (The annotation difference (@Given vs @When) is not functionally problematic for the provided Gherkin.)",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Pirate\" in \"Dress Code\" is selected",
+    "step_definition_id": 517,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\" is selected$\")\n    public void theInIsSelected(String textValue, String name) {\n        dropdown(name).is().selected(textValue);\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" in \\\"([^\\\"]*)\\\" is selected$\")\npublic void isSelectedIn(String value, String name) {\n    menu(name).is().selected(value);\n}",
+    "explanation": "Matched the project pattern for two-argument checks (value in control) and reused the existing menu(...) API (menu(name).is().selected(value)). I removed the literal 'menu' token from the regex to match the provided Gherkin phrasing exactly while keeping the minimal, consistent assertion implementation used elsewhere in the codebase.",
+    "llm_judge_score": 2.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it binds the same regex, takes the same parameters in the same order, and calls an is().selected(value) check. However it uses menu(name) instead of dropdown(name) from the ground-truth implementation. If the project’s API expects dropdown() for this element type, using menu() is incorrect and will fail (or target a different widget). This is a small but significant API mismatch — easy to fix by replacing menu(...) with dropdown(...). Apart from that, the implementation is acceptable.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Multi Dropdown\" label text equals to \"Multi dropdown:\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" label text equals to \\\"([^\\\"]*)\\\"$\")\npublic void labelTextEquals(String name, String value) {\n    label(name).has().text(value);\n}",
+    "explanation": "I followed the existing project patterns found by the retriever: the label steps use label(name).has().text(...) (see label text contains and matches implementations). For an exact-equals assertion the minimal, consistent implementation is label(name).has().text(value). The step annotation regex matches the style used in other @Then label steps.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the intended behavior (verifies that the named label’s text equals the provided value) and is close to the ground truth. However it deviates in two small ways that may break compilation/semantics in this codebase: the ground-truth uses getUI(..., HasLabel.class).label().has().text(equalTo(value)) (i.e. a Hamcrest matcher), whereas the generated code calls label(name).has().text(value) passing a raw String. If the framework’s .text(...) overload expects a Matcher<String>, the generated code will not compile or will not perform the strict equality check. The use of label(name) instead of getUI(...) is likely acceptable if label(...) is a project helper returning the same UI element; if not, that is another minor mismatch. Overall this is a partial match that needs a small edit (wrap value with equalTo(...) or use the expected API) to be correct.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "And I open \"Html5 Page\"",
+    "step_definition_id": 435,
+    "ground_truth_code": "    public void iMOpenSite() {\n        openUrl(getDomain());\n    }\n\n    @Given(\"^I open \\\\\"([^\\\\\"]*)\\\\\"(?: page|)$\")\n    public void iOpen(String pageName) {",
+    "generated_code": "@Given(\"^I open \\\\\\\"([^\\\\\\\"]*)\\\\\\\"(?: page|)$\")\npublic void iOpen(String pageName) {\n    if (pageName.startsWith(\"http\")) {\n        WebPage.openUrl(pageName);\n        return;\n    }\n    getPage(pageName).shouldBeOpened();\n}",
+    "explanation": "Reused the existing project convention found in JDISteps: for full URLs call WebPage.openUrl(url), otherwise resolve a named page via getPage(name).shouldBeOpened(). The annotation pattern matches both \"I open \"Name\"\" and \"I open \"Name\" page\" as used elsewhere in the codebase.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent: it treats full URLs differently and delegates to a page object for named pages. However it has two practical issues that may prevent correct behavior without edits: (1) it calls WebPage.openUrl(pageName) — the ground-truth code used openUrl(getDomain()) so this API may not exist or be inconsistent with project utilities, and (2) for named pages it calls getPage(pageName).shouldBeOpened(), which typically asserts the page is open rather than performing navigation; the expected behavior for an \"I open ...\" step is usually to open/navigate to the page (e.g. getPage(...).open() or openUrl(...)). It also does not handle the empty/no-page case that the ground-truth helper openUrl(getDomain()) may cover. With small edits (use correct open URL utility and call the page open method or ensure shouldBeOpened performs navigation) this would be correct.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "When input in the \"Text Area\" lines\n| test 111 11 1 |\n| test2 |\n| test 3 |",
+    "step_definition_id": 600,
+    "ground_truth_code": "    @When(\"^(?:I |)input in the \\\\\"([^\\\\\"]*)\\\\\" lines$\")\n    public void inputIn(String name, List<String> lines) {\n        textArea(name).setLines(lines.toArray(new String[0]));\n    }",
+    "generated_code": "@When(\"^(?:I |)input in the \\\"([^\\\"]*)\\\" lines$\")\npublic void inputLines(String name, DataTable providedLines) {\n    List<String> lines = providedLines.values().stream()\n        .map(s -> s == null ? \"\" : s)\n        .collect(Collectors.toList());\n    String joined = String.join(\"\\n\", lines);\n    input(name).setText(joined);\n}",
+    "explanation": "Reuses existing project patterns: converts the DataTable to a List<String> mapping nulls to empty strings (as other step defs do) and then sets the textarea/input content by joining lines with '\\n' via input(name).setText(...). This replaces existing content so the textarea exactly matches the provided rows.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent—put the provided table rows into the named text area—but it differs in important ways from the ground-truth implementation:\n\n- It uses providedLines.values().stream() which is suspicious: DataTable API normally exposes asList()/asLists()/cells(), and values() may not return a List<String>. This can cause a compile/runtime error or produce incorrect elements.\n- It joins rows into a single string with '\\n' and calls input(name).setText(joined) instead of using textArea(name).setLines(linesArray). While functionally similar in many contexts, this relies on a different API and on newline semantics (platform newline differences, trailing newline handling) and may not be equivalent for the project's textArea/input abstraction.\n- It maps nulls to empty strings which is reasonable, but the conversion approach is different from directly using the provided List<String>.\n\nWith small edits (use providedLines.asList(), or extract each cell properly, and preferably call the same textArea(name).setLines API or ensure setText behavior matches), this would implement the intended behavior.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then in the \"Weather\" checklist checked elements are:\n| Rainy day |\n| Sunny |",
+    "step_definition_id": 491,
+    "ground_truth_code": "    @Then(\"in the \\\\\"([^\\\\\"]*)\\\\\" checklist checked elements are:$\")\n    public static void isCheckBoxesChecked(String name, DataTable values) {\n        checklist(name).is().checked(values.values());\n    }",
+    "generated_code": "@Then(\"^in the \\\"([^\\\"]*)\\\" checklist checked elements are:$\")\npublic static void inTheChecklistCheckedElementsAre(String name, DataTable values) {\n    List<String> expected = values.values();\n    checklist(name).is().checked(hasSize(expected.size()));\n    for (String value : expected) {\n        checklist(name).is().selected(containsString(value.trim()));\n    }\n}",
+    "explanation": "I followed existing project patterns (CheckListSteps) which use checklist(name).is().checked(hasSize(...)) to assert the number of checked items and checklist(name).is().selected(containsString(...)) to assert each expected label is selected. This ensures the checked elements exactly match the provided table (same items and same count) while reusing the repository's Checklist API.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated code captures the intent to verify checked items (it checks the count and asserts each expected label appears among selected items), but it does not implement the ground-truth semantics which assert the exact set of checked elements. Problems: it only asserts size (not exact membership/exclusivity), it uses containsString (substring matching) which is weaker than exact equality, and it calls .selected(...) instead of .checked(...), so it may use the wrong API. As written it would allow extra or mismatched checked items and produce false positives. Small edits (use checklist(name).is().checked(values) or assert exact membership) would be required.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When click with JS on \"Red Button\"",
+    "step_definition_id": 444,
+    "ground_truth_code": "    @When(\"^(?:I |)click with JS on \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void jsClick(String name) {\n        getUI(name, HasClick.class).click(JS);\n    }",
+    "generated_code": "@When(\"^(?:I |)click with JS on \\\"([^\\\"]*)\\\"$\")\npublic void clickWithJSOn(String name) {\n    getUI(name, UIElement.class).jsExecute(\"click()\");\n}",
+    "explanation": "I used the project's getUI(...) lookup (seen in existing click steps) and the UIElement.jsExecute(...) call (used in tests) to perform a JavaScript click. The step regex accepts an optional leading 'I ' to match common step variants and keeps the implementation minimal by delegating to the framework's jsExecute(\"click()\") on the located UI element.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the main intent — performing a JavaScript click on the named UI element — and the step regex matches correctly. However it diverges from the project's original API: the ground-truth uses getUI(name, HasClick.class).click(JS), while the generated code calls getUI(name, UIElement.class).jsExecute(\"click()\"). That may be functionally equivalent in many setups, but it bypasses the HasClick abstraction (which may encapsulate waits, logging, or platform-specific behavior) and uses a raw jsExecute invocation whose exact JS string may be incorrect (often frameworks expect e.g. arguments[0].click() or a different invocation context). Because of those API/behavior differences and potential edge cases, this is a partial match that would likely need a small edit to align with project conventions.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When set text \"Input text\" in \"#your-name\"",
+    "step_definition_id": 448,
+    "ground_truth_code": "    @When(\"^(?:I |)set text \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void setText(String value, String name) {\n        input(name).setText(value);\n    }",
+    "generated_code": "@When(\"^(?:I |)set text \\\\\\\"([^\\\\\\\"]*)\\\\\\\" in \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void setText(String value, String name) {\n    input(name).input(value);\n}",
+    "explanation": "Reused the project's existing input(...) helper (returns IsInput) and its input(value) method — consistent with other step definitions (e.g., the existing \"input \\\"...\\\" in \\\"...\\\"\" step). This provides a minimal, robust implementation that clears/sets text according to the project's UI element API and matches the Gherkin step pattern.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated glue correctly matches the Gherkin pattern and passes the right parameters to the step method, so the main intent is captured. However it calls input(name).input(value) instead of input(name).setText(value) as in the ground-truth API. That method-name mismatch will likely cause a compile/runtime error or incorrect behavior; it's a small fix (rename method call to setText) so this is a partial match rather than an exact one.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "And the \"Ice Cream\" text equals to \"Coconut\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\\\\\"]*)\\\" text equals to \\\"([^\\\\\\\"]*)\\\"$\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "I followed existing project patterns discovered via the BDD retriever and project search: the repository already provides a BDDUtils.textAssert(name) helper and a matching step implementation for generic \"the \\\"<control>\\\" text equals to \\\"<value>\\\"\" steps. This implementation is minimal, matches the project's style, and delegates the assertion to the existing textAssert(...).text(...) API.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial Match: The generated step matches the Gherkin text and performs a text equality assertion (textAssert(name).text(value)), so it captures the main intent. However it differs from the ground-truth in important ways: the ground-truth targets a label-specific API (getUI(name, HasLabel.class).label()...) while the generated code uses a generic textAssert, potentially applying to different element types. The ground-truth also uses a Hamcrest matcher (equalTo) and explicit label interface validation; those specifics are not preserved. Functionally it will likely work for asserting text in many cases, but it deviates from the original label-specific semantics and may miss interface checks or edge cases.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "And the \"Height\" number selector max is \"2.5\"",
+    "step_definition_id": 540,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector max is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void getMax(String name, String value) {\n        numberSelector(name).has().max(is(Double.valueOf((value))));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" number selector max is \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void getMax(String name, String value) {\n    isAssert(name).attr(\"max\", value);\n}",
+    "explanation": "Reusable project helper isAssert(name).attr(...) already asserts element attributes (used in existing steps). Using it is minimal and reliable to verify the number-selector's HTML 'max' attribute equals the expected string (e.g., \"2.5\") without depending on a possibly missing .has().max API on NumberSelector.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated code asserts an attribute named \"max\" equals the given string, which captures the main intent of checking the number selector's max value. However it diverges from the ground-truth in important ways: it uses a generic isAssert(...) call instead of numberSelector(...), and it treats the value as a string rather than converting to Double and doing a numeric comparison. That can cause false negatives (e.g. formatting differences like \"2.50\" vs \"2.5\") or type-related mismatches. Small edits (use numberSelector/is().max/is(Double.valueOf(value)) or convert to a numeric comparison) would make it correct.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When select \"Coconut\" field from \"Ice Cream\"",
+    "step_definition_id": 446,
+    "ground_truth_code": "    @When(\"^(?:I |)select \\\\\"([^\\\\\"]*)\\\\\" field from \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void select(String value, String name) {\n        getUI(name, ISelector.class).select(value);\n    }",
+    "generated_code": "@When(\"^select \\\\\\\"([^\\\\\\\"]*)\\\\\\\" field from \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void selectFieldFrom(String value, String name) {\n    try {\n        combobox(name).select(value);\n    } catch (Throwable e) {\n        input(name).input(value);\n    }\n}",
+    "explanation": "I used the project's existing helpers discovered by the retrievers: combobox(name).select(value) (for datalist/combobox-style controls) with a fallback to input(name).input(value) (for inputs bound to a datalist). The step annotation matches the Gherkin phrase and the implementation follows established patterns in the codebase (ComboboxSteps and JDISteps helpers) while keeping the method minimal and robust.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it selects the given value from the named UI field and matches the step signature. However it deviates from the ground-truth implementation in important ways: it attempts combobox(name).select(value) and then falls back to input(name).input(value) in a broad catch(Throwable). That adds behavior not present in the original (typing into an input as a fallback) and the broad Throwable catch can mask real errors. Also it relies on different UI accessors (combobox/input) rather than the single ISelector abstraction. These are minor-to-moderate deviations — the code would likely work in many cases but should be tightened (narrow the exception, confirm fallback is desired) to fully match the intended semantics.",
+    "partial_category": "OVER_IMPLEMENTATION"
+  },
+  {
+    "step": "Then the \"Html5 Page.Colors\" text equals to \"Blue\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" text equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "This implementation matches an existing project step (found in JDISteps) that asserts an element's visible text. It reuses the project's textAssert(name).text(value) helper to perform the exact equality check, keeping the step minimal and consistent with existing patterns.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it matches the Gherkin step and asserts that the named element's text equals the expected value. However it uses a different helper API (textAssert(name).text(value)) instead of the explicit HasLabel/label().has().text(equalTo(...)) used in the ground-truth, so there is slight uncertainty about exact assertion semantics (e.g., equality vs contains or different component type). No major logic error, but not a guaranteed exact match to the original implementation — small adjustments might be needed depending on project APIs.",
+    "partial_category": "CONDITION_MISMATCH"
+  },
+  {
+    "step": "When click on \"Red Button\"",
+    "step_definition_id": 439,
+    "ground_truth_code": "    @When(\"^(?:I |)click on \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void click(String name) {\n        getUI(name, IClickable.class).click();\n    }",
+    "generated_code": "@When(\"^(?:I |)click on \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void click(String name) {\n    getUI(name, HasClick.class).click();\n}",
+    "explanation": "This reuses the existing JDISteps pattern found in the codebase: delegate to getUI(name, HasClick.class).click() so the step supports both \"I click on\" and \"click on\" forms and aligns with other click-related step implementations.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step correctly captures the intent—retrieving a UI element by name and invoking click()—and the step regex matches the Gherkin. However it uses HasClick.class instead of the ground-truth IClickable.class. If HasClick is not the actual project API (or does not expose the expected click() contract), this will cause a compile/runtime mismatch. If HasClick is an alias or compatible interface that defines click(), the code is fine; otherwise a small edit to use IClickable (or the correct project interface) is required.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "And the \"Red Button\" text equals to \"Big Red Button-Input\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" text equals to \\\"([^\\\"]*)\\\"$\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "Used the project's existing pattern: textAssert(name).text(value) (found in BDDUtils) and the same regex as other 'text equals to' step definitions. This is minimal and matches the provided Gherkin step exactly.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it asserts that the named element’s text equals the expected value and the regex matches the provided Gherkin step. However it diverges from the ground-truth implementation in important ways: the ground truth targets a labelled component via getUI(..., HasLabel.class).label().has().text(equalTo(value)), while the generated code calls textAssert(name).text(value) — a different API that may check generic element text rather than the label-specific text. The generated regex also omits the word \"label\" (which matches the actual Gherkin used here, but is not the same as the ground-truth step). These differences could be acceptable depending on project helpers, but they may miss label-specific semantics or error reporting. Small adjustments or verification of textAssert semantics would be needed for full correctness.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Height\" label text equals to \"Height (metres):\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" label text equals to \\\"([^\\\"]*)\\\"$\")\npublic void labelTextEquals(String name, String expected) {\n    label(name).has().text(expected);\n}",
+    "explanation": "Uses the project's label(name) resolver and the existing .has().text(...) assertion pattern (consistent with other label/text steps) to perform an exact text equality check with minimal implementation.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the intended behavior: it locates the named label and asserts its text equals the expected string. However it deviates from the ground-truth implementation by calling label(name).has().text(expected) rather than using getUI(..., HasLabel.class).label().has().text(equalTo(value)). This may be fine if the project DSL supports passing a String to text(...) (performing an equality check), but if the API expects a Hamcrest matcher (equalTo(...)) or requires the explicit getUI lookup, the generated code will not compile or behave incorrectly. Overall it implements the main intent but may require a small adjustment to match the project's exact API.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Party Time\" text equals to \"2017-05-10T00:00\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"the {string} text equals to {string}\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "Reuses the existing textAssert(name).text(value) helper already used in the project’s JDISteps implementation to assert control text/value. The step signature mirrors the original step and keeps the implementation minimal and consistent with other steps.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent — asserting that a named UI element’s text equals the given value — and the step pattern will match the Gherkin. However it uses a different helper (textAssert(name).text(value)) instead of the project’s explicit HasLabel.label().has().text(equalTo(value)). That may change the target (component text vs label text) or assertion semantics depending on the test framework API. Also it omits the explicit matcher usage (equalTo) used in the ground-truth. Small adjustments or verification of textAssert’s behavior are likely needed for full correctness.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "And the \"Jdi Text\" text contains \"Powerful Framework for UI\"",
+    "step_definition_id": 462,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextContains(String name, String value) {\n        label(name).has().text(containsString(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" text contains \\\"([^\\\"]*)\\\"$\")\npublic void textContains(String name, String value) {\n    textAssert(name).text(containsString(value));\n}",
+    "explanation": "Reused the project's existing pattern: locate the element via textAssert(name) and assert its text contains the expected substring using Hamcrest's containsString. This matches the existing similar step implementation found in the codebase and provides the minimal, idiomatic glue code for the requested Gherkin step.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it matches the Gherkin step text pattern and asserts that the named element’s text contains the given substring (uses containsString(value)). However it deviates from the ground-truth project API usage: the ground truth uses label(name).has().text(containsString(value)), while the generated code calls textAssert(name).text(containsString(value)). This is a minor API mismatch — textAssert(...) may not exist or may require a different assertion chaining (e.g., .has().text(...)). Overall it would likely work after small edits to align with the project assertion API, so it is a partial match.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Volume\" attribute \"min\" equals to \"10\"",
+    "step_definition_id": 472,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" attribute \\\\\"([^\\\\\"]*)\\\\\" equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void attributeEquals(String name, String attrName, String attrValue) {\n        isAssert(name).attr(attrName, attrValue);\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" attribute \\\"([^\\\"]*)\\\" equals to \\\"([^\\\"]*)\\\"$\")\npublic void attributePropertyEquals(String name, String property, String value) {\n    String actual = core(name).getAttribute(property);\n    if (actual == null) {\n        throw new AssertionError(String.format(\"Attribute '%s' of '%s' is missing\", property, name));\n    }\n    try {\n        double expectedNum = Double.valueOf(value);\n        double actualNum = Double.valueOf(actual);\n        org.junit.Assert.assertEquals(expectedNum, actualNum, 0.0);\n    } catch (NumberFormatException e) {\n        org.junit.Assert.assertEquals(value, actual);\n    }\n}",
+    "explanation": "I used the project's existing pattern for attribute access (core(name).getAttribute(property)) and a robust assertion strategy: try numeric comparison (Double) first, falling back to string equality if parsing fails. This mirrors other numeric steps in the codebase (which use Double.valueOf) and ensures clear failures if the attribute is missing or values differ.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match. The generated code captures the main intent: it retrieves the named element’s attribute and asserts it equals the expected value, and it handles the case where the attribute is missing. However it departs from the ground-truth implementation in important ways: it uses core(name).getAttribute(...) instead of the project-specific isAssert(name).attr(...) helper (this may not exist in the project or may bypass framework-specific assertion logging/behaviors), and it changes semantics by attempting numeric comparison when strings parse as numbers rather than performing a simple string equality. The numeric comparison uses a delta of 0.0 (strict equality) which is fine but is a behavioral change. Overall, the step would likely work in many environments but may require minor edits to match project APIs and intended assertion semantics.",
+    "partial_category": "CONDITION_MISMATCH"
+  },
+  {
+    "step": "When input \"Vanilla\" in \"Ice Cream\"",
+    "step_definition_id": 445,
+    "ground_truth_code": "    @When(\"^(?:I |)input \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void inputText(String value, String name) {\n        input(name).input(value);\n    }",
+    "generated_code": "@When(\"^(?:I |)input \\\"([^\\\"]*)\\\" in \\\"([^\\\"]*)\\\"$\")\npublic void input(String value, String name) {\n    input(name).setText(value);\n}",
+    "explanation": "Chose a regex-style @When annotation consistent with existing project steps. The step resolves the named UI element via the project's input(name) helper (BDDUtils.input) and calls setText(value) to clear any existing text and enter the provided value — matching the intended behavior and reusing established helper methods found in the codebase.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step correctly matches the Gherkin regex and captures the two parameters in the right order; it performs the intended action of putting text into the named input. The only deviation is the API call: ground truth calls input(name).input(value) while the generated code uses input(name).setText(value). This is likely a minor API-name difference — semantically equivalent in many frameworks — but could be incorrect if the project API only defines input(...). Thus it captures the main intent but may require a small edit to match the actual element API.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the page scrolled by \"5\" px right",
+    "step_definition_id": 598,
+    "ground_truth_code": "    @Then(\"^the page scrolled by \\\\\"([0-9]+)\\\\\" px right$\")\n    public void pageScrolledRight(int x) {\n        int execResult = getInt(jsExecute(\"return Math.ceil(window.scrollX);\"));\n        assertThat(execResult, greaterThan(SCROLLX + x-2));\n        assertThat(execResult, lessThan(SCROLLX + x+1));\n    }",
+    "generated_code": "@Then(\"^the page scrolled by \\\"([0-9]+)\\\" px right$\")\npublic void pageScrolledRight(int x) {\n    int execResult = getInt(jsExecute(\"return window.scrollX;\"));\n    assertThat(execResult, greaterThan(SCROLLX + x - 2));\n    assertThat(execResult, lessThan(SCROLLX + x + 1));\n}",
+    "explanation": "Mirrors the existing vertical-scroll assertion (pageScrolledDown) pattern found in the project: read current horizontal scroll via jsExecute(\"return window.scrollX;\"), convert to int with getInt(...), and assert it increased by the expected amount relative to SCROLLX with the same small tolerance used for vertical checks.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the main intent (it executes JS to read window.scrollX and asserts the scroll moved by ~x pixels to the right) and uses the same assertion bounds as the ground truth. However it omits Math.ceil(window.scrollX) and instead returns window.scrollX directly. If jsExecute/getInt truncates a fractional scrollX, the value can be one less than the ceiling and cause flaky or failing assertions for subpixel/ fractional scroll positions. This is a minor but important behavioral difference — the code is close and would likely work often, but can fail intermittently; adding Math.ceil (or otherwise rounding up) is needed for an exact match.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Html5 Page.Colors\" consists of next values:\n| Red | Green | Blue | Yellow |",
+    "step_definition_id": 557,
+    "ground_truth_code": "    public void theConsistOfNextValues(String name, DataTable values) {\n        radioButtons(name).has().values(values.values());\n    }\n\n    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" contains \\\\\"([^\\\\\"]*)\\\\\" radio button$\")\n    public void theContainsRadioButton(String name, String value) {",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" consists of next values:$\")\npublic void theConsistsOfNextValues(String name, DataTable values) {\n    radioButtons(name).is().values(org.hamcrest.Matchers.containsInAnyOrder(values.values().toArray(new String[0])));\n}",
+    "explanation": "Used the project pattern for radio button assertions (radioButtons(name).is().values(...)). To assert the control \"consists of\" the exact set, I applied a containsInAnyOrder Hamcrest matcher on the DataTable values (converted to String[]). This follows existing step implementations that use .values(...) with Hamcrest matchers and mirrors the minimal style used elsewhere in the repo.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the main intent: it asserts the radio button values match the table provided. It also produces a matching step regex and converts the DataTable values into an array for a Hamcrest matcher. However it deviates in two meaningful ways from the ground-truth behavior: it uses is().values(org.hamcrest.Matchers.containsInAnyOrder(...)) instead of has().values(list), making the assertion order-insensitive (containsInAnyOrder) where the original likely expected the exact set/order. The change from has() to is() and the use of a Hamcrest matcher may be acceptable if the API supports that overload, but could be incompatible if the radioButtons(...).values(...) API expected a List<String> (or ordered comparison). These differences are minor if order doesn’t matter, but could be incorrect otherwise, so this is a partial match.",
+    "partial_category": "CONDITION_MISMATCH"
+  },
+  {
+    "step": "Then the \"Ice Cream\" label text equals to \"Choose your lovely icecream\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" label text equals to \\\"([^\\\"]*)\\\"$\")\npublic void labelTextEquals(String name, String value) {\n    label(name).has().text(equalTo(value));\n}",
+    "explanation": "Reused the project's existing pattern for label assertions (see labelTextContains and labelTextMatchRegex). For exact equality I used the Hamcrest equalTo matcher via label(name).has().text(equalTo(value)) which aligns with the ITextAssert API and provides a strict equality check for the label text.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it asserts that the named label's text equals the expected value using equalTo(value). However, it differs from the ground truth in how the UI element is retrieved. The ground truth explicitly uses getUI(name, HasLabel.class).label() to obtain a HasLabel instance, whereas the generated code calls label(name) directly. If a label(name) helper exists in the test framework and returns the same label object, the implementation is correct. If not, this will cause a compile/runtime error or require a small edit to use getUI(...) as in the original. Thus it likely needs minor adjustment depending on project APIs.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "And click on \"Red Button\"",
+    "step_definition_id": 439,
+    "ground_truth_code": "    @When(\"^(?:I |)click on \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void click(String name) {\n        getUI(name, IClickable.class).click();\n    }",
+    "generated_code": "@When(\"^(?:I |)click on \\\"([^\\\"]*)\\\"$\")\npublic void click(String name) {\n    getUI(name, HasClick.class).click();\n}",
+    "explanation": "Reused the existing project pattern (seen in jsClick, doubleClick, rightClick) that resolves a friendly name via getUI(name, HasClick.class) and invokes .click(). The step annotation uses the same regex form used elsewhere to match both \"click on \\\"Name\\\"\" and \"I click on \\\"Name\\\"\"; this is the minimal implementation consistent with the codebase conventions.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step preserves the intent: it matches the same Gherkin pattern and invokes getUI(...).click(), so the main behavior is captured. However it uses a different interface (HasClick.class) instead of the original IClickable.class. If HasClick is not the intended project API (or not equivalent to IClickable), this is an incorrect type and may fail to compile or bind to the correct UI element. With a small edit to use the original IClickable (or confirm HasClick is equivalent), the step would be correct. Hence this is a partial match.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Height\" number selector step is \"0.2\"",
+    "step_definition_id": 541,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector step is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void getStep(String name, String value) {\n        numberSelector(name).has().step(is(Double.valueOf((value))));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" number selector step is \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void numberSelectorStepIs(String name, String value) {\n    isAssert(name).attr(\"step\", value);\n}",
+    "explanation": "Reused the project's generic attribute assertion (isAssert(name).attr(...)) shown in existing step definitions. This keeps the implementation minimal and consistent with other steps (e.g., attributeEquals) and directly verifies the input's \"step\" attribute equals the expected value.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent — it asserts the element’s \"step\" attribute equals the supplied value — but it uses isAssert(name).attr(\"step\", value) which likely compares strings. The ground-truth explicitly checks a numeric double (Double.valueOf(value)) via the numberSelector API and a matcher, so the generated code may fail if the project expects a numeric comparison or a specific numberSelector/assertion API. To be correct it should convert the value to a Double or use the numberSelector().has().step(is(Double.valueOf(value))) style assertion. Regex and method signature are acceptable.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Birth Date\" text equals to \"1985-06-18\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" text equals to \\\"([^\\\"]*)\\\"$\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "Reused the project's existing generic step implementation that asserts a UI element's text equals the expected value (calls BDDUtils.textAssert(name).text(value)). This directly covers the step for \"Birth Date\" -> \"1985-06-18\" while staying minimal and consistent with other step defs.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step matches the Gherkin string and clearly asserts that the named element’s text equals the given value, so it captures the main intent. However it diverges from the ground-truth implementation which explicitly targets a HasLabel and uses the label().has().text(equalTo(...)) assertion chain. The generated textAssert(name).text(value) may be functionally equivalent in this project, but that is not proven here — it could target the wrong UI facet (element body text vs label) or use a different assertion mechanism. Minor adjustments might be needed if the project expects the HasLabel path or a Hamcrest equality check. Overall a correct but not exact match.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Autumn Week\" text contains \"W40\"",
+    "step_definition_id": 462,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextContains(String name, String value) {\n        label(name).has().text(containsString(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" text contains \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void textContains(String name, String value) {\n    textAssert(name).text(containsString(value));\n}",
+    "explanation": "Reused the existing project pattern for \"the \"<name>\" text contains \"<value>\"\" steps. This minimal implementation delegates to the project's textAssert(name).text(containsString(value)) helper, matching other step definitions found in the codebase and providing a clear contains assertion for \"Autumn Week\" containing \"W40\".",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it matches the Gherkin step text and asserts that the named element’s text contains the given substring (uses containsString(value)). However it calls textAssert(name).text(...) instead of the ground-truth label(name).has().text(...). That API difference may be fine if textAssert(...).text(...) performs an assertion, but it could also be semantically different (missing a .has() or using a different assertion helper). Minor API adjustment may be needed, so this is a partial match rather than an exact one.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Multi Dropdown\" contains items:\n| Disabled | Wood | Steam | Electro | Metalic |",
+    "step_definition_id": 555,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" contains items:$\")\n    public void theContainsItems(String name, DataTable values) {\n        selectAssert(name).values(containsInAnyOrder(values.values().toArray(new String[0])));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" contains items:$\")\npublic void theContainsItems(String name, DataTable values) {\n    selectAssert(name).values(hasItems(values.values().toArray(new String[0])));\n}",
+    "explanation": "Reused existing project patterns: selectAssert(name).values(...) accepts Hamcrest matchers. For multiple expected items provided as a DataTable, convert values.values() to a String[] and use hasItems(...) to assert the dropdown contains those labels. The step annotation matches the given Gherkin phrase.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the main intent (it asserts that the select contains the listed items) and the signature/regex and DataTable handling are correct. However it uses Hamcrest hasItems(...) which only checks that the collection contains the specified items (a superset check) rather than containsInAnyOrder(...), which the ground truth uses to require an exact match (same elements, any order, and multiplicities). That makes the generated assertion weaker and can pass when extra unexpected items are present. A small fix—replacing hasItems with containsInAnyOrder and importing the proper Hamcrest matcher—would make it correct.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Month Date\" text equals to \"2018-10\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\"]*)\\\" text equals to \\\"([^\"]*)\\\"$\")\npublic void textEqualsTo(String name, String value) {\n    label(name).has().text(value);\n}",
+    "explanation": "Reused the existing label(name).has().text(...) pattern found in JDISteps for text assertions. This is the minimal implementation to assert exact equality of the visible text for the named UI element (matches other step-definition styles in the codebase).",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it asserts that a named label’s text equals the expected value and its regex matches the provided Gherkin step. However it differs from the ground-truth in a few minor ways: the ground-truth explicitly obtains the UI as HasLabel (getUI(name, HasLabel.class)) and uses a Hamcrest matcher (text(equalTo(value))), while the generated code calls label(name).has().text(value) directly. That may be fine if a label(name) helper exists and text(String) is supported, but it omits the explicit type-check and uses a different matcher style. These are small deviations that may require minor edits depending on the project API, so this is a partial (close) match.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Given I should be logged in",
+    "step_definition_id": 432,
+    "ground_truth_code": "    @Given(\"^I should be logged in$\")\n    public void iShouldBeLogin() {\n        String url = WebPage.getUrl();\n        if (!url.contains(\"https://jdi-testing.github.io/jdi-light/\")\n                || url.contains(\"issue\")) {\n            homePage.open();\n        }\n        if (userName.isHidden()) {\n            if (loginForm.isHidden()) {\n                userIcon.click();\n            }\n            loginForm.submit(DEFAULT_USER);\n        }\n    }",
+    "generated_code": "@Given(\"^I should be logged in$\")\npublic void iShouldBeLoggedIn() {\n    try {\n        if (!SiteJdi.userName.isDisplayed()) {\n            SiteJdi.profilePhoto.click();\n            SiteJdi.loginForm.submit();\n        }\n    } catch (Exception e) {\n        SiteJdi.profilePhoto.click();\n        SiteJdi.loginForm.submit();\n    }\n}",
+    "explanation": "I reused the project's SiteJdi helpers discovered in the codebase: SiteJdi.userName (login indicator), SiteJdi.profilePhoto (to open the login form) and SiteJdi.loginForm (to submit credentials). The step checks if the userName is visible and only performs the click+submit sequence when not logged in, keeping the implementation minimal and aligned with existing patterns (profilePhoto click + loginForm.submit()). The try/catch covers cases where the visibility check may throw, ensuring the login attempt is still made.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the high-level intent — if the user name is not visible, open the profile/login and submit the login form — but it omits several important behaviors from the ground truth:\n\n- Missing URL/navigation check: The ground truth ensures the browser is on the application home page (and opens it if not). The generated code never verifies or opens the correct page.\n- Missing credentials: The ground truth calls loginForm.submit(DEFAULT_USER) to provide credentials. The generated code calls submit() with no arguments, which may not log in with the intended test user.\n- Visibility logic differences: Ground truth checks isHidden() and additionally checks if the login form is hidden before clicking the user icon. Generated code always clicks profilePhoto before submitting (aside from the try path) and uses isDisplayed(), which may invert semantics depending on the element API.\n- Broad exception handling: The generated catch unconditionally clicks and submits, which can mask failures and cause unintended side effects.\n\nWith small edits (add URL check/open, pass DEFAULT_USER to submit, check loginForm visibility before clicking, and avoid swallowing exceptions), the generated code would likely satisfy the step.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Text Area\" text equals to \"Draft text\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" text equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "Reused the existing project convention for generic text equality checks (textAssert(name).text(value)) demonstrated in the repo. This is the minimal, direct implementation for the Given step and aligns with other step definitions in the codebase.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it binds the name and expected value and calls an assertion helper to verify the element's text (textAssert(name).text(value)). The regex and method signature match the Gherkin step. However, it diverges from the ground-truth implementation which explicitly retrieves a HasLabel UI object and uses a matcher (equalTo) for the assertion. The generated code relies on a different helper API (textAssert) whose exact behavior/semantics (e.g., matcher usage, targetting a label vs other text-bearing widgets, error reporting) may differ. This is likely usable with small adjustments but is not a guaranteed exact match to the original implementation — hence a partial match.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the page scrolled by \"10\" px down",
+    "step_definition_id": 597,
+    "ground_truth_code": "    @Then(\"^the page scrolled by \\\\\"([0-9]+)\\\\\" px down$\")\n    public void pageScrolledDown(int y) {\n        int execResult = getInt(jsExecute(\"return window.scrollY;\"));\n        assertThat(execResult, greaterThan(SCROLLY + y-2));\n        assertThat(execResult, lessThan(SCROLLY + y+1));\n    }",
+    "generated_code": "@Then(\"^the page scrolled by \\\\\\\"([0-9]+)\\\\\\\" px down$\")\npublic void pageScrolledDown(int x) {\n    int execResult = getInt(jsExecute(\"return Math.ceil(window.scrollY);\"));\n    assertThat(execResult, greaterThan(SCROLLY + x-2));\n    assertThat(execResult, lessThan(SCROLLY + x+1));\n}",
+    "explanation": "Mirrors the existing 'page scrolled by \"...\" px right' implementation: reads the vertical scroll (window.scrollY via jsExecute/getInt), compares to the SCROLLY baseline with the same +/- tolerance bounds to allow small differences.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent (it reads window.scrollY and asserts the scroll moved roughly by the given amount using the same assertion bounds). However it changes the JS to Math.ceil(window.scrollY) which can alter behavior at floating-point boundaries and make the assertion flaky or fail when window.scrollY is slightly greater than the expected integer (ceil could bump it to expected+1 and violate the upper bound). The parameter name change (x vs y) is harmless. To fully match the ground truth, remove Math.ceil and return the raw window.scrollY as in the original.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When input \"simple text\" in \"#your-name\"",
+    "step_definition_id": 445,
+    "ground_truth_code": "    @When(\"^(?:I |)input \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void inputText(String value, String name) {\n        input(name).input(value);\n    }",
+    "generated_code": "@When(\"^(?:I |)input \\\"([^\\\\\"]*)\\\" in \\\"([^\\\\\"]*)\\\"$\")\npublic void input(String value, String name) {\n    input(name).setText(value);\n}",
+    "explanation": "Reused the project pattern (input(name).setText(value)) found in existing step defs (setText/sendKeys). The annotation regex follows existing style to accept optional leading \"I \" and capture the quoted value and locator. This is minimal and consistent with other helpers (BDDUtils.input/getUI) discovered in the codebase.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step does capture the main intent: it binds the same regex and calls a helper to put the given value into the named input. However it differs from the ground-truth in important ways: it calls setText(value) instead of input(value). If the project's control API expects input(...).input(...), replacing it with setText may be incorrect (or may be fine if setText is the correct method) — this is an API mismatch risk. Also the step method was renamed to input (vs inputText) which is harmless functionally but could shadow/overload helper names in some contexts. Overall it likely implements the intended behavior with a small API-name difference, so it’s a partial match that may need a minor edit to use the correct control method.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Accept Conditions\" is selected",
+    "step_definition_id": 464,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" is selected$\")\n    public void isSelected(String name) {\n        selectedAssert(name).selected();\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" is selected$\")\npublic static void theIsSelected(String name) {\n    JDISteps.isSelected(name);\n}",
+    "explanation": "Reuses the existing JDISteps.isSelected(String) helper found in the codebase (JDISteps) so the step simply delegates the selection assertion to the project's central helper. This matches existing patterns (e.g., MenuSteps/DropdownSteps) that use a quoted-label \"the \\\"<label>\\\" is selected\" annotation and keeps the implementation minimal and consistent with other step defs.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent (it delegates a name to a check that something is selected), but it differs from the ground-truth in important ways: the ground-truth calls selectedAssert(name).selected(), while the generated code delegates to JDISteps.isSelected(name) — which may be fine only if JDISteps.isSelected performs the same assertion. The generated method is declared static; Cucumber step methods are typically instance methods and making it static can interfere with DI/lifecycle or test frameworks. Because of these differences the step would likely need small changes (use the project assertion utility or ensure JDISteps.isSelected does the same and make the method non-static) before being fully correct.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Ice Cream\" text equals to \"\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\\\\\\\\\"]*)\\\\\\\" text equals to \\\\\\\"([^\\\\\\\\\\\\\\\"]*)\\\\\\\"$\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "Reused the existing project step pattern for exact text equality (found by the BDD retriever). It delegates to the textAssert(name).text(value) fluent API (from BDDUtils) to perform an exact match; this handles the empty-string expectation correctly and keeps the implementation minimal.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it asserts that the named element’s text equals the expected value and the step annotation corresponds to the provided Gherkin sentence. However it differs from the ground-truth implementation in important ways: the ground truth explicitly obtains a HasLabel UI element and performs a Hamcrest equalTo assertion (getUI(name, HasLabel.class).label().has().text(equalTo(value))); the generated code uses a textAssert(name).text(value) helper which may be equivalent in behavior but relies on a different API and omits the explicit HasLabel/type check. Also the ground-truth step name included “label text” while the generated pattern uses just “text” (which matches the provided Gherkin but deviates from the original binding). These differences mean the glue is likely usable but may require small edits or verification against the project’s assertion helpers to be fully correct.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Ice Cream\" selected value is \"Coconut\"",
+    "step_definition_id": 550,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" selected value is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void theSelectedValueIs(String name, String value) {\n        selectAssert(name).selected(value);\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" selected value is \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void theSelectedValueIs(String name, String value) {\n    combobox(name).is().selected(value);\n}",
+    "explanation": "I used the project's combobox API (combobox(name).is().selected(value)) because the retriever showed combobox helpers and an existing pattern that asserts selected text. I added a step annotation pattern that matches the provided Gherkin exactly and implemented the minimal assertion using the existing helper so it integrates with the project's assertion DSL.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step implements the main intent: it asserts that the control named by 'name' has the given selected value. However it uses a different API (combobox(name).is().selected(value)) than the ground-truth (selectAssert(name).selected(value)). That is likely functionally equivalent in many frameworks, but could be incorrect if the project expects selectAssert or if combobox/is()/selected(...) is not available or targets a different widget. Small adjustments may be needed to match the project's actual assertion API, so this is a partial but close match.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When input \"simple text\" in \"Your Name\"",
+    "step_definition_id": 445,
+    "ground_truth_code": "    @When(\"^(?:I |)input \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void inputText(String value, String name) {\n        input(name).input(value);\n    }",
+    "generated_code": "@When(\"^input \\\"([^\\\"]*)\\\" in \\\"([^\\\"]*)\\\"$\")\npublic void inputIn(String value, String name) {\n    input(name).setText(value);\n}",
+    "explanation": "Used the existing project pattern that gets an input by name (input(name)) and calls setText(...) to replace the field content (matches requirement to replace, not append). The step annotation matches the exact Gherkin phrase. This mirrors similar step implementations found in the codebase (setText/sendKeys examples).",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the main intent: it binds the two quoted parameters and calls an API on input(name) to set the text. It will match the provided Gherkin step (which doesn't include the optional \"I \" prefix), so the annotation is acceptable for this specific step, and the method signature is fine.\n\nHowever, it differs from the ground-truth implementation in important ways: the ground truth calls input(name).input(value) while the generated code calls input(name).setText(value). If the project API expects .input(...) (as in the ground truth), using .setText(...) will fail to compile or not have the intended effect. Also the generated regex omits the optional leading \"I \" allowed by the ground-truth pattern (minor issue but reduces generality).\n\nOverall: correct intent but uses a potentially incorrect API method and slightly different regex—requires a small edit to match the real project API (or confirm that setText exists).",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Multi Dropdown\" selected values:\n| Electro | Metalic |",
+    "step_definition_id": 547,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" selected values:$\")\n    public void theSelectedValues(String name, DataTable values) {\n        multiDropDown(name).is().checked(values.values());\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" selected values:\")\npublic void theSelectedValues(String name, DataTable values) {\n    selectAssert(name).values(containsInAnyOrder(values.values().toArray(new String[0])));\n}",
+    "explanation": "Reused existing project patterns: selectAssert(name).values(...) accepts a Hamcrest matcher. Converted the DataTable to a String[] via values.values().toArray(new String[0]) and used containsInAnyOrder(...) to assert the multiselect contains exactly the provided items regardless of order — matching similar step implementations found in the codebase.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent — it asserts that the named select contains the listed values (and uses containsInAnyOrder, so it ignores ordering which is reasonable). It correctly converts the DataTable to a String array and calls an assertion on the select values.\n\nDifferences / minor issues:\n- The ground-truth used a domain-specific API (multiDropDown(name).is().checked(...)). The generated code uses selectAssert(name).values(...). This may be fine if selectAssert.values accepts a Hamcrest matcher, but could be incompatible if the project API expects a list/other type.\n- The generated regex is missing the end-anchor ($) used in the ground truth. This is usually harmless but slightly less strict.\n\nOverall it likely implements the intended assertion with minor API/regex differences; small edits may be required to match the project's assertion API exactly.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When send keys \"simple text\" to \"Your Name\"",
+    "step_definition_id": 440,
+    "ground_truth_code": "    @When(\"^(?:I |)send keys \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void sendKeys(String value, String name) {\n        input(name).sendKeys(value);\n    }",
+    "generated_code": "@When(\"^send keys \\\"([^\\\"]*)\\\" to \\\"([^\\\"]*)\\\"$\")\npublic void sendKeysTo(String value, String name) {\n    input(name).input(value);\n}",
+    "explanation": "Reuses existing input(name).input(value) helper (found in project step definitions and BDDUtils) which resolves the UI element by mapped name/label and simulates typing. This matches established patterns (input/setText) and implements the intended \"send keys\" behavior with minimal code.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Captures the main intent: it looks up the input by name and passes the value. However it calls input(name).input(value) instead of the expected input(name).sendKeys(value). That likely uses the wrong API (and may not compile if no input(...) method exists on the returned object), so a small fix is required. The step regex is acceptable for the provided Gherkin. Overall a partial match that needs minor correction.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Text Area\" minimal length equals \"10\"",
+    "step_definition_id": 604,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" minimal length equals \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void minLengthEquals(String name, int minLength) {\n        textArea(name).is().minlength(is(minLength));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" minimal length equals \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void minLengthEquals(String name, String minLength) {\n    isAssert(name).attr(\"minlength\", minLength);\n}",
+    "explanation": "I used the project’s existing generic attribute-check pattern (isAssert(name).attr(...)) rather than assuming a dedicated minlength API because the repo shows attribute assertions are the common, minimal approach and no direct .minlength(...) method was found. This keeps the implementation small, reusable, and consistent with other step definitions.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent (assert the element’s minlength equals the supplied value) but differs from the ground-truth in ways that may matter: it accepts minLength as String rather than int and uses a generic isAssert(name).attr(\"minlength\", minLength) call instead of the element-specific textArea(...).is().minlength(is(minLength)) fluent API. Using attr with a String might work if the test framework compares attribute strings, but it is less specific (not explicitly targeting a Text Area API) and may miss type/matching semantics expected by the original helper. Small edits (convert to int or use the textArea/minlength API) would make it exact.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "Then the \"Text Area\" label text equals to \"Text example:\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" label text equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void labelTextEquals(String name, String expectedText) {\n    label(name).has().text(expectedText);\n}",
+    "explanation": "Reused the project's existing pattern label(name).has().text(...) (seen in label text contains and checklist equality steps) to perform an exact equality check. The step annotation pattern matches the project's Gherkin style for label steps.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it selects the named label and asserts its text equals the provided value. However it differs from the ground-truth in two small ways that may matter depending on the project API:\n\n- The ground truth uses getUI(name, HasLabel.class).label().has().text(equalTo(value)) (a Hamcrest matcher). The generated code uses label(name).has().text(expectedText) and passes a String directly. If the framework provides an overload text(String) that asserts equality, this is functionally equivalent. If the API expects a Matcher (text(Matcher<String>)), the generated code will not compile or will be incorrect.\n\n- The ground-truth obtains the UI via getUI(...), while the generated code calls a helper label(name). This is likely a valid shorthand, but depends on existing helper methods.\n\nBecause these are minor/conditional issues and the core behavior (assert label text equals expected) is preserved, this is a partial match that would typically be correct after a small edit or confirmed API compatibility.",
+    "partial_category": "PARAMETER_MISMATCH"
+  },
+  {
+    "step": "When input \"Chocolate\" in \"Ice Cream\"",
+    "step_definition_id": 445,
+    "ground_truth_code": "    @When(\"^(?:I |)input \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void inputText(String value, String name) {\n        input(name).input(value);\n    }",
+    "generated_code": "@When(\"^(?:I |)input \\\"([^\\\"]*)\\\" in \\\"([^\\\"]*)\\\"$\")\npublic void inputIn(String value, String name) {\n    uiAssert(name).displayed();\n    input(name).setText(value);\n}",
+    "explanation": "Reused existing project patterns: wait for visibility with uiAssert(name).displayed() (seen in JDISteps) and set the control value with input(name).setText(value) (canonical method used across input-related steps). The step regex follows the project's style (allowing optional \"I \") and provides a minimal, reliable implementation for both text inputs and controls whose input wrapper handles selects/comboboxes in the JDI UI layer.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated glue captures the main intent — it locates the named input and sets its value — so it would perform the step in normal cases. Differences from the ground truth: it adds a uiAssert(name).displayed() check (an extra assertion that may fail earlier if the element is not visible) and uses input(name).setText(value) instead of input(name).input(value). These are minor semantic deviations: the extra assertion is usually harmless or desirable, and setText is likely equivalent to input in most page object APIs, but could behave differently (e.g., triggering events, typing vs direct set). Overall this is a partial match that would likely work but might need a small adjustment if the project expects the original input(...) semantics or should avoid the visibility assertion.",
+    "partial_category": "OVER_IMPLEMENTATION"
+  },
+  {
+    "step": "Then the \"Jdi Title\" text equals to \"JDI TESTING PLATFORM\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" text equals to \\\"([^\\\"]*)\\\"$\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "Reused the project's existing, minimal pattern for element text equality: it delegates to BDDUtils.textAssert(name).text(value), which matches project conventions and provides an exact-text assertion for the given \"Jdi Title\" -> \"JDI TESTING PLATFORM\" step.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it matches the Gherkin text and performs a text assertion for the named UI element. The regex fits the step and the call textAssert(name).text(value) likely checks equality, so it would often behave correctly. However, it diverges from the ground-truth implementation by not using the explicit getUI(..., HasLabel.class).label().has().text(equalTo(...)) flow. That means it relies on a different helper API (textAssert) whose exact semantics (strict equality vs contains/other comparison) and applicability to the same UI types are not guaranteed. Because of that uncertainty and the API difference, this is a partial match that may need small adjustments to ensure identical behavior.",
+    "partial_category": "CONDITION_MISMATCH"
+  },
+  {
+    "step": "Then the \"Color Picker\" label text equals to \"Select a color\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" label text equals to \\\"([^\\\"]*)\\\"$\")\npublic void labelTextEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "Project canonical style uses textAssert(name).text(value) for exact text equality assertions. This step follows the existing pattern and provides a minimal, consistent implementation for the \"label text equals to\" verification.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it asserts that the named component’s text equals the expected value and the step signature is correct. However it uses a different helper API (textAssert(name).text(value)) instead of the ground-truth getUI(..., HasLabel.class).label().has().text(equalTo(value)). That may be fine if textAssert targets the label text and performs an equality check, but it could miss the explicit HasLabel semantics or locate a different element (e.g., the component itself rather than its label). Because the generated code may require a project-specific helper that behaves equivalently, this is a partial match — likely correct with small verification/adjustment but not guaranteed exact.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"#your-name\" text equals to \"Input text\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" text equals to \\\"([^\\\"]*)\\\"$\")\npublic void textEquals(String name, String value) {\n    textAssert(name).text(value);\n}",
+    "explanation": "Reused the existing project pattern for text equality steps (see project examples). It delegates to textAssert(name).text(value), leveraging the project's ITextAssert/BDDUtils helpers so the step works for inputs or other text-bearing UI elements with minimal, consistent implementation.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent: it matches the Gherkin phrase and asserts that the named element's text equals the expected value. However, it diverges from the ground-truth implementation which explicitly targets a labeled UI element via HasLabel and uses the project's fluent assertion API (getUI(...).label().has().text(equalTo(...))). The generated code uses textAssert(name).text(value) — this may be equivalent in many codebases, but it omits the explicit HasLabel usage and the Hamcrest equality check, so it could miss some semantics or type-safety expected by the project's UI API. Hence it’s a partial match that likely needs minor adjustment or verification against the real project helpers.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "When set text \"Input text\" in \"Your Name\"",
+    "step_definition_id": 448,
+    "ground_truth_code": "    @When(\"^(?:I |)set text \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void setText(String value, String name) {\n        input(name).setText(value);\n    }",
+    "generated_code": "@When(\"^(?:I |)set text \\\"([^\\\"]*)\\\" in \\\"([^\\\"]*)\\\"$\")\npublic void setTextIn(String value, String name) {\n    input(name).input(value);\n}",
+    "explanation": "Reused the project's established helper input(name).input(value) (found in BDDUtils/JDISteps) to perform the action, and used a regex annotation style consistent with existing step defs (allowing an optional leading \"I \"). This keeps the implementation minimal and aligned with other steps that set input values.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match: the generated step matches the Gherkin regex and correctly retrieves the named input and passes the value, so the overall intent is captured. However it calls input(name).input(value) instead of input(name).setText(value) as in the ground truth (wrong API method name). This is a small but functional mismatch that requires a minor fix (rename the method call) to be correct.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "When clear \"Text Area\"",
+    "step_definition_id": 443,
+    "ground_truth_code": "    @When(\"^(?:I |)clear \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void clear(String name) {\n        input(name).clear();\n    }",
+    "generated_code": "@When(\"^(?:I |)clear \\\"([^\\\"]*)\\\"$\")\npublic void clear(String name) {\n    try {\n        input(name).setText(\"\");\n    } catch (Exception e) {\n        textArea(name).setLines(new String[0]);\n    }\n}",
+    "explanation": "I used the project's existing helpers: input(name).setText(\"\") to clear input fields and textArea(name).setLines(new String[0]) to clear textareas. The step annotation follows the project's regex convention. A try/catch fallback ensures the step works for either input or textarea elements, matching patterns and APIs found in the codebase.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent — it clears the named input by setting its text to empty and falls back to clearing a text area if the first approach fails. However, it differs from the ground truth which calls input(name).clear(): using input(name).setText(\"\") may be acceptable but depends on the project API (setText may not exist or behave differently than clear). The fallback via textArea(name).setLines(new String[0]) is reasonable but introduces broad exception-based control flow (catching Exception) which can mask unrelated errors. Overall it would likely work after small edits (use clear() if available, narrow the exception handling), so this is a partial match.",
+    "partial_category": "OVER_IMPLEMENTATION"
+  },
+  {
+    "step": "Then the \"Your Name\" text matches to \"\\w{6} \\d{4}\"",
+    "step_definition_id": 463,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text matches to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextMatchRegex(String name, String regex) {\n        label(name).has().text(matchesPattern(regex));\n    }",
+    "generated_code": "@Then(\"^the \\\"Your Name\\\" text matches to \\\"\\\\w{6} \\\\d{4}\\\"$\")\npublic void theYourNameTextMatchesTo() {\n    textAssert(\"Your Name\").text(matchesPattern(\"\\\\w{6} \\\\d{4}\"));\n}",
+    "explanation": "Used the existing project pattern for 'text matches to' steps (found in JDISteps). Implemented a minimal, specific step that asserts the \"Your Name\" element's text with Hamcrest's matchesPattern and the same regex from the Gherkin. Backslashes are escaped for Java string literals so the runtime regex is \\w{6} \\d{4}.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated glue implements the main intent: it asserts that the \"Your Name\" text matches the regex \\w{6} \\d{4}. The step is bound exactly (no parameters), and the body calls matchesPattern with the same regex.\n\nHowever it diverges from the ground-truth API: the ground truth uses label(name).has().text(...), while the generated code uses textAssert(\"Your Name\").text(...). That may be acceptable if textAssert exists in the project API, but it is a different call chain and could be incorrect in some test frameworks. Also the code assumes matchesPattern is available/imported. Because of these API differences (possible minor incompatibility) this is a partial match that would likely need a small edit to align with the project's assertion helpers.",
+    "partial_category": "MISSING_ACTION"
+  },
+  {
+    "step": "Then the \"Ice Cream\" selected value is \"Chocolate\"",
+    "step_definition_id": 550,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" selected value is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void theSelectedValueIs(String name, String value) {\n        selectAssert(name).selected(value);\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" selected value is \\\"([^\\\"]*)\\\"$\")\npublic void theSelectedValueIs(String name, String value) {\n    selectedAssert(name).selected(value);\n}",
+    "explanation": "Reused the project's selected-assert helper (selectedAssert(name)) found in BDDUtils and used elsewhere (JDISteps). This mirrors existing patterns like dropdown(name).is().selected(...) while avoiding reliance on combobox-specific APIs that had no .is().selected usage in the codebase. The step regex matches the given Gherkin with name then expected value order.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step definition correctly matches the Gherkin regex and passes the two parameters as in the ground truth; it calls .selected(value) which matches the intended assertion. However it invokes selectedAssert(name) instead of selectAssert(name) used in the ground-truth implementation. That is a naming/API mistake that would likely cause a compile/runtime error if selectedAssert does not exist. This is a small but important deviation — the intent is captured, but a minor fix (rename the method call) is required.",
+    "partial_category": "MISSING_ACTION"
+  }
+]

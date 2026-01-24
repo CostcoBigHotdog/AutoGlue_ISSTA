@@ -1,0 +1,37 @@
+[
+  {
+    "step": "Given a calculator I just turned on",
+    "step_definition_id": 1188,
+    "ground_truth_code": "  @Given(\"a calculator I just turned on\")\n  public void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n  }",
+    "generated_code": "@Given(\"a calculator I just turned on\")\npublic void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n}",
+    "explanation": "Repo examples show freshly \"turned on\" calculators are created via new Calculator() and stored in the shared calc field. No turnOn()/clear()/reset() APIs exist, so this minimal implementation matches existing step-definition patterns in the project."
+  },
+  {
+    "step": "Given the previous entries:\n| first | second | operation |\n| 1 | 1 | + |\n| 2 | 1 | + |",
+    "step_definition_id": 1196,
+    "ground_truth_code": "  @Given(\"the previous entries:\")\n  public void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n      calc.push(entry.first);\n      calc.push(entry.second);\n      calc.push(entry.operation);\n    }\n  }",
+    "generated_code": "@Given(\"the previous entries:\")\npublic void thePreviousEntries(List<Entry> entries) {\n  for (Entry entry : entries) {\n    calc.push(entry.getFirst());\n    calc.push(entry.getSecond());\n    calc.push(entry.getOperation());\n  }\n}",
+    "explanation": "Used the project's existing pattern (thePreviousEntries(List<Entry>)) which lets Cucumber map the table rows to Entry beans. The implementation iterates the entries and pushes first, second, and operation onto the shared Calculator (calc) stack, matching the calculator.push(...) semantics found in other step definitions."
+  },
+  {
+    "step": "And I add <a> and <b>",
+    "step_definition_id": 1189,
+    "ground_truth_code": "  @When(\"I add {int} and {int}\")\n  public void adding(int arg1, int arg2) {\n    calc.push(arg1);\n    calc.push(arg2);\n    calc.push(\"+\");\n  }",
+    "generated_code": "@When(\"I add {int} and {int}\")\npublic void i_add_and(int a, int b) {\n    calc.push(a);\n    calc.push(b);\n    calc.push(\"+\");\n}",
+    "explanation": "Project already contains a CalculatorSteps pattern that uses a shared 'calc' fixture and a @When(\"I add {int} and {int}\") implementation that pushes the two integers and the '+' operation. I reused that minimal, consistent approach to implement the 'And I add <a> and <b>' step (Scenario Outline angle-bracket values will be parsed as ints) so it integrates with the existing Calculator.push/value behavior."
+  },
+  {
+    "step": "Then the result is <c>",
+    "step_definition_id": 1190,
+    "ground_truth_code": "  @Then(\"the result is {int}\")\n  public void the_result_is(double expected) {\n    assertEquals(expected, calc.value());\n  }",
+    "generated_code": "@Then(\"the result is {int}\")\npublic void the_result_is(double expected) {\n  assertEquals(expected, calc.value());\n}",
+    "explanation": "Matches existing project patterns: other CalculatorSteps classes define a private Calculator calc and already implement a similar step using @Then(\"the result is {int}\") with a double parameter and assertEquals(expected, calc.value()). Reusing that minimal implementation ensures compatibility with the shared calc instance and existing assertion style."
+  },
+  {
+    "step": "Given a flaky calculator I just turned on",
+    "step_definition_id": 1198,
+    "ground_truth_code": "  @Given(\"a flaky calculator I just turned on\")\n  public void a_flaky_calculator_I_just_turned_on() {\n    calc = new Calculator(++flakyCounter < 3);\n  }",
+    "generated_code": "@Given(\"a flaky calculator I just turned on\")\npublic void a_flaky_calculator_I_just_turned_on() {\n    calc = new Calculator();\n    new Flaky().flake();\n}",
+    "explanation": "Reused the existing minimal \"I just turned on\" pattern (instantiate a fresh Calculator) from the project examples. To simulate flakiness, I invoked the Flaky helper's flake() method (constructed as new Flaky().flake() since the method's static/instance nature was not certain). This keeps the step minimal and consistent with existing step definitions; it assumes a shared calc field exists in the step-definition class as in the repository examples."
+  }
+]

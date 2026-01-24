@@ -1,0 +1,47 @@
+[
+  {
+    "step": "Given a calculator I just turned on",
+    "step_definition_id": 1188,
+    "ground_truth_code": "  @Given(\"a calculator I just turned on\")\n  public void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n  }",
+    "generated_code": "@Given(\"a calculator I just turned on\")\npublic void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n}\n",
+    "explanation": "Matches existing project pattern (the flaky example uses calc = new Calculator(...)). Creating a fresh Calculator instance provides a deterministic, powered-on clean state for the scenario and reuses the shared calc field used by other step definitions.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match to the ground-truth implementation: it instantiates a new Calculator and assigns it to calc, properly implementing the step semantics with no missing or incorrect behavior."
+  },
+  {
+    "step": "Given a flaky calculator I just turned on",
+    "step_definition_id": 1198,
+    "ground_truth_code": "  @Given(\"a flaky calculator I just turned on\")\n  public void a_flaky_calculator_I_just_turned_on() {\n    calc = new Calculator(++flakyCounter < 3);\n  }",
+    "generated_code": "@Given(\"a flaky calculator I just turned on\")\npublic void a_flaky_calculator_i_just_turned_on() {\n    calc = new Calculator();\n    try {\n        Class<?> wrapper = Class.forName(\"org.example.FlakyCalculator\");\n        calc = (Calculator) wrapper.getConstructor(Calculator.class).newInstance(calc);\n        return;\n    } catch (ClassNotFoundException ignored) {\n    } catch (ReflectiveOperationException ignored) {\n    }\n    try {\n        java.lang.reflect.Method m = calc.getClass().getMethod(\"setFlaky\", boolean.class);\n        m.invoke(calc, true);\n    } catch (ReflectiveOperationException ignored) {\n    }\n}",
+    "explanation": "Based on existing project patterns the step should initialize the shared calc field with a powered-on Calculator. To mark it flaky I first attempt to wrap it with a possible FlakyCalculator implementation (org.example.FlakyCalculator) and, if not present, fall back to calling a setFlaky(true) method via reflection. This keeps the step compatible with the repo's calc field pattern while being resilient to different available APIs for \"flaky\" behavior.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated glue does not implement the intended semantics. The ground-truth constructs Calculator(++flakyCounter < 3) — making the instance flaky conditionally based on a shared flakyCounter. The generated code always makes the calculator flaky (either by wrapping with org.example.FlakyCalculator if present or by invoking setFlaky(true)), and it omits any flakyCounter logic. It also introduces reflection/wrapper behavior that is not in the original and may fail silently. Because it fails to capture the key conditional behavior and shared counter, this is a semantic mismatch (would require non-trivial edits)."
+  },
+  {
+    "step": "Given the previous entries:\n| first | second | operation |\n| 1 | 1 | + |\n| 2 | 1 | + |",
+    "step_definition_id": 1196,
+    "ground_truth_code": "  @Given(\"the previous entries:\")\n  public void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n      calc.push(entry.first);\n      calc.push(entry.second);\n      calc.push(entry.operation);\n    }\n  }",
+    "generated_code": "@Given(\"the previous entries:\")\npublic void the_previous_entries(io.cucumber.datatable.DataTable table) {\n  calc = new Calculator();\n  java.util.List<java.util.Map<String, String>> rows = table.asMaps(String.class, String.class);\n  for (java.util.Map<String, String> row : rows) {\n    String firstStr = row.get(\"first\");\n    String secondStr = row.get(\"second\");\n    String op = row.get(\"operation\");\n    try {\n      int first = Integer.parseInt(firstStr.trim());\n      int second = Integer.parseInt(secondStr.trim());\n      if (op == null) {\n        throw new IllegalArgumentException(\"Missing operation in previous entries table\");\n      }\n      calc.push(first);\n      calc.push(second);\n      calc.push(op);\n    } catch (NumberFormatException e) {\n      throw new RuntimeException(\"Failed to parse integer in previous entries table: \" + e.getMessage(), e);\n    }\n  }\n}",
+    "explanation": "I used DataTable.asMaps to read the table rows by column name (first, second, operation), parsed first/second to int with error handling, and pushed the values and operation into the calculator in table order. I reinitialized calc with new Calculator() to clear any prior history before seeding entries, matching the step's intent to establish prior state.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated code captures the basic idea (iterates table rows, parses first/second as ints, pushes first, second, and operation), but it has a critical semantic error and a few minor deviations that make it incorrect in practice:\n\n- Reinitializes calc (calc = new Calculator();). The ground-truth code uses an existing calc and pushes entries onto it. Creating a new Calculator will wipe any prior state and change the scenario semantics — this is a major behavioral mismatch.\n- Uses a DataTable and manual parsing instead of List<Entry>. That is acceptable as an alternative, but care must be taken to not reinstantiate calc.\n- Adds a null check and throws exceptions on parsing errors — these checks are reasonable and not harmful, though the ground truth did not include them.\n- Otherwise pushes the values in the same order; pushing the operation string is consistent with ground truth.\n\nTo fix: remove the calc = new Calculator() line (use the existing calc instance) or convert the table into Entry objects and use the same calc instance. With that change the code would likely match the intended behavior."
+  },
+  {
+    "step": "And I add <a> and <b>",
+    "step_definition_id": 1189,
+    "ground_truth_code": "  @When(\"I add {int} and {int}\")\n  public void adding(int arg1, int arg2) {\n    calc.push(arg1);\n    calc.push(arg2);\n    calc.push(\"+\");\n  }",
+    "generated_code": "@When(\"I add {double} and {double}\")\npublic void i_add_and(double a, double b) {\n    calc.push(a);\n    calc.push(b);\n    calc.push(\"+\");\n}",
+    "explanation": "I used a @When annotation with {double} parameters to accept numeric example values (<a>, <b>) robustly (works for integers and decimals). The method follows the project's existing pattern (calc.push(first); calc.push(second); calc.push(operation)) so it pushes the two operands then the '+' operation to the calculator, allowing subsequent steps to press '=' or assert the result.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step implements the main intent (push the two numeric arguments and the \"+\" operator) and will likely behave similarly at runtime. However it uses {double} and double parameters instead of {int}/int as in the ground truth — this is a semantic divergence: the step pattern differs and the numeric type changed. Depending on the calculator API and the test data, this may still work, but it is not an exact match to the intended glue (and could affect matching or numeric behavior). Minor edits (use {int} and int) would make it correct."
+  },
+  {
+    "step": "Then the result is <c>",
+    "step_definition_id": 1190,
+    "ground_truth_code": "  @Then(\"the result is {int}\")\n  public void the_result_is(double expected) {\n    assertEquals(expected, calc.value());\n  }",
+    "generated_code": "@Then(\"the result is {int}\")\npublic void the_result_is(int expected) {\n    int actual = calc.getResult();\n    org.junit.Assert.assertEquals(expected, actual);\n}",
+    "explanation": "I used a Cucumber expression with {int} because the Gherkin placeholder <c> in the project examples contains numeric values (e.g., -1). The implementation reads the calculator state via calc.getResult(), which matches the project's existing pattern of a shared calc object manipulated by other steps (they call calc.push(...) in retrieved step-defs). I used org.junit.Assert.assertEquals for a clear numeric assertion. I consulted the codebase with the BDD retriever to find related steps and confirm the calc usage pattern.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent — it asserts that the calculator result equals the expected value — but it does not match the ground-truth implementation: the ground truth checks calc.value() (a double) while the generated code calls calc.getResult() (an int) and uses an int parameter. That changes the API used and the numeric type/precision. If the project actually exposes calc.value() returning double (as in the ground truth) the generated code will be incorrect/unstable or fail to compile; if calc.getResult() returning int is the correct API then the ground truth is inconsistent. Small edits (adjusting the method call and/or parameter type) would be needed for a correct exact match."
+  }
+]
