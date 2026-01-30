@@ -7,12 +7,12 @@ import logging
 # ===============================
 # Global Config
 # ===============================
-ROOT_DIR = "/home/xinyu/projects/third_paper/output/java"
+ROOT_DIR = "output/java"
 
 METHOD_JSONS = {
     "AutoGlue": "multi_agent.json",
-    # "Few-shot": "few_shot_baseline.json",
-    # "Plain Prompt": "prompt_baseline.json",
+    "Few-shot": "few_shot_baseline.json",
+    "Plain Prompt": "prompt_baseline.json",
     "no Interpreter": "wo_interpreter_ablation.json",
     "No RAG": "wo_rag_ablation.json",
     "No Project": "wo_project_ablation.json",

@@ -6,7 +6,7 @@ from collections import Counter
 # ===============================
 # Global Config
 # ===============================
-ROOT_DIR = "/home/xinyu/projects/third_paper/output/java"
+ROOT_DIR = "output/java"
 
 JUDGED_JSON = "multi_agent_judged.json"
 PARTIAL_JSON = "multi_agent_partial_classified.json"
@@ -108,7 +108,7 @@ for project in aligned_projects:
     with open(partial_path, "r", encoding="utf-8") as f:
         partial_records = json.load(f)
 
-    # 只保留最终被判为 Partial 的 step
+
     partial_steps = {
         sid
         for sid, label in final_label_per_step.items()

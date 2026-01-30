@@ -12,26 +12,8 @@ from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 from shared_states import BDDRuntimeContext, build_project_context, embeddings
 
 # ====== settings ======
-# default
-# from multi_agents.agents import invoke_langgraph
-# save_file = "multi_agent.json"
-
-# baseline
-# from baselines.rag_baseline import invoke_langgraph
-# save_file = "rag_baseline_new.json"
-# from baselines.few_shot_baseline import invoke_langgraph
-# save_file = "few_shot_baseline.json"
-# from baselines.prompt_baseline import invoke_langgraph
-# save_file = "prompt_baseline.json"
-
-# ablation
-# from baselines.wo_project_ablation import invoke_langgraph
-# save_file = "wo_project_ablation.json"
-from baselines.wo_rag_ablation import invoke_langgraph
-save_file = "wo_rag_ablation.json"
-# from baselines.wo_interpreter_ablation import invoke_langgraph
-# save_file = "wo_interpreter_ablation.json"
-
+from multi_agents.agents import invoke_langgraph
+save_file = "multi_agent.json"
 
 
 # ====== Global concurrency limit ======
@@ -128,9 +110,6 @@ async def main():
     # select a subset for testing only
     # LIMIT = 1
     # valid_steps_df = valid_steps_df[:LIMIT]
-    # valid_steps_df = valid_steps_df[70:90]
-    # SEED = 114514
-    # valid_steps_df = valid_steps_df.sample(n=5, random_state=SEED)
 
     # Turn into list of dict for iterating
     valid_steps = valid_steps_df.to_dict(orient="records")
