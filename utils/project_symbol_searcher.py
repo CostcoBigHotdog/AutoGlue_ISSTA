@@ -69,7 +69,7 @@ def extract_code_from_range(file_path: str, start_line: int, end_line: int, cont
         return None
 
 
-# TODO: exclude Ground Truth
+
 def search_symbol_sql(keyword: str):
     """Search symbols from SQLite database by name."""
     conn = connect_project_db()
