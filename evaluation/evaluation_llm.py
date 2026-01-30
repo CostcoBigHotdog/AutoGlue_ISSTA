@@ -10,14 +10,21 @@ ROOT_DIR = "/home/xinyu/projects/third_paper/output/java"
 
 METHOD_JSONS = {
     "AutoGlue": "multi_agent_judged.json",
+    "AutoGlue2": "multi_agent_judged_tempdefault.json",
+    "AutoGlue3": "multi_agent_judged_tempdefault_2.json",
     # "RAG": "rag_baseline_judged.json",
     # "Few-shot": "few_shot_baseline_judged.json",
     # "Plain Prompt": "prompt_baseline_judged.json",
 
     # Ablation studies
-    "wo_interpreter": "wo_interpreter_ablation_judged.json",
-    "wo_project": "wo_project_ablation_judged.json",
-    "wo_rag": "wo_rag_ablation_judged.json",
+    # "wo_interpreter": "wo_interpreter_ablation_judged.json",
+    # "wo_project": "wo_project_ablation_judged.json",
+    # "wo_rag": "wo_rag_ablation_judged.json",
+
+    "gemini": "multi_agent_judged_gemini.json",
+    "codex": "multi_agent_judged_codex.json",
+    "claude": "multi_agent_judged_claude.json",
+    "temp0": "multi_agent_judged_temp0.json",
 }
 
 AUTOGLUE_JSON = METHOD_JSONS["AutoGlue"]

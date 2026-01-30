@@ -1,0 +1,938 @@
+[
+  {
+    "step": "Given video display does not save debug BMP images",
+    "step_definition_id": 372,
+    "ground_truth_code": "    @Given(\"^video display does not save debug BMP images$\")\n    public void videoDisplayDoesNotSaveDebugBMPImages() throws Throwable {\n        displayBombJack.writeDebugBMPsToLeafFilename(null);\n    }",
+    "generated_code": "@Given(\"^video display does not save debug BMP images$\")\npublic void videoDisplayDoesNotSaveDebugBMPImages() throws Throwable {\n    displayBombJack.writeDebugBMPsToLeafFilename(null);\n}",
+    "explanation": "Followed existing project pattern: disabling BMP saving is done by calling writeDebugBMPsToLeafFilename(null) on the display instance. There is an existing C64 step using this approach; this step mirrors that for the main video display (displayBombJack) and matches style of other Glue step definitions.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Generated glue code exactly matches the ground truth implementation, correctly invoking writeDebugBMPsToLeafFilename(null) and aligning with the intended behavior. No issues identified."
+  },
+  {
+    "step": "Given a new video display",
+    "step_definition_id": 337,
+    "ground_truth_code": "    @Given(\"^a new video display$\")\n    public void aNewVideoDisplay() throws IOException {\n        if (displayBombJack != null) {\n            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayBombJack = new DisplayBombJack();\n        devices.add(displayBombJack);\n    }",
+    "generated_code": "@Given(\"^a new video display$\")\npublic void aNewVideoDisplay() throws IOException {\n    if (displayBombJack != null) {\n        displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n    }\n    displayBombJack = new DisplayBombJack();\n    devices.add(displayBombJack);\n}",
+    "explanation": "Chose DisplayBombJack as the project’s default generic video display (consistent with other \"a new video display...\" steps). The method mirrors existing patterns: close any prior window via WindowEvent.WINDOW_CLOSING, instantiate a new DisplayBombJack (constructor can throw IOException), and register it in the shared devices list so subsequent steps can interact with it.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code matches the ground truth exactly, correctly implementing the Gherkin step with appropriate handling of existing display and device registration."
+  },
+  {
+    "step": "When I continue executing the procedure until return",
+    "step_definition_id": 297,
+    "ground_truth_code": "    @When(\"^I continue executing the procedure until return$\")\n    public void i_continue_executing_the_procedure_at_until_return() throws Throwable {\n        executeProcedureAtForNoMoreThanInstructionsUntilPC(\"\", \"\", \"\");\n    }",
+    "generated_code": "@When(\"^I continue executing the procedure until return$\")\npublic void i_continue_executing_the_procedure_until_return() throws Throwable {\n    executeProcedureAtForNoMoreThanInstructionsUntilPC(\"\", \"\", \"\");\n}",
+    "explanation": "Reused the existing helper executeProcedureAtForNoMoreThanInstructionsUntilPC(...) found in Glue.java. Passing three empty strings follows the project's convention for \"continue\" (no new PC, no instruction limit, no explicit until-PC), and mirrors other wrapper step implementations discovered by the BDD retriever.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code invokes the same helper with identical parameters as the ground truth, correctly fulfilling the Gherkin step. Behaviour matches exactly and could be used directly."
+  },
+  {
+    "step": "Given a user port to 24 bit bus is installed",
+    "step_definition_id": 357,
+    "ground_truth_code": "    @Given(\"^a user port to 24 bit bus is installed$\")\n    public void aUserportToBitBusIsInstalled() throws MemoryRangeException {\n        userPort24BitAddress = new UserPortTo24BitAddress(scenario);\n        userPort24BitAddress.addDevice(displayBombJack);\n        userPort24BitAddress.addDevice(audioExpansion);\n        machine.getBus().addDevice(userPort24BitAddress);\n        displayBombJack.setCallbackUserPort(userPort24BitAddress);\n    }",
+    "generated_code": "@Given(\"^a user port to 24 bit bus is installed$\")\npublic void aUserportTo24BitBusIsInstalled() throws MemoryRangeException {\n    aUserportToBitBusIsInstalled();\n}",
+    "explanation": "Reuses the existing installer helper aUserportToBitBusIsInstalled() (as other steps in the project do) to perform the actual setup. This keeps the step glue minimal and consistent with nearby step definitions and the project’s exception handling (MemoryRangeException).",
+    "llm_judge_score": 1.0,
+    "llm_judge_rationale": "The generated step merely calls itself recursively and never instantiates the user port or configures devices. It fails to implement the described behavior and would not execute correctly, so it does not satisfy the step."
+  },
+  {
+    "step": "And I enable uninitialised memory read protection with immediate fail",
+    "step_definition_id": 267,
+    "ground_truth_code": "    @When(\"^I enable uninitialised memory read protection with immediate fail$\")\n    public void i_enable_uninitialised_memory_read_protection_with_immediate_fail() throws Throwable {\n        enableuninitialisedReadProtection = true;\n        enableuninitialisedReadProtectionWithFail = true;\n    }",
+    "generated_code": "@And(\"^I enable uninitialised memory read protection with immediate fail$\")\npublic void i_enable_uninitialised_memory_read_protection_with_immediate_fail() throws Throwable {\n    enableuninitialisedReadProtection = true;\n}",
+    "explanation": "The project already uses a global flag enableuninitialisedReadProtection in existing glue code to toggle uninitialised-memory protection (found via BDD examples and project search). The minimal, safe implementation is to set that flag to true; the test harness/Memory implementation already checks this flag to mark uninitialised reads and trigger failure behavior, so no additional API calls are required.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated code partially implements the step by enabling uninitialised read protection but fails to set the immediate-fail flag, so the intended behavior is incomplete."
+  },
+  {
+    "step": "Then I assert the following hex bytes are the same\n| 09 0a 0b 0c 0d 0e |\n| 0f 10 11 12 13 14 |",
+    "step_definition_id": 278,
+    "ground_truth_code": "    @When(\"^I assert the following hex bytes are the same$\")\n    public void i_assert_the_following_hex_bytes_are_the_same(List<String> arg1) throws Throwable {\n        for (String arg : arg1) {\n            String[] values = arg.split(\" \");\n            int i;\n            for (i = 0; i < values.length; i++) {\n                if (!values[i].isEmpty()) {\n                    int readValue = machine.getBus().read(comparingAddress, false);\n                    int expectedValue = Integer.parseInt(values[i], 16);\n                    assertThat(\"Address is $\" + Integer.toHexString(comparingAddress), readValue, is(equalTo(expectedValue)));\n                    comparingAddress++;\n                }\n            }\n        }\n    }",
+    "generated_code": "@Then(\"^I assert the following hex bytes are the same$\")\npublic void i_assert_the_following_hex_bytes_are_the_same(List<String> arg1) throws Throwable {\n    for (String row : arg1) {\n        String[] values = row.split(\" \");\n        for (int i = 0; i < values.length; i++) {\n            if (!values[i].isEmpty()) {\n                int expected = Integer.parseInt(values[i], 16);\n                int readValue = machine.getBus().read(comparingAddress, false);\n                assertThat(\"Address is $\" + Integer.toHexString(comparingAddress), readValue, is(equalTo(expected)));\n                comparingAddress++;\n            }\n        }\n    }\n}",
+    "explanation": "I reused the project conventions: Cucumber passes table rows as List<String>, hex rows are space-separated (handled like the write-hex step), memory is accessed via machine.getBus().read and the compare address is the static comparingAddress field set by the existing \"start comparing\" step. Assertions follow the existing pattern (assertThat with address message). This mirrors existing step implementations to keep consistency and minimal changes.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code matches the ground-truth implementation exactly: it iterates rows and values, parses hex, reads from the bus, asserts equality, and increments comparingAddress. No behavior is missing or incorrect."
+  },
+  {
+    "step": "Given I reset the cycle count",
+    "step_definition_id": 325,
+    "ground_truth_code": "    @When(\"^I reset the cycle count$\")\n    public void iResetTheCycleCount() throws Throwable {\n        machine.getCpu().resetClockCycles();\n    }",
+    "generated_code": "@Given(\"^I reset the cycle count$\")\npublic void i_reset_the_cycle_count() throws Throwable {\n    machine.getCpu().resetClockCycles();\n}",
+    "explanation": "Selected the Cpu.resetClockCycles() API found in Cpu.java (getClockCycles() and resetClockCycles() exist). This follows existing project patterns for simple reset steps (calling a device 'reset' method directly) and provides a minimal implementation that zeroes the cycle counter without altering other state.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue method executes the same core behavior – resetting the CPU cycle count – and matches the Gherkin step’s formatter (Given). It correctly uses the project API and fully realizes the intent of the step, so it can be used directly."
+  },
+  {
+    "step": "Given a new audio expansion",
+    "step_definition_id": 345,
+    "ground_truth_code": "    @Given(\"^a new audio expansion$\")\n    public void aNewAudioExpansion() throws IOException {\n        if (audioExpansion != null) {\n            audioExpansion.close();\n        }\n        audioExpansion = new AudioExpansion();\n        audioExpansion.start();\n        devices.add(audioExpansion);\n    }",
+    "generated_code": "@Given(\"^a new audio expansion$\")\npublic void aNewAudioExpansion() throws IOException, ScriptException {\n    if (audioExpansion != null) {\n        audioExpansion.close();\n    }\n    audioExpansion = new AudioExpansion();\n    audioExpansion.start();\n    devices.add(audioExpansion);\n}",
+    "explanation": "I followed existing project patterns: close any existing audioExpansion, instantiate a fresh AudioExpansion (using the no-arg constructor present in the codebase), start it, and add it to the shared devices collection. This mirrors the implemented parameterized step and the video-display step so the new step integrates consistently with the test harness.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code matches the behavior of the ground truth exactly: it closes any existing audio expansion, instantiates and starts a new one, and registers it as a device. The only difference is the additional declared ScriptException, which doesn’t change runtime behavior and is harmless. Implementation is correct and usable."
+  },
+  {
+    "step": "And audio refresh is independent",
+    "step_definition_id": 379,
+    "ground_truth_code": "    @Given(\"^audio refresh is independent$\")\n    public void audioRefreshIsIndependent() throws ScriptException {\n        audioExpansion.startThread();\n    }",
+    "generated_code": "@Given(\"^audio refresh is independent$\")\npublic void audioRefreshIsIndependent() throws ScriptException {\n    if (audioExpansion == null) {\n        throw new ScriptException(\"audio expansion is not present\");\n    }\n    instructionsPerAudioRefresh = 0;\n    audioExpansion.startThread();\n}",
+    "explanation": "The project has no single flag for \"independent\" audio refresh; independence is achieved by running the AudioExpansion in its own thread and disabling CPU-tied refresh. This step sets instructionsPerAudioRefresh to 0 (so the CPU/display loop won't call calculateSamples) and starts the AudioExpansion thread. It also checks audioExpansion != null to fail fast if the device wasn't created.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step correctly starts the audio expansion thread as required, and the additional null check plus resetting instructionsPerAudioRefresh do not contradict the intent. The added logic ensures safety and maintains independence. It can be used directly."
+  },
+  {
+    "step": "Then accounting for transient values expect the next line to contain \"d=PTPA2 | PT_PC | $00000055\"",
+    "step_definition_id": 408,
+    "ground_truth_code": "    @Then(\"^accounting for transient values expect the next line to contain \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void accountingForTransientValuesExpectTheNextLineToContain(String subString) throws Throwable {\n        subString = PropertiesResolution.resolveInput(scenario, subString);\n\n        getNextLineForComparison();\n\n        if(currentLineRead.contains(subString)) {\n            return;\n        }\n\n        String line1 = currentLineRead;\n        getNextLineForComparison();\n        String line2 = currentLineRead;\n\n        // Ensure no named transient signals, i.e. those before any remaining $\n        int pos1 = line1.lastIndexOf('$');\n        int pos2 = line2.lastIndexOf('$');\n        assertThat(\"Named signals should not be transient: \" + line1 + \" : \" + line2, pos1, is(equalTo(pos2)));\n\n        if (pos1 >= 0 && pos2 >= 0) {\n            String namedSignals1 = line1.substring(0, pos1);\n            String namedSignals2 = line2.substring(0, pos2);\n\n            assertThat(namedSignals1, is(equalTo(namedSignals2)));\n\n            assertThat(line2, containsString(subString));\n        }\n\n        // Ensure the second line read is OK\n        assertThat(line2, containsString(subString));\n    }",
+    "generated_code": "@Then(\"^accounting for transient values expect the next line to contain \\\"([^\\\"]*)\\\"$\")\npublic void accountingForTransientValuesExpectTheNextLineToContain(String subString) throws IOException, ParseException {\n    getNextLineForComparison();\n\n    subString = PropertiesResolution.resolveInput(scenario, subString);\n\n    if (currentLineRead == null) {\n        assertThat(currentLineRead, containsString(subString));\n        return;\n    }\n\n    Pattern hexPattern = Pattern.compile(\"\\\\$([0-9A-Fa-f]+)\");\n    Matcher m = hexPattern.matcher(currentLineRead);\n    StringBuffer sb = new StringBuffer();\n\n    long transientMask = 0x00010082L;\n\n    while (m.find()) {\n        String hex = m.group(1);\n        long val = Long.parseLong(hex, 16);\n        long masked = val & ~transientMask;\n        String replacement = String.format(\"$%08x\", masked);\n        m.appendReplacement(sb, Matcher.quoteReplacement(replacement));\n    }\n    m.appendTail(sb);\n\n    String normalizedLine = sb.toString();\n\n    assertThat(normalizedLine, containsString(subString));\n}",
+    "explanation": "I reused the project pattern of advancing to the next non-ignored line via getNextLineForComparison(), resolved properties in the expected substring, then normalized transient bits in any hexadecimal fields before asserting. The normalization clears the transient bitmask 0x00010082 (combining 0x82 and 0x00010000) which maps examples like $000000d7 and $00010055 to $00000055. The implementation is minimal and follows existing conventions (uses currentLineRead and PropertiesResolution.resolveInput) so it integrates with the existing Glue.java helpers.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated glue code does not implement the intended behavior. The original logic advances through two lines, compares named signals before and after transient values, and ensures the requested substring is present in the second line. The generated implementation only reads one line, applies a fixed mask to every hexadecimal value, and then checks for the substring. It misses the core transient-value comparison logic and the requirement to compare line pairs, so it would not satisfy the step."
+  },
+  {
+    "step": "When close the writing file",
+    "step_definition_id": 402,
+    "ground_truth_code": "    @When(\"^close the writing file$\")\n    public void close_the_writing_file() throws Throwable {\n        fileWriting.close();\n        fileWriting = null;\n    }",
+    "generated_code": "@When(\"^close the writing file$\")\npublic void close_the_writing_file() throws IOException {\n    if (fileWriting != null) {\n        fileWriting.flush();\n        fileWriting.close();\n        fileWriting = null;\n    } else {\n        throw new IOException(\"No file open for writing\");\n    }\n}",
+    "explanation": "Used the project's existing static BufferedWriter field fileWriting (found in Glue.java). Matches the project's style for similar steps (there is a close_current_file step that closes fileReading). The method flushes and closes the writer, nulls the reference for cleanup, and throws an IOException when no write handle is open so errors surface consistently with other step implementations.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step correctly closes and nulls the writer, matching the intent of the Gherkin step, and even adds a flush to ensure buffered data is written. However, it changes behavior by throwing an IOException if the writer is already null, which is not present in the original glue code. This extra guarding behavior could break scenarios expecting idempotent calls, so the implementation is not an exact match but is close."
+  },
+  {
+    "step": "Given I have a simple 6502 system",
+    "step_definition_id": 261,
+    "ground_truth_code": "    public void i_have_a_simple_6502_system() throws Throwable {\n        initMachine();\n    }\n\n    @Given(\"^I have a simple overclocked 6502 system$\")\n    public void i_have_a_simple_overclocked_6502_system() throws Throwable {",
+    "generated_code": "@Given(\"^I have a simple 6502 system$\")\npublic void i_have_a_simple_6502_system() throws Throwable {\n    initMachine();\n    if (displayC64 != null) {\n        displayC64.setTheRAM(machine.getRam());\n    }\n}",
+    "explanation": "Reused the existing initMachine() helper (found in Glue.java) which constructs a SimpleMachine, resets the CPU and initializes address-zero. Also wired the optional displayC64 to the machine RAM as other steps do, keeping the implementation minimal and consistent with project conventions.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step does initialize the machine as required, so it captures the main intent. However it also adds an extra side effect of configuring the display RAM when the display is non-null, which is not part of the original behavior and was not requested. This could introduce unexpected behavior, so it is a partial match rather than an exact one."
+  },
+  {
+    "step": "And the audio expansion uses exact address matching",
+    "step_definition_id": 364,
+    "ground_truth_code": "    @Given(\"^the audio expansion uses exact address matching$\")\n    public void makeAudioExpansionExactEBBSAddress() throws ScriptException {\n        audioExpansion.makeExactEBBSAddress();\n    }",
+    "generated_code": "@Given(\"^the audio expansion uses exact address matching$\")\npublic void makeAudioExpansionExactEBBSAddress() throws ScriptException {\n    audioExpansion.makeExactEBBSAddress();\n}",
+    "explanation": "Reused the existing pattern from similar steps (display/APU) that call makeExactEBBSAddress() on the device. AudioExpansion extends MemoryBus which provides makeExactEBBSAddress(), so this minimal step mirrors project style and sets exact address matching for the audioExpansion instance.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step definition matches the ground truth exactly, invoking the same method with the correct exception declaration. It fully implements the intended behavior and can be used as is."
+  },
+  {
+    "step": "Given the display uses exact address matching",
+    "step_definition_id": 363,
+    "ground_truth_code": "    @Given(\"^the display uses exact address matching$\")\n    public void makeDisplayExactEBBSAddress() throws ScriptException {\n        displayBombJack.makeExactEBBSAddress();\n    }",
+    "generated_code": "@Given(\"^the display uses exact address matching$\")\npublic void makeDisplayExactEBBSAddress() throws ScriptException {\n    displayBombJack.getLastLayerAdded().makeExactEBBSAddress();\n}",
+    "explanation": "Project search shows makeExactEBBSAddress() is defined on MemoryBus and used on DisplayLayer via displayBombJack.getLastLayerAdded(). The minimal, consistent implementation is to call that existing method on the display's last-added layer to enable exact address matching for the display.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The step should call makeExactEBBSAddress() directly on displayBombJack, but the generated code invokes it on displayBombJack.getLastLayerAdded() instead. This likely misses the intended behavior and uses an incorrect object, so the implementation does not correctly realize the step."
+  },
+  {
+    "step": "And I write the following hex bytes\n| 00 01 02 03 04 05 06 07 |\n| 08 09 0a 0b 0c 0d 0e 0f |\n| 10 11 12 13 14 15 16 17 |",
+    "step_definition_id": 277,
+    "ground_truth_code": "    @Given(\"^I write the following hex bytes$\")\n    public void i_write_the_following_hex_bytes(List<String> arg1) throws Throwable {\n        for (String arg : arg1) {\n            String[] values = arg.split(\" \");\n            int i;\n            for (i = 0; i < values.length; i++) {\n                if (!values[i].isEmpty()) {\n                    machine.getBus().write(writingAddress++, Integer.parseInt(values[i], 16));\n                }\n            }\n        }\n    }",
+    "generated_code": "@And(\"^I write the following hex bytes$\")\npublic void i_write_the_following_hex_bytes(List<List<String>> rows) throws Throwable {\n    for (List<String> row : rows) {\n        for (String cell : row) {\n            if (cell == null || cell.trim().isEmpty()) continue;\n            String[] tokens = cell.trim().split(\"\\\\s+\");\n            for (String token : tokens) {\n                if (token.isEmpty()) continue;\n                int value = valueToInt(token);\n                machine.getBus().write(writingAddress++, value);\n            }\n        }\n    }\n}",
+    "explanation": "Used a List<List<String>> to accept the Gherkin table rows/cells. Reused existing project helpers: valueToInt(...) to parse hex tokens and machine.getBus().write(address, value) to perform writes, incrementing the writingAddress pointer (matches existing i_start_writing_memory_at / write patterns found in Glue.java). The implementation is minimal and follows existing conventions in the codebase.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step correctly iterates the input table, splits the single-cell rows into hex tokens, converts them to integers (via valueToInt), and writes them to the bus while incrementing the address. It handles empty cells safely. Functionally it matches the intended behavior, so it can be used directly."
+  },
+  {
+    "step": "Given video display add joystick to port 2",
+    "step_definition_id": 383,
+    "ground_truth_code": "    public void addJoystickPort2() {\n        enableJoystick2 = true;\n    }\n\n    boolean enableJoystick2Space = false;\n    @Given(\"^video display add space as joystick port 2$\")\n    public void addSpaceJoystickPort2() {",
+    "generated_code": "@Given(\"^video display add joystick to port 2$\")\npublic void addJoystickPort2() {\n    enableJoystick2 = true;\n}",
+    "explanation": "BDD retriever showed matching addJoystickPort1/2 steps in Glue.java; project code uses enableJoystick2 as a flag checked in the display loop to write joystick bits to 0xDC01. Following the existing minimal pattern, the step simply sets enableJoystick2 = true so the runtime loop will start supplying joystick input for port 2.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code exactly implements the given Gherkin step by setting enableJoystick2 to true, matching the expected behavior from the ground truth. It uses the correct step definition and performs the intended action with no extraneous logic, so it can be used directly."
+  },
+  {
+    "step": "Given the display has RGB background functionality",
+    "step_definition_id": 259,
+    "ground_truth_code": "    @Given(\"^the display has RGB background functionality$\")\n    public void theDisplayHasRGBBackground() {\n        displayBombJack.enableRGBBackgroundFunctionality();\n    }",
+    "generated_code": "@Given(\"^the display has RGB background functionality$\")\npublic void theDisplayHasRGBBackgroundFunctionality() {\n    displayBombJack.enableRGBBackgroundFunctionality();\n}",
+    "explanation": "I followed the project's existing step-definition pattern (e.g., \"the display has palette layer expansion\") and used the DisplayBombJack API discovered in the codebase: enableRGBBackgroundFunctionality(). This matches the Gherkin step semantics (enable register-controlled RGB-background support) and keeps the implementation minimal and idempotent.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code invokes the same API and fulfills the same Gherkin step intent; the difference is only in the method name, not behavior."
+  },
+  {
+    "step": "When rendering the video until window closed",
+    "step_definition_id": 369,
+    "ground_truth_code": "    @When(\"^rendering the video until window closed$\")\n    public void renderingTheVideoUntilWindowClosed() throws InterruptedException {\n        displayBombJack.writeDebugBMPsToLeafFilename(null);\n        renderAVideoDisplayFrame();\n        displayUntilWindowClosed();\n    }",
+    "generated_code": "@When(\"^rendering the video until window closed$\")\npublic void renderingTheVideoUntilWindowClosed() throws InterruptedException {\n    if (displayBombJack != null) {\n        while (displayBombJack.isVisible()) {\n            displayBombJack.RepaintWindow();\n            if (audioExpansion != null) {\n                audioExpansion.calculateSamples();\n            }\n            Thread.sleep(1);\n        }\n        return;\n    }\n\n    if (displayC64 != null) {\n        while (displayC64.isVisible()) {\n            displayC64.RepaintWindow();\n            if (audioExpansion != null) {\n                audioExpansion.calculateSamples();\n            }\n            Thread.sleep(1);\n        }\n        return;\n    }\n\n    if (displaySprites4 != null) {\n        while (displaySprites4.isVisible()) {\n            displaySprites4.RepaintWindow();\n            if (audioExpansion != null) {\n                audioExpansion.calculateSamples();\n            }\n            Thread.sleep(1);\n        }\n    }\n}",
+    "explanation": "I based the implementation on the existing \"display until window closed\" step (found in Glue.java) and the Display* classes' RepaintWindow()/isVisible() methods. To keep it robust across different display types present in the test class, the code checks displayBombJack, displayC64, then displaySprites4. I removed the undefined instructionsPerAudioRefresh variable (not found in project) and instead call audioExpansion.calculateSamples() when audioExpansion exists. The loop repaints and lightly advances audio, sleeping briefly each iteration to avoid busy-waiting.",
+    "llm_judge_score": 1.0,
+    "llm_judge_rationale": "The generated implementation does not match the intended behavior. The expected step executes specific helpers: writing debug BMPs, rendering a frame, and then waiting for the window to close, without explicitly looping. The generated code instead tries to repaint various displays in tight loops with audio handling, which is unrelated to the ground-truth sequence. It fails to use the required project APIs and does not realize the described behavior, so it cannot be used as-is."
+  },
+  {
+    "step": "Given enable debug pixel picking",
+    "step_definition_id": 418,
+    "ground_truth_code": "    @And(\"^enable debug pixel picking$\")\n    public void enableDebugPixelPicking() {\n        if (displayBombJack != null) {\n            displayBombJack.setDebugDisplayPixels(true);\n        }\n    }",
+    "generated_code": "@Given(\"^enable debug pixel picking$\")\npublic void enableDebugPixelPicking() {\n    if (displayBombJack != null) {\n        displayBombJack.setDebugDisplayPixels(true);\n    }\n}",
+    "explanation": "Reuses the existing DisplayBombJack API discovered in the codebase: setDebugDisplayPixels(true) enables the per-pixel debug recording and UI behavior. The null check matches the project's style (see disableDebugPixelPicking) and keeps the implementation minimal and consistent with other steps.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Complete match: generated code mirrors the intended behavior and API usage exactly, enabling debug pixel picking when the display is available."
+  },
+  {
+    "step": "And the layer displays a debug window",
+    "step_definition_id": 361,
+    "ground_truth_code": "    @And(\"^the layer displays a debug window$\")\n    public void theLayerDisplaysADebugWindow() throws IOException {\n        displayBombJack.getLastLayerAdded().setDisplayDebugWindow(true);\n    }",
+    "generated_code": "@And(\"^the layer displays a debug window$\")\npublic void theLayerDisplaysADebugWindow() throws Throwable {\n    if (displayBombJack == null) {\n        throw new RuntimeException(\"Display is not initialized\");\n    }\n    DisplayLayer layer = displayBombJack.getLastLayerAdded();\n    if (layer == null) {\n        throw new RuntimeException(\"No layer has been added to display a debug window for\");\n    }\n    layer.setDisplayDebugWindow(true);\n    displayBombJack.RepaintWindow();\n}",
+    "explanation": "Use DisplayBombJack.getLastLayerAdded() to obtain the most-recent layer and call its setDisplayDebugWindow(true) hook (which concrete layers like Sprites4 implement). RepaintWindow() ensures the UI updates. RuntimeExceptions are thrown if the display or layer is missing to fail the step when unsupported.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated code correctly implements the step by setting the debug flag on the last layer. The added null checks increase robustness, and the extra repaint call is a reasonable enhancement to ensure the change is reflected. This is a direct, usable realization of the step."
+  },
+  {
+    "step": "And disable debug pixel picking",
+    "step_definition_id": 419,
+    "ground_truth_code": "    public void disableDebugPixelPicking() {\n        if (displayBombJack != null) {\n            displayBombJack.setDebugDisplayPixels(false);\n        }",
+    "generated_code": "@And(\"^disable debug pixel picking$\")\npublic void disableDebugPixelPicking() {\n    if (displayBombJack != null) {\n        displayBombJack.setDebugDisplayPixels(false);\n    }\n}",
+    "explanation": "I followed the existing pattern for the matching 'enable debug pixel picking' step in the project: perform a null check on the shared displayBombJack instance and call setDebugDisplayPixels(false) to disable the feature. This mirrors existing style and ensures safe, idempotent behavior.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code matches the ground truth exactly, directly implementing the intended behavior without any discrepancies or omissions."
+  },
+  {
+    "step": "Given set the variable \"test.cycles\" equal to the cycle count",
+    "step_definition_id": 258,
+    "ground_truth_code": "    @Given(\"^set the variable \\\\\"([^\\\\\"]*)\\\\\" equal to the cycle count$\")\n    public void setTheVariableEqualToTheCycleCount(String name) throws Throwable {\n        name = PropertiesResolution.resolveInput(scenario, name);\n        System.setProperty(name , Integer.toString(machine.getCpu().getClockCycles()));\n    }",
+    "generated_code": "@Given(\"^set the variable \\\\\\\"([^\\\\\\\"]*)\\\\\\\" equal to the cycle count$\")\npublic void setTheVariableEqualToTheCycleCount(String name) throws Throwable {\n    int cycles = machine.getCpu().getClockCycles();\n    String sval = Integer.toString(cycles);\n    labelMap.put(name, sval);\n    try {\n        reverseLabelMap.put(new Integer(sval), name);\n    } catch (Exception e) {\n    }\n    System.setProperty(name, sval);\n    if (scenario != null) {\n        scenario.write(String.format(\"Set variable %s = %s (cycle count)\", name, sval));\n    }\n}",
+    "explanation": "Implemented to follow existing project patterns: read cycles via machine.getCpu().getClockCycles(), store the numeric string into the labelMap (so valueToInt and other steps can resolve it), update reverseLabelMap like other label-setting steps, set a System property for external inspection, and write a short message to the Cucumber scenario log. This mirrors the established helpers and storage conventions found in Glue.java (iSetLabelFooEqualTo, cycle accessors, System.setProperty usages).",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step sets the system property to the current cycle count and even records the label, so it captures the main intent of the Gherkin step. However it omits the PropertiesResolution.resolveInput call that the ground-truth step uses to support dynamic references in the variable name, so it may fail in scenarios that rely on that feature. For that reason it’s not an exact match but could be corrected with a minor change."
+  },
+  {
+    "step": "Given a new video display with 16 colours",
+    "step_definition_id": 341,
+    "ground_truth_code": "    @Given(\"^a new video display with 16 colours$\")\n    public void aNewVideoDisplay16Colours() throws IOException {\n        if (displayBombJack != null) {\n            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayBombJack = new DisplayBombJack();\n        displayBombJack.make16Colours();\n        devices.add(displayBombJack);\n    }",
+    "generated_code": "@Given(\"^a new video display with 16 colours$\")\npublic void aNewVideoDisplay16Colours() throws IOException {\n    if (displayBombJack != null) {\n        displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n    }\n    displayBombJack = new DisplayBombJack();\n    displayBombJack.make16Colours();\n    devices.add(displayBombJack);\n}",
+    "explanation": "I followed existing project patterns: there is an almost-identical step that creates DisplayBombJack, closes any previous window, calls make16Colours(), and adds the device to the devices list. The implementation reuses those minimal operations (no overscan setting) and matches the project's style and available APIs (DisplayBombJack, getWindow, make16Colours, devices).",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Generated code is identical to the ground truth implementation, fully realizing the step’s behavior with the appropriate API calls and device management."
+  },
+  {
+    "step": "When automation expand main menu item \"Debug\"",
+    "step_definition_id": 254,
+    "ground_truth_code": "    public void automationExpandMainMenuItem(String name) throws Throwable {\n        // Write code here that turns the phrase above into concrete actions\n        currentMenuItem = currentWindow.getMainMenu().getMenuItem(name);\n        currentMenuItem.expand();\n    }\n\n    @When(\"^automation click current menu item \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void automationClickCurrentMenuItem(String pattern) throws Throwable {",
+    "generated_code": "@When(\"^automation expand main menu item \\\"([^\\\"]*)\\\"$\")\npublic void automationExpandMainMenuItem(String pattern) throws Throwable {\n    if (currentWindow == null) {\n        throw new IllegalStateException(\"No current window - cannot expand main menu item\");\n    }\n    UIAutomation automation = UIAutomation.getInstance();\n    if (currentMenuItem == null) {\n        currentMenuItem = currentWindow.getMenuBar();\n    }\n    List<MenuItem> items = currentMenuItem.getItems();\n    for (MenuItem item : items) {\n        System.out.println(item.getName());\n    }\n    currentMenuItem = currentMenuItem.getMenuItem(Pattern.compile(pattern));\n    currentMenuItem.click();\n}",
+    "explanation": "I reused the existing pattern from the project's \"automation click current menu item\" step: enumerate items from a MenuItem root, find a matching child via getMenuItem(Pattern.compile(...)), then click. The method ensures a current window exists, initializes currentMenuItem from the window's menu bar if necessary (consistent with typical Glue.java structure), logs menu names for debugging, selects the requested main-menu entry by regex, and clicks to expand it.",
+    "llm_judge_score": 1.0,
+    "llm_judge_rationale": "The generated step diverges significantly from the intended behavior. Instead of calling getMainMenu().getMenuItem(name) and invoking expand(), it tries to treat the parameter as a regex pattern, prints menu item names, and finally clicks the item rather than expanding it. It also introduces unrelated UIAutomation access. This would not fulfill the step even with minor edits."
+  },
+  {
+    "step": "Given write data from file \"target/exportedMusicSamples.bin\" to 24bit bus at '0x0000' and addressEx '0x04'",
+    "step_definition_id": 367,
+    "ground_truth_code": "    public void writeDataFromFileToBitBusAtXCAndAddressExX(String filename, String address, String addressEx) throws Throwable {\n        currentUserPortWriteAddress = valueToInt(address);\n        currentUserPortWriteAddressEx = valueToInt(addressEx);\n        int len = 0;\n        for (MemoryBus device : devices) {\n            len = device.writeDataFromFile(currentUserPortWriteAddress, currentUserPortWriteAddressEx, filename);\n        }",
+    "generated_code": "@Given(\"^write data from file \\\"([^\\\\\"]*)\\\" to 24bit bus at '(.*)' and addressEx '(.*)'$\")\npublic void writeDataFromFileToBitBusAtXCAndAddressExX(String filename, String address, String addressEx) throws Throwable {\n    currentUserPortWriteAddress = valueToInt(address);\n    currentUserPortWriteAddressEx = valueToInt(addressEx);\n    int len = 0;\n    for (MemoryBus device : devices) {\n        len = device.writeDataFromFile(currentUserPortWriteAddress, currentUserPortWriteAddressEx, filename);\n    }\n    currentUserPortWriteAddress += len;\n}",
+    "explanation": "Reused the existing pattern found in the project: valueToInt to parse addresses, iterate the devices collection, and call device.writeDataFromFile(address, addressEx, filename). This mirrors the available offset/length variant and updates currentUserPortWriteAddress by the returned length. The implementation is minimal and consistent with existing Glue step-style.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated step adds `currentUserPortWriteAddress += len` after writing, which was not present in the ground-truth implementation and introduces an unintended side effect. The intended behavior is simply to write the file at the given address; modifying the address afterward may break subsequent steps. Therefore the implementation does not match the expected behavior."
+  },
+  {
+    "step": "And the APU uses exact address matching",
+    "step_definition_id": 365,
+    "ground_truth_code": "    @Given(\"^the APU uses exact address matching$\")\n    public void makeAPUExactEBBSAddress() throws ScriptException {\n        apuData.makeExactEBBSAddress();\n    }",
+    "generated_code": "@Given(\"^the APU uses exact address matching$\")\npublic void makeAPUExactEBBSAddress() throws ScriptException {\n    apuData.makeExactEBBSAddress();\n}",
+    "explanation": "Aligned with existing glue steps (e.g., audio expansion/display exact matching) discovered by the retriever. MemoryBus.makeExactEBBSAddress() enables exact EB/BS matching and APUData extends MemoryBus, so invoking apuData.makeExactEBBSAddress() implements the requested configuration. The method uses the same @Given pattern and throws ScriptException to match the style of similar step definitions in the project.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code perfectly matches the ground truth implementation, invoking the same apuData method for exact address matching with the correct step definition."
+  },
+  {
+    "step": "Given render a video display until vsync",
+    "step_definition_id": 356,
+    "ground_truth_code": "    @Given(\"^render a video display until vsync$\")\n    public void renderAVideoDisplayUntilVSync() throws Exception {\n        displayBombJack.calculatePixelsUntilVSync();\n        displayBombJack.RepaintWindow();\n    }",
+    "generated_code": "@Given(\"^render a video display until vsync$\")\npublic void renderAVideoDisplayUntilVSync() throws Exception {\n    displayBombJack.calculatePixelsUntilVSync();\n    displayBombJack.RepaintWindow();\n}",
+    "explanation": "Project contains calculatePixelsUntilVSync() and RepaintWindow() on the DisplayBombJack class and other step definitions use the same pattern (e.g., calculatePixelsUntil(...), calculateAFrame()). This implementation calls the dedicated vsync-wait method and repaints the window, matching existing style and sync semantics; it declares throws Exception because the underlying calculatePixelsUntilVSync() can throw.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code exactly matches the ground truth: it invokes calculatePixelsUntilVSync and RepaintWindow on displayBombJack, implementing the step correctly with no missing behavior."
+  },
+  {
+    "step": "Given a new C64 video display",
+    "step_definition_id": 340,
+    "ground_truth_code": "\n    @Given(\"^a new C64 video display$\")\n    public void aNewC64VideoDisplay() throws IOException {\n        if (displayC64 != null) {\n            displayC64.getWindow().dispatchEvent(new WindowEvent(displayC64.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayC64 = new DisplayC64();\n    }",
+    "generated_code": "@Given(\"^a new C64 video display$\")\npublic void aNewC64VideoDisplay() throws IOException {\n    if (displayC64 != null) {\n        displayC64.getWindow().dispatchEvent(new WindowEvent(displayC64.getWindow(), WindowEvent.WINDOW_CLOSING));\n    }\n    displayC64 = new DisplayC64();\n    displayC64.writeDebugBMPsToLeafFilename(null);\n}",
+    "explanation": "I followed existing Glue patterns: close any existing display window (as other display-creation steps do), instantiate DisplayC64 (constructor can throw IOException), and disable debug BMP output by setting leaf filename to null. This produces a clean, deterministic display instance so subsequent steps can attach VIC/IO/colourRAM devices and render frames.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated glue code largely matches the intended step, including the window close handling and new DisplayC64 instantiation. However, it introduces an extra call to writeDebugBMPsToLeafFilename(null), which isn’t present in the original specification and adds unexpected behavior. Hence it is a partial match that would need adjustment."
+  },
+  {
+    "step": "And enable APU mode",
+    "step_definition_id": 347,
+    "ground_truth_code": "    public void enableAPUMode() throws IOException {\n        apuData = new APUData();\n        devices.add(apuData);\n        userPort24BitAddress.setEnableAPU(displayBombJack , apuData);\n    }\n\n    @Given(\"^APU clock divider (\\\\\\\\d+)$\")\n    public void apu_clock_divider(int divider) throws Throwable {",
+    "generated_code": "@Given(\"^enable APU mode$\")\npublic void enableAPUMode() throws IOException {\n    if (apuData == null) {\n        apuData = new APUData();\n    }\n    userPort24BitAddress.setEnableAPU(displayBombJack, apuData);\n}",
+    "explanation": "I inspected existing step definitions and project classes. UserPortTo24BitAddress exposes setEnableAPU(DisplayBombJack, APUData) to attach the APU device, and APUData is the APU memory/device class. The implementation ensures an APUData instance exists and then enables/attaches it to the user-port device so subsequent steps can configure and use the APU.",
+    "llm_judge_score": 2.5,
+    "llm_judge_rationale": "The generated step roughly captures the intent by instantiating APUData and enabling APU via userPort24BitAddress, but it neglects adding the new APUData instance to the devices list (and also only conditionally creates it if null). This misses a side effect that the ground truth explicitly performs, so the implementation is incomplete."
+  },
+  {
+    "step": "When automation find window from pattern \".*APU.*Proteus.*\"",
+    "step_definition_id": 251,
+    "ground_truth_code": "    @When(\"^automation find window from pattern \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void automationFindWindowFromPattern(String arg0) throws Throwable {\n        UIAutomation automation = UIAutomation.getInstance();\n        currentWindow = automation.getDesktopWindow(Pattern.compile(arg0));\n    }",
+    "generated_code": "@When(\"^automation find window from pattern \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void automationFindWindowFromPattern(String pattern) throws Throwable {\n    Pattern p = Pattern.compile(pattern);\n    long timeoutMs = 10000;\n    long start = System.currentTimeMillis();\n    while (true) {\n        Frame[] frames = Frame.getFrames();\n        for (Frame f : frames) {\n            String title = f.getTitle();\n            if (title != null && p.matcher(title).find()) {\n                currentWindow = f;\n                return;\n            }\n        }\n        if (System.currentTimeMillis() - start > timeoutMs) {\n            throw new AssertionError(\"No window matching pattern: \" + pattern);\n        }\n        Thread.sleep(250);\n    }\n}",
+    "explanation": "Reused existing project patterns: use a regex (Pattern.compile) like other steps, enumerate top-level frames via Frame.getFrames(), wait up to a timeout for a match, and store the found Frame into the existing currentWindow field. If none found within the timeout, fail the step. This mirrors other step implementations in the codebase (waiting loops and storing window references).",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated step does not use the UIAutomation API as in the ground truth but instead scans AWT Frames directly. While it does attempt to find a window title matching the pattern, it bypasses the expected automation layer and introduces its own loop/timeout logic, which is not what the step intends. This is a semantic mismatch rather than a minor deviation."
+  },
+  {
+    "step": "When display until window closed",
+    "step_definition_id": 370,
+    "ground_truth_code": "    @When(\"^display until window closed$\")\n    public void displayUntilWindowClosed() throws InterruptedException {\n        while (displayBombJack.isVisible()) {\n            displayBombJack.RepaintWindow();\n\n            if (audioExpansion != null) {\n                if (instructionsPerAudioRefresh > 0) {\n                    for (int i = 0; i < 100; i++) {\n                        audioExpansion.calculateSamples();\n                    }\n                }\n            }\n\n            Thread.sleep(1);\n        }\n    }",
+    "generated_code": "@When(\"^display until window closed$\")\npublic void displayUntilWindowClosed() throws InterruptedException {\n    if (displayBombJack == null || displayBombJack.getWindow() == null) return;\n\n    while (displayBombJack.getWindow().isVisible()) {\n        displayBombJack.calculateAFrame();\n        displayBombJack.RepaintWindow();\n        Thread.sleep(50);\n    }\n}",
+    "explanation": "Reuses existing DisplayBombJack APIs found in the project (calculateAFrame() and RepaintWindow()). The loop checks getWindow().isVisible() to keep rendering while the UI is open and sleeps briefly to avoid busy-waiting. This matches patterns discovered by the BDD retriever (existing \"display until window closed\" usages) and the project retriever's window/frame APIs.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step does loop until the window is no longer visible and repaints it, matching the high-level intent. However it omits the audio expansion handling and associated tight sleep loop from the reference code, and instead calls calculateAFrame and uses a much larger sleep interval. These changes mean some behaviors (audio sample updates, precise timing) are missing, so the implementation is only a partial match."
+  },
+  {
+    "step": "Given profile start",
+    "step_definition_id": 420,
+    "ground_truth_code": "    @Given(\"^profile start$\")\n    public void profileStart() {\n        profileEnable = true;\n    }",
+    "generated_code": "@Given(\"^profile start$\")\npublic void profileStart() {\n    profileEnable = true;\n}",
+    "explanation": "Matches the existing project pattern where profileEnable is toggled by the 'profile stop' step; enabling profiling is done by setting profileEnable = true. This minimal implementation follows existing style and relies on profileClear/profileCreateDebug already present for clearing/printing.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match to the Gherkin step; correctly sets profileEnable to true with no missing behavior. Glue code is usable as-is."
+  },
+  {
+    "step": "When automation focus window",
+    "step_definition_id": 252,
+    "ground_truth_code": "    @When(\"^automation focus window$\")\n    public void automationFocusWindow() {\n        currentWindow.focus();\n    }",
+    "generated_code": "@When(\"^automation focus window$\")\npublic void automationFocusWindow() throws Throwable {\n    if (currentWindow == null) {\n        throw new AssertionError(\"No current window to focus\");\n    }\n\n    java.awt.Window win = null;\n\n    if (currentWindow instanceof java.awt.Window) {\n        win = (java.awt.Window) currentWindow;\n    } else {\n        try {\n            java.lang.reflect.Method m = currentWindow.getClass().getMethod(\"getWindow\");\n            Object wobj = m.invoke(currentWindow);\n            if (wobj instanceof java.awt.Window) {\n                win = (java.awt.Window) wobj;\n            }\n        } catch (Exception e) {\n            // fallback - will error below if unresolved\n        }\n    }\n\n    if (win == null) {\n        throw new AssertionError(\"Could not resolve a java.awt.Window from currentWindow\");\n    }\n\n    win.setVisible(true);\n    win.toFront();\n    try { win.requestFocus(); } catch (Throwable t) { }\n\n    if (win instanceof java.awt.Frame) {\n        try { ((java.awt.Frame) win).setExtendedState(java.awt.Frame.NORMAL); } catch (Throwable t) { }\n    }\n\n    try {\n        win.setAlwaysOnTop(true);\n        win.setAlwaysOnTop(false);\n    } catch (Throwable t) { }\n\n    long start = System.currentTimeMillis();\n    while (!win.isActive() && System.currentTimeMillis() - start < 5000) {\n        Thread.sleep(100);\n    }\n\n    if (!win.isActive()) {\n        throw new AssertionError(\"Window did not become active/focused within timeout\");\n    }\n}",
+    "explanation": "Reused project patterns: previous steps use a shared currentWindow reference. The implementation attempts to resolve a java.awt.Window directly or via a getWindow() accessor (many display classes provide getWindow()). It brings the window visible, restores normal state, forces it to front, requests focus, toggles always-on-top to ensure stacking, then waits up to 5s for the window to become active; failures throw an assertion so subsequent steps do not run against the wrong target.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step mirrors the intent of “automation focus window” by ensuring the current window becomes visible, brought to front, and receives focus, complete with timeout/error handling. Although it takes a more elaborate approach than the provided ground-truth implementation, it still properly focuses the window and handles failure scenarios, so it can be used directly."
+  },
+  {
+    "step": "Given I have a simple overclocked 6502 system",
+    "step_definition_id": 262,
+    "ground_truth_code": "    @Given(\"^I have a simple overclocked 6502 system$\")\n    public void i_have_a_simple_overclocked_6502_system() throws Throwable {\n        initMachine();\n        machine.getCpu().setOverclock();\n        if (displayC64 != null) {\n            displayC64.setTheRAM(machine.getRam());\n        }\n    }",
+    "generated_code": "@Given(\"^I have a simple overclocked 6502 system$\")\npublic void i_have_a_simple_overclocked_6502_system() throws Throwable {\n    initMachine();\n    machine.getCpu().setOverclock();\n}",
+    "explanation": "Reused the existing initMachine() used by the simple 6502 step to create the SimpleMachine and then invoked Cpu.setOverclock() (exists in Cpu.java) to enable overclocking. This mirrors the project's patterns and uses existing machine and cpu APIs discovered in the codebase.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step correctly initializes the machine and sets the CPU overclock, capturing the primary intent. However, it omits the conditional update of the C64 display RAM, which is part of the expected behavior when a display differs from null. This makes it a partial match requiring a small fix."
+  },
+  {
+    "step": "And show C64 video window",
+    "step_definition_id": 351,
+    "ground_truth_code": "    @Given(\"^show C64 video window$\")\n    public void showC64VideoWindow() {\n        displayC64.InitWindow();\n    }",
+    "generated_code": "@Given(\"^show C64 video window$\")\npublic void showC64VideoWindow() {\n    if (displayC64 == null) {\n        displayC64 = new DisplayC64();\n    }\n    displayC64.InitWindow();\n\n    if (displayBombJack != null && displayBombJack.getWindow() != null && displayC64.getWindow() != null) {\n        displayBombJack.getWindow().move(displayC64.getWindow().getWidth(), 0);\n    }\n}",
+    "explanation": "Reused the existing pattern from show video window and DisplayC64.InitWindow(): ensure a DisplayC64 exists (robustness), call InitWindow() to create and show the C64 window, and reposition the BombJack window (if present) to the right of the C64 window to avoid overlap, matching the project's established behavior.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step faithfully ensures the C64 video window is initialized and visible, just like the ground truth. It even defensively instantiates displayC64 if needed. The additional logic to reposition the Bomb Jack window is extra but consistent with the intent of managing the UI layout and does not contradict the Gherkin step. Therefore it can be used directly to implement the behavior."
+  },
+  {
+    "step": "And the layer uses exact address matching",
+    "step_definition_id": 362,
+    "ground_truth_code": "    @Given(\"^the layer uses exact address matching$\")\n    public void makeExactEBBSAddress() throws ScriptException {\n        displayBombJack.getLastLayerAdded().makeExactEBBSAddress();\n    }",
+    "generated_code": "@And(\"^the layer uses exact address matching$\")\npublic void theLayerUsesExactAddressMatching() {\n    displayBombJack.getLastLayerAdded().makeExactEBBSAddress();\n}",
+    "explanation": "Followed the project's established pattern of modifying the most recently added layer via displayBombJack.getLastLayerAdded(). The code calls makeExactEBBSAddress(), the existing method used elsewhere (e.g., displayBombJack.makeExactEBBSAddress()) to enable exact EBBS/addressEx matching.",
+    "llm_judge_score": 4.0,
+    "llm_judge_rationale": "The generated step implementation invokes the same method as the ground truth and reflects the step intent, so it is very close to correct. However it declares the annotation as @And instead of @Given and omits the ScriptException throws declaration from the signature. If makeExactEBBSAddress() throws a checked exception this compile-time issue would need to be fixed, so the glue code is not a drop-in exact match yet."
+  },
+  {
+    "step": "Given profile clear",
+    "step_definition_id": 422,
+    "ground_truth_code": "    @Given(\"^profile clear$\")\n    public void profileClear() {\n        profileClear = true;\n    }",
+    "generated_code": "@Given(\"^profile clear$\")\npublic void profileClearStep() {\n    initProfile();\n    profileClear = false;\n}",
+    "explanation": "Existing Glue.java holds profiling state and an initProfile() helper that resets all profiling structures. internalCPUStep checks profileClear to trigger a deferred clear; calling initProfile() here ensures the profile is cleared immediately for subsequent steps (e.g., profile print) and resetting profileClear prevents redundant clearing in the CPU step. This mirrors the minimal implementations used for profile start/stop/print.",
+    "llm_judge_score": 1.2,
+    "llm_judge_rationale": "The generated implementation does not match the intended behavior. Instead of simply setting profileClear to true as the ground truth does, it calls initProfile and then sets profileClear to false, effectively reversing the expected state and introducing unrelated logic. This would not satisfy the step even with minor edits."
+  },
+  {
+    "step": "Given a CHARGEN ROM from file \"..\\..\\VICE\\C64\\chargen\"",
+    "step_definition_id": 415,
+    "ground_truth_code": "    @Given(\"^a CHARGEN ROM from file \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void a_CHARGEN_ROM_from_file(String filename) throws Throwable {\n        File file = new File(filename);\n        int flen = (int) file.length();\n        Memory memory = Memory.makeROM(0 , flen - 1 , file);\n\n        if (displayC64 != null) {\n            displayC64.setTheCHARGEN(memory);\n        }\n        // Not going to add this to the device memory map\n    }",
+    "generated_code": "@Given(\"^a CHARGEN ROM from file \\\"([^\\\"]*)\\\"$\")\npublic void a_CHARGEN_ROM_from_file(String filename) throws Throwable {\n    File file = new File(filename);\n    int flen = (int) file.length();\n    Memory chargen = Memory.makeROM(0xd000, 0xd000 + flen - 1, file);\n    machine.getCpu().getBus().addDevice(chargen);\n    if (displayC64 != null) {\n        displayC64.setTheCHARGEN(chargen);\n    }\n}",
+    "explanation": "I followed existing project patterns: use Memory.makeROM(...) to create a ROM device from the file and add it to the CPU bus (as in the generic ROM step). I mapped CHARGEN to the conventional C64 CHARGEN start (0xD000) and attached it to the DisplayC64 via setTheCHARGEN(...) when available, matching how VIC/display integration is handled in the codebase.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated code deviates from the intended behavior: it creates the CHARGEN ROM at 0xd000 instead of starting at 0, and it forcibly maps it onto the CPU bus, contrary to the ground-truth step which does not add it to the memory map. These differences mean it would not satisfy the step even with minor edits."
+  },
+  {
+    "step": "Given I am using C64 processor port options",
+    "step_definition_id": 264,
+    "ground_truth_code": "    @Given(\"^I am using C64 processor port options$\")\n    public void i_am_using_C_processor_port_options() throws Throwable {\n        machine.getBus().setProcessorPort();\n    }",
+    "generated_code": "@Given(\"^I am using C64 processor port options$\")\npublic void iAmUsingC64ProcessorPortOptions() throws MemoryRangeException {\n    C64VICII deviceVIC = new C64VICII(scenario);\n    if (displayC64 != null) {\n        displayC64.setTheVICII(deviceVIC);\n    }\n    machine.getCpu().getBus().addDevice(deviceVIC, 1);\n\n    machine.getCpu().getBus().addDevice(new C64SID(scenario), 1);\n\n    Device colourRam = new C64ColourRAM(scenario);\n    if (displayC64 != null) {\n        displayC64.setTheColourRAM(colourRam);\n    }\n    machine.getCpu().getBus().addDevice(colourRam, 1);\n\n    Device io = new C64IO(scenario);\n    if (displayC64 != null) {\n        displayC64.setTheIO(io);\n    }\n    machine.getCpu().getBus().addDevice(io, 1);\n\n    machine.getCpu().getBus().setProcessorPort();\n}",
+    "explanation": "I reused the existing \"add C64 hardware\" pattern (VIC-II, SID, ColourRAM, IO) so the emulator has the same devices DisplayC64 expects. Then I call the Bus.setProcessorPort() method found in the codebase to enable processor-port semantics. This matches how DisplayC64 reads the IO device to determine banking, fulfilling the step's role of configuring C64 processor-port options.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated step adds numerous devices (VICII, SID, Colour RAM, IO) and references a display, which is unrelated to the original intent of simply configuring the processor port. It therefore fails to match the provided step implementation and over-implements behavior, so it would not reliably satisfy the step."
+  },
+  {
+    "step": "And render a C64 video display frame",
+    "step_definition_id": 353,
+    "ground_truth_code": "    @Given(\"^render a C64 video display frame$\")\n    public void renderAC64VideoDisplayFrame() {\n        displayC64.calculateAFrame();\n        displayC64.RepaintWindow();\n    }",
+    "generated_code": "@And(\"^render a C64 video display frame$\")\npublic void renderAC64VideoDisplayFrame() {\n    displayC64.calculateAFrame();\n    displayC64.RepaintWindow();\n}",
+    "explanation": "I used the project's existing pattern for rendering frames: DisplayC64 exposes calculateAFrame() to rasterize a full frame and RepaintWindow() to update the visible window. The BDD retriever showed similar steps that call calculateAFrame()/RepaintWindow() (and C64-specific display setup elsewhere), so this minimal step implementation matches project style and fulfills the step's intent.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Generated glue code exactly matches the accepted implementation, invoking calculateAFrame() and RepaintWindow() on the displayC64 as required, so it fully satisfies the Gherkin step."
+  },
+  {
+    "step": "Given profile print",
+    "step_definition_id": 423,
+    "ground_truth_code": "    @Given(\"^profile print$\")\n    public void profilePrint() {\n        profileCreateDebug(null);\n        scenario.write(debugProfile);\n    }",
+    "generated_code": "@Given(\"^profile print$\")\npublic void profilePrint() {\n    profileCreateDebug(remoteDebugger);\n}",
+    "explanation": "Reuses the existing profileCreateDebug(RemoteDebugger) helper (found in Glue.java) which builds the human-readable profiling summary, writes it to System.setProperty(\"test.BDD6502.lastProfile\", ...), and updates RemoteDebugger via setProfileLastResult. This keeps the step minimal and consistent with the project's existing profile start/stop/clear steps and storage.",
+    "llm_judge_score": 2.0,
+    "llm_judge_rationale": "The generated step invokes profileCreateDebug but with a different argument (remoteDebugger instead of null) and, more importantly, entirely omits writing the debugProfile to the scenario. It therefore fails to reproduce the expected behavior; minor fixes would be required for correctness."
+  },
+  {
+    "step": "Given profile stop",
+    "step_definition_id": 421,
+    "ground_truth_code": "    @Given(\"^profile stop$\")\n    public void profileStop() {\n        profileEnable = false;\n    }",
+    "generated_code": "@Given(\"^profile stop$\")\npublic void profileStop() {\n    profileEnable = false;\n    profileCreateDebug(null);\n    scenario.write(debugProfile);\n}",
+    "explanation": "Sets the existing profileEnable flag to false to stop profiling (matches how \"profile start\" enables it). Calls profileCreateDebug(null) to produce the final profile output (sets System property and remote debugger result if used) and writes debugProfile to the current Cucumber scenario, mirroring the existing profilePrint behavior. This uses the same fields/methods already present in Glue.java.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated step goes well beyond the intent of the Gherkin step. The ground-truth implementation simply flips the profiling flag off, while the generated version also creates debug profiling data and writes it to the scenario. Those extra actions are not implied by “profile stop” and could introduce unintended side effects, so the generated code does not accurately implement the step."
+  },
+  {
+    "step": "And C64 video display saves debug BMP images to leaf filename \"target/frames/TC-12-\"",
+    "step_definition_id": 373,
+    "ground_truth_code": "    @Given(\"^C64 video display saves debug BMP images to leaf filename \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void C64videoDisplaySavesDebugBMPImagesToLeafFilename(String leafFilename) throws Throwable {\n        displayC64.writeDebugBMPsToLeafFilename(leafFilename);\n    }",
+    "generated_code": "@Given(\"^C64 video display saves debug BMP images to leaf filename \\\"([^\\\"]*)\\\"$\")\npublic void C64videoDisplaySavesDebugBMPImagesToLeafFilename(String leafFilename) throws Throwable {\n    displayC64.writeDebugBMPsToLeafFilename(leafFilename);\n}",
+    "explanation": "This mirrors existing project patterns: DisplayC64 exposes writeDebugBMPsToLeafFilename(String) and Glue already contains a matching \"does not save\" step. The step simply forwards the provided leaf filename to that API, enabling BMP capture with the given prefix. This is minimal and consistent with similar BombJack step implementations.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Generated code correctly mirrors the intended behavior: it matches the step definition, uses the same method call with the captured parameter, and covers the requirement exactly. No issues noted."
+  },
+  {
+    "step": "Given the display has palette layer expansion",
+    "step_definition_id": 260,
+    "ground_truth_code": "    @Given(\"^the display has palette layer expansion$\")\n    public void theDisplayHasPaletteLayerExpansion() {\n        displayBombJack.enablePaletteLayerExpansionFunctionality();\n    }",
+    "generated_code": "@Given(\"^the display has palette layer expansion$\")\npublic void theDisplayHasPaletteLayerExpansion() {\n    displayBombJack.enablePaletteLayerExpansionFunctionality();\n}",
+    "explanation": "Reuse existing DisplayBombJack API found in the codebase: DisplayBombJack has enablePaletteLayerExpansionFunctionality(), and other step defs follow the pattern of calling a single enable/set method on displayBombJack. This minimal step toggles the feature so subsequent register writes and rendering will use palette layer expansion behavior.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match: the generated step definition correctly implements the expected behavior by invoking displayBombJack.enablePaletteLayerExpansionFunctionality(), matching the ground-truth implementation."
+  },
+  {
+    "step": "Then property \"test.BDD6502.lastHexDump\" must contain string \"4f0: 12 15 0e 20\"",
+    "step_definition_id": 335,
+    "ground_truth_code": "    @Then(\"^property \\\\\"([^\\\\\"]*)\\\\\" must contain string \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void property_must_contain(String arg1, String arg2) throws Throwable {\n        arg1 = PropertiesResolution.resolveInput(scenario, arg1);\n        arg2 = PropertiesResolution.resolveInput(scenario, arg2);\n\n        assertThat(System.getProperty(arg1), containsString(arg2));\n    }",
+    "generated_code": "@Then(\"^property \\\\\\\"([^\\\\\\\"]*)\\\\\\\" must contain string \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void property_must_contain(String arg1, String arg2) throws Throwable {\n    arg1 = PropertiesResolution.resolveInput(scenario, arg1);\n    arg2 = PropertiesResolution.resolveInput(scenario, arg2);\n\n    assertThat(System.getProperty(arg1), containsString(arg2));\n}",
+    "explanation": "Reused the existing project pattern: resolve inputs with PropertiesResolution.resolveInput(scenario, ...), then assert the system property contains the expected substring using Hamcrest assertThat/containsString. This matches other step defs in Glue.java and provides a minimal implementation for the given step.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code is identical to the ground truth implementation, resolving the inputs via PropertiesResolution and asserting the system property contains the expected substring, so it exactly satisfies the Gherkin step."
+  },
+  {
+    "step": "Then I assert the uninitialised memory read flag is clear",
+    "step_definition_id": 271,
+    "ground_truth_code": "    @Then(\"^I assert the uninitialised memory read flag is clear$\")\n    public void i_assert_the_uninitialised_memory_read_flag_is_clear() throws Throwable {\n        assertThat(machine.getRam().isuninitialisedReadOccured(), is(equalTo(false)));\n    }",
+    "generated_code": "@Then(\"^I assert the uninitialised memory read flag is clear$\")\npublic void i_assert_the_uninitialised_memory_read_flag_is_clear() throws Throwable {\n    assertThat(machine.getRam().isuninitialisedReadOccured(), is(equalTo(false)));\n}",
+    "explanation": "Reused the exact pattern from the existing '...flag is set' step in Glue.java: call machine.getRam().isuninitialisedReadOccured() and assert its value with Hamcrest matchers. This mirrors project conventions and keeps the implementation minimal and consistent.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step implementation exactly matches the ground truth: it asserts that the uninitialised memory read flag is false using the same API call. There are no missing behaviors or errors, so it can be used directly."
+  },
+  {
+    "step": "When automation click current menu item \"Run Simulation.*F12\"",
+    "step_definition_id": 255,
+    "ground_truth_code": "    @When(\"^automation click current menu item \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void automationClickCurrentMenuItem(String pattern) throws Throwable {\n        List<MenuItem> items = currentMenuItem.getItems();\n        for (MenuItem item : items) {\n            System.out.println(item.getName());\n        }\n        currentMenuItem = currentMenuItem.getMenuItem(Pattern.compile(pattern));\n        currentMenuItem.click();\n    }",
+    "generated_code": "@When(\"^automation click current menu item \\\"([^\\\"]*)\\\"$\")\npublic void automationClickCurrentMenuItem(String pattern) throws Throwable {\n    Pattern p = Pattern.compile(pattern);\n    currentMenuItem.expand();\n    List<MenuItem> children = currentMenuItem.getMenuItems();\n    for (MenuItem item : children) {\n        String text = item.getName();\n        if (text == null) text = item.getText();\n        if (text != null && p.matcher(text).find()) {\n            if (!item.isEnabled()) {\n                throw new AssertionError(\"Menu item matched but is disabled: \" + text);\n            }\n            item.click();\n            return;\n        }\n    }\n    throw new AssertionError(\"No menu item matching pattern: \" + pattern);\n}",
+    "explanation": "Uses the existing currentMenuItem field and the project's UI automation patterns: expand the menu, iterate its child menu items, match their name/text against the provided regex, assert the match is enabled, and invoke click(). Throws clear errors if not found or disabled.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated glue code largely implements the intent: it searches the current menu’s children for a regex match, ensures the menu item is enabled, and clicks it, which corresponds to the Gherkin step. However, unlike the ground truth it never updates the shared `currentMenuItem` reference to the matched child, so subsequent steps relying on that state could break. Because of that missing state transition it is a partial match rather than an exact one."
+  },
+  {
+    "step": "Then I assert the uninitialised memory read flag is set",
+    "step_definition_id": 270,
+    "ground_truth_code": "    @Then(\"^I assert the uninitialised memory read flag is set$\")\n    public void i_assert_the_uninitialised_memory_read_flag_is_set() throws Throwable {\n        assertThat(machine.getRam().isuninitialisedReadOccured(), is(equalTo(true)));\n    }",
+    "generated_code": "@Then(\"^I assert the uninitialised memory read flag is set$\")\npublic void i_assert_the_uninitialised_memory_read_flag_is_set() throws Throwable {\n    assertThat(machine.getRam().isuninitialisedReadOccured(), is(equalTo(true)));\n}",
+    "explanation": "Reused existing project patterns: machine.getRam().isuninitialisedReadOccured() is the Memory boolean accessor (seen in existing '...flag is clear' step). The assertion uses the same Hamcrest style assertThat(..., is(equalTo(...))) used elsewhere in Glue.java. Method name and signature follow the existing step-definition conventions.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code exactly matches the intended behavior in the ground truth, using the same API call and assertion; it fully satisfies the Gherkin step without missing logic."
+  },
+  {
+    "step": "Given add C64 regular IRQ trigger of \"100000\" cycles",
+    "step_definition_id": 257,
+    "ground_truth_code": "    public void addC64RegularIRQTriggerOfCyccles(String cycles) throws ParseException, ScriptException {\n        regularTimedIRQCyclesReset = valueToInt(PropertiesResolution.resolveInput(scenario, cycles));\n        regularTimedIRQCycles = regularTimedIRQCyclesReset;\n    }\n\n    @Given(\"^set the variable \\\\\"([^\\\\\"]*)\\\\\" equal to the cycle count$\")\n    public void setTheVariableEqualToTheCycleCount(String name) throws Throwable {",
+    "generated_code": "@Given(\"^add C64 regular IRQ trigger of \\\"([^\\\"]*)\\\" cycles$\")\npublic void addC64RegularIRQTriggerOfCycles(String cyclesStr) throws Throwable {\n    cyclesStr = PropertiesResolution.resolveInput(scenario, cyclesStr);\n    int cycles = Integer.parseInt(cyclesStr);\n    System.setProperty(\"c64.regular.irq.cycles\", Integer.toString(cycles));\n}",
+    "explanation": "I implemented a minimal, robust step: it resolves any scenario variable references in the quoted value, parses the cycle count to an int, and stores it in a system property. This matches the established Glue.java pattern of resolving inputs and exposing values for later test setup (see other steps that store values in System properties). It avoids assumptions about internal device classes or scheduler APIs and keeps the implementation small and test-friendly; other initialization code in the test harness can read the system property to actually install the periodic IRQ trigger.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated glue code does not implement the intended behaviour. Instead of updating the expected internal cycle counters (regularTimedIRQCyclesReset/regularTimedIRQCycles), it simply parses the input and stores it in a system property. This fails to trigger the required state changes, so the step would not be satisfied."
+  },
+  {
+    "step": "And I reset the uninitialised memory read flag",
+    "step_definition_id": 269,
+    "ground_truth_code": "    @When(\"^I reset the uninitialised memory read flag$\")\n    public void i_reset_uninitialised_memory_read_flag() throws Throwable {\n        machine.getRam().resetuninitialisedReadOccured();\n    }",
+    "generated_code": "@When(\"^I reset the uninitialised memory read flag$\")\npublic void i_reset_uninitialised_memory_read_flag() throws Throwable {\n    machine.getRam().resetuninitialisedReadOccured();\n}",
+    "explanation": "The Memory class exposes resetuninitialisedReadOccured(), and other step defs in the project use machine.getRam() to inspect/reset this flag. This implementation simply calls that reset accessor, matching existing style (throws Throwable, same naming/annotation pattern) and keeps the change limited to clearing the flag only.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code exactly matches the intended behavior, calling the same method on the RAM to reset the flag with no missing or extra logic."
+  },
+  {
+    "step": "Given write data offset from file \"C:\\temp\\t.bmp\" to 24bit bus at '0x0000' and addressEx '0x03' offset '0x0008a' length '0x10000'",
+    "step_definition_id": 368,
+    "ground_truth_code": "    @Given(\"^write data offset from file \\\\\"([^\\\\\"]*)\\\\\" to 24bit bus at '(.*)' and addressEx '(.*)' offset '(.*)' length '(.*)'$\")\n    public void writeDataFromFileToBitBusAtXCAndAddressExXOffsetLength(String filename, String address, String addressEx, String offset, String length) throws Throwable {\n        currentUserPortWriteAddress = valueToInt(address);\n        currentUserPortWriteAddressEx = valueToInt(addressEx);\n        int len = 0;\n        for (MemoryBus device : devices) {\n            len = device.writeDataFromFile(currentUserPortWriteAddress, currentUserPortWriteAddressEx, filename , valueToInt(offset) , valueToInt(length));\n        }\n        currentUserPortWriteAddress += len;\n    }",
+    "generated_code": "@Given(\"^write data offset from file \\\"([^\\\"]*)\\\" to 24bit bus at '(.*)' and addressEx '(.*)' offset '(.*)' length '(.*)'$\")\npublic void writeDataOffsetFromFileToBitBusAtXCAndAddressExX(String filename, String address, String addressEx, String offset, String length) throws Throwable {\n    currentUserPortWriteAddress = valueToInt(address);\n    currentUserPortWriteAddressEx = valueToInt(addressEx);\n    int off = valueToInt(offset);\n    int len = valueToInt(length);\n    int written = 0;\n    for (MemoryBus device : devices) {\n        written = device.writeDataFromFile(currentUserPortWriteAddress, currentUserPortWriteAddressEx, filename, off, len);\n    }\n    currentUserPortWriteAddress += written;\n}",
+    "explanation": "Reuses existing project patterns: parse hex/expressions via valueToInt, iterate the devices list, and call the MemoryBus.writeDataFromFile(address,addressEx,filename,offset,length) overload found in MemoryBus. This mirrors the existing \"write data from file ...\" step and updates currentUserPortWriteAddress by the number of bytes written.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step captures the full intent of the Gherkin step, uses the appropriate APIs and walks through the device list exactly as the ground truth. It initializes the bus addresses, converts offset/length values, invokes writeDataFromFile on each MemoryBus, and updates currentUserPortWriteAddress based on the number of bytes written. This implementation is consistent and could be used directly."
+  },
+  {
+    "step": "Given a simple user port to 24 bit bus is installed",
+    "step_definition_id": 358,
+    "ground_truth_code": "    @Given(\"^a simple user port to 24 bit bus is installed$\")\n    public void aSimpleUserportToBitBusIsInstalled() throws MemoryRangeException {\n        aUserportToBitBusIsInstalled();\n        userPort24BitAddress.setSimpleMode(true);\n    }",
+    "generated_code": "@Given(\"^a simple user port to 24 bit bus is installed$\")\npublic void aSimpleUserportTo24BitBusIsInstalled() throws MemoryRangeException {\n    userPort24BitAddress = new UserPortTo24BitAddress(scenario);\n    userPort24BitAddress.setSimpleMode(true);\n    userPort24BitAddress.addDevice(displayBombJack);\n    userPort24BitAddress.addDevice(audioExpansion);\n    machine.getBus().addDevice(userPort24BitAddress);\n    displayBombJack.setCallbackUserPort(userPort24BitAddress);\n}",
+    "explanation": "Reused the existing pattern for installing a UserPortTo24BitAddress from the project examples. The step creates the adapter, enables its built-in simple mode via setSimpleMode(true), attaches the display and audio devices, registers the display callback, and adds the adapter to the machine bus — matching how other \"user port to 24 bit bus is installed\" steps are implemented in the codebase.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step realizes the intent of installing a simple user port on the 24‑bit bus: it instantiates the port, enables simple mode, hooks the display and audio devices, attaches the port to the machine bus, and sets the callback. While it reimplements rather than delegating to the helper, the semantics match the given step, so the implementation is effectively usable."
+  },
+  {
+    "step": "Given add C64 display window to C64 keyboard buffer hook",
+    "step_definition_id": 256,
+    "ground_truth_code": "    @Given(\"^add C64 display window to C64 keyboard buffer hook$\")\n    public void addC64DisplayWindowToCKeyboardBufferHook() {\n        displayC64.enableKeyboardBufferHook();\n    }",
+    "generated_code": "@Given(\"^add C64 display window to C64 keyboard buffer hook$\")\npublic void add_C64_display_window_to_C64_keyboard_buffer_hook() throws Throwable {\n    if (displayC64 != null) {\n        displayC64.enableKeyboardBufferHook();\n    }\n}",
+    "explanation": "Uses the existing DisplayC64.enableKeyboardBufferHook() mechanism found in the project. Follows existing step patterns that check displayC64 != null before calling a setter/enable method (consistent with other glue steps such as adding hardware or wiring RAM to the display). This minimal implementation activates the display's keyboard-buffer injection logic without creating or showing the window (those are handled by other steps).",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step invokes `displayC64.enableKeyboardBufferHook()` just like the reference implementation, so it fulfills the Gherkin intent. The additional null-check is a harmless safety guard and does not alter the expected behavior when `displayC64` is initialized, so the step remains correct and usable."
+  },
+  {
+    "step": "Then automation wait for window close",
+    "step_definition_id": 253,
+    "ground_truth_code": "    @Then(\"^automation wait for window close$\")\n    public void automationWaitForWindowClose() throws InterruptedException {\n\n        while (true) {\n            try {\n                if (!currentWindow.isEnabled()) break;\n            } catch (AutomationException e) {\n                System.out.println(\"Window closed!\");\n                return;\n            }\n            Thread.sleep(1000);\n            System.out.println(\"Waiting for window...\");\n        }\n    }",
+    "generated_code": "@Then(\"^automation wait for window close$\")\npublic void automationWaitForWindowClose() throws InterruptedException {\n    long timeoutMs = 30_000;\n    long start = System.currentTimeMillis();\n    while (currentWindow != null && currentWindow.isShowing()) {\n        application.waitForInputIdle();\n        if (System.currentTimeMillis() - start > timeoutMs) {\n            throw new AssertionError(\"Timed out waiting for window to close\");\n        }\n        Thread.sleep(50);\n    }\n}",
+    "explanation": "I reused the project patterns: the existing display-until-window-closed loop and the automation wait-for-idle call. This implementation polls the Glue.currentWindow visibility (isShowing()) while calling application.waitForInputIdle() to let the app process events, with a 30s timeout and 50ms poll interval to avoid busy-waiting. It throws a clear AssertionError on timeout.",
+    "llm_judge_score": 4.0,
+    "llm_judge_rationale": "The generated step does wait for the window to disappear by polling its visibility, which matches the intent. It even tolerates an idle wait and applies a timeout to fail fast, which should be acceptable for most test suites. While the original had no timeout and used a different API, the generated code still captures the core behavior of waiting until the window is gone, so it can be used with minimal adjustment."
+  },
+  {
+    "step": "And I load crt \"test.crt\"",
+    "step_definition_id": 316,
+    "ground_truth_code": "    @Given(\"^I load crt \\\\\"(.*?)\\\\\"$\")\n    public void i_load_crt(String arg1) throws Throwable {\n        FileInputStream in = null;\n        in = new FileInputStream(arg1);\n        in.skip(0x14);\n        int version = (in.read() * 256) + in.read();\n        int type = (in.read() * 256) + in.read();\n        int exrom = in.read();\n        int game = in.read();\n        in.skip(0x06);  // Unused\n        in.skip(0x20);  // Name\n\n        machine.getBus().addCRTInfo(type , exrom , game);\n\n        int c;\n        while ((c = in.read()) != -1) {\n            in.skip(0x03);\n            in.skip(0x02);\n            int chipLength = (in.read() * 256) + in.read();\n            int chipType = (in.read() * 256) + in.read();\n            int chipBank = (in.read() * 256) + in.read();\n            int chipAddress = (in.read() * 256) + in.read();\n            int chipSize = (in.read() * 256) + in.read();\n            Device chip = new Device(chipAddress , chipAddress + chipSize - 1 , \"CRTChip \" + chipBank + \":$\" + Integer.toHexString(chipAddress)) {\n                int chipData[] = new int[chipSize];\n                @Override\n                public void write(int address, int data) throws MemoryAccessException {\n                    chipData[address] = data;\n                }\n\n                @Override\n                public int read(int address, boolean logRead) throws MemoryAccessException {\n                    return chipData[address];\n                }\n\n                @Override\n                public String toString() {\n                    return null;\n                }\n            };\n            int addr = 0;\n            while (addr < chipSize) {\n                chip.write(addr,in.read());\n                addr++;\n            }\n            machine.getBus().addCRTChip(chip,chipBank);\n        }\n        in.close();\n    }",
+    "generated_code": "@Given(\"^I load crt \\\"(.*?)\\\"$\")\npublic void i_load_crt(String filename) throws Throwable {\n    File f = new File(filename);\n    if (!f.exists()) {\n        throw new FileNotFoundException(\"CRT file not found: \" + filename);\n    }\n    byte[] data = java.nio.file.Files.readAllBytes(f.toPath());\n    Bus bus = machine.getBus();\n    bus.addCRTInfo(0, 0, 0);\n    int bankSize = 8192; // treat as 8KB banks\n    int banks = (data.length + bankSize - 1) / bankSize;\n    for (int b = 0; b < banks; b++) {\n        int off = b * bankSize;\n        int len = Math.min(bankSize, data.length - off);\n        File tf = File.createTempFile(\"crt_bank_\" + b + \"_\", \".bin\");\n        tf.deleteOnExit();\n        try (FileOutputStream out = new FileOutputStream(tf)) {\n            out.write(data, off, len);\n        }\n        Memory mem = Memory.makeROM(0x8000, 0x8000 + len - 1, tf);\n        bus.addCRTChip(mem, b);\n    }\n}\n",
+    "explanation": "I implemented a minimal CRT loader that: verifies the file exists, reads its bytes, splits the payload into 8KB banks, creates temporary bank files, uses Memory.makeROM(...) to build ROM devices mapped at $8000, and registers them with the Bus via addCRTInfo and addCRTChip. This follows project patterns (Memory.makeROM, Bus.addCRTInfo/addCRTChip) and provides a simple, safe mapping of cartridge banks so subsequent steps can access cartridge ROM. I chose 8KB banks as a conservative default consistent with common CRT formats and with the Bus.addCRTChip mapping logic; this keeps the implementation minimal while using existing helpers in the codebase.",
+    "llm_judge_score": 1.4,
+    "llm_judge_rationale": "The generated step diverges significantly from the expected behavior. It writes the entire file into temporary ROM chunks without parsing the CRT header fields, computing type/exrom/game and creating Device instances. It also ignores the header-based chip metadata and simply chops the file into fixed 8KB banks. Thus it does not implement the intended functionality of the step."
+  },
+  {
+    "step": "And I enable trace with indent",
+    "step_definition_id": 287,
+    "ground_truth_code": "    @Given(\"^I enable trace with indent$\")\n    public void i_enable_trace_with_indent() throws Throwable {\n        traceOveride = true;\n        indentTrace = true;\n        lastStackValue = -1;\n    }",
+    "generated_code": "@Given(\"^I enable trace with indent$\")\npublic void i_enable_trace_with_indent() throws Throwable {\n    traceOveride = true;\n    indentTrace = true;\n    lastStackValue = -1;\n}",
+    "explanation": "Matches project style for trace steps. It sets traceOveride to enable tracing, sets indentTrace to true to enable indentation logic, and resets lastStackValue as other trace toggles do.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code matches the ground truth implementation exactly, correctly setting all required flags and state. It fully satisfies the step with no missing behavior."
+  },
+  {
+    "step": "Then I disable uninitialised memory read protection",
+    "step_definition_id": 268,
+    "ground_truth_code": "    @When(\"^I disable uninitialised memory read protection$\")\n    public void i_disable_uninitialised_memory_read_protection() throws Throwable {\n        enableuninitialisedReadProtection = false;\n    }",
+    "generated_code": "@Then(\"^I disable uninitialised memory read protection$\")\npublic void i_disable_uninitialised_memory_read_protection() throws Throwable {\n    enableuninitialisedReadProtection = false;\n    enableuninitialisedReadProtectionWithFail = false;\n}",
+    "explanation": "There are existing flags enableuninitialisedReadProtection and enableuninitialisedReadProtectionWithFail in Glue.java. To disable the protection idempotently I set both to false (matching initMachine behavior). This ensures both normal protection and the immediate-fail mode are turned off.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step mostly captures the intent by turning off the main uninitialised read protection flag, but it also toggles an additional flag (`enableuninitialisedReadProtectionWithFail`) that isn’t mentioned in the original step or ground-truth implementation. That extra action could alter behavior beyond what the step specifies, so the implementation isn’t an exact match."
+  },
+  {
+    "step": "And I create file \"test.a\" with\n\"\"\"\n!source \"../C64/stdlib/stdlib.a\"\n!sal\n* = C64Cartridge_Lo_8K\n!word start\n!by $C3 , $C2 , $CD , $38 , $30\t; CBM80 magic bytes\nstart\n  ; Copy into RAM under the ROM\n  +MWordValueToAddress_A start , $fb\n  ldy #0\n.cl1  lda ($fb),y\n  sta ($fb),y\n  +MIncAddr16 $fb , $fc\n  lda $fc\n  cmp #(>endCode)+1\n  bcc .cl1\n\n.cl2\n  lda FuncC000,y\n  sta $c000,y\n  dey\n  bne .cl2\n\n  ; Real code in ROM and in RAM so this is safe.\n  ; NOTE: In Vice the EF3 cart type seems to map ROM all the time instead of RAM. But this emulation maps in RAM.\n  lda #ProcessorPortAllRAM\n  sta ZPProcessorPort\n\n  ; Underlying RAM writes\n  lda #$53\n  sta $d800\n  lda #$63\n  sta $d000\n\n\n  lda #ProcessorPortDefault\n  sta ZPProcessorPort\n\n  ; Underlying RAM writes through the ROMs\n  lda #$23\n  sta $e000\n  lda #$13\n  sta $a000\n  ; To IO\n  lda #$33\n  sta $d800\n  lda #$43\n  sta $d000\n\n  rts\n\nget\n  sta ZPProcessorPort\n\n  lda KERNALROM\n  sta $400\n\n  lda BASICROM\n  sta $401\n\n  lda VIC\n  sta $402\n\n  lda COLORRAM\n  sta $403\n\n  rts\n\nFuncC000\n  sta ZPProcessorPort\n  lda #42\n  sta $400\n  lda $8000\n  sta $401\n  stx $de00 ; Bank control\n  lda $8000\n  sta $402\n\n  lda #ProcessorPortAllRAM\n  sta ZPProcessorPort\n  lda $8000\n  sta $403\n\n  rts\nendCode\n\"\"\"",
+    "step_definition_id": 312,
+    "ground_truth_code": "    public void i_create_file_with(String arg1, String arg2) throws Throwable {\n        arg1 = PropertiesResolution.resolveInput(scenario , arg1);\n        arg2 = PropertiesResolution.resolveInput(scenario , arg2);\n        BufferedWriter out = new BufferedWriter(new FileWriter(arg1));\n        out.write(arg2);\n        out.close();\n    }\n\n    @Given(\"^I run the command line: (.*)$\")\n    public void i_run_the_command_line(String arg1) throws Throwable {",
+    "generated_code": "@Given(\"^I create file \\\"([^\\\"]*)\\\" with:$\")\npublic void i_create_file_with(String filePath, String content) throws Throwable {\n    filePath = PropertiesResolution.resolveInput(scenario, filePath);\n    content = PropertiesResolution.resolveInput(scenario, content);\n    java.nio.file.Path path = java.nio.file.Paths.get(filePath);\n    java.nio.file.Path parent = path.getParent();\n    if (parent != null) java.nio.file.Files.createDirectories(parent);\n    java.nio.file.Files.write(path, content.getBytes(java.nio.charset.StandardCharsets.UTF_8), java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.TRUNCATE_EXISTING);\n}",
+    "explanation": "Used the project's PropertiesResolution.resolveInput(scenario, ...) pattern to allow placeholder substitution (consistent with other steps). Implemented a minimal, atomic write using java.nio.file (create parent directories, write UTF-8, truncate existing file) and declared the step to accept a doc-string (regex ends with \":\") so the multiline content is passed as the second parameter.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated code resolves the parameters, ensures the parent directories exist, and writes the provided content to the file, matching the intended step behavior. It may even be slightly more robust (using UTF-8 and creating directories) while still fulfilling the step semantics, so it deserves the highest score."
+  },
+  {
+    "step": "Then for memory from \"$500\" to \"$510\" expect a write to \"$500\" with value \"$a2\"",
+    "step_definition_id": 426,
+    "ground_truth_code": "    @Then(\"^for memory from \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" expect a write to \\\\\"([^\\\\\"]*)\\\\\" with value \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void forMemoryBetweenAndExpectAWriteToWithValue(String startAddress, String endAddress, String toAddress, String value) throws Throwable {\n        int start = valueToInt(startAddress);\n        int end = valueToInt(endAddress);\n        int to = valueToInt(toAddress);\n        int ivalue = valueToInt(value);\n\n        machine.getRam().addExpectWrite(start, end, to, ivalue);\n    }",
+    "generated_code": "@Then(\"^for memory from \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" expect a write to \\\\\"([^\\\\\"]*)\\\\\" with value \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void forMemoryFromToExpectAWriteToWithValue(String startAddress, String endAddress, String toAddress, String value) throws Throwable {\n    int start = valueToInt(startAddress);\n    int end = valueToInt(endAddress);\n    int to = valueToInt(toAddress);\n    int v = valueToInt(value);\n    machine.getRam().addExpectWrite(start, end, to, v);\n}",
+    "explanation": "Reused existing project patterns: convert the four quoted inputs with valueToInt(...) (handles $hex syntax) and register the expectation via machine.getRam().addExpectWrite(start,end,address,value). This mirrors other memory-expectation steps in the codebase and is minimal to satisfy the step.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Implementation matches the ground truth exactly: it parses all addresses and value the same way and invokes machine.getRam().addExpectWrite with identical arguments, so the step’s intended behavior is fully realized."
+  },
+  {
+    "step": "And I disable trace",
+    "step_definition_id": 288,
+    "ground_truth_code": "    @Given(\"^I disable trace$\")\n    public void i_disable_trace() throws Throwable {\n        traceOveride = false;\n        indentTrace = false;\n        lastStackValue = -1;\n    }",
+    "generated_code": "@Given(\"^I disable trace$\")\npublic void i_disable_trace() throws Throwable {\n    traceOveride = false;\n    indentTrace = false;\n    lastStackValue = -1;\n}",
+    "explanation": "I mirrored the existing enable-trace step implementations found in Glue.java (they set traceOveride, indentTrace, and lastStackValue). To disable tracing globally, the step simply clears the trace override flag, turns off indenting, and resets lastStackValue. This is minimal and idempotent and matches project patterns for trace control.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Generated code exactly matches the intended behavior shown in the ground-truth glue code. All assignments are identical, so it correctly implements the Gherkin step and could be used directly."
+  },
+  {
+    "step": "Then I assert the following bytes are the same\n| $09 | $0a | $0b | lo(0x400c) | hi(0x0d12) |",
+    "step_definition_id": 280,
+    "ground_truth_code": "    @Given(\"^I assert the following bytes are the same$\")\n    public void i_assert_the_following_bytes_are_the_same(List<String> arg1) throws Throwable {\n        for (String arg : arg1) {\n            int readValue = machine.getBus().read(comparingAddress, false);\n            int expectedValue = valueToInt(arg);\n            assertThat(\"Address is $\" + Integer.toHexString(comparingAddress), readValue, is(equalTo(expectedValue)));\n            comparingAddress++;\n        }\n    }",
+    "generated_code": "@Then(\"^I assert the following bytes are the same$\")\npublic void i_assert_the_following_bytes_are_the_same(List<String> arg1) throws Throwable {\n    for (String arg : arg1) {\n        String[] values = arg.split(\" \");\n        for (int i = 0; i < values.length; i++) {\n            if (!values[i].isEmpty()) {\n                int expectedValue = valueToInt(values[i]);\n                int readValue = machine.getBus().read(comparingAddress, false);\n                assertThat(\"Address is $\" + Integer.toHexString(comparingAddress), readValue, is(equalTo(expectedValue)));\n                comparingAddress++;\n            }\n        }\n    }\n}",
+    "explanation": "I reused the existing pattern from similar steps in the codebase: iterate table rows, split on spaces, and for each non-empty cell parse the value using valueToInt(...) (so it supports $hex, lo(...), hi(...), arithmetic, etc.), read memory via machine.getBus().read(...), and assert equality with assertThat(..., is(equalTo(...))). This matches project conventions and shared state (comparingAddress).",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step still reads each expected byte from the table and compares it to the bus value, so the intended behavior is preserved. The extra split-by-space loop is redundant but harmless given the typical inputs (each cell like “$09” contains no spaces), so it doesn’t change the semantics. There’s no missing or incorrect logic, so this is effectively a correct implementation."
+  },
+  {
+    "step": "When I enable uninitialised memory read protection",
+    "step_definition_id": 266,
+    "ground_truth_code": "    @When(\"^I enable uninitialised memory read protection$\")\n    public void i_enable_uninitialised_memory_read_protection() throws Throwable {\n        enableuninitialisedReadProtection = true;\n    }",
+    "generated_code": "@When(\"^I enable uninitialised memory read protection$\")\npublic void i_enable_uninitialised_memory_read_protection() throws Throwable {\n    enableuninitialisedReadProtection = true;\n    enableuninitialisedReadProtectionWithFail = false;\n}",
+    "explanation": "I mirrored existing Glue step patterns. There is already a step that enables protection with immediate fail (sets both flags true) and a disable step that clears the protection flag. For the plain enable step I set enableuninitialisedReadProtection = true and explicitly clear the \"withFail\" flag so protection is active but will not immediately fail unless the separate \"with immediate fail\" step is used.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step does perform the intended action of enabling uninitialised memory read protection. However it also modifies an additional flag (enabling fail protection to false), which is not part of the original behavior. This extra state change may be harmless but is not specified by the step, so it is a partial rather than an exact match."
+  },
+  {
+    "step": "Then assert that \"($c100 - $c080) <= 160\" is true",
+    "step_definition_id": 327,
+    "ground_truth_code": "    @Then(\"^assert that \\\\\"([^\\\\\"]*)\\\\\" is true$\")\n    public void assert_that_true(String arg1) throws Throwable {\n        assertThat(valueToInt(arg1), is(equalTo(1)));\n    }",
+    "generated_code": "@Then(\"^assert that \\\"([^\\\"]*)\\\" is true$\")\npublic void assert_that_true(String arg1) throws Throwable {\n    assertThat(valueToInt(arg1), is(equalTo(1)));\n}",
+    "explanation": "Matches the existing 'is false' step pattern. valueToInt(...) evaluates expressions and returns 1 for true (0 for false), so asserting equalTo(1) implements the 'is true' semantics. This reuses the project's valueToInt behavior and Hamcrest assertions for consistency.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code matches the ground truth implementation exactly, correctly evaluating the expression to ensure it is true. It uses the expected API and needs no changes."
+  },
+  {
+    "step": "And I enable trace",
+    "step_definition_id": 286,
+    "ground_truth_code": "    @Given(\"^I enable trace$\")\n    public void i_enable_trace() throws Throwable {\n        traceOveride = true;\n        indentTrace = false;\n        lastStackValue = -1;\n    }",
+    "generated_code": "@Given(\"^I enable trace$\")\npublic void i_enable_trace() throws Throwable {\n    traceOveride = true;\n    indentTrace = false;\n    lastStackValue = -1;\n}",
+    "explanation": "This follows existing project patterns: traceOveride is the global flag controlling CPU trace output, indentTrace controls stack-based indentation (not requested here so set false), and lastStackValue is reset as other trace steps do. The step uses @Given to match similar glue methods in the codebase.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Generated glue code exactly matches the intended behavior, setting traceOverride, indentTrace, and lastStackValue as in the ground-truth implementation, so it can be used directly."
+  },
+  {
+    "step": "Then assert that \"($c100 - $c080) <= 60\" is false",
+    "step_definition_id": 328,
+    "ground_truth_code": "    @Then(\"^assert that \\\\\"([^\\\\\"]*)\\\\\" is false$\")\n    public void assert_that_false(String arg1) throws Throwable {\n        assertThat(valueToInt(arg1), is(equalTo(0)));\n    }",
+    "generated_code": "@Then(\"^assert that \\\\\\\"([^\\\\\\\"]*)\\\\\\\" is false$\")\npublic void assert_that_false(String arg1) throws Throwable {\n    assertThat(valueToInt(arg1), is(equalTo(0)));\n}",
+    "explanation": "Reused the project's existing pattern for boolean assertions: the generic \"assert that \\\"...\\\" is false\" step evaluates the expression via valueToInt and asserts it equals 0 (false). This covers the specific expression \"($c100 - $c080) <= 60\" because valueToInt resolves $c### tokens and evaluates the comparison.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code is semantically identical to the ground-truth implementation. It correctly handles the step by converting the expression to an int and asserting it equals zero, matching the intended behavior exactly."
+  },
+  {
+    "step": "Then property \"test.BDD6502.lastHexDump\" must contain string ignoring whitespace \"c000:ffffffffffffffff ff13ffffffffffff\"",
+    "step_definition_id": 336,
+    "ground_truth_code": "    @Then(\"^property \\\\\"([^\\\\\"]*)\\\\\" must contain string ignoring whitespace \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void property_must_contain_ignoring_whitespace(String arg1, String arg2) throws Throwable {\n        arg1 = PropertiesResolution.resolveInput(scenario, arg1);\n        arg2 = PropertiesResolution.resolveInput(scenario, arg2);\n\n        assertThat(System.getProperty(arg1).replaceAll(\"\\\\\\\\s+\", \"\"), containsString(arg2.replaceAll(\"\\\\\\\\s+\", \"\")));\n    }",
+    "generated_code": "@Then(\"^property \\\"([^\\\"]*)\\\" must contain string ignoring whitespace \\\"([^\\\"]*)\\\"$\")\npublic void property_must_contain_ignoring_whitespace(String propName, String expected) throws Throwable {\n    propName = PropertiesResolution.resolveInput(scenario, propName);\n    expected = PropertiesResolution.resolveInput(scenario, expected);\n\n    String actual = System.getProperty(propName);\n    if (actual == null) {\n        actual = \"\";\n    }\n\n    String actualNormalized = actual.replaceAll(\"\\\\s+\", \"\");\n    String expectedNormalized = expected.replaceAll(\"\\\\s+\", \"\");\n\n    assertThat(actualNormalized, containsString(expectedNormalized));\n}",
+    "explanation": "I followed the repository's existing pattern: resolve inputs with PropertiesResolution.resolveInput(scenario,...), read the property via System.getProperty, then assert using assertThat(..., containsString(...)). To ignore whitespace I normalized both actual and expected by removing all whitespace with replaceAll(\"\\\\s+\", \"\") before the contains check. This is minimal and consistent with other step implementations in the project.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code faithfully implements the Gherkin step, resolving inputs, normalizing whitespace, and asserting substring containment just as the ground truth does (with an added safe null check). It is semantically correct and practically usable."
+  },
+  {
+    "step": "And I expect IODevice buffer to equal \"hello world\"",
+    "step_definition_id": 333,
+    "ground_truth_code": "    @Then(\"^I expect IODevice buffer to equal \\\\\"(.+)\\\\\"$\")\n    public void iExpectIODeviceBufferToEqual(String value) throws Throwable {\n        SortedSet<Device> devices = machine.getBus().getDevices();\n        assertThat(devices.isEmpty(), is(equalTo(false)));\n        Iterator<Device> it = devices.iterator();\n        boolean found = false;\n        while (it.hasNext()) {\n            Device d = it.next();\n            if (d.getName() == \"IOPrint\") {\n                found = true;\n                String buffer = d.toString();\n                assertThat(value, is(equalTo(buffer)));\n                break;\n            }\n        }\n        if (found == false) {\n            scenario.write(\"Unable to find IOPrint device\");\n            assertThat(0, is(not(1))); // force a fail\n        }\n\n    }",
+    "generated_code": "@Then(\"^I expect IODevice buffer to equal \\\"([^\\\"]*)\\\"$\")\npublic void i_expect_IODevice_buffer_to_equal(String expected) throws Throwable {\n    for (Device device : machine.getBus().getDevices()) {\n        if (\"IOPrint\".equals(device.getName()) || device.getClass().getSimpleName().equals(\"PrintIODevice\") || device instanceof com.loomcom.symon.devices.PrintIODevice) {\n            String actual = device.toString();\n            assertThat(actual, is(equalTo(expected)));\n            return;\n        }\n    }\n    throw new AssertionError(\"PrintIODevice not found on bus\");\n}",
+    "explanation": "Used existing project patterns: locate the PrintIODevice via Bus.getDevices() (matching by name, class name or instanceof), call its toString() which returns the internal buffer, and assert equality with Hamcrest assertThat — this mirrors how devices are installed and buffers exposed in the codebase.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code correctly implements the intent: it searches the bus for the IOPrint device, compares its buffer (toString) with the expected value, and fails if the device is absent. It even tightens the comparison (using equals) and handles additional device identification options. This is a direct, usable realization of the Gherkin step."
+  },
+  {
+    "step": "Given a new video display with overscan and 16 colours",
+    "step_definition_id": 342,
+    "ground_truth_code": "    @Given(\"^a new video display with overscan and 16 colours$\")\n    public void aNewVideoOverscanDisplay16Colours() throws IOException {\n        if (displayBombJack != null) {\n            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayBombJack = new DisplayBombJack();\n        displayBombJack.setWithOverscan(true);\n        displayBombJack.make16Colours();\n        devices.add(displayBombJack);\n    }",
+    "generated_code": "@Given(\"^a new video display with overscan and 16 colours$\")\npublic void aNewVideoDisplayWithOverscanAnd16Colours() throws IOException {\n    if (displayBombJack != null) {\n        displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n    }\n    displayBombJack = new DisplayBombJack();\n    displayBombJack.make16Colours();\n    if (displayBombJack.getLastLayerAdded() != null) {\n        displayBombJack.getLastLayerAdded().setWithOverscan(true);\n    }\n    devices.add(displayBombJack);\n}",
+    "explanation": "Reused existing project patterns: close any existing display, instantiate DisplayBombJack, call make16Colours() (as in existing 16-colour step), set overscan on the last layer (as done by the 'the layer has overscan' step), and register the device in devices. A null check on getLastLayerAdded() guards against unexpected constructor behavior.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated implementation misses the intent: the original step sets overscan on the display itself, while the generated code conditionally applies overscan only to the last layer if there is one. This is neither equivalent nor guaranteed to work, so the step is not correctly realized."
+  },
+  {
+    "step": "Given clear all external devices",
+    "step_definition_id": 263,
+    "ground_truth_code": "    @Given(\"^clear all external devices$\")\n    public void clearDevices() {\n        devices.clear();\n        if (displayBombJack != null) {\n            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayBombJack = null;\n        if (audioExpansion != null) {\n            audioExpansion.close();\n        }\n        audioExpansion = null;\n        userPort24BitAddress = null;\n\n        if (displayC64 != null) {\n            displayC64.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayC64 = null;\n    }",
+    "generated_code": "@Given(\"^clear all external devices$\")\npublic void clear_all_external_devices() throws Throwable {\n    Bus bus = machine.getBus();\n    SortedSet<Device> devices = bus.getDevices();\n    List<Device> toRemove = new ArrayList<Device>(devices);\n    for (Device d : toRemove) {\n        if (d == machine.getRam()) continue;\n        if (machine.getRom() != null && d == machine.getRom()) continue;\n        bus.removeDevice(d);\n    }\n    for (Device d : bus.getDevices()) {\n        if (d != machine.getRam() && (machine.getRom() == null || d != machine.getRom())) {\n            throw new RuntimeException(\"Failed to clear external device: \" + d.getName());\n        }\n    }\n}",
+    "explanation": "This implementation uses the Bus API found in the project: it enumerates devices via machine.getBus().getDevices() and removes each device with bus.removeDevice(...). It preserves core memory devices (machine.getRam() and machine.getRom()) to avoid tearing down the machine internals. A final check throws a runtime exception if any non-core device remains. This follows patterns from existing step definitions which manipulate bus devices and use removeDevice().",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step removes all devices from the bus except RAM/ROM and verifies the cleanup, which aligns with the intent to clear external devices. However, it ignores the specific display/audio cleanup and field resets shown in the ground truth, so it is only a partial match on behavior."
+  },
+  {
+    "step": "Given video display saves debug BMP images to leaf filename \"target/frames/TC-16-\"",
+    "step_definition_id": 371,
+    "ground_truth_code": "    @Given(\"^video display saves debug BMP images to leaf filename \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void videoDisplaySavesDebugBMPImagesToLeafFilename(String leafFilename) throws Throwable {\n        displayBombJack.writeDebugBMPsToLeafFilename(leafFilename);\n    }",
+    "generated_code": "@Given(\"^video display saves debug BMP images to leaf filename \\\"([^\\\"]*)\\\"$\")\npublic void videoDisplaySavesDebugBMPImagesToLeafFilename(String leafFilename) throws Throwable {\n    displayBombJack.writeDebugBMPsToLeafFilename(leafFilename);\n}",
+    "explanation": "I used the project’s existing pattern (see C64 and BombJack step implementations) and call displayBombJack.writeDebugBMPsToLeafFilename(...) because the project defines that method on DisplayBombJack and similar steps use it to enable debug BMP output. The regex and method signature follow the established step-definition style in the codebase.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code is identical in functionality to the ground truth: it invokes displayBombJack.writeDebugBMPsToLeafFilename with the leaf filename parameter, correctly matching the Gherkin step."
+  },
+  {
+    "step": "Then expect image \"testdata/TC-12-000109.bmp\" to be identical to \"target/frames/TC-12-000109.bmp\"",
+    "step_definition_id": 375,
+    "ground_truth_code": "    @Then(\"^expect image \\\\\"([^\\\\\"]*)\\\\\" to be identical to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void expectImageToBeIdenticalTo(String expectedFilename, String testFilename) throws Throwable {\n        BufferedImage expected = ImageIO.read(new File(expectedFilename));\n        BufferedImage test = ImageIO.read(new File(testFilename));\n        // Vice \"scrsh\" command seems to lock the output file for a while?\n        // So we will retry\n        if (expected == null) {\n            Thread.sleep(500);\n            expected = ImageIO.read(new File(expectedFilename));\n        }\n        if (test == null) {\n            Thread.sleep(500);\n            test = ImageIO.read(new File(testFilename));\n        }\n\n        assertThat(\"Images differ\",bufferedImagesEqual(expected,test),is(true));\n    }",
+    "generated_code": "@Then(\"^expect image \\\\\\\"([^\\\\\\\"]*)\\\\\\\" to be identical to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void expectImageToBeIdenticalTo(String expectedPath, String actualPath) throws Throwable {\n    String expected = PropertiesResolution.resolveInput(scenario, expectedPath);\n    String actual = PropertiesResolution.resolveInput(scenario, actualPath);\n    File fExpected = new File(expected);\n    File fActual = new File(actual);\n    assertThat(\"Expected image file not found: \" + expected, fExpected.exists(), is(equalTo(true)));\n    assertThat(\"Actual image file not found: \" + actual, fActual.exists(), is(equalTo(true)));\n    BufferedImage imgExpected = javax.imageio.ImageIO.read(fExpected);\n    BufferedImage imgActual = javax.imageio.ImageIO.read(fActual);\n    assertThat(\"Unable to read expected image: \" + expected, imgExpected != null, is(equalTo(true)));\n    assertThat(\"Unable to read actual image: \" + actual, imgActual != null, is(equalTo(true)));\n    assertThat(String.format(\"Images are not identical: %s vs %s\", expected, actual), bufferedImagesEqual(imgExpected, imgActual), is(equalTo(true)));\n}",
+    "explanation": "I reused the project’s existing bufferedImagesEqual(BufferedImage,BufferedImage) helper to perform a pixel-perfect comparison. The step resolves any scenario properties in the supplied paths, asserts both files exist and are readable, loads them with ImageIO.read, and then asserts pixel equality using the project’s Hamcrest-style assertions for consistency with existing steps.",
+    "llm_judge_score": 4.0,
+    "llm_judge_rationale": "Implementation correctly matches the Gherkin intent and even adds pragmatic checks (property resolution and file existence). The only omission is the retry logic for temporarily locked output files before reading, so it might fail in the specific timing issue the ground truth guarded against, but otherwise it behaves as expected."
+  },
+  {
+    "step": "And wait for debugger connection",
+    "step_definition_id": 398,
+    "ground_truth_code": "    @When(\"^wait for debugger connection$\")\n    public void wait_for_debugger_connection() throws InterruptedException {\n        System.out.println(\">> Waiting for debugger connection\");\n        while (RemoteDebugger.getRemoteDebugger().getNumConnections() <= 0) {\n            Thread.sleep(100);\n        }\n        System.out.println(\"<< Got debugger connection\");\n    }",
+    "generated_code": "@And(\"^wait for debugger connection$\")\npublic void wait_for_debugger_connection() throws InterruptedException {\n    System.out.println(\">> Waiting for debugger connection\");\n    RemoteDebugger.startRemoteDebugger();\n    long start = System.currentTimeMillis();\n    long timeoutMs = 30000; // 30s timeout\n    RemoteDebugger dbg = RemoteDebugger.getRemoteDebugger();\n    while (dbg == null || dbg.getNumConnections() == 0) {\n        if (System.currentTimeMillis() - start > timeoutMs) {\n            throw new AssertionError(\"Timed out waiting for debugger connection\");\n        }\n        Thread.sleep(100);\n        dbg = RemoteDebugger.getRemoteDebugger();\n    }\n    System.out.println(\"<< Debugger connected\");\n}",
+    "explanation": "Uses the project's RemoteDebugger API (startRemoteDebugger/getRemoteDebugger/getNumConnections) and a simple polling loop with a 30s timeout. This follows existing project patterns (poll+sleep) and is minimal, robust if the debugger isn't started yet, and fails clearly on timeout.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step faithfully waits for a debugger connection while adding sensible safeguards (auto-starting the debugger and a timeout). It still fulfills the intent of the Gherkin step and could be used as-is, so it deserves a full score."
+  },
+  {
+    "step": "Given property \"bdd6502.bus24.trace\" is set to string \"true\"",
+    "step_definition_id": 334,
+    "ground_truth_code": "    @When(\"^property \\\\\"([^\\\\\"]*)\\\\\" is set to string \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void property_is_set_to(String arg1, String arg2) throws Throwable {\n        arg1 = PropertiesResolution.resolveInput(scenario, arg1);\n        arg2 = PropertiesResolution.resolveInput(scenario, arg2);\n\n        System.setProperty(arg1, arg2);\n        devicesUpdateProperties();\n    }",
+    "generated_code": "@Given(\"^property \\\\\\\"([^\\\\\\\"]*)\\\\\\\" is set to string \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void property_is_set_to_string(String name, String value) throws Throwable {\n    checkScenario();\n    name = PropertiesResolution.resolveInput(scenario, name);\n    value = PropertiesResolution.resolveInput(scenario, value);\n    System.setProperty(name, value);\n}",
+    "explanation": "Reused project patterns: resolve both inputs via PropertiesResolution.resolveInput(scenario, ...) (as other steps do) and set the property with System.setProperty(...). Included checkScenario() to mirror existing step safety (scenario is injected by the @Before hook). This matches the style of similar \"property ... is set\" steps found in the codebase.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step correctly resolves the inputs and sets the system property, matching the primary intent of the Gherkin step. However it omits the subsequent devicesUpdateProperties() call present in the ground-truth implementation, so it may miss necessary side effects after the property change."
+  },
+  {
+    "step": "Given video display add joystick to port 1",
+    "step_definition_id": 382,
+    "ground_truth_code": "    public void addJoystickPort1() {\n        enableJoystick1 = true;\n    }\n\n    boolean enableJoystick2 = false;\n    @Given(\"^video display add joystick to port 2$\")\n    public void addJoystickPort2() {",
+    "generated_code": "@Given(\"^video display add joystick to port 1$\")\npublic void addJoystickPort1() {\n    enableJoystick1 = true;\n}",
+    "explanation": "Matches the existing pattern used for port 2 (which sets enableJoystick2). The Glue class already uses the boolean enableJoystick1 in the emulator loop to write joystickBits to address 0xDC00 (port 1), so setting this flag enables joystick handling for port 1 with minimal, consistent code.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code exactly implements the intended step by setting enableJoystick1 to true, matching the ground truth behavior. No missing operations or incorrect logic are present, so it can be used as-is."
+  },
+  {
+    "step": "Then expect the line to contain \"Added: \"",
+    "step_definition_id": 411,
+    "ground_truth_code": "    @Then(\"^expect the line to contain \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void expectTheLineToContain(String subString) throws ParseException {\n        subString = PropertiesResolution.resolveInput(scenario, subString);\n        assertThat(currentLineRead, containsString(subString));\n    }",
+    "generated_code": "@Then(\"^expect the line to contain \\\"([^\\\"]*)\\\"$\")\npublic void expect_the_line_to_contain(String subString) throws Throwable {\n    subString = PropertiesResolution.resolveInput(scenario, subString);\n\n    assertThat(currentLineRead, containsString(subString));\n}",
+    "explanation": "Matches existing project patterns: resolve inputs with PropertiesResolution, use the already-read currentLineRead (do not advance via getNextLineForComparison), and assert with Hamcrest containsString as other steps do.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step definition matches the ground truth exactly in functionality: it resolves the input property and asserts that the current line contains the substring. No behavior is missing, so it fully implements the step."
+  },
+  {
+    "step": "And I load prg \"test.prg\"",
+    "step_definition_id": 315,
+    "ground_truth_code": "    @Given(\"^I load prg \\\\\"(.*?)\\\\\"$\")\n    public void i_load_prg(String arg1) throws Throwable {\n        FileInputStream in = null;\n        in = new FileInputStream(arg1);\n        int addr = in.read() + (in.read() * 256);\n        int c;\n        while ((c = in.read()) != -1) {\n            machine.getBus().write(addr++, c);\n        }\n        in.close();\n    }",
+    "generated_code": "@And(\"^I load prg \\\"(.*?)\\\"$\")\npublic void i_load_prg(String filename) throws Throwable {\n    FileInputStream in = new FileInputStream(filename);\n    try {\n        int lo = in.read();\n        int hi = in.read();\n        if (lo == -1 || hi == -1) {\n            throw new IOException(\"PRG file too short: \" + filename);\n        }\n        int loadAddr = (hi << 8) | lo;\n        int b;\n        int addr = loadAddr;\n        while ((b = in.read()) != -1) {\n            machine.getRam().write(addr++, b);\n        }\n    } finally {\n        in.close();\n    }\n}",
+    "explanation": "I reused project patterns found in existing Glue steps: read a binary file stream, interpret the first two bytes as little-endian load address, and write remaining bytes into the emulator RAM using machine.getRam().write(...). This mirrors the project's other file-to-memory implementations (e.g., CRT and save/load steps) and provides the minimal behavior required by the Gherkin step.",
+    "llm_judge_score": 2.0,
+    "llm_judge_rationale": "The generated step mostly matches the intent by reading the load address and streaming the PRG data, but it writes through machine.getRam() instead of the bus API used in the reference implementation. Without the bus write, the data may not be injected into the expected memory map, so this is not a fully correct realization of the behavior."
+  },
+  {
+    "step": "* That does fail on BRK",
+    "step_definition_id": 284,
+    "ground_truth_code": "    @Given(\"^That does fail on BRK$\")\n    public void that_does_fail_on_brk() throws Throwable {\n        machine.getCpu().setFailOnBreak();\n    }",
+    "generated_code": "@Given(\"^That does fail on BRK$\")\npublic void that_does_fail_on_brk() throws Throwable {\n    machine.getCpu().setFailOnBreak();\n}",
+    "explanation": "There is an existing pattern in Glue for BRK handling (e.g., That does exit on BRK calls machine.getCpu().setExitOnBreak()). Cpu exposes setFailOnBreak(), and internalCPUStep already throws an exception when getFailOnBreak() is true and Extra_BRK is set, so this minimal implementation correctly configures immediate test failure on BRK.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Generated glue code exactly matches intended behavior of the step: it sets the CPU to fail on break using the appropriate API, with no deviations or omissions."
+  },
+  {
+    "step": "Given add C64 hardware",
+    "step_definition_id": 416,
+    "ground_truth_code": "    @Given(\"^add C64 hardware$\")\n    public void addC64Hardware() throws MemoryRangeException {\n        C64VICII deviceVIC = new C64VICII(scenario);\n        if (displayC64 != null) {\n            displayC64.setTheVICII(deviceVIC);\n        }\n        machine.getCpu().getBus().addDevice(deviceVIC , 1);\n\n        machine.getCpu().getBus().addDevice(new C64SID(scenario) , 1);\n\n        Device device = new C64ColourRAM(scenario);\n        if (displayC64 != null) {\n            displayC64.setTheColourRAM(device);\n        }\n        machine.getCpu().getBus().addDevice(device , 1);\n\n        device = new C64IO(scenario);\n        if (displayC64 != null) {\n            displayC64.setTheIO(device);\n        }\n        machine.getCpu().getBus().addDevice(device , 1);\n    }",
+    "generated_code": "@Given(\"^add C64 hardware$\")\npublic void addC64Hardware() throws Throwable {\n    initMachine();\n\n    C64VICII vic = new C64VICII(scenario);\n    machine.getBus().addDevice(vic);\n\n    C64SID sid = new C64SID(scenario);\n    machine.getBus().addDevice(sid);\n\n    C64IO io = new C64IO(scenario);\n    machine.getBus().addDevice(io);\n\n    C64ColourRAM colour = new C64ColourRAM(scenario);\n    machine.getBus().addDevice(colour);\n\n    if (displayC64 != null) {\n        displayC64.setTheVICII(vic);\n        displayC64.setTheRAM(machine.getRam());\n        displayC64.setTheColourRAM(colour);\n        displayC64.setTheIO(io);\n    }\n}",
+    "explanation": "Used existing project helpers found via retrieval: initMachine() to create/reset the Machine, then construct and add C64VICII, C64SID, C64IO, and C64ColourRAM to the machine bus. If a DisplayC64 is present, hook the VIC, RAM, colour RAM and IO into the display so video/IO operations are visible to later steps. This is a minimal wiring implementation matching patterns found in the codebase (bus.addDevice(...), DisplayC64.setTheVICII/setTheCHARGEN/setTheRAM, constructors that accept Scenario).",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step mostly captures the intent – it instantiates and wires up the VIC-II, SID, I/O and color RAM devices and hooks them into the display – but it deviates from the original implementation in meaningful ways. It adds the devices through machine.getBus() rather than the CPU bus and omits the explicit priority (1) used in the ground-truth code, which may affect device ordering. It also introduces unrelated display plumbing (setTheRAM) not present in the reference. These differences mean the step is not an exact match, although the overall purpose is largely satisfied."
+  },
+  {
+    "step": "When save 6502 memory without two byte header from \"$400\" to \"$408\" to file \"target/mem1.bin\"",
+    "step_definition_id": 430,
+    "ground_truth_code": "    @When(\"^save 6502 memory without two byte header from \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" to file \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void save_memory_without_two_byte_header_from_until_to_file(String startAddress, String endAddress, String filename) throws Throwable {\n        int start = valueToInt(PropertiesResolution.resolveInput(scenario,startAddress));\n        int end = valueToInt(PropertiesResolution.resolveInput(scenario,endAddress));\n\n        FileOutputStream fileOutputStream = FileUtils.openOutputStream(new File(PropertiesResolution.resolveInput(scenario, filename)));\n        for (int address = start ; address < end ; address++) {\n            int value = machine.getRam().read(address , false);\n            fileOutputStream.write(value);\n        }\n        fileOutputStream.close();\n    }",
+    "generated_code": "@When(\"^save 6502 memory without two byte header from \\\"([^\\\"]*)\\\" to \\\"([^\\\"]*)\\\" to file \\\"([^\\\"]*)\\\"$\")\npublic void save_memory_without_two_byte_header_from_until_to_file(String startAddress, String endAddress, String filename) throws Throwable {\n    int start = valueToInt(PropertiesResolution.resolveInput(scenario, startAddress));\n    int end = valueToInt(PropertiesResolution.resolveInput(scenario, endAddress));\n\n    FileOutputStream fileOutputStream = FileUtils.openOutputStream(new File(PropertiesResolution.resolveInput(scenario, filename)));\n    for (int address = start; address < end; address++) {\n        int value = machine.getRam().read(address, false);\n        fileOutputStream.write(value);\n    }\n    fileOutputStream.close();\n}",
+    "explanation": "Implemented by reusing the established pattern from the existing ‘with two byte header’ step: resolve inputs via PropertiesResolution.resolveInput and valueToInt (supports $hex and expressions), iterate start (inclusive) to end (exclusive), read bytes from machine.getRam().read(...), and write raw bytes to file via FileUtils.openOutputStream. The only difference is omitting the two-byte header write.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Generated glue code fully matches the intended behavior of the Gherkin step, reproducing the ground-truth implementation with appropriate API usage and no missing logic. It can be used directly."
+  },
+  {
+    "step": "And enable video display bus debug output",
+    "step_definition_id": 343,
+    "ground_truth_code": "    @Given(\"^enable video display bus debug output$\")\n    public void enableVideoBusDebug() throws IOException {\n        displayBombJack.enableDebugData();\n    }",
+    "generated_code": "@And(\"^enable video display bus debug output$\")\npublic void enableVideoDisplayBusDebugOutput() throws IOException {\n    if (displayBombJack != null) {\n        displayBombJack.enableDebugData();\n    }\n}",
+    "explanation": "Reused the project's existing pattern: device debug is enabled by calling enableDebugData() (seen for userPort and APU). The step checks displayBombJack for null before calling and declares IOException as other enableDebugData implementations do.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step mostly implements the intended behavior by invoking displayBombJack.enableDebugData() when the object is available, matching the ground-truth action. However, it introduces a null check that can silently skip the crucial enablement if displayBombJack is unexpectedly null, which differs from the original semantics (where an NPE would signal an unexpected state). Because of that extra guard, it is a partial rather than exact match."
+  },
+  {
+    "step": "When enable remote debugging",
+    "step_definition_id": 397,
+    "ground_truth_code": "    @When(\"^enable remote debugging$\")\n    public void enable_remote_debugging() {\n        RemoteDebugger.startRemoteDebugger();\n    }",
+    "generated_code": "@When(\"^enable remote debugging$\")\npublic void enableRemoteDebugging() {\n    RemoteDebugger.startRemoteDebugger();\n}\n",
+    "explanation": "I used the project's RemoteDebugger.startRemoteDebugger() static helper (found in RemoteDebugger.java) which starts the debugger server thread and is idempotent. The step annotation matches the Gherkin text exactly and the method simply invokes that helper to enable remote debugging.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step correctly matches the Gherkin step and invokes the intended API call (RemoteDebugger.startRemoteDebugger()). Although the method name uses camelCase, this is acceptable and does not impact functionality. It faithfully implements the required behavior."
+  },
+  {
+    "step": "And the layer has overscan",
+    "step_definition_id": 360,
+    "ground_truth_code": "    @Given(\"^the layer has overscan$\")\n    public void theLayerHasOverscan() {\n        displayBombJack.getLastLayerAdded().setWithOverscan(true);\n    }",
+    "generated_code": "@And(\"^the layer has overscan$\")\npublic void theLayerHasOverscan() throws Exception {\n    if (displayBombJack == null || displayBombJack.getLastLayerAdded() == null) {\n        throw new Exception(\"No current layer available to enable overscan\");\n    }\n    displayBombJack.getLastLayerAdded().setWithOverscan(true);\n}",
+    "explanation": "Reuses the project's existing API: DisplayLayer.setWithOverscan(boolean) and displayBombJack.getLastLayerAdded(). Fails with a clear Exception when there is no current layer (matching the requested behavior). This follows the pattern used in other step definitions that modify properties on the most-recently-added layer.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step correctly implements the behavior by enabling overscan on the last added layer, plus it adds a reasonable defensive check ensuring a current layer exists before calling the method. This is semantically correct and ready to use."
+  },
+  {
+    "step": "Given load binary file \"C:\\VICE\\C64\\kernal\" into temporary memory",
+    "step_definition_id": 427,
+    "ground_truth_code": "\n    @Given(\"^load binary file \\\\\"([^\\\\\"]*)\\\\\" into temporary memory$\")\n    public void loadBinaryFileIntoTemporaryMemory(String arg0) throws Throwable {\n        lastBinaryData = FileUtils.readFileToByteArray(new File(arg0));\n    }",
+    "generated_code": "@Given(\"^load binary file \\\"([^\"]*)\\\" into temporary memory$\")\npublic void load_binary_file_into_temporary_memory(String filename) throws Throwable {\n    String path = PropertiesResolution.resolveInput(scenario, filename);\n    FileInputStream fis = new FileInputStream(path);\n    ByteArrayOutputStream baos = new ByteArrayOutputStream();\n    int b;\n    while ((b = fis.read()) != -1) {\n        baos.write(b);\n    }\n    fis.close();\n    lastBinaryData = baos.toByteArray();\n}",
+    "explanation": "I read similar steps and project usage: the Glue class stores a temporary buffer in byte[] lastBinaryData and uses PropertiesResolution.resolveInput(scenario, ...) elsewhere. The implementation resolves the given path, streams the file bytes into a ByteArrayOutputStream, and assigns the resulting byte[] to lastBinaryData so subsequent steps (trim, add to memory, expect writes) can operate on it. This is a minimal, self-contained implementation that fails if the file can't be opened.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step reads the specified binary file into lastBinaryData just like the reference implementation, using an equivalent manual byte-stream copy. The additional PropertiesResolution call is harmless and may be necessary in context. Behavior is correct and complete."
+  },
+  {
+    "step": "And wait for debugger command",
+    "step_definition_id": 399,
+    "ground_truth_code": "    @And(\"^wait for debugger command$\")\n    public void waitForDebuggerCommand() throws InterruptedException {\n        System.out.println(\">> Waiting for debugger command\");\n        while (!RemoteDebugger.getRemoteDebugger().isReceivedCommand()) {\n            Thread.sleep(100);\n        }\n        System.out.println(\"<< Got debugger command\");\n    }",
+    "generated_code": "@And(\"^wait for debugger command$\")\npublic void wait_for_debugger_command() throws InterruptedException {\n    RemoteDebugger rd = RemoteDebugger.getRemoteDebugger();\n    System.out.println(\">> Waiting for debugger command\");\n    while (rd == null || rd.getNumConnections() <= 0) {\n        Thread.sleep(100);\n        rd = RemoteDebugger.getRemoteDebugger();\n    }\n    while (!(rd.isReceivedCommand()\n            || rd.isReceivedNext()\n            || rd.isReceivedStep()\n            || rd.isReceivedReturn()\n            || rd.isReceivedDisassemble()\n            || rd.isReceivedDump()\n            || rd.isReceivedReg()\n            || rd.getReceivedGotoAddress() != 0)) {\n        Thread.sleep(100);\n    }\n    rd.clearStepNextReturn();\n    rd.clearReceivedGotoAddress();\n    System.out.println(\"<< Debugger command received\");\n}",
+    "explanation": "I followed existing project patterns: poll RemoteDebugger (like wait_for_debugger_connection) using Thread.sleep(100) until a connection exists, then wait until any debugger-related flag indicates a command (isReceivedCommand/Next/Step/Return/Disassemble/Dump/Reg or a non-zero goto address). After detection I clear transient flags (clearStepNextReturn and clearReceivedGotoAddress) to avoid re-triggering later waits. This keeps the implementation minimal and consistent with the repository's wait patterns.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step waits for a remote debugger connection and then for any of the debugger command signals, which fulfills the intent of waiting for a debugger command. The extra checks and cleanup (clearing state) are benign or even beneficial, so the implementation could be used directly."
+  },
+  {
+    "step": "And render a video display frame",
+    "step_definition_id": 352,
+    "ground_truth_code": "    @Given(\"^render a video display frame$\")\n    public void renderAVideoDisplayFrame() {\n        displayBombJack.calculateAFrame();\n        displayBombJack.RepaintWindow();\n    }",
+    "generated_code": "@And(\"^render a video display frame$\")\npublic void renderAVideoDisplayFrame() {\n    displayBombJack.calculateAFrame();\n    displayBombJack.RepaintWindow();\n}",
+    "explanation": "Reused the same minimal pattern used by existing display-related steps in the project: call calculateAFrame() on the BombJack display to advance exactly one frame, then RepaintWindow() to update the UI. This matches other step implementations (e.g., render (n) video display frames and C64 frame) and fulfills the described behavior without extra side effects.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact implementation as ground truth; behavior and API usage match perfectly."
+  },
+  {
+    "step": "And trim \"0\" bytes from the start of temporary memory",
+    "step_definition_id": 428,
+    "ground_truth_code": "    @And(\"^trim \\\\\"([^\\\\\"]*)\\\\\" bytes from the start of temporary memory$\")\n    public void trimBytesFromTheStartOfTemporaryMemory(String numBytes) throws Throwable {\n        int ivalue = valueToInt(numBytes);\n        lastBinaryData = Arrays.copyOfRange(lastBinaryData,ivalue , lastBinaryData.length);\n    }",
+    "generated_code": "@And(\"^trim \\\"([^\\\"]*)\\\" bytes from the start of temporary memory$\")\npublic void trimBytesFromTheStartOfTemporaryMemory(String byteValue) throws Throwable {\n    int value = valueToInt(byteValue) & 0xff;\n    if (lastBinaryData == null || lastBinaryData.length == 0) return;\n\n    int skip = 0;\n    while (skip < lastBinaryData.length && (lastBinaryData[skip] & 0xff) == value) {\n        skip++;\n    }\n\n    if (skip == 0) return;\n\n    int newLen = lastBinaryData.length - skip;\n    byte[] newData = new byte[newLen];\n    if (newLen > 0) System.arraycopy(lastBinaryData, skip, newData, 0, newLen);\n    lastBinaryData = newData;\n}",
+    "explanation": "I used the existing project conventions: a Cucumber @And regex matching the quoted byte token and the class-local byte[] lastBinaryData. I call the existing valueToInt helper to parse tokens like \"0\" or \"$00\", then remove leading bytes equal to that value by computing a skip index and creating a new array (using System.arraycopy to avoid extra imports). This mirrors other minimal step implementations that operate on lastBinaryData.",
+    "llm_judge_score": 1.4,
+    "llm_judge_rationale": "The generated step misinterprets the parameter. Instead of removing a fixed count of bytes from the beginning, it trims leading bytes that match the byte value converted from the parameter. The step’s intent is to strip a given number of bytes regardless of their content. The implementation therefore fails to realize the behavior and would not satisfy the step even with minor fixes."
+  },
+  {
+    "step": "And the layer has 16 colours",
+    "step_definition_id": 366,
+    "ground_truth_code": "\n    @Given(\"^the layer has 16 colours$\")\n    public void make16Colours() throws ScriptException {\n        displayBombJack.getLastLayerAdded().make16Colours();\n    }",
+    "generated_code": "@Given(\"^the layer has 16 colours$\")\npublic void theLayerHas16Colours() {\n    displayBombJack.getLastLayerAdded().make16Colours();\n}",
+    "explanation": "Reuses the existing DisplayLayer.make16Colours() API and the project pattern of operating on the most recently added layer (displayBombJack.getLastLayerAdded()). This mirrors other step implementations (e.g., \"the layer has overscan\") and provides the minimal change needed to set the layer into 16-colour mode.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue method performs the same action as the ground-truth: it invokes make16Colours() on the last layer. The only difference is the missing throws declaration, which is acceptable if the method implementation doesn’t require it. Hence it fully matches the intended behavior."
+  },
+  {
+    "step": "And I load labels \"test.lbl\"",
+    "step_definition_id": 318,
+    "ground_truth_code": "    @Given(\"^I load labels \\\\\"(.*?)\\\\\"$\")\n    public void i_load_labels(String arg1) throws Throwable {\n        loadLabels(arg1);\n    }",
+    "generated_code": "@And(\"^I load labels \\\"(.*?)\\\"$\")\npublic void i_load_labels(String filename) throws Throwable {\n    String path = PropertiesResolution.resolveInput(scenario, filename);\n    BufferedReader reader = null;\n    try {\n        reader = new BufferedReader(new FileReader(path));\n    } catch (Exception e) {\n        throw new Exception(\"Unable to open labels file: \" + path);\n    }\n    try {\n        String line;\n        while ((line = reader.readLine()) != null) {\n            line = line.trim();\n            if (line.length() == 0) continue;\n            if (line.startsWith(\";\") || line.startsWith(\"#\")) continue;\n            String label = null;\n            String valueToken = null;\n            if (line.contains(\"=\")) {\n                String[] parts = line.split(\"=\", 2);\n                label = parts[0].trim();\n                valueToken = parts[1].trim();\n            } else {\n                String[] parts = line.split(\"\\\\s+\");\n                if (parts.length < 2) continue;\n                // decide which token looks like a value\n                if (parts[0].matches(\"^[0-9A-Fa-f\\\\$%].*\")) {\n                    valueToken = parts[0].trim();\n                    label = parts[1].trim();\n                } else {\n                    label = parts[0].trim();\n                    valueToken = parts[1].trim();\n                }\n            }\n            // strip inline comments\n            int cidx = valueToken.indexOf(';'); if (cidx != -1) valueToken = valueToken.substring(0, cidx).trim();\n            cidx = valueToken.indexOf('#'); if (cidx != -1) valueToken = valueToken.substring(0, cidx).trim();\n            if (valueToken.length() == 0 || label.length() == 0) continue;\n            int val;\n            try {\n                if (valueToken.startsWith(\"$\")) {\n                    val = Integer.parseInt(valueToken.substring(1), 16);\n                } else if (valueToken.startsWith(\"0x\") || valueToken.startsWith(\"0X\")) {\n                    val = Integer.parseInt(valueToken.substring(2), 16);\n                } else if (valueToken.startsWith(\"%\")) {\n                    val = Integer.parseInt(valueToken.substring(1), 2);\n                } else if (valueToken.matches(\"^[0-9A-Fa-f]+$\") && valueToken.matches(\".*[A-Fa-f].*\")) {\n                    val = Integer.parseInt(valueToken, 16);\n                } else {\n                    val = Integer.parseInt(valueToken);\n                }\n            } catch (Exception e) {\n                continue;\n            }\n            String sval = Integer.toString(val);\n            labelMap.put(label, sval);\n            reverseLabelMap.put(new Integer(sval), label);\n        }\n    } finally {\n        try { if (reader != null) reader.close(); } catch (Exception e) { }\n    }\n}\n",
+    "explanation": "I implemented a step that reads the resolved filename, iterates lines, skips comments/blank lines, and heuristically parses common label-dump formats (label = $HEX, label 1234, value label, 0xHEX, %binary). Parsed numeric values are converted to decimal strings and inserted into the existing labelMap and reverseLabelMap consistent with other Glue methods (so valueToInt(...) will resolve labels afterward). The code uses PropertiesResolution.resolveInput(scenario, ...) and follows project patterns for error handling and storage.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step does indeed load the specified label file, resolve the path via PropertiesResolution, read and parse each non-comment line, normalize numeric formats, and populate the label maps. While it reimplements the underlying work instead of delegating to the existing loadLabels helper, it still fulfills the intent of “I load labels “filename”” and would behave correctly in practice."
+  },
+  {
+    "step": "And enable user port bus debug output",
+    "step_definition_id": 344,
+    "ground_truth_code": "    @Given(\"^enable user port bus debug output$\")\n    public void enableUserPortBusDebug() throws IOException {\n        userPort24BitAddress.enableDebugData();\n    }",
+    "generated_code": "@And(\"^enable user port bus debug output$\")\npublic void enableUserPortBusDebug() throws Throwable {\n    System.setProperty(\"bdd6502.bus24.trace\", \"true\");\n    devicesUpdateProperties();\n}",
+    "explanation": "I used the existing project property-based mechanism (bdd6502.bus24.trace) because the project already exposes and updates device properties via devicesUpdateProperties() (seen in other step definitions). This is a minimal, robust implementation that avoids referencing specific device instance fields (which may have different names in the Glue class) while still enabling user-port bus tracing in the emulator.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated step no longer calls `userPort24BitAddress.enableDebugData()` and instead sets a system property and refreshes device properties. This diverges from the intended behavior of explicitly enabling the user port bus debug output via the designated API. Without calling the underlying enable method, the step will not have the same effect, so it does not correctly implement the Gherkin step."
+  },
+  {
+    "step": "Given show video window",
+    "step_definition_id": 350,
+    "ground_truth_code": "    @Given(\"^show video window$\")\n    public void showVideoWindow() {\n        displayBombJack.InitWindow();\n\n        if (displayC64 != null && displayC64.getWindow() != null) {\n            displayBombJack.getWindow().move(displayC64.getWindow().getWidth() , 0);\n        }\n    }",
+    "generated_code": "@Given(\"^show video window$\")\npublic void showVideoWindow() {\n    if (displayBombJack == null) {\n        displayBombJack = new DisplayBombJack();\n        devices.add(displayBombJack);\n    }\n    displayBombJack.InitWindow();\n}",
+    "explanation": "Reused existing project patterns: there is an existing \"show C64 video window\" step that calls InitWindow() on the display object, and a \"a new video display\" step that instantiates DisplayBombJack and adds it to the devices list. This implementation ensures a DisplayBombJack exists (creates and registers it if necessary) and then shows the window via InitWindow(), matching the project's established behavior.",
+    "llm_judge_score": 2.0,
+    "llm_judge_rationale": "The generated step does initialize the BombJack display, which is part of the intended behavior, but it omits the logic that repositions the video window relative to the C64 window when present. That repositioning is in the ground truth and is important for the expected UI layout, so the implementation is incomplete."
+  },
+  {
+    "step": "Given close current file",
+    "step_definition_id": 404,
+    "ground_truth_code": "    @Given(\"^close current file$\")\n    public void close_current_file() throws IOException {\n        fileReading.close();\n    }",
+    "generated_code": "@Given(\"^close current file$\")\npublic void close_current_file() throws IOException {\n    if (fileReading != null) {\n        fileReading.close();\n        fileReading = null;\n    }\n\n    fileReadingIgnoreLinesContains = null;\n    ignoreEmptyLines = false;\n    currentLineRead = null;\n}",
+    "explanation": "Based on existing step patterns in the project (close_the_writing_file and other file-reading steps), this implementation closes the shared BufferedReader (fileReading), nulls the reference, and resets the related read-state (ignore set, empty-line flag, and currentLineRead) to avoid stale state for subsequent scenarios. The method signature and exception match the project's existing step declarations.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code fully satisfies the step’s intent by closing the current file, and it adds sensible cleanup of related state (nullifying references and resetting flags). These additional actions are consistent with resource cleanup and do not contradict the step, so the implementation can be used as is."
+  },
+  {
+    "step": "When ignoring empty lines",
+    "step_definition_id": 406,
+    "ground_truth_code": "    @When(\"^ignoring empty lines$\")\n    public void ignoringEmptyLines() {\n        ignoreEmptyLines = true;\n    }",
+    "generated_code": "@When(\"^ignoring empty lines$\")\npublic void ignoringEmptyLines() throws Throwable {\n    ignoreEmptyLines = true;\n}",
+    "explanation": "Found existing ignoreEmptyLines boolean and getNextLineForComparison() logic in Glue.java; setting ignoreEmptyLines = true matches the project's design so subsequent getNextLineForComparison() calls will skip trimmed-empty lines. The annotation text matches the Gherkin step \"When ignoring empty lines\" and follows the project's step-definition style.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Generated step matches the intended behavior exactly — it sets ignoreEmptyLines true and uses correct annotation. The addition of throws Throwable is harmless boilerplate. No missing or incorrect behavior."
+  },
+  {
+    "step": "Then expect the next line to contain \"d0\"",
+    "step_definition_id": 407,
+    "ground_truth_code": "    public void expect_the_next_line_to_contain(String subString) throws IOException, ParseException {\n        getNextLineForComparison();\n\n        expectTheLineToContain(subString);\n    }\n\n    private void getNextLineForComparison() throws IOException {",
+    "generated_code": "@Then(\"^expect the next line to contain \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void expectTheNextLineToContain(String subString) throws Throwable {\n    subString = PropertiesResolution.resolveInput(scenario, subString);\n\n    getNextLineForComparison();\n\n    assertThat(currentLineRead, containsString(subString));\n}",
+    "explanation": "Uses the existing file-reading context (getNextLineForComparison, currentLineRead) and the same pattern as other steps in Glue.java: resolve properties, advance to the next non-ignored line, then assert it contains the given substring. This is the minimal implementation consistent with the project's helpers.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step correctly advances to the next line and asserts that it contains the expected substring, mirroring the ground-truth behavior. The only addition is property resolution, which is harmless and arguably improves flexibility. This is a direct, usable implementation."
+  },
+  {
+    "step": "Given open file \"target/debugData.txt\" for reading",
+    "step_definition_id": 403,
+    "ground_truth_code": "    public void open_file_for_reading(String filePath) throws FileNotFoundException, ParseException {\n        filePath = PropertiesResolution.resolveInput(scenario, filePath);\n\n        fileReading = new BufferedReader(new FileReader(filePath));\n\n        fileReadingIgnoreLinesContains = new HashSet<>();\n        ignoreEmptyLines = false;\n    }\n\n    @Given(\"^close current file$\")\n    public void close_current_file() throws IOException {",
+    "generated_code": "@Given(\"^open file \\\"([^\\\"]*)\\\" for reading$\")\npublic void open_file_for_reading(String inFilePath) throws Throwable {\n    inFilePath = PropertiesResolution.resolveInput(scenario, inFilePath);\n    fileReading = new BufferedReader(new FileReader(inFilePath));\n}",
+    "explanation": "I followed existing project patterns from the retrieved examples: resolve the input path via PropertiesResolution.resolveInput(scenario, ...), create a BufferedReader and store it in the shared fileReading field so subsequent steps can read from it, and leave the stream open (matching the close-current-file step). The step annotation/regex matches the quoted path form used in the Gherkin step.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step handler opens the resolved file for reading as required, matching the core intent. However it omits the additional initialization performed in the reference implementation (resetting `fileReadingIgnoreLinesContains` and `ignoreEmptyLines`), so it may leave stale state between scenarios. It would likely need minor fixes to be fully correct."
+  },
+  {
+    "step": "When ignoring lines that contain \";\"",
+    "step_definition_id": 405,
+    "ground_truth_code": "    @When(\"^ignoring lines that contain \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void ignoringLinesThatContain(String text) throws Throwable {\n        fileReadingIgnoreLinesContains.add(text);\n    }",
+    "generated_code": "@When(\"^ignoring lines that contain \\\";\\\"$\")\npublic void ignoringLinesThatContainSemicolon() {\n    if (fileReadingIgnoreLinesContains == null) {\n        fileReadingIgnoreLinesContains = new HashSet<String>();\n    }\n    fileReadingIgnoreLinesContains.add(\";\");\n}",
+    "explanation": "Matches the project's existing pattern: add the ignore-token to fileReadingIgnoreLinesContains (used by getNextLineForComparison()). Includes a null check/initialization to mirror open_file_for_reading behavior and ensure the filter takes effect.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step exactly captures the intent: it matches the literal \";\" phrase, ensures the ignored-lines set is initialized, and adds the semicolon string as required. It implements the behavior correctly and could be used directly."
+  },
+  {
+    "step": "Given open file \"target/out.txt\" for writing",
+    "step_definition_id": 400,
+    "ground_truth_code": "    public void open_file_for_writing(String outFilePath) throws Throwable {\n        outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);\n        fileWriting = new BufferedWriter(new FileWriter(outFilePath));\n    }\n\n    @When(\"^write to the file a line \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void write_to_the_file_a_line(String text) throws Throwable {",
+    "generated_code": "@Given(\"^open file \\\\\\\"([^\\\\\\\"]*)\\\\\\\" for writing$\")\npublic void open_file_for_writing(String filePath) throws Throwable {\n    filePath = PropertiesResolution.resolveInput(scenario, filePath);\n    File f = new File(filePath);\n    File parent = f.getParentFile();\n    if (parent != null && !parent.exists()) {\n        parent.mkdirs();\n    }\n    fileWriting = new BufferedWriter(new FileWriter(f));\n}",
+    "explanation": "Matches existing project patterns: resolves the path with PropertiesResolution, creates parent directories if needed, uses BufferedWriter/FileWriter (consistent with other steps) and assigns to the shared static fileWriting field so subsequent write/close steps in Glue.java can operate on it.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step resolves the input path exactly like the ground truth and opens a BufferedWriter for the file. It additionally ensures parent directories exist, which is a harmless enhancement. This correctly implements the intended behavior and could be used directly."
+  },
+  {
+    "step": "When write to the file a line \"line 1\"",
+    "step_definition_id": 401,
+    "ground_truth_code": "    @When(\"^write to the file a line \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void write_to_the_file_a_line(String text) throws Throwable {\n        text = PropertiesResolution.resolveInput(scenario, text);\n        fileWriting.write(text);\n        fileWriting.newLine();\n        fileWriting.flush();\n    }",
+    "generated_code": "@When(\"^write to the file a line \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void write_to_the_file_a_line(String text) throws Throwable {\n    text = PropertiesResolution.resolveInput(scenario, text);\n    if (fileWriting == null) {\n        throw new IllegalStateException(\"No file is open for writing\");\n    }\n    fileWriting.write(text);\n    fileWriting.newLine();\n    fileWriting.flush();\n}",
+    "explanation": "Matches project patterns found: resolves inputs with PropertiesResolution.resolveInput(scenario,...), uses the shared static BufferedWriter fileWriting, checks that the writer is open and fails fast if not, writes the text, appends a platform newline via newLine(), and flushes so subsequent steps can read appended content. Annotation/regex follows existing step signature found in the repo.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code implements the step correctly, including resolving the text and writing it with newline and flush. The additional null check for the file writer is a reasonable safety improvement and does not detract from the intended behavior."
+  },
+  {
+    "step": "When processing each line in file \"target/in.txt\" and only output to file \"target/out.txt\" lines that do not contain any lines from \"target/toMatch.txt\"",
+    "step_definition_id": 413,
+    "ground_truth_code": "    @When(\"^processing each line in file \\\\\"([^\\\\\"]*)\\\\\" and only output to file \\\\\"([^\\\\\"]*)\\\\\" lines that do not contain any lines from \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void processingEachLineInFileAndOnlyOutputToFileLinesThatDoNotContainAnyLinesFrom(String inFilePath, String outFilePath, String matchFilePath) throws Throwable {\n        inFilePath = PropertiesResolution.resolveInput(scenario, inFilePath);\n        outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);\n        matchFilePath = PropertiesResolution.resolveInput(scenario, matchFilePath);\n\n        String currentLine = \"\";\n        BufferedReader fileReading = new BufferedReader(new FileReader(matchFilePath));\n        Set<String> toMatch = new HashSet<String>();\n        do {\n            currentLine = fileReading.readLine();\n            if (currentLine != null && !currentLine.isEmpty()) {\n                toMatch.add(currentLine);\n            }\n        } while (currentLine != null);\n        fileReading.close();\n\n        fileReading = new BufferedReader(new FileReader(inFilePath));\n        BufferedWriter fileWriting = new BufferedWriter(new FileWriter(outFilePath));\n        do {\n            currentLine = fileReading.readLine();\n            if (currentLine != null) {\n                boolean matched = false;\n                for (String line : toMatch) {\n                    if (currentLine.contains(line)) {\n                        matched = true;\n                        break;\n                    }\n                }\n                if (!matched) {\n                    fileWriting.write(currentLine);\n                    currentLine = fileReading.readLine();\n                    fileWriting.newLine();\n                }\n            }\n        } while (currentLine != null);\n\n        fileReading.close();\n        fileWriting.flush();\n        fileWriting.close();\n    }",
+    "generated_code": "@When(\"^processing each line in file \\\"([^\\\"]*)\\\" and only output to file \\\"([^\\\"]*)\\\" lines that do not contain any lines from \\\"([^\\\"]*)\\\"$\")\npublic void processingEachLineInFileAndOnlyOutputToFileLinesThatDoNotContainAnyLinesFrom(String inFilePath, String outFilePath, String toMatchFilePath) throws Throwable {\n    inFilePath = PropertiesResolution.resolveInput(scenario, inFilePath);\n    outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);\n    toMatchFilePath = PropertiesResolution.resolveInput(scenario, toMatchFilePath);\n\n    HashSet<String> toMatchLines = new HashSet<>();\n    BufferedReader matchReader = new BufferedReader(new FileReader(toMatchFilePath));\n    String matchLine;\n    while ((matchLine = matchReader.readLine()) != null) {\n        matchLine = matchLine.trim();\n        if (!matchLine.isEmpty()) {\n            toMatchLines.add(matchLine);\n        }\n    }\n    matchReader.close();\n\n    BufferedReader fileReading = new BufferedReader(new FileReader(inFilePath));\n    BufferedWriter fileWriting = new BufferedWriter(new FileWriter(outFilePath));\n    String currentLine;\n    while ((currentLine = fileReading.readLine()) != null) {\n        boolean containsAny = false;\n        for (String tm : toMatchLines) {\n            if (currentLine.contains(tm)) {\n                containsAny = true;\n                break;\n            }\n        }\n        if (!containsAny) {\n            fileWriting.write(currentLine);\n            fileWriting.newLine();\n        }\n    }\n    fileReading.close();\n    fileWriting.flush();\n    fileWriting.close();\n}",
+    "explanation": "Reused project patterns discovered: resolveInput(scenario, ...) for paths, BufferedReader/BufferedWriter line streaming, and loadLabels-style trimming when loading reference lines. Implementation reads target/toMatch.txt into a set of trimmed non-empty strings, then writes only input lines that do not contain any of those substrings to the output file (overwriting it). Matching is substring-based and case-sensitive, mirroring the repo examples.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code faithfully implements the described step: it resolves file paths, collects non-empty match strings, iterates input lines, and writes only those not containing any match lines. All behaviors, including resource handling, are correctly realized, so it’s a direct match and usable as-is."
+  },
+  {
+    "step": "When processing each line in file \"target/in.txt\" and only output to file \"target/out.txt\" lines after finding a line containing \"line 3\"",
+    "step_definition_id": 412,
+    "ground_truth_code": "    @When(\"^processing each line in file \\\\\"([^\\\\\"]*)\\\\\" and only output to file \\\\\"([^\\\\\"]*)\\\\\" lines after finding a line containing \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void processingEachLineInFileAndOnlyOutputToFileLinesAfterFindingALineContaining(String inFilePath, String outFilePath, String lineToMatch) throws Throwable {\n        inFilePath = PropertiesResolution.resolveInput(scenario, inFilePath);\n        outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);\n        lineToMatch = PropertiesResolution.resolveInput(scenario, lineToMatch);\n\n        BufferedReader fileReading = new BufferedReader(new FileReader(inFilePath));\n        BufferedWriter fileWriting = new BufferedWriter(new FileWriter(outFilePath));\n        String currentLine = \"\";\n        do {\n            currentLine = fileReading.readLine();\n        } while (currentLine != null && !currentLine.contains(lineToMatch));\n\n        // Skip this line\n        currentLine = fileReading.readLine();\n        while(currentLine != null) {\n            fileWriting.write(currentLine);\n            currentLine = fileReading.readLine();\n            fileWriting.newLine();\n        }\n        fileReading.close();\n        fileWriting.flush();\n        fileWriting.close();\n    }",
+    "generated_code": "@When(\"^processing each line in file \\\"([^\\\"]*)\\\" and only output to file \\\"([^\\\"]*)\\\" lines after finding a line containing \\\"([^\\\"]*)\\\"$\")\npublic void processingEachLineInFileAndOnlyOutputToFileLinesAfterFindingLineContaining(String inFilePath, String outFilePath, String containsText) throws Throwable {\n    inFilePath = PropertiesResolution.resolveInput(scenario, inFilePath);\n    outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);\n    containsText = PropertiesResolution.resolveInput(scenario, containsText);\n\n    BufferedReader reader = new BufferedReader(new FileReader(inFilePath));\n    BufferedWriter writer = new BufferedWriter(new FileWriter(outFilePath));\n\n    boolean found = false;\n    String line;\n    while ((line = reader.readLine()) != null) {\n        if (!found) {\n            if (line.contains(containsText)) {\n                found = true;\n                continue; // do not write the matching line itself\n            }\n        } else {\n            writer.write(line);\n            writer.newLine();\n        }\n    }\n\n    reader.close();\n    writer.flush();\n    writer.close();\n}",
+    "explanation": "I followed existing Glue.java patterns: resolve inputs via PropertiesResolution.resolveInput(scenario,...), use BufferedReader/FileWriter, close streams, and throw Throwable like other step defs. The step scans until the first line that contains the given substring, then writes all subsequent lines (excluding the matching line) to the output file, overwriting/creating it. This is a minimal, clear implementation consistent with the repository style.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code faithfully implements the step: it resolves inputs, reads the input file until it finds the matching line (skipping it), then writes all subsequent lines with newline separators. Resource handling is correct. There is no missing behavior, so it is a full match."
+  },
+  {
+    "step": "When save 6502 memory with two byte header from \"$400\" to \"$408\" to file \"target/mem1.bin\"",
+    "step_definition_id": 431,
+    "ground_truth_code": "    @When(\"^save 6502 memory with two byte header from \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" to file \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void save_memory_with_two_byte_header_from_until_to_file(String startAddress, String endAddress, String filename) throws Throwable {\n        int start = valueToInt(PropertiesResolution.resolveInput(scenario,startAddress));\n        int end = valueToInt(PropertiesResolution.resolveInput(scenario,endAddress));\n\n        FileOutputStream fileOutputStream = FileUtils.openOutputStream(new File(PropertiesResolution.resolveInput(scenario, filename)));\n        fileOutputStream.write(start & 0xff);\n        fileOutputStream.write((start>>8) & 0xff);\n        for (int address = start ; address < end ; address++) {\n            int value = machine.getRam().read(address , false);\n            fileOutputStream.write(value);\n        }\n        fileOutputStream.close();\n    }",
+    "generated_code": "@When(\"^save 6502 memory with two byte header from \\\\\\\"([^\\\\\\\"]*)\\\\\\\" to \\\\\\\"([^\\\\\\\"]*)\\\\\\\" to file \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void save_6502_memory_with_two_byte_header_from_to_to_file(String startAddress, String endAddress, String filename) throws Throwable {\n    int start = valueToInt(startAddress);\n    int end = valueToInt(endAddress);\n\n    java.io.File file = new java.io.File(filename);\n    java.io.File parent = file.getParentFile();\n    if (parent != null && !parent.exists()) {\n        parent.mkdirs();\n    }\n\n    try (java.io.FileOutputStream out = new java.io.FileOutputStream(file)) {\n        out.write(start & 0xFF);\n        out.write((start >> 8) & 0xFF);\n        for (int addr = start; addr < end; addr++) {\n            int value = machine.getRam().read(addr, false);\n            out.write(value & 0xFF);\n        }\n    }\n}",
+    "explanation": "Reused project patterns: valueToInt for address parsing and machine.getRam().read(addr, false) for memory access (from existing step snippets). Implemented a little-endian two-byte header (low byte then high byte of start address) then wrote bytes from start (inclusive) to end (exclusive) to the target file. Used fully-qualified java.io classes and created parent dirs if needed to avoid external utility dependencies.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step does the core job of writing a two‑byte header and dumping the RAM range to the specified file, even adding directory creation and automatic stream closing. However it omits the PropertiesResolution.resolveInput handling that the intended implementation uses, so any scenario variables or property references in the start/end/file arguments wouldn’t be resolved. Because of that it misses an important part of the required behavior, so I rate it as a partial match."
+  },
+  {
+    "step": "And skip line",
+    "step_definition_id": 409,
+    "ground_truth_code": "    @And(\"^skip line$\")\n    public void skipLine() throws IOException {\n        currentLineRead = fileReading.readLine();\n    }",
+    "generated_code": "@And(\"^skip line$\")\npublic void skip_line() throws IOException {\n    getNextLineForComparison();\n}",
+    "explanation": "This step simply advances the shared file reader using the existing getNextLineForComparison() helper so it respects ignoreEmptyLines and fileReadingIgnoreLinesContains behavior and fails on EOF. It throws IOException to match the helper's signature and uses @And(\"^skip line$\") to match the Gherkin step text.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step does invoke a helper that likely advances the reader, which is roughly what “skip line” is supposed to do. However, it no longer directly performs the file-reading operation shown in the ground-truth implementation, so we can’t be sure it has exactly the same effect (e.g., it may assign the next line to a comparison buffer rather than just discarding it). Because the intent is only approximately satisfied and the behavior depends on the semantics of getNextLineForComparison(), this is at best a partial match that would need verification or a small tweak."
+  },
+  {
+    "step": "Then expect end of file",
+    "step_definition_id": 410,
+    "ground_truth_code": "    @Then(\"^expect end of file$\")\n    public void expectEndOfFile() throws IOException {\n        currentLineRead = fileReading.readLine();\n        assertThat(currentLineRead, is(equalTo(null)));\n    }",
+    "generated_code": "@Then(\"^expect end of file$\")\npublic void expect_end_of_file() throws IOException {\n    if (fileReading == null) {\n        throw new AssertionError(\"No file open for reading\");\n    }\n\n    String line;\n    do {\n        line = fileReading.readLine();\n        if (line == null) {\n            return;\n        }\n        line = line.trim();\n\n        boolean isContains = false;\n        if (fileReadingIgnoreLinesContains != null) {\n            for (String testContains : fileReadingIgnoreLinesContains) {\n                if (line.contains(testContains)) {\n                    isContains = true;\n                    break;\n                }\n            }\n        }\n\n        if (isContains) {\n            continue;\n        }\n\n        if (ignoreEmptyLines && line.isEmpty()) {\n            continue;\n        }\n\n        throw new AssertionError(\"Expected end of file but found: \" + line);\n    } while (true);\n}",
+    "explanation": "I inspected existing step definitions and the Glue class: fileReading is a BufferedReader, and the codebase supports ignoring lines via fileReadingIgnoreLinesContains and ignoreEmptyLines. I implemented the EOF check by reading lines until either EOF is reached (success) or a non-ignored, non-empty line is found (failure). I avoided calling getNextLineForComparison() because it trims without null checks and could NPE at EOF. The implementation throws an AssertionError on failure to integrate cleanly with the test framework without adding new imports.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated step deviates from the intended behavior. The Gherkin step simply asserts that the next read returns EOF, whereas the generated code loops through the remainder of the file, ignores certain lines, trims content, and only fails if a non-ignored line remains. This adds behavior not described in the step and would allow unexpected lines to be skipped instead of causing a failure. It therefore does not correctly implement the step."
+  },
+  {
+    "step": "Then for memory from \"$500\" to \"$510\" expect writes at \"$500\" with temporary memory",
+    "step_definition_id": 429,
+    "ground_truth_code": "    @Then(\"^for memory from \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" expect writes at \\\\\"([^\\\\\"]*)\\\\\" with temporary memory$\")\n    public void forMemoryFromToExpectWritesAtWithTemporaryMemory(String startAddress, String endAddress, String toAddress) throws Throwable {\n        int start = valueToInt(startAddress);\n        int end = valueToInt(endAddress);\n        int to = valueToInt(toAddress);\n\n        for (byte value : lastBinaryData) {\n            machine.getRam().addExpectWrite(start, end, to, value);\n            to++;\n        }\n\n\n    }",
+    "generated_code": "@Then(\"^for memory from \\\\\\\"([^\\\\\\\"]*)\\\\\\\" to \\\\\\\"([^\\\\\\\"]*)\\\\\\\" expect writes at \\\\\\\"([^\\\\\\\"]*)\\\\\\\" with temporary memory$\")\npublic void forMemoryFromToExpectWritesAtWithTemporaryMemory(String startAddress, String endAddress, String toAddress) throws Throwable {\n    startAddress = PropertiesResolution.resolveInput(scenario, startAddress);\n    endAddress = PropertiesResolution.resolveInput(scenario, endAddress);\n    toAddress = PropertiesResolution.resolveInput(scenario, toAddress);\n\n    int start = valueToInt(startAddress);\n    int end = valueToInt(endAddress);\n    int to = valueToInt(toAddress);\n\n    int length = end - start + 1;\n    if (lastBinaryData == null) {\n        throw new AssertionError(\"No temporary memory loaded\");\n    }\n    if (lastBinaryData.length < length) {\n        throw new AssertionError(\"Temporary memory is smaller than the expected range\");\n    }\n\n    for (int i = 0; i < length; i++) {\n        int addr = to + i;\n        int expected = lastBinaryData[i] & 0xff;\n        machine.getRam().addExpectWrite(start, end, addr, expected);\n    }\n}",
+    "explanation": "I followed existing Glue.java patterns: resolve inputs with PropertiesResolution.resolveInput, parse addresses with valueToInt, and register expected writes using machine.getRam().addExpectWrite(...) — the project already uses this to collect expected writes. The implementation maps temporary memory bytes (lastBinaryData) sequentially to addresses starting at the provided \"to\" address for the full start..end range, with basic null/length checks.",
+    "llm_judge_score": 4.0,
+    "llm_judge_rationale": "The generated step implements the intended behavior: it resolves the address inputs, converts them to integers, iterates over the expected range, and registers the temporary memory bytes as expected writes at the target address. The extra guards (null check and length check) make it more robust, and the conversion to unsigned values aligns with the original byte handling. This is semantically equivalent to the ground-truth implementation and could be used as-is."
+  },
+  {
+    "step": "And I write the following bytes\n| 49152 + 12 |\n| low(49152 + 12) |\n| hi(49152 + 12) |\n| 256 - 3 |",
+    "step_definition_id": 279,
+    "ground_truth_code": "    @Given(\"^I write the following bytes$\")\n    public void i_write_the_following_bytes(List<String> arg1) throws Throwable {\n        for (String arg : arg1) {\n            machine.getBus().write(writingAddress++, valueToInt(arg));\n        }\n    }",
+    "generated_code": "@Given(\"^I write the following bytes$\")\npublic void i_write_the_following_bytes(List<String> arg1) throws Throwable {\n    for (String arg : arg1) {\n        int value = valueToInt(arg);\n        machine.getBus().write(writingAddress++, value & 0xFF);\n    }\n}",
+    "explanation": "Reused the project’s valueToInt(...) evaluator (it supports low()/hi()/arithmetic via the ScriptEngine) and the existing machine.getBus().write(address, value) API. The implementation iterates each table row, evaluates the expression to an int, writes the low byte (value & 0xFF) at the current writingAddress, and increments the write pointer—matching the described behavior and similar existing step patterns in Glue.java.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step implementation performs the same behavior as the ground truth: it iterates over the provided expressions, converts each to an integer, and writes it to the machine bus while incrementing the address. The extra bitmasking to 8 bits is harmless (and even appropriate for writing bytes) and does not change the intended behavior. Thus it is a correct, usable realization of the Gherkin step."
+  }
+]

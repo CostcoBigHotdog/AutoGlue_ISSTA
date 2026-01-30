@@ -1,0 +1,47 @@
+[
+  {
+    "step": "Given a calculator I just turned on",
+    "step_definition_id": 1188,
+    "ground_truth_code": "  @Given(\"a calculator I just turned on\")\n  public void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n  }",
+    "generated_code": "@Given(\"a calculator I just turned on\")\npublic void a_calculator_I_just_turned_on() {\n  calc = new Calculator();\n}",
+    "explanation": "Repository already contains matching step definitions and a Calculator class. The minimal, consistent implementation used across the project is to instantiate a fresh Calculator (new Calculator()), which establishes a powered-on, default state for subsequent steps. This mirrors existing examples (including a flaky variant that uses a boolean constructor) while keeping the simplest correct behavior.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code is identical to the ground truth implementation. It correctly instantiates a new Calculator object and assigns it to the calc field, which perfectly realizes the Gherkin step's intent of initializing a fresh calculator state. The implementation is complete, uses the appropriate API, and would work directly without any modifications."
+  },
+  {
+    "step": "And I add <a> and <b>",
+    "step_definition_id": 1189,
+    "ground_truth_code": "  @When(\"I add {int} and {int}\")\n  public void adding(int arg1, int arg2) {\n    calc.push(arg1);\n    calc.push(arg2);\n    calc.push(\"+\");\n  }",
+    "generated_code": "@When(\"I add {int} and {int}\")\npublic void adding(int arg1, int arg2) {\n    calc.push(arg1);\n    calc.push(arg2);\n    calc.push(\"+\");\n}",
+    "explanation": "I reused the existing project pattern found in CalculatorSteps where numeric Scenario Outline placeholders map to {int} parameters and the implementation pushes the two operands and the \"+\" operator into the Calculator (calc.push). This mirrors minimal, existing step defs (e.g., @When(\"I add {int} and {int}\")) so it will integrate with the surrounding steps (press + / result assertion) without extra dependencies.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code is an exact match to the ground truth. It correctly implements the Gherkin step 'I add <a> and <b>' by: (1) using the appropriate Cucumber annotation @When with the correct pattern including {int} parameters, (2) defining the method signature with proper parameter names, (3) implementing the intended behavior by pushing both operands onto the calculator stack followed by the '+' operator, which is the standard approach for RPN (Reverse Polish Notation) calculators. The code is semantically identical, syntactically correct, and would function exactly as intended without any modifications."
+  },
+  {
+    "step": "Given the previous entries:\n| first | second | operation |\n| 1 | 1 | + |\n| 2 | 1 | + |",
+    "step_definition_id": 1196,
+    "ground_truth_code": "  @Given(\"the previous entries:\")\n  public void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n      calc.push(entry.first);\n      calc.push(entry.second);\n      calc.push(entry.operation);\n    }\n  }",
+    "generated_code": "@Given(\"the previous entries:\")\npublic void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n        calc.push(entry.getFirst());\n        calc.push(entry.getSecond());\n        calc.push(entry.getOperation());\n    }\n}",
+    "explanation": "Used an existing project pattern: Cucumber maps the table to List<Entry>. Reused the test Calculator helper (calc.push(...)) as in repository step examples. Accessed Entry fields via getters to convert table columns (first/second/operation) into values pushed to the calculator, keeping the implementation minimal and consistent with other step definitions.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated glue code correctly implements the intended behavior of processing previous calculator entries. It iterates over the entries and pushes the first operand, second operand, and operation to the calculator in the correct order. The only difference from the ground truth is the use of getter methods (getFirst(), getSecond(), getOperation()) instead of direct field access. This is actually a better practice following Java encapsulation principles. The semantic behavior is identical - both versions will produce the same result. The code would work directly without modification, assuming the Entry class provides these getter methods (which is standard practice). This is functionally equivalent and potentially more robust than direct field access."
+  },
+  {
+    "step": "Then the result is <c>",
+    "step_definition_id": 1190,
+    "ground_truth_code": "  @Then(\"the result is {int}\")\n  public void the_result_is(double expected) {\n    assertEquals(expected, calc.value());\n  }",
+    "generated_code": "@Then(\"the result is {double}\")\npublic void the_result_is(double expected) {\n    assertEquals(expected, ((Number) calc.value()).doubleValue(), 1e-9);\n}",
+    "explanation": "Project contains multiple calculator step implementations that store the result in a shared `calc` field and assert equality in a Then step. I chose a numeric (double) parameter and compare via ((Number) calc.value()).doubleValue() with a small delta to robustly handle integers or floating-point results while matching the existing shared-`calc` pattern.",
+    "llm_judge_score": 4.2,
+    "llm_judge_rationale": "The generated code correctly implements the core behavior of verifying the calculator result matches the expected value. It properly uses the @Then annotation with a Cucumber expression, accepts a double parameter, and compares it to calc.value(). The addition of a delta tolerance (1e-9) in assertEquals is a good practice for floating-point comparisons, making it more robust than the ground truth. However, it introduces an unnecessary cast to Number before calling doubleValue(), which adds complexity. The ground truth uses {int} while the generated uses {double}, which is semantically appropriate for the <c> placeholder and likely more flexible. The implementation would work correctly in practice with minimal or no modification needed."
+  },
+  {
+    "step": "Given a flaky calculator I just turned on",
+    "step_definition_id": 1198,
+    "ground_truth_code": "  @Given(\"a flaky calculator I just turned on\")\n  public void a_flaky_calculator_I_just_turned_on() {\n    calc = new Calculator(++flakyCounter < 3);\n  }",
+    "generated_code": "@Given(\"a flaky calculator I just turned on\")\npublic void a_flaky_calculator_i_just_turned_on() {\n    calc = new Calculator(true);\n}",
+    "explanation": "Uses the project's existing Calculator(boolean broken) constructor (found in CalculatorSteps) to create a freshly powered-on calculator in flaky/broken mode. This mirrors the non-flaky Given step (which does calc = new Calculator()) and provides the minimal setup so later steps can exercise flaky behavior.",
+    "llm_judge_score": 2.5,
+    "llm_judge_rationale": "The generated code captures the basic structure and intent of creating a Calculator instance when turning on a flaky calculator. However, it misses a critical aspect of the ground truth implementation: the flaky behavior logic using 'flakyCounter'. The ground truth creates a Calculator with conditional flakiness based on a counter (++flakyCounter < 3), which appears designed to make the calculator flaky for the first 2 invocations and stable afterward. The generated code simply passes 'true' to the Constructor, which likely represents a fixed flaky state rather than the dynamic behavior intended. This is a significant semantic difference that would affect test scenarios expecting varying flakiness across multiple step executions. The code would need modification to properly implement the intended flaky behavior pattern, placing it in the partial match range."
+  }
+]

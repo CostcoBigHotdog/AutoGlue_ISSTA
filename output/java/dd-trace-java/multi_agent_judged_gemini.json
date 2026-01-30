@@ -1,0 +1,47 @@
+[
+  {
+    "step": "And I add <a> and <b>",
+    "step_definition_id": 1189,
+    "ground_truth_code": "  @When(\"I add {int} and {int}\")\n  public void adding(int arg1, int arg2) {\n    calc.push(arg1);\n    calc.push(arg2);\n    calc.push(\"+\");\n  }",
+    "generated_code": "@When(\"I add {int} and {int}\")\npublic void adding(int arg1, int arg2) {\n    calc.push(arg1);\n    calc.push(arg2);\n    calc.push(\"+\");\n}",
+    "explanation": "I reused the existing project pattern found in CalculatorSteps where numeric Scenario Outline placeholders map to {int} parameters and the implementation pushes the two operands and the \"+\" operator into the Calculator (calc.push). This mirrors minimal, existing step defs (e.g., @When(\"I add {int} and {int}\")) so it will integrate with the surrounding steps (press + / result assertion) without extra dependencies.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code is an exact match to the ground truth and correctly implements the Gherkin step. It uses appropriate project APIs (`calc.push`) and has no missing or incorrect behavior."
+  },
+  {
+    "step": "Given a calculator I just turned on",
+    "step_definition_id": 1188,
+    "ground_truth_code": "  @Given(\"a calculator I just turned on\")\n  public void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n  }",
+    "generated_code": "@Given(\"a calculator I just turned on\")\npublic void a_calculator_I_just_turned_on() {\n  calc = new Calculator();\n}",
+    "explanation": "Repository already contains matching step definitions and a Calculator class. The minimal, consistent implementation used across the project is to instantiate a fresh Calculator (new Calculator()), which establishes a powered-on, default state for subsequent steps. This mirrors existing examples (including a flaky variant that uses a boolean constructor) while keeping the simplest correct behavior.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code is an exact replicate of the ground truth and perfectly implements the Gherkin step. It correctly initializes a new Calculator object, fulfilling the semantic meaning of 'turned on'."
+  },
+  {
+    "step": "Given the previous entries:\n| first | second | operation |\n| 1 | 1 | + |\n| 2 | 1 | + |",
+    "step_definition_id": 1196,
+    "ground_truth_code": "  @Given(\"the previous entries:\")\n  public void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n      calc.push(entry.first);\n      calc.push(entry.second);\n      calc.push(entry.operation);\n    }\n  }",
+    "generated_code": "@Given(\"the previous entries:\")\npublic void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n        calc.push(entry.getFirst());\n        calc.push(entry.getSecond());\n        calc.push(entry.getOperation());\n    }\n}",
+    "explanation": "Used an existing project pattern: Cucumber maps the table to List<Entry>. Reused the test Calculator helper (calc.push(...)) as in repository step examples. Accessed Entry fields via getters to convert table columns (first/second/operation) into values pushed to the calculator, keeping the implementation minimal and consistent with other step definitions.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code is semantically identical to the ground truth. It correctly iterates through the list of 'Entry' objects and pushes the 'first', 'second', and 'operation' attributes to the 'calc' object. The use of getters (getFirst(), getSecond(), getOperation()) is a common and often preferred practice in Java, especially when dealing with POJOs, and does not alter the intended behavior of the step."
+  },
+  {
+    "step": "Given a flaky calculator I just turned on",
+    "step_definition_id": 1198,
+    "ground_truth_code": "  @Given(\"a flaky calculator I just turned on\")\n  public void a_flaky_calculator_I_just_turned_on() {\n    calc = new Calculator(++flakyCounter < 3);\n  }",
+    "generated_code": "@Given(\"a flaky calculator I just turned on\")\npublic void a_flaky_calculator_i_just_turned_on() {\n    calc = new Calculator(true);\n}",
+    "explanation": "Uses the project's existing Calculator(boolean broken) constructor (found in CalculatorSteps) to create a freshly powered-on calculator in flaky/broken mode. This mirrors the non-flaky Given step (which does calc = new Calculator()) and provides the minimal setup so later steps can exercise flaky behavior.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The Gherkin step 'Given a flaky calculator I just turned on' implies that the calculator behaves in a 'flaky' manner, meaning its behavior is not consistently predictable. The ground truth glue code reflects this by making the calculator instance flaky for the first two invocations (when `flakyCounter < 3`). In contrast, the generated glue code initializes the calculator with `new Calculator(true)`, making it consistently 'flaky' (always in its flaky state) rather than demonstrating flakiness by sometimes being flaky and sometimes not, which is the more common interpretation of 'flaky' in a testing context. It fails to capture the dynamic and inconsistent nature implied by 'flaky'."
+  },
+  {
+    "step": "Then the result is <c>",
+    "step_definition_id": 1190,
+    "ground_truth_code": "  @Then(\"the result is {int}\")\n  public void the_result_is(double expected) {\n    assertEquals(expected, calc.value());\n  }",
+    "generated_code": "@Then(\"the result is {double}\")\npublic void the_result_is(double expected) {\n    assertEquals(expected, ((Number) calc.value()).doubleValue(), 1e-9);\n}",
+    "explanation": "Project contains multiple calculator step implementations that store the result in a shared `calc` field and assert equality in a Then step. I chose a numeric (double) parameter and compare via ((Number) calc.value()).doubleValue() with a small delta to robustly handle integers or floating-point results while matching the existing shared-`calc` pattern.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated glue code correctly implements the Gherkin step by asserting the expected value against the calculator's current value. It uses `double` for the step argument, which is appropriate given the context of numerical calculations. The use of `((Number) calc.value()).doubleValue()` correctly handles potential `Number` types returned by `calc.value()` and converts them to a double for comparison. Additionally, the inclusion of a delta `1e-9` in `assertEquals` is a good practice when comparing floating-point numbers, preventing issues with precision.\n\nThe only minor point is the Gherkin step uses `<c>` which usually implies an integer constant placeholder, while the pattern uses `{double}`. However, the ground truth also uses `{int}` and then coerces to `double`, indicating the intent is to compare a numerical result which could be a double. The generated code's use of `{double}` aligns better with the implementation, assuming `calc.value()` might return a non-integer.\n\nThe ground truth's `@Then(\"the result is {int}\")` with `assertEquals(expected, calc.value())` where `expected` is a double, implies a direct comparison of `int` from the step to a `double` from `calc.value()`, which might have subtle issues depending on the actual type of `calc.value()`.\n\nOverall, the generated code is robust and correct for numerical comparisons."
+  }
+]

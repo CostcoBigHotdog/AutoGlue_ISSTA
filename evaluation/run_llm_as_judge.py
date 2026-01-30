@@ -29,10 +29,10 @@ OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 MODEL_NAME = os.getenv("MODEL_NAME")
 
 ROOT_DIR = "output/java"
-TARGET_JSON_NAME = "wo_rag_ablation.json"
+TARGET_JSON_NAME = "multi_agent.json"
 
-# 每个 project 内最多并行多少条 judge
-MAX_CONCURRENT_JUDGES = 20
+
+MAX_CONCURRENT_JUDGES = 15
 
 
 llm = ChatOpenAI(
@@ -80,9 +80,10 @@ the intended behavior of a given Gherkin step.
 Use the following unified evaluation scheme:
 
 Exact Match (score in [4.0, 5.0]):
-- Correctly implements the Gherkin step semantics
+- Correctly implements the Gherkin step
 - Uses appropriate project APIs
 - Has no missing or incorrect behavior
+- Could be used directly.
 
 Partial Match (score in [2.0, 4.0)):
 - Captures the main intent of the step
@@ -168,7 +169,7 @@ async def judge_one_project(project_dir: str, json_name: str):
         except Exception as e:
             logger.error(f"    Failed item: {e}")
 
-    out_path = json_path.replace(".json", "_judged.json")
+    out_path = json_path.replace(".json", "_judged_tempdefault_2.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
 

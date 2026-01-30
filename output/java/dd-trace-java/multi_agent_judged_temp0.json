@@ -1,0 +1,47 @@
+[
+  {
+    "step": "Given a calculator I just turned on",
+    "step_definition_id": 1188,
+    "ground_truth_code": "  @Given(\"a calculator I just turned on\")\n  public void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n  }",
+    "generated_code": "@Given(\"a calculator I just turned on\")\npublic void a_calculator_I_just_turned_on() {\n  calc = new Calculator();\n}",
+    "explanation": "Repository already contains matching step definitions and a Calculator class. The minimal, consistent implementation used across the project is to instantiate a fresh Calculator (new Calculator()), which establishes a powered-on, default state for subsequent steps. This mirrors existing examples (including a flaky variant that uses a boolean constructor) while keeping the simplest correct behavior.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code is identical to the ground-truth implementation: it initializes the calculator with calc = new Calculator() under the same @Given annotation. It correctly implements the intended behavior and requires no changes."
+  },
+  {
+    "step": "Given the previous entries:\n| first | second | operation |\n| 1 | 1 | + |\n| 2 | 1 | + |",
+    "step_definition_id": 1196,
+    "ground_truth_code": "  @Given(\"the previous entries:\")\n  public void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n      calc.push(entry.first);\n      calc.push(entry.second);\n      calc.push(entry.operation);\n    }\n  }",
+    "generated_code": "@Given(\"the previous entries:\")\npublic void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n        calc.push(entry.getFirst());\n        calc.push(entry.getSecond());\n        calc.push(entry.getOperation());\n    }\n}",
+    "explanation": "Used an existing project pattern: Cucumber maps the table to List<Entry>. Reused the test Calculator helper (calc.push(...)) as in repository step examples. Accessed Entry fields via getters to convert table columns (first/second/operation) into values pushed to the calculator, keeping the implementation minimal and consistent with other step definitions.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated code implements the step exactly the same as the ground truth: it iterates the entries and pushes first, second, and operation onto calc. Using JavaBean getters (getFirst/getSecond/getOperation) is a correct and equivalent access pattern to the ground-truth field access. No behavior is missing or incorrect."
+  },
+  {
+    "step": "And I add <a> and <b>",
+    "step_definition_id": 1189,
+    "ground_truth_code": "  @When(\"I add {int} and {int}\")\n  public void adding(int arg1, int arg2) {\n    calc.push(arg1);\n    calc.push(arg2);\n    calc.push(\"+\");\n  }",
+    "generated_code": "@When(\"I add {int} and {int}\")\npublic void adding(int arg1, int arg2) {\n    calc.push(arg1);\n    calc.push(arg2);\n    calc.push(\"+\");\n}",
+    "explanation": "I reused the existing project pattern found in CalculatorSteps where numeric Scenario Outline placeholders map to {int} parameters and the implementation pushes the two operands and the \"+\" operator into the Calculator (calc.push). This mirrors minimal, existing step defs (e.g., @When(\"I add {int} and {int}\")) so it will integrate with the surrounding steps (press + / result assertion) without extra dependencies.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Generated code is identical to the ground-truth implementation: it uses the same step annotation, parameter types, and pushes arg1, arg2, and the \"+\" operator onto calc. Implements the Gherkin step correctly with no missing or incorrect behavior."
+  },
+  {
+    "step": "Given a flaky calculator I just turned on",
+    "step_definition_id": 1198,
+    "ground_truth_code": "  @Given(\"a flaky calculator I just turned on\")\n  public void a_flaky_calculator_I_just_turned_on() {\n    calc = new Calculator(++flakyCounter < 3);\n  }",
+    "generated_code": "@Given(\"a flaky calculator I just turned on\")\npublic void a_flaky_calculator_i_just_turned_on() {\n    calc = new Calculator(true);\n}",
+    "explanation": "Uses the project's existing Calculator(boolean broken) constructor (found in CalculatorSteps) to create a freshly powered-on calculator in flaky/broken mode. This mirrors the non-flaky Given step (which does calc = new Calculator()) and provides the minimal setup so later steps can exercise flaky behavior.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Mismatch — The generated code always constructs the calculator with true (always flaky). The ground-truth step increments a shared flakyCounter and only sets the calculator to flaky when (++flakyCounter < 3), i.e. flaky for the first two turn-ons and not thereafter. The generated implementation therefore changes the behavior (makes it permanently flaky) and omits the counter logic/state. To fix, use the same counter increment/comparison (and the flakyCounter field) instead of hardcoding true."
+  },
+  {
+    "step": "Then the result is <c>",
+    "step_definition_id": 1190,
+    "ground_truth_code": "  @Then(\"the result is {int}\")\n  public void the_result_is(double expected) {\n    assertEquals(expected, calc.value());\n  }",
+    "generated_code": "@Then(\"the result is {double}\")\npublic void the_result_is(double expected) {\n    assertEquals(expected, ((Number) calc.value()).doubleValue(), 1e-9);\n}",
+    "explanation": "Project contains multiple calculator step implementations that store the result in a shared `calc` field and assert equality in a Then step. I chose a numeric (double) parameter and compare via ((Number) calc.value()).doubleValue() with a small delta to robustly handle integers or floating-point results while matching the existing shared-`calc` pattern.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the intent — it compares the expected numeric value with the calculator result using a double tolerance (1e-9), which is sensible and safer for floating-point comparisons. It also uses the parameter type double, which matches the method signature.\n\nProblems: the Cucumber expression differs from the ground truth ({double} vs {int}) — this is usually acceptable ({double} will match numeric values) but is a behavioral change. More importantly, the generated code casts calc.value() to Number: ((Number) calc.value()).doubleValue(). If calc.value() returns a primitive double, that cast will not compile (you cannot directly cast a primitive to a reference type). The ground-truth code expected to pass the value directly. These issues require a small edit (remove the cast if calc.value() is primitive, or adjust the return type handling) before the code is guaranteed to work.\n\nOverall: main intent implemented, but minor fixes likely needed."
+  }
+]
