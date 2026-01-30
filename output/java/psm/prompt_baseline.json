@@ -1,0 +1,982 @@
+[
+  {
+    "step": "Given I have started an application",
+    "step_definition_id": 1043,
+    "ground_truth_code": "    @Given(\"^I have started an application$\")\n    public void i_have_started_an_application() {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.prepareSpeechLanguagePathologistApplication();\n        applicationSteps.createApplication();\n    }",
+    "generated_code": "@Given(\"I have started an application\")\npublic void i_have_started_an_application() {\n    // TODO: implement application start logic\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I am on the personal info page",
+    "step_definition_id": 1004,
+    "ground_truth_code": "    @When(\"^I am on the personal info page$\")\n    public void i_am_on_the_personal_info_page() {\n        applicationSteps.prepareSpeechLanguagePathologistApplication();\n        applicationSteps.selectProviderType();\n    }",
+    "generated_code": "@When(\"I am on the personal info page\")\npublic void iAmOnThePersonalInfoPage() {\n    personalInfoPage.open();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should have no accessibility issues",
+    "step_definition_id": 1019,
+    "ground_truth_code": "    @Then(\"^I should have no accessibility issues$\")\n    public void i_should_have_no_accessibility_issues() {\n        generalSteps.hasNoServerError();\n        page.checkAccessibility();\n    }",
+    "generated_code": "@Then(\"I should have no accessibility issues\")\npublic void i_should_have_no_accessibility_issues() throws Exception {\n    URL scriptUrl = getClass().getResource(\"/axe.min.js\");\n    JSONObject responseJSON = new AXE.Builder(driver, scriptUrl).analyze();\n    JSONArray violations = responseJSON.getJSONArray(\"violations\");\n    if (violations.length() > 0) {\n        AXE.writeResults(\"accessibilityReport\", responseJSON);\n        throw new AssertionError(\"Accessibility violations found:\\n\" + AXE.report(violations));\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the individual provider license info page",
+    "step_definition_id": 1005,
+    "ground_truth_code": "    @When(\"I am on the individual provider license info page\")\n    public void i_am_on_the_individual_provider_license_info_page() {\n        i_am_on_the_personal_info_page();\n        applicationSteps.enterIndividualPersonalInfo();\n        applicationSteps.advanceFromIndividualPersonalInfoToLicenseInfo();\n    }",
+    "generated_code": "@And(\"I am on the individual provider license info page\")\npublic void iAmOnTheIndividualProviderLicenseInfoPage() {\n    // Navigate to the individual provider license info page using a page object\n    new IndividualProviderLicenseInfoPage(driver).open();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I indicate I am a provider at a Public Health Service Indian Hospital",
+    "step_definition_id": 1006,
+    "ground_truth_code": "    @When(\"^I indicate I am a provider at a Public Health Service Indian Hospital$\")\n    public void i_indicate_i_am_a_provider_at_a_public_health_service_indian_hospital() {\n        applicationSteps.inputProviderAtPublicHealthServiceIndianHospital(true);\n    }",
+    "generated_code": "@When(\"I indicate I am a provider at a Public Health Service Indian Hospital\")\npublic void i_indicate_i_am_a_provider_at_a_public_health_service_indian_hospital() {\n    // TODO: implement step\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I open an add a license panel",
+    "step_definition_id": 1046,
+    "ground_truth_code": "    @When(\"^I open an add a license panel$\")\n    public void i_open_an_add_a_license_panel() {\n        applicationSteps.clickAddLicense();\n    }",
+    "generated_code": "@And(\"I open an add a license panel\")\npublic void iOpenAnAddALicensePanel() {\n    // Locate and click the control that opens the \"Add a license\" panel\n    By openButton = By.xpath(\"//*[self::button or self::a][normalize-space()='Add a license' or contains(., 'Add a license')]\");\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.elementToBeClickable(openButton))\n        .click();\n\n    // Wait for the add-license panel to be visible\n    By panel = By.cssSelector(\"[data-testid='add-license-panel'], .add-license-panel, .license-panel--add\");\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.visibilityOfElementLocated(panel));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the individual provider practice info page",
+    "step_definition_id": 1008,
+    "ground_truth_code": "    @When(\"^I am on the individual provider practice info page$\")\n    public void i_am_on_the_individual_provider_practice_info_page() throws IOException {\n        i_am_on_the_individual_provider_license_info_page();\n        i_indicate_i_am_not_a_provider_at_a_public_health_service_indian_hospital();\n        applicationSteps.enterLicenseInfo();\n        applicationSteps.uploadLicense();\n        applicationSteps.advanceFromIndividualLicenseInfoToPracticeInfo();\n    }",
+    "generated_code": "@And(\"I am on the individual provider practice info page\")\npublic void iAmOnTheIndividualProviderPracticeInfoPage() {\n    IndividualProviderPracticeInfoPage page = new IndividualProviderPracticeInfoPage(DriverManager.getDriver());\n    page.open();\n    if (!page.isAt()) {\n        throw new AssertionError(\"Expected to be on the Individual Provider Practice Info page\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I indicate I maintain my own private practice",
+    "step_definition_id": 1009,
+    "ground_truth_code": "    @When(\"^I indicate I maintain my own private practice$\")\n    public void i_indicate_i_maintain_my_own_private_practice() {\n        applicationSteps.indicateMaintainOwnPrivatePractice(true);\n    }",
+    "generated_code": "@When(\"I indicate I maintain my own private practice\")\npublic void i_indicate_i_maintain_my_own_private_practice() {\n    // TODO: implement step - interact with UI or service to indicate private practice\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I open the practice lookup modal",
+    "step_definition_id": 1013,
+    "ground_truth_code": "    @When(\"^I open the practice lookup modal$\")\n    public void i_open_the_practice_lookup_modal() {\n        applicationSteps.openPracticeLookupModal();\n    }",
+    "generated_code": "@And(\"I open the practice lookup modal\")\npublic void iOpenThePracticeLookupModal() {\n    WebElement openButton = new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.elementToBeClickable(\n            By.cssSelector(\"button[data-qa='open-practice-lookup'], button#practice-lookup, button[aria-label='Open Practice Lookup']\")));\n    openButton.click();\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.visibilityOfElementLocated(\n            By.cssSelector(\"div.practice-lookup-modal, div[role='dialog'][aria-label*='Practice']\")));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I indicate I do not maintain my own private practice",
+    "step_definition_id": 1010,
+    "ground_truth_code": "    @When(\"^I indicate I do not maintain my own private practice$\")\n    public void i_indicate_i_do_not_maintain_my_own_private_practice() {\n        applicationSteps.indicateMaintainOwnPrivatePractice(false);\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"^I indicate I do not maintain my own private practice$\")\npublic void iIndicateIDoNotMaintainMyOwnPrivatePractice() {\n    // TODO: select the option indicating the user does not maintain a private practice\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I indicate I am employed or independently contracted by a group practice",
+    "step_definition_id": 1011,
+    "ground_truth_code": "    @When(\"^I indicate I am employed or independently contracted by a group practice$\")\n    public void i_indicate_i_am_employed_or_independently_contracted_by_a_group_practice() {\n        applicationSteps.indicateGroupPractice(true);\n    }",
+    "generated_code": "@And(\"I indicate I am employed or independently contracted by a group practice\")\npublic void iIndicateIAmEmployedOrIndependentlyContractedByAGroupPractice() {\n    // Select the option labeled \"Employed or independently contracted by a group practice\"\n    By locator = By.xpath(\"//label[normalize-space() = 'Employed or independently contracted by a group practice']/preceding-sibling::input[@type='radio' or @type='checkbox']\");\n    WebElement option = new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.elementToBeClickable(locator));\n    if (!option.isSelected()) {\n        option.click();\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I start to add a practice location",
+    "step_definition_id": 1012,
+    "ground_truth_code": "    @When(\"^I start to add a practice location$\")\n    public void i_start_to_add_a_practice_location() {\n        applicationSteps.clickAddPracticeLocation();\n    }",
+    "generated_code": "@And(\"I start to add a practice location\")\npublic void iStartToAddAPracticeLocation() {\n    practiceLocationsPage.clickAddPracticeLocation();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I am on the individual summary page",
+    "step_definition_id": 1014,
+    "ground_truth_code": "    @When(\"^I am on the individual summary page$\")\n    public void i_am_on_the_individual_summary_page() throws IOException {\n        i_am_on_the_individual_provider_practice_info_page();\n        applicationSteps.enterIndividualPrivatePracticeInfo();\n        applicationSteps.advanceFromIndividualPracticeInfoToSummaryPage();\n    }",
+    "generated_code": "@When(\"I am on the individual summary page\")\npublic void iAmOnTheIndividualSummaryPage() {\n    individualSummaryPage.open();\n    // verify we're on the page\n    if (!individualSummaryPage.isDisplayed()) {\n        throw new AssertionError(\"Individual Summary page is not displayed\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I save as draft",
+    "step_definition_id": 1053,
+    "ground_truth_code": "    @When(\"^I save as draft$\")\n    public void i_save_as_draft() {\n        applicationSteps.clickSaveAsDraft();\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I save as draft\")\npublic void iSaveAsDraft() {\n    // TODO: implement saving as draft\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the individual provider statement page",
+    "step_definition_id": 1015,
+    "ground_truth_code": "    @When(\"^I am on the individual provider statement page$\")\n    public void i_am_on_the_individual_provider_statement_page() throws IOException {\n        i_am_on_the_individual_summary_page();\n        applicationSteps.advanceFromIndividualSummaryToProviderStatementPage();\n    }",
+    "generated_code": "@And(\"I am on the individual provider statement page\")\npublic void iAmOnTheIndividualProviderStatementPage() {\n    IndividualProviderStatementPage.open();\n    if (!IndividualProviderStatementPage.isAt()) {\n        throw new IllegalStateException(\"Not on the individual provider statement page\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I enter my individual provider statement",
+    "step_definition_id": 1055,
+    "ground_truth_code": "    @When(\"^I enter my individual provider statement$\")\n    public void i_enter_my_provider_statement() {\n        applicationSteps.checkNoOnProviderDisclosureQuestions();\n        applicationSteps.signProviderStatement();\n    }",
+    "generated_code": "@When(\"I enter my individual provider statement\")\npublic void i_enter_my_individual_provider_statement() {\n    // TODO: implement step to enter the individual provider statement (e.g., fill form fields and submit)\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I submit the application",
+    "step_definition_id": 1057,
+    "ground_truth_code": "    @When(\"^I submit the application$\")\n    public void i_submit_the_application() {\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@And(\"I submit the application\")\npublic void iSubmitTheApplication() {\n    applicationPage.submitApplication();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I am on the organization page",
+    "step_definition_id": 1044,
+    "ground_truth_code": "    @When(\"^I am on the organization page$\")\n    public void i_am_on_the_organization_page() {\n        applicationSteps.prepareHeadStart();\n        applicationSteps.selectProviderType();\n    }",
+    "generated_code": "@When(\"I am on the organization page\")\npublic void iAmOnTheOrganizationPage() {\n    // Navigate to the organization page; adjust base URL/path as needed\n    String baseUrl = System.getProperty(\"app.url\", \"http://localhost:8080\");\n    String organizationPath = \"/organization\";\n    driver.get(baseUrl + organizationPath);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I am on the facility credentials page",
+    "step_definition_id": 1045,
+    "ground_truth_code": "    @When(\"^I am on the facility credentials page$\")\n    public void i_am_on_the_facility_credentials_page() {\n        i_am_on_the_organization_page();\n        applicationSteps.enterOrganizationInfo();\n        applicationSteps.enterContactInfo();\n        applicationSteps.advanceFromOrganizationInfoToLicenseInfo();\n    }",
+    "generated_code": "@When(\"I am on the facility credentials page\")\npublic void i_am_on_the_facility_credentials_page() {\n    new FacilityCredentialsPage(driver).open();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I am on the individual member info page",
+    "step_definition_id": 1047,
+    "ground_truth_code": "    @When(\"^I am on the individual member info page$\")\n    public void i_am_on_the_individual_member_info_page() throws IOException {\n        i_am_on_the_facility_credentials_page();\n        applicationSteps.enterLicenseInfo();\n        applicationSteps.uploadLicense();\n        applicationSteps.advanceFromOrganizationLicenseInfoToIndividualMemberInfo();\n    }",
+    "generated_code": "@When(\"I am on the individual member info page\")\npublic void iAmOnTheIndividualMemberInfoPage() {\n    // TODO: implement navigation to the individual member info page\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I open an individual member panel",
+    "step_definition_id": 1048,
+    "ground_truth_code": "    @When(\"^I open an individual member panel\")\n    public void i_open_an_individual_member_panel() {\n        applicationSteps.openIndividualMemberPanel();\n    }",
+    "generated_code": "@When(\"I open an individual member panel\")\npublic void i_open_an_individual_member_panel() {\n    // Click the first member item to open its panel\n    WebElement member = driver.findElement(By.cssSelector(\".member-list .member-item, [data-test=\\\"member-item\\\"]\"));\n    member.click();\n    // Wait for the member panel to become visible\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(\".member-panel, [data-test=\\\"member-panel\\\"]\")));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I am on the ownership info page",
+    "step_definition_id": 1049,
+    "ground_truth_code": "    @When(\"^I am on the ownership info page$\")\n    public void i_am_on_the_ownership_info_page() throws IOException {\n        i_am_on_the_individual_member_info_page();\n        applicationSteps.enterIndividualMember();\n        applicationSteps.advanceFromOrganizationIndividualMemberInfoToOwnershipInfo();\n    }",
+    "generated_code": "@io.cucumber.java.en.When(\"I am on the ownership info page\")\npublic void i_am_on_the_ownership_info_page() {\n    // TODO: implement navigation to the ownership info page, e.g.:\n    // driver.get(\"https://your-app/ownership-info\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I open the individual owner panel",
+    "step_definition_id": 1050,
+    "ground_truth_code": "    @When(\"^I open the individual owner panel$\")\n    public void i_open_the_individual_owner_panels() {\n        applicationSteps.addIndividualOwnership();\n    }",
+    "generated_code": "@And(\"I open the individual owner panel\")\npublic void iOpenTheIndividualOwnerPanel() {\n    OwnerPanelPage.openIndividualOwnerPanel();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I open the business owner panel",
+    "step_definition_id": 1051,
+    "ground_truth_code": "    @When(\"^I open the business owner panel$\")\n    public void i_open_the_business_owner_panel() {\n        applicationSteps.addBusinessOwnership();\n    }",
+    "generated_code": "@And(\"I open the business owner panel\")\npublic void iOpenTheBusinessOwnerPanel() {\n    WebElement opener = new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.elementToBeClickable(\n            By.cssSelector(\"button[aria-label='Open business owner panel'], button[data-test='open-owner-panel'], #open-owner-panel\")));\n    opener.click();\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.visibilityOfElementLocated(\n            By.cssSelector(\"#business-owner-panel, [data-test='business-owner-panel'], [data-testid='business-owner-panel']\")));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I have indicated that the owner has an interest in another Medicaid disclosing entity",
+    "step_definition_id": 1059,
+    "ground_truth_code": "    @Given(\"^I have indicated that the owner has an interest in another Medicaid disclosing entity$\")\n    public void i_have_indicated_that_the_owner_has_an_interest_in_another_Medicaid_disclosing_entity() {\n        ownershipInfoPage.clickDisclosure();\n    }",
+    "generated_code": "@And(\"I have indicated that the owner has an interest in another Medicaid disclosing entity\")\npublic void i_have_indicated_that_the_owner_has_an_interest_in_another_medicaid_disclosing_entity() {\n    // TODO: implement step\n    throw new UnsupportedOperationException(\"Step not implemented yet\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I am on the organization summary page",
+    "step_definition_id": 1052,
+    "ground_truth_code": "    @When(\"^I am on the organization summary page$\")\n    public void i_am_on_the_organization_summary_page() throws IOException {\n        i_am_on_the_ownership_info_page();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n    }",
+    "generated_code": "@When(\"I am on the organization summary page\")\npublic void i_am_on_the_organization_summary_page() {\n    // TODO: navigate to the organization summary page or verify current page\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I am on the organization provider statement page",
+    "step_definition_id": 1054,
+    "ground_truth_code": "    @When(\"^I am on the organization provider statement page$\")\n    public void i_am_on_the_organization_provider_statement_page() throws IOException {\n        i_am_on_the_organization_summary_page();\n        applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n    }",
+    "generated_code": "@When(\"I am on the organization provider statement page\")\npublic void iAmOnTheOrganizationProviderStatementPage() {\n    OrganizationProviderStatementPage organizationProviderStatementPage = new OrganizationProviderStatementPage();\n    organizationProviderStatementPage.open();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I enter my organization provider statement",
+    "step_definition_id": 1056,
+    "ground_truth_code": "    @When(\"^I enter my organization provider statement$\")\n    public void i_enter_my_organization_provider_statement() {\n        applicationSteps.signProviderStatement();\n    }",
+    "generated_code": "@When(\"I enter my organization provider statement\")\npublic void iEnterMyOrganizationProviderStatement() {\n    // TODO: implement step to enter the provider statement into the organization form\n    // Example:\n    // OrganizationPage organizationPage = new OrganizationPage(DriverManager.getDriver());\n    // organizationPage.enterProviderStatement(\"My organization provides ...\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should be asked to enter Medicaid number",
+    "step_definition_id": 1027,
+    "ground_truth_code": "    @Then(\"^I should be asked to enter Medicaid number$\")\n    public void i_should_be_asked_to_enter_Medicaid() {\n        organizationInfoPage.verifyMedicaidNumberAccepted();\n    }",
+    "generated_code": "@Then(\"I should be asked to enter Medicaid number\")\npublic void i_should_be_asked_to_enter_medicaid_number() {\n    boolean promptVisible = new MedicaidPage().isMedicaidNumberPromptVisible();\n    org.junit.Assert.assertTrue(\"User was not asked to enter Medicaid number\", promptVisible);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should be asked to enter Applicant Name, Contact Person",
+    "step_definition_id": 1026,
+    "ground_truth_code": "    @Then(\"^I should be asked to enter Applicant Name, Contact Person, Contact phone$\")\n    public void i_should_be_asked_to_enter_Applicant_Name_Contact_Person_Contact_phone_Contact_email() {\n        organizationInfoPage.verifyApplicantNameAccepted();\n        organizationInfoPage.verifyContactNameAccepted();\n        organizationInfoPage.verifyContactPhoneAccepted();\n        organizationInfoPage.verifyContactEmailAccepted();\n    }",
+    "generated_code": "@Then(\"I should be asked to enter Applicant Name, Contact Person\")\npublic void i_should_be_asked_to_enter_applicant_name_contact_person() {\n    org.openqa.selenium.support.ui.WebDriverWait wait = new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10));\n    org.openqa.selenium.WebElement applicantLabel = wait.until(org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated(\n        org.openqa.selenium.By.xpath(\"//*[normalize-space(text())='Applicant Name' or contains(@aria-label,'Applicant Name') or contains(@placeholder,'Applicant Name') or @id='applicantName' or @name='applicantName']\")));\n    org.openqa.selenium.WebElement contactLabel = wait.until(org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated(\n        org.openqa.selenium.By.xpath(\"//*[normalize-space(text())='Contact Person' or contains(@aria-label,'Contact Person') or contains(@placeholder,'Contact Person') or @id='contactPerson' or @name='contactPerson']\")));\n    org.junit.Assert.assertTrue(\"Applicant Name prompt not visible\", applicantLabel.isDisplayed());\n    org.junit.Assert.assertTrue(\"Contact Person prompt not visible\", contactLabel.isDisplayed());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should be asked to enter Contact phone, Medicaid number",
+    "step_definition_id": 1029,
+    "ground_truth_code": "    @Then(\"^I should be asked to enter Contact phone, Medicaid number$\")\n    public void i_should_be_asked_to_enter_Contact_phone_Medicaid_number() {\n        organizationInfoPage.verifyContactPhoneAccepted();\n        organizationInfoPage.verifyMedicaidNumberAccepted();\n    }",
+    "generated_code": "@Then(\"I should be asked to enter Contact phone, Medicaid number\")\npublic void iShouldBeAskedToEnterContactPhoneMedicaidNumber() {\n    boolean contactPhonePresent = !driver.findElements(org.openqa.selenium.By.xpath(\"//*[contains(normalize-space(.),'Contact phone')]\")).isEmpty();\n    boolean medicaidPresent = !driver.findElements(org.openqa.selenium.By.xpath(\"//*[contains(normalize-space(.),'Medicaid number')]\")).isEmpty();\n    org.junit.Assert.assertTrue(\"Contact phone prompt not found\", contactPhonePresent);\n    org.junit.Assert.assertTrue(\"Medicaid number prompt not found\", medicaidPresent);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am entering ownership information",
+    "step_definition_id": 1058,
+    "ground_truth_code": "    @When(\"^I am entering ownership information$\")\n    public void i_am_entering_ownership_information() throws IOException {\n        i_am_on_the_ownership_info_page();\n        applicationSteps.enterOrganizationOwnershipInfo();\n    }",
+    "generated_code": "@And(\"I am entering ownership information\")\npublic void iAmEnteringOwnershipInformation() {\n    // TODO: implement step to enter ownership information\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I have entered a city for that other entity",
+    "step_definition_id": 1060,
+    "ground_truth_code": "    @Given(\"^I have entered a city for that other entity$\")\n    public void i_have_entered_a_city_for_that_other_entity() {\n        ownershipInfoPage.setControlOwnershipOtherLegalName(\"My Other Name\");\n        ownershipInfoPage.setControlOwnershipPctInterest(12.5);\n        ownershipInfoPage.setControlOwnershipAddr1(\"333 Test Ln\");\n        ownershipInfoPage.setControlOwnershipCity(\"Check This City\");\n        ownershipInfoPage.setControlOwnershipZip(\"77707\");\n        ownershipInfoPage.selectControlOwnershipState(\"Texas\");\n        ownershipInfoPage.selectControlOwnershipCounty(\"Becker\");\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I have entered a city for that other entity\")\npublic void iHaveEnteredACityForThatOtherEntity() {\n    // TODO: implement entering a city for the other entity\n    // Example implementation:\n    // String city = \"New York\";\n    // OtherEntityPage otherEntityPage = new OtherEntityPage(driver);\n    // otherEntityPage.enterCity(city);\n    // scenarioContext.put(\"otherEntityCity\", city);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then the city should be accepted",
+    "step_definition_id": 1061,
+    "ground_truth_code": "    @Then(\"^the city should be accepted$\")\n    public void the_city_should_be_accepted() {\n        assertThat(applicationPage.getTitle()).isEqualTo(\"Summary Information\");\n    }",
+    "generated_code": "@Then(\"the city should be accepted\")\npublic void theCityShouldBeAccepted() {\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I enter valid personal information",
+    "step_definition_id": 1062,
+    "ground_truth_code": "    @When(\"^I enter valid personal information$\")\n    public void enter_valid_personal_information() {\n        applicationSteps.enterIndividualPersonalInfo();\n    }",
+    "generated_code": "@When(\"I enter valid personal information\")\npublic void i_enter_valid_personal_information() {\n    // Assumes a WebDriver instance named 'driver' is available in the step definition class\n    driver.findElement(By.id(\"firstName\")).clear();\n    driver.findElement(By.id(\"firstName\")).sendKeys(\"John\");\n    driver.findElement(By.id(\"lastName\")).clear();\n    driver.findElement(By.id(\"lastName\")).sendKeys(\"Doe\");\n    driver.findElement(By.id(\"email\")).clear();\n    driver.findElement(By.id(\"email\")).sendKeys(\"john.doe+\" + System.currentTimeMillis() + \"@example.com\");\n    driver.findElement(By.id(\"phone\")).clear();\n    driver.findElement(By.id(\"phone\")).sendKeys(\"5551234567\");\n    // Optional fields\n    if (!driver.findElements(By.id(\"dob\")).isEmpty()) {\n        driver.findElement(By.id(\"dob\")).clear();\n        driver.findElement(By.id(\"dob\")).sendKeys(\"1990-01-01\");\n    }\n    if (!driver.findElements(By.id(\"address\")).isEmpty()) {\n        driver.findElement(By.id(\"address\")).clear();\n        driver.findElement(By.id(\"address\")).sendKeys(\"123 Main St\");\n    }\n    // Submit the form if a submit button is present\n    List<WebElement> submitButtons = driver.findElements(By.cssSelector(\"button[type='submit'], button.save, input[type='submit']\"));\n    if (!submitButtons.isEmpty()) {\n        submitButtons.get(0).click();\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I can move on from the personal info page with no errors",
+    "step_definition_id": 1063,
+    "ground_truth_code": "    @Then(\"^I can move on from the personal info page with no errors$\")\n    public void i_will_move_on_from_the_personal_info_page_with_no_errors() {\n        applicationSteps.advanceFromIndividualPersonalInfoToLicenseInfo();\n    }",
+    "generated_code": "@Then(\"I can move on from the personal info page with no errors\")\npublic void i_can_move_on_from_the_personal_info_page_with_no_errors() {\n    // ensure no visible validation errors are shown\n    List<WebElement> errorElements = driver.findElements(By.cssSelector(\".error, .validation-error, .field-error, .govuk-error-message\"));\n    boolean anyVisibleError = errorElements.stream().anyMatch(WebElement::isDisplayed);\n    Assert.assertFalse(\"Validation errors are present on the personal info page\", anyVisibleError);\n\n    // click the continue/next control\n    By continueSelector = By.cssSelector(\"button[type='submit'], button.continue, a.continue, input[type='submit']\");\n    WebElement continueBtn = driver.findElement(continueSelector);\n    continueBtn.click();\n\n    // wait until we have navigated away from the personal info page\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.not(ExpectedConditions.urlContains(\"/personal-info\")));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I indicate I am not a provider at a Public Health Service Indian Hospital",
+    "step_definition_id": 1007,
+    "ground_truth_code": "    @When(\"^I indicate I am not a provider at a Public Health Service Indian Hospital$\")\n    public void i_indicate_i_am_not_a_provider_at_a_public_health_service_indian_hospital() {\n        applicationSteps.inputProviderAtPublicHealthServiceIndianHospital(false);\n    }",
+    "generated_code": "@And(\"I indicate I am not a provider at a Public Health Service Indian Hospital\")\npublic void i_indicate_i_am_not_a_provider_at_a_public_health_service_indian_hospital() {\n    // Select the \"No\" option for the Public Health Service Indian Hospital provider question\n    WebElement noRadio = driver.findElement(By.xpath(\"//fieldset[.//*[contains(normalize-space(), 'Public Health Service Indian Hospital')]]//label[normalize-space()='No']//input[@type='radio']\"));\n    if (!noRadio.isSelected()) {\n        noRadio.click();\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I enter valid license information",
+    "step_definition_id": 1020,
+    "ground_truth_code": "    @When(\"^I enter valid license information$\")\n    public void enter_valid_license_information() {\n        applicationSteps.enterLicenseInfo();\n    }",
+    "generated_code": "@When(\"I enter valid license information\")\npublic void i_enter_valid_license_information() {\n    // assumes a WebDriver instance named `driver` is available in the step definition class\n\n    // Fill license number\n    WebElement licenseNumber = driver.findElement(By.id(\"licenseNumber\"));\n    licenseNumber.clear();\n    licenseNumber.sendKeys(\"ABC123456\");\n\n    // Fill name fields\n    WebElement firstName = driver.findElement(By.id(\"firstName\"));\n    firstName.clear();\n    firstName.sendKeys(\"John\");\n    WebElement lastName = driver.findElement(By.id(\"lastName\"));\n    lastName.clear();\n    lastName.sendKeys(\"Doe\");\n\n    // Fill issue and expiry dates\n    WebElement issueDate = driver.findElement(By.id(\"issueDate\"));\n    issueDate.clear();\n    issueDate.sendKeys(\"01/01/2020\");\n    WebElement expiryDate = driver.findElement(By.id(\"expiryDate\"));\n    expiryDate.clear();\n    expiryDate.sendKeys(\"01/01/2030\");\n\n    // Select license type if present\n    try {\n        Select licenseType = new Select(driver.findElement(By.id(\"licenseType\")));\n        licenseType.selectByVisibleText(\"Full\");\n    } catch (NoSuchElementException ignored) {}\n\n    // Upload license document if file input exists\n    try {\n        WebElement upload = driver.findElement(By.id(\"licenseUpload\"));\n        upload.sendKeys(\"/path/to/sample-license.pdf\");\n    } catch (NoSuchElementException ignored) {}\n\n    // Submit/save the form\n    try {\n        WebElement save = driver.findElement(By.id(\"saveLicenseButton\"));\n        save.click();\n    } catch (NoSuchElementException ignored) {}\n\n    // Optional wait for processing to finish\n    try {\n        new WebDriverWait(driver, Duration.ofSeconds(10))\n            .until(ExpectedConditions.invisibilityOfElementLocated(By.id(\"loading\")));\n    } catch (Exception ignored) {}\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I upload a valid license",
+    "step_definition_id": 1024,
+    "ground_truth_code": "    @When(\"^I upload a valid license$\")\n    public void upload_valid_license() throws IOException {\n        applicationSteps.uploadLicense();\n    }",
+    "generated_code": "@And(\"I upload a valid license\")\npublic void iUploadAValidLicense() throws IOException {\n    // create a temporary \"valid\" license file\n    Path licenseFile = Files.createTempFile(\"valid-license-\", \".txt\");\n    Files.write(licenseFile, \"Valid license content\".getBytes(StandardCharsets.UTF_8));\n    licenseFile.toFile().deleteOnExit();\n\n    // upload via the first file input on the page\n    WebDriver driver = DriverFactory.getDriver();\n    WebElement fileInput = driver.findElement(By.cssSelector(\"input[type='file']\"));\n    fileInput.sendKeys(licenseFile.toAbsolutePath().toString());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then the license is accepted",
+    "step_definition_id": 1030,
+    "ground_truth_code": "    @Then(\"^the license is accepted$\")\n    public void license_is_accepted() {\n        applicationSteps.advanceFromIndividualLicenseInfoToPracticeInfo();\n    }",
+    "generated_code": "@Then(\"the license is accepted\")\npublic void the_license_is_accepted() {\n    // TODO: implement verification that the license has been accepted\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I enter a valid private practice",
+    "step_definition_id": 1025,
+    "ground_truth_code": "    @When(\"^I enter a valid private practice$\")\n    public void enter_valid_private_practice_information() {\n        applicationSteps.enterIndividualPrivatePracticeInfo();\n    }",
+    "generated_code": "@When(\"I enter a valid private practice\")\npublic void iEnterAValidPrivatePractice() {\n    // select practice type\n    WebElement typeSelect = driver.findElement(By.id(\"practice-type\"));\n    new Select(typeSelect).selectByVisibleText(\"Private practice\");\n\n    // fill required fields\n    driver.findElement(By.id(\"practice-name\")).clear();\n    driver.findElement(By.id(\"practice-name\")).sendKeys(\"Sunrise Health Private Practice\");\n    driver.findElement(By.id(\"practice-address\")).sendKeys(\"123 Main Street\");\n    driver.findElement(By.id(\"practice-city\")).sendKeys(\"Springfield\");\n    driver.findElement(By.id(\"practice-postcode\")).sendKeys(\"12345\");\n    driver.findElement(By.id(\"practice-phone\")).sendKeys(\"0123456789\");\n    driver.findElement(By.id(\"practice-registration\")).sendKeys(\"PP-987654\");\n\n    // submit the form\n    driver.findElement(By.id(\"practice-save\")).click();\n\n    // optional: wait for confirmation\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.visibilityOfElementLocated(By.id(\"practice-success\")));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then the practice information is accepted",
+    "step_definition_id": 1032,
+    "ground_truth_code": "    @Then(\"^the practice information is accepted$\")\n    public void practice_information_is_accepted() {\n        applicationSteps.advanceFromIndividualPracticeInfoToSummaryPage();\n    }",
+    "generated_code": "@Then(\"the practice information is accepted\")\npublic void thePracticeInformationIsAccepted() {\n    boolean accepted = practicePage.isPracticeInformationAccepted();\n    org.junit.Assert.assertTrue(\"Practice information was not accepted\", accepted);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And the summary page shows expected information",
+    "step_definition_id": 1033,
+    "ground_truth_code": "    @Then(\"^the summary page shows expected information$\")\n    public void summary_information_is_correct() {\n        applicationSteps.validatePersonalSummaryInformation();\n        applicationSteps.validateLicenseSummaryInfo();\n        applicationSteps.validatePracticeSummaryInformation();\n    }",
+    "generated_code": "@And(\"the summary page shows expected information\")\npublic void theSummaryPageShowsExpectedInformation() {\n    SummaryPage summaryPage = new SummaryPage(WebDriverManager.getDriver());\n    boolean allPresent = summaryPage.containsExpectedInformation();\n    org.junit.Assert.assertTrue(\"Summary page does not show expected information\", allPresent);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then the application is successfully submitted",
+    "step_definition_id": 1034,
+    "ground_truth_code": "    @Then(\"^the application is successfully submitted$\")\n    public void application_is_successfully_submitted() {\n        applicationSteps.verifySubmitModal();\n        applicationSteps.closeSubmitModal();\n    }",
+    "generated_code": "@Then(\"the application is successfully submitted\")\npublic void theApplicationIsSuccessfullySubmitted() {\n    // Verify that submission was successful — replace with your actual verification\n    String confirmation = applicationPage.getSubmissionConfirmationText();\n    org.junit.Assert.assertNotNull(\"Submission confirmation not found\", confirmation);\n    org.junit.Assert.assertTrue(\"Submission not successful\", confirmation.toLowerCase().contains(\"success\"));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I save the application as a draft",
+    "step_definition_id": 1016,
+    "ground_truth_code": "    @When(\"^I save the application as a draft$\")\n    public void i_save_the_application_as_a_draft() {\n        applicationSteps.clickSaveAsDraft();\n        applicationSteps.closeSaveAsDraftModal();\n    }",
+    "generated_code": "@And(\"I save the application as a draft\")\npublic void i_save_the_application_as_a_draft() {\n    applicationPage.saveAsDraft();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should have no errors",
+    "step_definition_id": 1112,
+    "ground_truth_code": "    @Then(\"^I should have no errors$\")\n    public void i_should_have_no_errors() {\n        generalSteps.hasNoServerError();\n    }",
+    "generated_code": "@Then(\"I should have no errors\")\npublic void i_should_have_no_errors() {\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I am logged in as an admin",
+    "step_definition_id": 1120,
+    "ground_truth_code": "    @Given(\"^I am logged in as an admin$\")\n    public void i_am_logged_in_as_an_admin() {\n        generalSteps.login(\"admin\", \"admin\");\n    }",
+    "generated_code": "@Given(\"I am logged in as an admin\")\npublic void iAmLoggedInAsAnAdmin() {\n    // TODO: implement admin login, for example:\n    // AuthService.loginAs(\"admin\");\n    // or\n    // driver.get(\"/login\");\n    // loginPage.login(\"admin@example.com\", \"adminPassword\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the admin Pending page",
+    "step_definition_id": 1123,
+    "ground_truth_code": "    @When(\"^I am on the admin Pending page$\")\n    public void i_am_on_the_admin_pending_page() {\n        adminSteps.goToAdminPendingPage();\n    }",
+    "generated_code": "@And(\"I am on the admin Pending page\")\npublic void i_am_on_the_admin_pending_page() {\n    String baseUrl = System.getProperty(\"baseUrl\", \"http://localhost:8080\");\n    String adminPendingUrl = baseUrl.endsWith(\"/\") ? baseUrl + \"admin/pending\" : baseUrl + \"/admin/pending\";\n    // Assumes a WebDriver instance named 'driver' is available in the step definition class\n    driver.navigate().to(adminPendingUrl);\n    // Wait for the page to load / confirm we are on the pending page\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.or(\n            ExpectedConditions.urlContains(\"/admin/pending\"),\n            ExpectedConditions.titleContains(\"Pending\")\n        ));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I Approve the Application",
+    "step_definition_id": 1117,
+    "ground_truth_code": "    @Given(\"^I Approve the Application$\")\n    public void i_approve_the_application() {\n        applicationSteps.approveApplication();\n    }",
+    "generated_code": "@And(\"I Approve the Application\")\npublic void iApproveTheApplication() {\n    WebElement approveButton = new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.elementToBeClickable(\n            By.xpath(\"//button[contains(translate(.,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'approve')]\")));\n    approveButton.click();\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.or(\n            ExpectedConditions.presenceOfElementLocated(By.xpath(\"//*[contains(translate(.,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'application approved')]\")),\n            ExpectedConditions.presenceOfElementLocated(By.cssSelector(\".toast-success, .notification-success\"))\n        ));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I view the Reviewed Application",
+    "step_definition_id": 1119,
+    "ground_truth_code": "    @When(\"^I view the Reviewed Application$\")\n    public void i_view_the_reviewed_application() {\n        applicationSteps.navigateToMostRecentApplication();\n    }",
+    "generated_code": "@And(\"I view the Reviewed Application\")\npublic void iViewTheReviewedApplication() {\n    // TODO: implement viewing the Reviewed Application\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I am logged in as a provider",
+    "step_definition_id": 1081,
+    "ground_truth_code": "    @Given(\"I am logged in as a provider$\")\n    public void i_am_logged_in_as_a_provider() {\n        generalSteps.login(\"p1\", \"p1\");\n    }",
+    "generated_code": "@Given(\"I am logged in as a provider\")\npublic void i_am_logged_in_as_a_provider() {\n    // TODO: implement login as a provider, e.g.:\n    // AuthHelper.loginAsProvider();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I am going to enroll as a Personal Care Assistant",
+    "step_definition_id": 1017,
+    "ground_truth_code": "    @Given(\"^I am going to enroll as a Personal Care Assistant$\")\n    public void i_am_going_to_enroll_as_a_personal_care_assistant() {\n        applicationSteps.preparePersonalCareAssistantApplication();\n    }",
+    "generated_code": "@Given(\"I am going to enroll as a Personal Care Assistant\")\npublic void i_am_going_to_enroll_as_a_personal_care_assistant() {\n    // TODO: implement enrollment flow for Personal Care Assistant\n    // e.g., navigateToEnrollmentPage();\n    //       enrollmentPage.selectRole(\"Personal Care Assistant\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I create and submit an application using the PCA workflow",
+    "step_definition_id": 1018,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the PCA workflow$\")\n    public void i_create_and_submit_an_application_using_the_pca_workflow() throws IOException {\n        applicationStepDefinitions.i_have_started_an_application();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterPersonCareAssistantIndividualPersonalInfo();\n        applicationSteps.enterPersonCareAssistantLicenseInfoWithRenewalDate();\n        applicationSteps.uploadLicense();\n        applicationSteps.advanceFromPersonalCareAssistantLicenseInfoToPracticeInfo();\n        applicationSteps.enterPersonCareAssistantAgencyInfo();\n        applicationSteps.advanceFromIndividualSummaryToProviderStatementPage();\n        applicationStepDefinitions.i_enter_my_provider_statement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@io.cucumber.java.en.When(\"I create and submit an application using the PCA workflow\")\npublic void iCreateAndSubmitAnApplicationUsingThePCAWorkflow() throws Exception {\n    // Prepare PCA application data\n    ApplicationData pcaData = ApplicationData.builder()\n        .workflowType(\"PCA\")\n        .applicant(TestContext.getCurrentUser())\n        .contactInfo(TestDataGenerator.pcaContactInfo())\n        .details(TestDataGenerator.pcaApplicationDetails())\n        .build();\n\n    // Create application (via service or API client)\n    Application created = applicationService.create(pcaData);\n    if (created == null || created.getId() == null) {\n        throw new IllegalStateException(\"Failed to create PCA application\");\n    }\n\n    // Submit application through the PCA workflow\n    WorkflowResult submitResult = workflowService.submit(created.getId(), WorkflowType.PCA);\n    if (!submitResult.isSuccess()) {\n        throw new AssertionError(\"PCA workflow submission failed: \" + submitResult.getErrors());\n    }\n\n    // Persist context for subsequent steps\n    TestContext.put(\"applicationId\", created.getId());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I am going to enroll as a Durable Medical Equipment provider",
+    "step_definition_id": 1064,
+    "ground_truth_code": "    @Given(\"^I am going to enroll as a Durable Medical Equipment provider$\")\n    public void i_am_going_to_enroll_as_a_durable_medical_equipment_provider() {\n        applicationSteps.prepareDurableMedicalEquipment();\n    }",
+    "generated_code": "@io.cucumber.java.en.Given(\"I am going to enroll as a Durable Medical Equipment provider\")\npublic void iAmGoingToEnrollAsADurableMedicalEquipmentProvider() {\n    // TODO: implement navigation/setup for Durable Medical Equipment provider enrollment\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I create and submit an application using the generic organization workflow",
+    "step_definition_id": 1066,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the generic organization workflow$\")\n    public void i_create_and_submit_an_application_using_the_generic_organization_workflow() throws IOException {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.createApplication();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterOrganizationInfo();\n        applicationSteps.enterContactInfo();\n        applicationSteps.advanceFromOrganizationInfoToOwnershipInfo();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n        applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n        applicationSteps.signProviderStatement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"I create and submit an application using the generic organization workflow\")\npublic void i_create_and_submit_an_application_using_the_generic_organization_workflow() {\n    // create application with default test data\n    Application application = applicationService.createDefaultApplication();\n\n    // assign the generic organization workflow to the application\n    workflowService.assignOrganizationWorkflow(application.getId(), \"generic\");\n\n    // perform any required pre-submit validation or data population\n    applicationService.populateRequiredFields(application);\n\n    // submit the application\n    submissionService.submitApplication(application.getId());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I am going to enroll as a Child and Teen Checkup Clinic",
+    "step_definition_id": 1067,
+    "ground_truth_code": "    @Given(\"^I am going to enroll as a Child and Teen Checkup Clinic\")\n    public void i_am_going_to_enroll_as_a_child_and_teen_checkup_clinic() {\n        applicationSteps.prepareChildTeenCheckupClinic();\n    }",
+    "generated_code": "@Given(\"I am going to enroll as a Child and Teen Checkup Clinic\")\npublic void i_am_going_to_enroll_as_a_child_and_teen_checkup_clinic() {\n    // TODO: implement step - navigate to enrollment flow and select \"Child and Teen Checkup Clinic\"\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I create and submit an application using the organization with healthboard workflow",
+    "step_definition_id": 1068,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the organization with healthboard workflow$\")\n    public void i_create_and_submit_an_application_using_the_organization_with_healthboard_workflow() throws IOException {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.createApplication();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterOrganizationInfo();\n        applicationSteps.enterContactInfo();\n        applicationSteps.advanceFromOrganizationInfoToLicenseInfo();\n        applicationSteps.checkCommunityHealthboard();\n        applicationSteps.advanceFromLicenseInfoToOwnershipInfo();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n        applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n        applicationSteps.signProviderStatement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"I create and submit an application using the organization with healthboard workflow\")\npublic void i_create_and_submit_an_application_using_the_organization_with_healthboard_workflow() throws Exception {\n    // Ensure organization exists (named \"organization\" per step)\n    Organization org = organizationService.findByName(\"organization\");\n    if (org == null) {\n        org = organizationService.create(new OrganizationRequest().setName(\"organization\"));\n    }\n\n    // Create application for the organization and set the 'healthboard' workflow\n    CreateApplicationRequest createReq = new CreateApplicationRequest()\n        .setOrganizationId(org.getId())\n        .setWorkflow(\"healthboard\");\n    Application application = applicationService.create(createReq);\n\n    // Submit the application\n    applicationService.submit(application.getId());\n\n    // Store application in scenario context for later steps\n    scenarioContext.put(\"currentApplicationId\", application.getId());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I am going to enroll as a County Contracted Mental Health Rehab",
+    "step_definition_id": 1065,
+    "ground_truth_code": "    @Given(\"^I am going to enroll as a County Contracted Mental Health Rehab$\")\n    public void i_am_going_to_enroll_as_a_county_contracted_mental_health_rehab() {\n        applicationSteps.prepareCountyContractedMentalHealthRehab();\n    }",
+    "generated_code": "@Given(\"I am going to enroll as a County Contracted Mental Health Rehab\")\npublic void i_am_going_to_enroll_as_a_county_contracted_mental_health_rehab() {\n    // TODO: implement enrollment steps for County Contracted Mental Health Rehab\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I create and submit an application using the county contracted mental health rehab workflow",
+    "step_definition_id": 1069,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the county contracted mental health rehab workflow$\")\n    public void i_create_and_submit_an_application_using_the_county_contracted_mental_health_rehab_workflow() throws IOException {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.createApplication();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterOrganizationInfo();\n        applicationSteps.enterContactInfo();\n        applicationSteps.advanceFromOrganizationInfoToLicenseInfo();\n        applicationSteps.enterCcmhrInfo();\n        applicationSteps.advanceFromOrganizationLicenseInfoToIndividualMemberInfo();\n        applicationSteps.enterIndividualMember();\n        applicationSteps.advanceFromOrganizationIndividualMemberInfoToOwnershipInfo();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n        applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n        applicationSteps.signProviderStatement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"I create and submit an application using the county contracted mental health rehab workflow\")\npublic void iCreateAndSubmitAnApplicationUsingTheCountyContractedMentalHealthRehabWorkflow() throws Exception {\n    // Build the application using a domain-specific builder/helper\n    Application application = new ApplicationBuilder()\n        .withCounty(\"ExampleCounty\")\n        .withContractType(ContractType.COUNTY_CONTRACTED)\n        .withProgram(Program.MENTAL_HEALTH_REHAB)\n        .withRequiredApplicantDetails()\n        .build();\n\n    // Persist the application (repository assumed to be injected)\n    applicationRepository.save(application);\n\n    // Start and execute the county-contracted mental health rehab workflow\n    WorkflowInstance workflow = workflowEngine.startWorkflow(\n        \"county-contracted-mental-health-rehab\",\n        application.getId()\n    );\n\n    // Complete any automated/human tasks required by the workflow\n    while (workflowEngine.hasPendingTasks(workflow.getId())) {\n        Task task = workflowEngine.nextPendingTask(workflow.getId());\n        workflowEngine.completeTask(task.getId(), task.getDefaultCompletionData());\n    }\n\n    // Submit the application (submission service assumed to be injected)\n    submissionService.submitApplication(application.getId());\n\n    // Store for later steps\n    testContext.put(\"applicationId\", application.getId());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I Reject the Application",
+    "step_definition_id": 1118,
+    "ground_truth_code": "    @Given(\"^I Reject the Application$\")\n    public void i_reject_the_application() {\n        applicationSteps.rejectApplication();\n    }",
+    "generated_code": "@And(\"I Reject the Application\")\npublic void iRejectTheApplication() {\n    // perform rejection action (page object / service call)\n    applicationPage.rejectApplication();\n\n    // verify the application was rejected\n    String status = applicationPage.getStatus();\n    if (!\"Rejected\".equalsIgnoreCase(status)) {\n        throw new AssertionError(\"Expected application status 'Rejected' but was: \" + status);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should get an FEIN error",
+    "step_definition_id": 1038,
+    "ground_truth_code": "    @Then(\"^I should get an FEIN error$\")\n    public void i_should_get_an_fein_error() throws Exception {\n        applicationSteps.checkForFeinError();\n    }",
+    "generated_code": "@io.cucumber.java.en.Then(\"I should get an FEIN error\")\npublic void i_should_get_an_FEIN_error() {\n    // TODO: verify FEIN validation error is displayed/returned\n    throw new io.cucumber.java.PendingException(\"Not implemented yet\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I enter a date of birth less than eighteen years ago",
+    "step_definition_id": 1036,
+    "ground_truth_code": "    @When(\"^I enter a date of birth less than eighteen years ago\")\n    public void fill_form_with_under_age_date_of_birth() {\n        LocalDate eighteenthBirthdayEve = LocalDate\n                .now()\n                .minusYears(18)\n                .plusDays(1);\n        personalInfoPage.enterDOB(eighteenthBirthdayEve);\n    }",
+    "generated_code": "@When(\"I enter a date of birth less than eighteen years ago\")\npublic void i_enter_a_date_of_birth_less_than_eighteen_years_ago() {\n    // choose a DOB that is definitely less than 18 years ago (e.g. 17 years ago from today)\n    java.time.LocalDate dob = java.time.LocalDate.now().minusYears(17);\n    String dobValue = dob.format(java.time.format.DateTimeFormatter.ofPattern(\"yyyy-MM-dd\"));\n\n    // try common locators for a DOB field\n    org.openqa.selenium.WebElement dobInput = null;\n    try { dobInput = driver.findElement(org.openqa.selenium.By.id(\"dateOfBirth\")); } catch (Exception e) {}\n    if (dobInput == null) {\n        try { dobInput = driver.findElement(org.openqa.selenium.By.id(\"dob\")); } catch (Exception e) {}\n    }\n    if (dobInput == null) {\n        try { dobInput = driver.findElement(org.openqa.selenium.By.name(\"dateOfBirth\")); } catch (Exception e) {}\n    }\n    if (dobInput == null) {\n        dobInput = driver.findElement(org.openqa.selenium.By.cssSelector(\"input[type='date'], input[name*='dob'], input[id*='dob']\"));\n    }\n\n    String type = dobInput.getAttribute(\"type\");\n    if (\"date\".equalsIgnoreCase(type)) {\n        ((org.openqa.selenium.JavascriptExecutor) driver).executeScript(\"arguments[0].value = arguments[1];\", dobInput, dobValue);\n    } else {\n        dobInput.clear();\n        dobInput.sendKeys(dobValue);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should get a provider too young error",
+    "step_definition_id": 1039,
+    "ground_truth_code": "    @Then(\"^I should get a provider too young error$\")\n    public void i_should_get_a_provider_too_young_error() throws Exception {\n        applicationSteps.checkForTooYoungError();\n    }",
+    "generated_code": "@io.cucumber.java.en.Then(\"I should get a provider too young error\")\npublic void i_should_get_a_provider_too_young_error() {\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I enter license info where renewal date is before issue date",
+    "step_definition_id": 1023,
+    "ground_truth_code": "    @When(\"^I enter license info where renewal date is before issue date$\")\n    public void enter_license_info_where_renewal_date_is_before_issue_date() {\n        applicationSteps.enterLicenseInfoWithRenewalDateBeforeIssueDate();\n    }",
+    "generated_code": "@When(\"I enter license info where renewal date is before issue date\")\npublic void iEnterLicenseInfoWhereRenewalDateIsBeforeIssueDate() {\n    java.time.LocalDate issueDate = java.time.LocalDate.now();\n    java.time.LocalDate renewalDate = issueDate.minusDays(1);\n    java.time.format.DateTimeFormatter fmt = java.time.format.DateTimeFormatter.ofPattern(\"MM/dd/yyyy\");\n    String issueDateStr = issueDate.format(fmt);\n    String renewalDateStr = renewalDate.format(fmt);\n\n    // enter values into form fields (adjust locator IDs as needed)\n    driver.findElement(org.openqa.selenium.By.id(\"issueDate\")).clear();\n    driver.findElement(org.openqa.selenium.By.id(\"issueDate\")).sendKeys(issueDateStr);\n    driver.findElement(org.openqa.selenium.By.id(\"renewalDate\")).clear();\n    driver.findElement(org.openqa.selenium.By.id(\"renewalDate\")).sendKeys(renewalDateStr);\n\n    // optionally trigger blur/validation\n    driver.findElement(org.openqa.selenium.By.id(\"renewalDate\")).sendKeys(org.openqa.selenium.Keys.TAB);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should get a renewal date error",
+    "step_definition_id": 1040,
+    "ground_truth_code": "    @Then(\"^I should get a renewal date error$\")\n    public void should_get_a_renewal_date_error() throws Exception {\n        applicationSteps.checkForRenewalDateError();\n    }",
+    "generated_code": "@io.cucumber.java.en.Then(\"I should get a renewal date error\")\npublic void iShouldGetARenewalDateError() {\n    java.util.List<String> errors = TestContext.getInstance().getErrors();\n    org.junit.Assert.assertTrue(\"Expected a renewal date error to be present\",\n        errors.stream().anyMatch(e -> e != null && e.toLowerCase().contains(\"renewal date\")));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I enter an empty email address on the personal info page",
+    "step_definition_id": 1037,
+    "ground_truth_code": "    @When(\"^I enter an empty email address on the personal info page$\")\n    public void i_enter_an_empty_email_address_on_the_personal_info_page() {\n        applicationSteps.enterEmptyEmailAddress();\n    }",
+    "generated_code": "@io.cucumber.java.en.When(\"I enter an empty email address on the personal info page\")\npublic void i_enter_an_empty_email_address_on_the_personal_info_page() {\n    org.openqa.selenium.WebElement emailInput = driver.findElement(org.openqa.selenium.By.cssSelector(\"input[type='email'], input#email, input[name='email']\"));\n    emailInput.clear();\n    emailInput.sendKeys(\"\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should get a same as above email error",
+    "step_definition_id": 1041,
+    "ground_truth_code": "    @Then(\"^I should get a same as above email error$\")\n    public void should_get_a_same_as_above_email_error() throws Exception {\n        personalInfoPage.checkForSameAsAboveEmailError();\n    }",
+    "generated_code": "@Then(\"I should get a same as above email error\")\npublic void i_should_get_a_same_as_above_email_error() {\n    // retrieve previously stored email error (stored in a prior step)\n    String expectedError = (String) ScenarioContext.get(\"emailError\");\n    // retrieve current displayed email error from the UI (adapt to your page object / driver)\n    String actualError = new RegistrationPage(Hooks.getDriver()).getEmailErrorMessage();\n    org.junit.Assert.assertEquals(\"Expected the same email error as before\", expectedError, actualError);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should see email address is required",
+    "step_definition_id": 1042,
+    "ground_truth_code": "    @Then(\"^I should see email address is required$\")\n    public void should_see_email_address_is_required() throws Exception {\n        personalInfoPage.checkEmailAddressDisplaysAsRequired();\n}",
+    "generated_code": "@Then(\"I should see email address is required\")\npublic void i_should_see_email_address_is_required() {\n    String expected = \"Email address is required\";\n    String actual = driver.findElement(By.cssSelector(\".error, .validation-error, #email-error\")).getText().trim();\n    org.junit.Assert.assertTrue(\"Expected validation message to contain: \" + expected + \" but was: \" + actual,\n        actual.equalsIgnoreCase(expected) || actual.contains(expected));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I have the application open in my browser",
+    "step_definition_id": 1077,
+    "ground_truth_code": "    @Given(\"^I have the application open in my browser$\")\n    public void i_have_the_application_open_in_my_browser() {\n        loginPage.open();\n    }",
+    "generated_code": "@Given(\"I have the application open in my browser\")\npublic void i_have_the_application_open_in_my_browser() {\n    WebDriver driver = DriverManager.getDriver();\n    String url = System.getProperty(\"app.url\", \"http://localhost:8080\");\n    driver.manage().window().maximize();\n    driver.get(url);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I am on the Register New Account page",
+    "step_definition_id": 1086,
+    "ground_truth_code": "    @Given(\"^I am on the Register New Account page$\")\n    public void i_am_on_the_register_new_account_page() {\n        generalSteps.navigateToRegisterNewAccountPage();\n    }",
+    "generated_code": "@Given(\"I am on the Register New Account page\")\npublic void i_am_on_the_register_new_account_page() {\n    WebDriver driver = DriverManager.getDriver();\n    String baseUrl = System.getProperty(\"base.url\", \"https://example.com\");\n    driver.navigate().to(baseUrl + \"/register\");\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.or(\n            ExpectedConditions.titleContains(\"Register\"),\n            ExpectedConditions.presenceOfElementLocated(By.cssSelector(\"form#register, form[name='register']\"))\n        ));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I am on the Forgot Password page",
+    "step_definition_id": 1087,
+    "ground_truth_code": "    @Given(\"^I am on the Forgot Password page$\")\n    public void i_am_on_the_forgot_password_page() {\n        generalSteps.navigateToForgotPasswordPage();\n    }",
+    "generated_code": "@Given(\"I am on the Forgot Password page\")\npublic void iAmOnTheForgotPasswordPage() {\n    String baseUrl = System.getProperty(\"base.url\", \"https://example.com\");\n    driver.get(baseUrl + \"/forgot-password\");\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.titleContains(\"Forgot Password\"));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I open the filter panel",
+    "step_definition_id": 1096,
+    "ground_truth_code": "    @When(\"^I open the filter panel$\")\n    public void i_open_the_filter_panel() {\n        generalSteps.openFilterPanel();\n    }",
+    "generated_code": "@When(\"I open the filter panel\")\npublic void iOpenTheFilterPanel() {\n    FilterPanelPage filterPanel = new FilterPanelPage(driver);\n    if (!filterPanel.isOpen()) {\n        filterPanel.open();\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the provider Draft page",
+    "step_definition_id": 1092,
+    "ground_truth_code": "    @When(\"^I am on the provider Draft page$\")\n    public void i_am_on_the_provider_draft_page() {\n        generalSteps.goToProviderDraftPage();\n    }",
+    "generated_code": "@And(\"I am on the provider Draft page\")\npublic void iAmOnTheProviderDraftPage() {\n    ProviderDraftPage providerDraftPage = new ProviderDraftPage(driver);\n    providerDraftPage.open(); // navigate to the Provider Draft page\n    providerDraftPage.waitForLoad();\n    if (!providerDraftPage.isDisplayed()) {\n        throw new AssertionError(\"Provider Draft page is not displayed\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I should see applications",
+    "step_definition_id": 1003,
+    "ground_truth_code": "    @Then(\"^I should see applications$\")\n    public void i_should_see_applications() {\n        applicationListSteps.verifyApplicationsInTable();\n    }",
+    "generated_code": "@And(\"I should see applications\")\npublic void iShouldSeeApplications() {\n    List<WebElement> apps = driver.findElements(By.cssSelector(\".application, .app-item\"));\n    if (apps == null || apps.isEmpty()) {\n        throw new AssertionError(\"Expected to see applications, but none were found.\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the provider Pending page",
+    "step_definition_id": 1093,
+    "ground_truth_code": "    @When(\"^I am on the provider Pending page$\")\n    public void i_am_on_the_provider_pending_page() {\n        generalSteps.goToProviderPendingPage();\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I am on the provider Pending page\")\npublic void iAmOnTheProviderPendingPage() {\n    // TODO: implement navigation to the Provider Pending page\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the provider Approved page",
+    "step_definition_id": 1094,
+    "ground_truth_code": "    @When(\"^I am on the provider Approved page$\")\n    public void i_am_on_the_provider_approved_page() {\n        generalSteps.goToProviderApprovedPage();\n    }",
+    "generated_code": "@And(\"I am on the provider Approved page\")\npublic void iAmOnTheProviderApprovedPage() {\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the provider Denied page",
+    "step_definition_id": 1095,
+    "ground_truth_code": "    @When(\"^I am on the provider Denied page$\")\n    public void i_am_on_the_provider_denied_page() {\n        generalSteps.goToProviderDeniedPage();\n    }",
+    "generated_code": "@And(\"I am on the provider Denied page\")\npublic void iAmOnTheProviderDeniedPage() {\n    ProviderDeniedPage providerDeniedPage = new ProviderDeniedPage(driver);\n    providerDeniedPage.open();\n    assertTrue(\"Provider Denied page should be displayed\", providerDeniedPage.isDisplayed());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I click on My Profile",
+    "step_definition_id": 1071,
+    "ground_truth_code": "    @When(\"^I click on My Profile$\")\n    public void i_click_on_my_profile() {\n        generalSteps.clickMyProfile();\n    }",
+    "generated_code": "@When(\"I click on My Profile\")\npublic void i_click_on_my_profile() {\n    WebElement profile = new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.elementToBeClickable(By.xpath(\"//a[normalize-space()='My Profile' or contains(., 'My Profile')]\")));\n    profile.click();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the Update Password page",
+    "step_definition_id": 1075,
+    "ground_truth_code": "    @Given(\"^I am on the Update Password page$\")\n    public void i_am_on_the_update_password_page() {\n        generalSteps.navigateToUpdatePasswordPage();\n    }",
+    "generated_code": "@And(\"I am on the Update Password page\")\npublic void iAmOnTheUpdatePasswordPage() {\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\n    wait.until(ExpectedConditions.or(\n        ExpectedConditions.urlContains(\"/update-password\"),\n        ExpectedConditions.titleContains(\"Update Password\")\n    ));\n    if (!(driver.getCurrentUrl().contains(\"/update-password\") || driver.getTitle().contains(\"Update Password\"))) {\n        throw new AssertionError(\"Not on Update Password page. Current URL: \" + driver.getCurrentUrl() + \", title: \" + driver.getTitle());\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the Account Setup page",
+    "step_definition_id": 1076,
+    "ground_truth_code": "    @Given(\"^I am on the Account Setup page$\")\n    public void i_am_on_the_account_setup_page() {\n        generalSteps.navigateToAccountSetupPage();\n    }",
+    "generated_code": "@And(\"I am on the Account Setup page\")\npublic void iAmOnTheAccountSetupPage() {\n    // Navigate to the Account Setup page and verify it's displayed\n    AccountSetupPage accountSetupPage = new AccountSetupPage(driver);\n    accountSetupPage.open();\n    assertTrue(accountSetupPage.isDisplayed(), \"Account Setup page should be displayed\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the Advanced Search page",
+    "step_definition_id": 1084,
+    "ground_truth_code": "    @Given(\"^I am on the Advanced Search page$\")\n    public void i_am_on_the_advanced_search_page() {\n        generalSteps.navigateToAdvancedSearchPage();\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I am on the Advanced Search page\")\npublic void iAmOnTheAdvancedSearchPage() {\n    String baseUrl = System.getProperty(\"baseUrl\", \"https://example.com\");\n    driver.get(baseUrl + \"/advanced-search\");\n    new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10))\n        .until(org.openqa.selenium.support.ui.ExpectedConditions.or(\n            org.openqa.selenium.support.ui.ExpectedConditions.titleContains(\"Advanced Search\"),\n            org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated(org.openqa.selenium.By.cssSelector(\"h1, .page-title\"))\n        ));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the All Applications page",
+    "step_definition_id": 1070,
+    "ground_truth_code": "    @Given(\"^I am on the All Applications page$\")\n    public void i_am_on_the_all_applications_page() {\n        generalSteps.checkOnAllApplicationsPage();\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I am on the All Applications page\")\npublic void i_am_on_the_all_applications_page() {\n    org.openqa.selenium.support.ui.WebDriverWait wait = new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10));\n    wait.until(org.openqa.selenium.support.ui.ExpectedConditions.or(\n        org.openqa.selenium.support.ui.ExpectedConditions.urlContains(\"/applications\"),\n        org.openqa.selenium.support.ui.ExpectedConditions.titleContains(\"All Applications\")\n    ));\n    org.junit.jupiter.api.Assertions.assertTrue(\n        driver.getCurrentUrl().contains(\"/applications\") || driver.getTitle().contains(\"All Applications\"),\n        \"Expected to be on the All Applications page\"\n    );\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should see the Change Password link",
+    "step_definition_id": 1072,
+    "ground_truth_code": "    @Then(\"^I should see the Change Password link$\")\n    public void i_should_see_change_password() {\n        generalSteps.seeChangePassword();\n    }",
+    "generated_code": "@Then(\"I should see the Change Password link\")\npublic void i_should_see_the_change_password_link() {\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\n    WebElement changePasswordLink = wait.until(\n        ExpectedConditions.visibilityOfElementLocated(By.linkText(\"Change Password\"))\n    );\n    assertTrue(\"Change Password link should be visible\", changePasswordLink.isDisplayed());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I click on Change Password",
+    "step_definition_id": 1073,
+    "ground_truth_code": "    @When(\"^I click on Change Password$\")\n    public void i_click_on_change_password() {\n        generalSteps.clickChangePassword();\n    }",
+    "generated_code": "@When(\"I click on Change Password\")\npublic void iClickOnChangePassword() {\n    WebElement changePassword = new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.elementToBeClickable(By.xpath(\"//button[normalize-space(.)='Change Password'] | //a[normalize-space(.)='Change Password'] | //input[@value='Change Password']\")));\n    changePassword.click();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should see the Update Password page",
+    "step_definition_id": 1074,
+    "ground_truth_code": "    @Then(\"^I should see the Update Password page$\")\n    public void i_should_see_the_update_password_page() {\n        generalSteps.seeUpdatePassword();\n    }",
+    "generated_code": "@Then(\"I should see the Update Password page\")\npublic void iShouldSeeTheUpdatePasswordPage() {\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\n    WebElement header = wait.until(ExpectedConditions.or(\n        ExpectedConditions.visibilityOfElementLocated(By.xpath(\"//h1[normalize-space()='Update Password']\")),\n        ExpectedConditions.visibilityOfElementLocated(By.xpath(\"//*[contains(normalize-space(),'Update Password')]\"))\n    ));\n    org.junit.Assert.assertTrue(\"Update Password page is not displayed\", header.isDisplayed());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I enter my username and password",
+    "step_definition_id": 1078,
+    "ground_truth_code": "    @Given(\"^I enter my username and password$\")\n    public void i_enter_my_username_and_password() {\n        loginPage.enterCredentials(\"p1\", \"p1\");\n    }",
+    "generated_code": "@And(\"I enter my username and password\")\npublic void iEnterMyUsernameAndPassword() {\n    // Adjust locators and credentials as needed\n    driver.findElement(By.id(\"username\")).sendKeys(\"myUsername\");\n    driver.findElement(By.id(\"password\")).sendKeys(\"myPassword\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I click on Login",
+    "step_definition_id": 1079,
+    "ground_truth_code": "    @When(\"^I click on Login$\")\n    public void i_click_on_Login() {\n        loginPage.login();\n    }",
+    "generated_code": "@When(\"I click on Login\")\npublic void i_click_on_login() {\n    driver.findElement(By.xpath(\"//*[normalize-space(text())='Login' or normalize-space(text())='Log in' or @id='login' or @name='login' or contains(@class,'login')]\")).click();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should be logged in",
+    "step_definition_id": 1080,
+    "ground_truth_code": "    @Then(\"^I should be logged in$\")\n    public void i_should_be_logged_in() {\n        loginPage.checkUserLoggedIn(\"p1\");\n    }",
+    "generated_code": "@Then(\"I should be logged in\")\npublic void iShouldBeLoggedIn() {\n    // assumes a WebDriver 'driver' field is available in this step definition class\n    boolean loggedIn = false;\n    try {\n        loggedIn = driver.findElements(org.openqa.selenium.By.cssSelector(\"a.logout, button.logout, [data-test='logout'], .user-avatar\")).size() > 0\n                || driver.getCurrentUrl().matches(\".*(/dashboard|/home).*\");\n    } catch (Exception ignored) {\n    }\n    org.junit.Assert.assertTrue(\"Expected user to be logged in, but login indicators were not found\", loggedIn);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I click on Logout",
+    "step_definition_id": 1082,
+    "ground_truth_code": "    @When(\"^I click on Logout$\")\n    public void clickLogout() {\n        allApplicationsPage.logout();\n    }",
+    "generated_code": "@When(\"I click on Logout\")\npublic void i_click_on_logout() {\n    try {\n        driver.findElement(By.linkText(\"Logout\")).click();\n    } catch (org.openqa.selenium.NoSuchElementException e) {\n        driver.findElement(By.xpath(\"//*[normalize-space(text())='Logout' or text()='Logout']\")).click();\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should see the login page",
+    "step_definition_id": 1083,
+    "ground_truth_code": "    @Then(\"^I should see the login page$\")\n    public void checkLogout() {\n        loginPage.checkUserLoggedOut();\n    }",
+    "generated_code": "@io.cucumber.java.en.Then(\"I should see the login page\")\npublic void iShouldSeeTheLoginPage() {\n    String url = driver.getCurrentUrl();\n    String title = driver.getTitle();\n    boolean onLogin = url.contains(\"/login\") || title.toLowerCase().contains(\"login\")\n        || !driver.findElements(org.openqa.selenium.By.id(\"login-form\")).isEmpty();\n    org.junit.Assert.assertTrue(\"Expected to be on the login page but was on: \" + url, onLogin);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I should see search results",
+    "step_definition_id": 1085,
+    "ground_truth_code": "    @Then(\"^I should see search results$\")\n    public void i_should_see_search_results() {\n        searchSteps.verifySearchResults();\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I should see search results\")\npublic void iShouldSeeSearchResults() {\n    java.util.List<org.openqa.selenium.WebElement> results =\n        driver.findElements(org.openqa.selenium.By.cssSelector(\".search-result, .result, .search-item, .g\"));\n    org.junit.Assert.assertFalse(\"Expected to see search results but none were found\", results.isEmpty());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the reports page",
+    "step_definition_id": 1104,
+    "ground_truth_code": "    @Given(\"^I am on the reports page$\")\n    public void i_am_on_the_reports_page() {\n        generalSteps.clickLinkAssertTitle(\".reportsLink\", \"Reports\");\n    }",
+    "generated_code": "@And(\"I am on the reports page\")\npublic void iAmOnTheReportsPage() {\n    String reportsPath = \"/reports\";\n    if (!driver.getCurrentUrl().contains(reportsPath)) {\n        driver.navigate().to(baseUrl + reportsPath);\n    }\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.urlContains(reportsPath));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the applications by reviewer page",
+    "step_definition_id": 1105,
+    "ground_truth_code": "    @Given(\"^I am on the applications by reviewer page$\")\n    public void i_am_on_the_applications_by_reviewer_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".applicationsByReviewerLink\",\n                \"Applications by Reviewer\"\n        );\n    }",
+    "generated_code": "@And(\"I am on the applications by reviewer page\")\npublic void iAmOnTheApplicationsByReviewerPage() {\n    new ApplicationsByReviewerPage().open();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the draft applications page",
+    "step_definition_id": 1107,
+    "ground_truth_code": "    @Given(\"^I am on the draft applications page$\")\n    public void i_am_on_the_draft_applications_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".draftApplicationsLink\",\n                \"Draft Applications\"\n        );\n    }",
+    "generated_code": "@And(\"I am on the draft applications page\")\npublic void iAmOnTheDraftApplicationsPage() {\n    try {\n        driver.findElement(By.linkText(\"Draft applications\")).click();\n    } catch (NoSuchElementException e) {\n        driver.get(baseUrl + \"/draft-applications\");\n    }\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\n    wait.until(ExpectedConditions.or(\n        ExpectedConditions.urlContains(\"/draft-applications\"),\n        ExpectedConditions.visibilityOfElementLocated(By.cssSelector(\"[data-test='draft-applications']\"))\n    ));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the time to review page",
+    "step_definition_id": 1108,
+    "ground_truth_code": "    @Given(\"^I am on the time to review page$\")\n    public void i_am_on_the_time_to_review_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".timeToReviewLink\",\n                \"Time to Review\"\n        );\n    }",
+    "generated_code": "@And(\"I am on the time to review page\")\npublic void iAmOnTheTimeToReviewPage() {\n    WebDriver driver = DriverFactory.getDriver();\n    String baseUrl = System.getProperty(\"baseUrl\", \"http://localhost:8080\");\n    driver.get(baseUrl + \"/time-to-review\");\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.urlContains(\"/time-to-review\"));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the provider types page",
+    "step_definition_id": 1109,
+    "ground_truth_code": "    @Given(\"^I am on the provider types page$\")\n    public void i_am_on_the_provider_types_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".providerTypesLink\",\n                \"Provider Types\"\n        );\n    }",
+    "generated_code": "@And(\"I am on the provider types page\")\npublic void iAmOnTheProviderTypesPage() {\n    ProviderTypesPage page = new ProviderTypesPage();\n    page.open();\n    if (!page.isAt()) {\n        throw new AssertionError(\"Failed to navigate to provider types page\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the reviewed documents page",
+    "step_definition_id": 1110,
+    "ground_truth_code": "    @Given(\"^I am on the reviewed documents page$\")\n    public void i_am_on_the_reviewed_documents_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".reviewedDocumentsLink\",\n                \"Reviewed Documents\"\n        );\n    }",
+    "generated_code": "@And(\"I am on the reviewed documents page\")\npublic void iAmOnTheReviewedDocumentsPage() {\n    ReviewedDocumentsPage reviewedDocumentsPage = new ReviewedDocumentsPage(driver);\n    reviewedDocumentsPage.open();\n    reviewedDocumentsPage.waitUntilLoaded();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the risk levels page",
+    "step_definition_id": 1111,
+    "ground_truth_code": "    @Given(\"^I am on the risk levels page$\")\n    public void i_am_on_the_risk_levels_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".riskLevelsLink\",\n                \"Risk Levels\"\n        );\n    }",
+    "generated_code": "@And(\"I am on the risk levels page\")\npublic void iAmOnTheRiskLevelsPage() {\n    String baseUrl = System.getProperty(\"app.baseUrl\", \"http://localhost:8080\");\n    driver.get(baseUrl + \"/risk-levels\");\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.urlContains(\"/risk-levels\"));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should see no applications by reviewer results",
+    "step_definition_id": 1090,
+    "ground_truth_code": "    @Then(\"^I should see no applications by reviewer results$\")\n    public void i_should_see_no_applications_by_reviewer_results() {\n        applicationsByReviewerSteps.checkNoApplicationsByReviewerResults();\n    }",
+    "generated_code": "@Then(\"I should see no applications by reviewer results\")\npublic void i_should_see_no_applications_by_reviewer_results() {\n    // Replace `applicationsByReviewerPage` and its method with your test's page object / accessors\n    List<?> results = applicationsByReviewerPage.getResults(); \n    if (results != null && !results.isEmpty()) {\n        throw new AssertionError(\"Expected no applications by reviewer results, but found \" + results.size());\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should see applications by reviewer results",
+    "step_definition_id": 1091,
+    "ground_truth_code": "    @Then(\"^I should see applications by reviewer results$\")\n    public void i_should_see_applications_by_reviewer_results() {\n        applicationsByReviewerSteps.checkApplicationsByReviewerHasResults();\n    }",
+    "generated_code": "@Then(\"I should see applications by reviewer results\")\npublic void iShouldSeeApplicationsByReviewerResults() {\n    // Wait for the results container to be visible\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\n    wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(\".applications-by-reviewer\")));\n\n    // Collect result rows\n    List<WebElement> rows = driver.findElements(By.cssSelector(\".applications-by-reviewer .result-row\"));\n    if (rows.isEmpty()) {\n        throw new AssertionError(\"Expected to see applications by reviewer results but found none.\");\n    }\n\n    // Basic validation of each row: reviewer name and application count present\n    for (WebElement row : rows) {\n        WebElement reviewerElem = row.findElement(By.cssSelector(\".reviewer-name\"));\n        WebElement countElem = row.findElement(By.cssSelector(\".application-count\"));\n\n        String reviewer = reviewerElem.getText().trim();\n        String count = countElem.getText().trim();\n\n        if (reviewer.isEmpty()) {\n            throw new AssertionError(\"Found a result row with an empty reviewer name.\");\n        }\n        if (count.isEmpty()) {\n            throw new AssertionError(\"Found a result row with an empty application count for reviewer: \" + reviewer);\n        }\n\n        // Optionally ensure count is numeric\n        try {\n            Integer.parseInt(count);\n        } catch (NumberFormatException e) {\n            throw new AssertionError(\"Application count for reviewer '\" + reviewer + \"' is not a number: \" + count);\n        }\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I am on the Personal Information page",
+    "step_definition_id": 1131,
+    "ground_truth_code": "    @Then(\"^I am on the Personal Information page$\")\n    public void i_am_on_the_personal_information_page() {\n        adminSteps.checkOnPersonalInformationPage();\n    }",
+    "generated_code": "@Then(\"I am on the Personal Information page\")\npublic void i_am_on_the_personal_information_page() {\n    String currentUrl = driver.getCurrentUrl();\n    org.junit.Assert.assertTrue(\n        \"Expected to be on Personal Information page but was on: \" + currentUrl,\n        currentUrl.contains(\"/personal-information\") || driver.getTitle().contains(\"Personal Information\")\n    );\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I search for applications by reviewer with cleared dates",
+    "step_definition_id": 1089,
+    "ground_truth_code": "    @Given(\"^I search for applications by reviewer with cleared dates$\")\n    public void i_search_for_applications_by_reviewer_with_cleared_dates() {\n        applicationsByReviewerSteps.searchApplicationsInReviewWithClearedDates();\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I search for applications by reviewer with cleared dates\")\npublic void iSearchForApplicationsByReviewerWithClearedDates() {\n    // Clear date filters\n    // Open reviewer filter and perform search\n    // TODO: implement interaction with the UI using your page objects or WebDriver\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I download the applications by reviewer report",
+    "step_definition_id": 1088,
+    "ground_truth_code": "    @Given(\"^I download the applications by reviewer report$\")\n    public void i_download_the_applications_by_reviewer_report() {\n        applicationsByReviewerSteps.downloadApplicationsByReviewerReport();\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I download the applications by reviewer report\")\npublic void iDownloadTheApplicationsByReviewerReport() {\n    // TODO: implement download logic (e.g., trigger report generation, wait for and verify file download)\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should see the draft applications page",
+    "step_definition_id": 1098,
+    "ground_truth_code": "    @Then(\"^I should see the draft applications page$\")\n    public void i_should_see_the_draft_applications_page() {\n        draftApplicationsSteps.checkOnDraftApplicationsPage();\n    }",
+    "generated_code": "@io.cucumber.java.en.Then(\"I should see the draft applications page\")\npublic void iShouldSeeTheDraftApplicationsPage() {\n    org.openqa.selenium.support.ui.WebDriverWait wait = new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10));\n    org.openqa.selenium.WebElement heading = wait.until(org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated(org.openqa.selenium.By.cssSelector(\"h1\")));\n    org.junit.Assert.assertTrue(\"Draft applications page should be visible\", heading.getText().toLowerCase().contains(\"draft\"));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I download the draft applications report",
+    "step_definition_id": 1097,
+    "ground_truth_code": "    @Given(\"^I download the draft applications report$\")\n    public void i_download_the_draft_applications_report() {\n        draftApplicationsSteps.downloadDraftReportCsv();\n    }",
+    "generated_code": "@And(\"I download the draft applications report\")\npublic void iDownloadTheDraftApplicationsReport() throws Exception {\n    // prepare download directory and snapshot of existing files\n    Path downloadDir = Paths.get(System.getProperty(\"user.home\"), \"Downloads\");\n    Set<Path> before = Files.list(downloadDir).collect(Collectors.toSet());\n\n    // locate and click the download link/button (case-insensitive match on \"draft\" and \"report\")\n    WebElement downloadLink = driver.findElement(By.xpath(\n        \"//a[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), 'draft') and contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), 'report')]\"\n    ));\n    downloadLink.click();\n\n    // wait for a new file that looks like the draft report to appear (max 60s)\n    long timeoutMillis = 60_000;\n    long end = System.currentTimeMillis() + timeoutMillis;\n    Path downloadedFile = null;\n    while (System.currentTimeMillis() < end) {\n        Thread.sleep(500);\n        List<Path> current = Files.list(downloadDir).collect(Collectors.toList());\n        for (Path p : current) {\n            String name = p.getFileName().toString().toLowerCase();\n            if (!before.contains(p) && !name.endsWith(\".crdownload\") && name.contains(\"draft\") && name.contains(\"report\")) {\n                downloadedFile = p;\n                break;\n            }\n        }\n        if (downloadedFile != null) break;\n    }\n\n    if (downloadedFile == null) {\n        throw new AssertionError(\"Draft applications report was not downloaded within timeout\");\n    }\n    if (Files.size(downloadedFile) == 0) {\n        throw new AssertionError(\"Downloaded draft applications report is empty\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should see the provider types page",
+    "step_definition_id": 1099,
+    "ground_truth_code": "    @Then(\"^I should see the provider types page$\")\n    public void i_should_see_the_provider_types_page() {\n        providerTypesSteps.checkOnProviderTypesPage();\n    }",
+    "generated_code": "@Then(\"I should see the provider types page\")\npublic void iShouldSeeTheProviderTypesPage() {\n    String url = driver.getCurrentUrl();\n    org.junit.Assert.assertTrue(\"Expected to be on provider types page but was: \" + url,\n        url != null && url.contains(\"/provider-types\"));\n\n    String title = driver.getTitle();\n    org.junit.Assert.assertTrue(\"Expected page title to contain 'Provider types' but was: \" + title,\n        title != null && title.toLowerCase().contains(\"provider types\"));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I filter for provider types",
+    "step_definition_id": 1100,
+    "ground_truth_code": "    @Given(\"^I filter for provider types$\")\n    public void i_filter_for_provider_types() {\n        providerTypesSteps.filterProviderTypes();\n    }",
+    "generated_code": "@And(\"I filter for provider types\")\npublic void iFilterForProviderTypes() {\n    // TODO: implement filtering logic for provider types\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I download the provider types report",
+    "step_definition_id": 1101,
+    "ground_truth_code": "    @Given(\"^I download the provider types report$\")\n    public void i_download_the_provider_types_report() {\n        providerTypesSteps.downloadProviderTypesReportCsv();\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I download the provider types report\")\npublic void iDownloadTheProviderTypesReport() {\n    // TODO: implement download logic (e.g., navigate to report page and click download)\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should see the reports page",
+    "step_definition_id": 1106,
+    "ground_truth_code": "    @Then(\"^I should see the reports page$\")\n    public void i_should_see_the_reports_page() {\n        reportSteps.checkOnReportPage();\n    }",
+    "generated_code": "@io.cucumber.java.en.Then(\"I should see the reports page\")\npublic void iShouldSeeTheReportsPage() {\n    new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10))\n        .until(org.openqa.selenium.support.ui.ExpectedConditions.or(\n            org.openqa.selenium.support.ui.ExpectedConditions.titleContains(\"Reports\"),\n            org.openqa.selenium.support.ui.ExpectedConditions.urlContains(\"/reports\")\n        ));\n    org.junit.Assert.assertTrue(\"Expected to be on the reports page\",\n        (driver.getTitle() != null && driver.getTitle().toLowerCase().contains(\"reports\"))\n        || (driver.getCurrentUrl() != null && driver.getCurrentUrl().contains(\"/reports\")));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should see the reviewed documents page",
+    "step_definition_id": 1102,
+    "ground_truth_code": "    @Then(\"^I should see the reviewed documents page$\")\n    public void i_should_see_the_reviewed_documents_page() {\n        reviewedDocumentsSteps.checkOnReviewedDocumentsPage();\n    }",
+    "generated_code": "@Then(\"I should see the reviewed documents page\")\npublic void iShouldSeeTheReviewedDocumentsPage() {\n    ReviewedDocumentsPage reviewedDocumentsPage = new ReviewedDocumentsPage(driver);\n    if (!reviewedDocumentsPage.isDisplayed()) {\n        throw new AssertionError(\"Reviewed Documents page should be displayed\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I download the reviewed documents report",
+    "step_definition_id": 1103,
+    "ground_truth_code": "    @Given(\"^I download the reviewed documents report$\")\n    public void i_download_the_reviewed_documents_report() {\n        reviewedDocumentsSteps.downloadReviewedDocumentsReportCsv();\n    }",
+    "generated_code": "@And(\"I download the reviewed documents report\")\npublic void iDownloadTheReviewedDocumentsReport() throws Exception {\n    // Click the download control (link/button). Adjust selector to match your app.\n    By downloadSelector = By.cssSelector(\"a[data-test='download-reviewed-documents-report'], button[data-test='download-reviewed-documents-report'], a:contains('Reviewed Documents Report')\");\n    WebElement downloadControl = new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.elementToBeClickable(downloadSelector));\n    downloadControl.click();\n\n    // Wait for the file to appear in the configured download directory (downloadDir)\n    Path downloaded = null;\n    long timeoutMillis = TimeUnit.SECONDS.toMillis(30);\n    long end = System.currentTimeMillis() + timeoutMillis;\n    while (System.currentTimeMillis() < end) {\n        try (DirectoryStream<Path> stream = Files.newDirectoryStream(downloadDir, \"*reviewed*\")) {\n            for (Path p : stream) {\n                String name = p.getFileName().toString().toLowerCase();\n                if (!name.endsWith(\".crdownload\") && !name.endsWith(\".part\") && Files.size(p) > 0) {\n                    downloaded = p;\n                    break;\n                }\n            }\n        } catch (IOException ignored) { }\n        if (downloaded != null) break;\n        Thread.sleep(500);\n    }\n\n    if (downloaded == null) {\n        throw new AssertionError(\"Reviewed documents report was not downloaded within timeout\");\n    }\n\n    // store for later verification if needed\n    this.lastDownloadedFile = downloaded;\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should see the risk levels page",
+    "step_definition_id": 1113,
+    "ground_truth_code": "    @Then(\"^I should see the risk levels page$\")\n    public void i_should_see_the_risk_levels_page() {\n        riskLevelsSteps.checkOnRiskLevelsPage();\n    }",
+    "generated_code": "@Then(\"I should see the risk levels page\")\npublic void iShouldSeeTheRiskLevelsPage() {\n    org.junit.Assert.assertTrue(\"Risk levels page is not displayed\", riskLevelsPage.isDisplayed());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I download the risk levels report",
+    "step_definition_id": 1114,
+    "ground_truth_code": "    @Given(\"^I download the risk levels report$\")\n    public void i_download_the_risk_levels_report() {\n        riskLevelsSteps.downloadRiskLevelsReportCsv();\n    }",
+    "generated_code": "@And(\"I download the risk levels report\")\npublic void iDownloadTheRiskLevelsReport() throws Exception {\n    By[] locators = new By[] {\n        By.id(\"download-risk-levels\"),\n        By.cssSelector(\"[data-test='download-risk-levels']\"),\n        By.xpath(\"//a[contains(.,'Risk levels') and contains(.,'Download')]\"),\n        By.xpath(\"//button[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'risk levels') and contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'download')]\"),\n        By.linkText(\"Download risk levels\"),\n        By.partialLinkText(\"risk levels\")\n    };\n\n    boolean clicked = false;\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\n    for (By locator : locators) {\n        try {\n            WebElement el = wait.until(ExpectedConditions.elementToBeClickable(locator));\n            el.click();\n            clicked = true;\n            break;\n        } catch (Exception ignored) {\n            // try next locator\n        }\n    }\n    if (!clicked) {\n        throw new AssertionError(\"Could not find download button for risk levels report\");\n    }\n\n    Path downloadDir = Paths.get(System.getProperty(\"user.home\"), \"Downloads\");\n    long timeoutMillis = 60_000;\n    long pollMillis = 500;\n    long waited = 0;\n    Path downloaded = null;\n\n    while (waited < timeoutMillis) {\n        try (DirectoryStream<Path> stream = Files.newDirectoryStream(downloadDir)) {\n            for (Path p : stream) {\n                String name = p.getFileName().toString().toLowerCase();\n                if ((name.contains(\"risk\") || name.contains(\"risk-level\") || name.contains(\"risk_levels\") || name.contains(\"risklevels\"))\n                        && (name.endsWith(\".csv\") || name.endsWith(\".xlsx\") || name.endsWith(\".pdf\") || name.endsWith(\".xls\") || name.endsWith(\".zip\"))) {\n                    downloaded = p;\n                    break;\n                }\n            }\n        } catch (NoSuchFileException nsfe) {\n            // directory may not exist yet, continue polling\n        }\n        if (downloaded != null) break;\n        Thread.sleep(pollMillis);\n        waited += pollMillis;\n    }\n\n    if (downloaded == null) {\n        throw new AssertionError(\"Risk levels report was not downloaded within timeout\");\n    }\n    if (Files.size(downloaded) == 0) {\n        throw new AssertionError(\"Downloaded risk levels report is empty: \" + downloaded.getFileName());\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I should see the time to review page",
+    "step_definition_id": 1115,
+    "ground_truth_code": "    @Then(\"^I should see the time to review page$\")\n    public void i_should_see_the_time_to_review_page() {\n        timeToReviewSteps.checkOnTimeToReviewPage();\n    }",
+    "generated_code": "@io.cucumber.java.en.Then(\"I should see the time to review page\")\npublic void iShouldSeeTheTimeToReviewPage() {\n    org.openqa.selenium.WebDriver driver = DriverFactory.getDriver();\n    org.openqa.selenium.support.ui.WebDriverWait wait = new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10));\n    org.openqa.selenium.By headerLocator = org.openqa.selenium.By.xpath(\"//h1[contains(normalize-space(.),'Time to review')]\");\n    wait.until(org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated(headerLocator));\n    org.junit.Assert.assertTrue(\"Time to review page should be displayed\",\n        driver.findElements(headerLocator).stream().anyMatch(org.openqa.selenium.WebElement::isDisplayed));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I download the time to review report",
+    "step_definition_id": 1116,
+    "ground_truth_code": "    @Given(\"^I download the time to review report$\")\n    public void i_download_the_time_to_review_report() {\n        timeToReviewSteps.downloadTimeToReviewReportCsv();\n    }",
+    "generated_code": "@And(\"I download the time to review report\")\npublic void iDownloadTheTimeToReviewReport() throws IOException, InterruptedException {\n    // Trigger the download via a page object or UI interaction\n    reportPage.clickDownloadTimeToReviewReport();\n\n    // Wait up to 30 seconds for the file to appear in the default downloads directory\n    Path downloadsDir = Paths.get(System.getProperty(\"user.home\"), \"Downloads\");\n    boolean downloaded = false;\n    for (int i = 0; i < 30; i++) {\n        try (Stream<Path> files = Files.list(downloadsDir)) {\n            Optional<Path> match = files\n                .filter(Files::isRegularFile)\n                .filter(p -> {\n                    String name = p.getFileName().toString().toLowerCase();\n                    return name.contains(\"time\") && name.contains(\"review\");\n                })\n                .findFirst();\n            if (match.isPresent()) {\n                downloaded = true;\n                break;\n            }\n        }\n        Thread.sleep(1000);\n    }\n\n    if (!downloaded) {\n        throw new AssertionError(\"Time to review report was not downloaded within the expected time frame.\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the admin All Applications page",
+    "step_definition_id": 1121,
+    "ground_truth_code": "    @When(\"^I am on the admin All Applications page$\")\n    public void i_am_on_the_admin_all_applications_page() {\n        adminSteps.goToAdminAllApplicationsPage();\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I am on the admin All Applications page\")\npublic void iAmOnTheAdminAllApplicationsPage() {\n    // Navigate to the admin All Applications page (assumes driver and BASE_URL are available in the test context)\n    driver.get(BASE_URL + \"/admin/applications\");\n    // Wait until the URL confirms we're on the expected page\n    new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10))\n        .until(d -> d.getCurrentUrl().contains(\"/admin/applications\"));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I open the Write Note modal",
+    "step_definition_id": 1126,
+    "ground_truth_code": "    @When(\"^I open the Write Note modal$\")\n    public void i_open_the_write_note_modal() {\n        adminSteps.openWriteNoteModal();\n    }",
+    "generated_code": "@And(\"I open the Write Note modal\")\npublic void iOpenTheWriteNoteModal() {\n    // Click the \"Write Note\" trigger (try common selectors)\n    By[] possibleTriggers = new By[] {\n        By.xpath(\"//button[normalize-space()='Write Note']\"),\n        By.xpath(\"//*[self::button or self::a][contains(., 'Write Note')]\"),\n        By.cssSelector(\"[data-test='write-note'], .write-note, button.write-note\")\n    };\n    WebElement trigger = null;\n    for (By locator : possibleTriggers) {\n        try {\n            trigger = driver.findElement(locator);\n            if (trigger.isDisplayed() && trigger.isEnabled()) break;\n            trigger = null;\n        } catch (NoSuchElementException ignored) {}\n    }\n    if (trigger == null) {\n        throw new NoSuchElementException(\"Could not find a 'Write Note' trigger on the page.\");\n    }\n    trigger.click();\n\n    // Wait for the modal to be visible\n    By[] possibleModals = new By[] {\n        By.cssSelector(\"#write-note-modal\"),\n        By.cssSelector(\".write-note-modal\"),\n        By.cssSelector(\"[role='dialog'] .write-note, [role='dialog']\"),\n    };\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\n    boolean modalVisible = false;\n    for (By modalLocator : possibleModals) {\n        try {\n            wait.until(ExpectedConditions.visibilityOfElementLocated(modalLocator));\n            modalVisible = true;\n            break;\n        } catch (TimeoutException ignored) {}\n    }\n    if (!modalVisible) {\n        throw new TimeoutException(\"Write Note modal did not appear after clicking the trigger.\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the admin Draft page",
+    "step_definition_id": 1122,
+    "ground_truth_code": "    @When(\"^I am on the admin Draft page$\")\n    public void i_am_on_the_admin_draft_page() {\n        adminSteps.goToAdminDraftPage();\n    }",
+    "generated_code": "@And(\"I am on the admin Draft page\")\npublic void iAmOnTheAdminDraftPage() {\n    String baseUrl = System.getProperty(\"baseUrl\", \"http://localhost:8080\");\n    driver.get(baseUrl + \"/admin/draft\");\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(d -> d.getCurrentUrl().contains(\"/admin/draft\"));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the admin Approved page",
+    "step_definition_id": 1124,
+    "ground_truth_code": "    @When(\"^I am on the admin Approved page$\")\n    public void i_am_on_the_admin_approved_page() {\n        adminSteps.goToAdminApprovedPage();\n    }",
+    "generated_code": "@And(\"I am on the admin Approved page\")\npublic void iAmOnTheAdminApprovedPage() {\n    // Assumes a WebDriver instance named `driver` and a base URL system property or field are available\n    String expectedPath = \"/admin/approved\";\n    if (driver == null) {\n        throw new IllegalStateException(\"WebDriver is not initialized\");\n    }\n    String baseUrl = System.getProperty(\"base.url\", \"http://localhost:8080\");\n    driver.navigate().to(baseUrl + expectedPath);\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.urlContains(expectedPath));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the admin Denied page",
+    "step_definition_id": 1125,
+    "ground_truth_code": "    @When(\"^I am on the admin Denied page$\")\n    public void i_am_on_the_admin_denied_page() {\n        adminSteps.goToAdminDeniedPage();\n    }",
+    "generated_code": "@And(\"I am on the admin Denied page\")\npublic void iAmOnTheAdminDeniedPage() {\n    WebDriver driver = DriverManager.getDriver();\n    String baseUrl = System.getProperty(\"base.url\", \"http://localhost:8080\");\n    driver.get(baseUrl + \"/admin/denied\");\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.urlContains(\"/admin/denied\"));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the Review Application page",
+    "step_definition_id": 1127,
+    "ground_truth_code": "    @When(\"^I am on the Review Application page$\")\n    public void i_am_on_the_review_application_page() {\n        adminSteps.goToAdminPendingPage();\n        generalSteps.clickLinkAssertTitle(\".reviewLink\", \"Review Application\");\n    }",
+    "generated_code": "@And(\"I am on the Review Application page\")\npublic void iAmOnTheReviewApplicationPage() {\n    if (!reviewApplicationPage.isDisplayed()) {\n        reviewApplicationPage.navigateTo();\n    }\n    if (!reviewApplicationPage.isDisplayed()) {\n        throw new AssertionError(\"Expected to be on the Review Application page, but it was not displayed.\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the Screening Log page",
+    "step_definition_id": 1129,
+    "ground_truth_code": "    @When(\"^I am on the Screening Log page$\")\n    public void i_am_on_the_screening_log_page() {\n        i_am_on_the_review_application_page();\n        // assert fails because the page is opened in a separate tab\n        generalSteps.clickLinkAssertTitle(\".autoScreeningResultLink\", \"Screening Log\");\n    }",
+    "generated_code": "@And(\"I am on the Screening Log page\")\npublic void iAmOnTheScreeningLogPage() {\n    // Navigate to the Screening Log page (adjust path/baseUrl as needed)\n    String baseUrl = System.getProperty(\"baseUrl\", \"https://example.com\");\n    driver.get(baseUrl + \"/screening-log\");\n\n    // Wait for the page to be visible and verify we are on the correct page\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(\"h1, .page-title, .screening-log-header\")));\n\n    String header = \"\";\n    try {\n        WebElement headerEl = driver.findElement(By.cssSelector(\"h1, .page-title, .screening-log-header\"));\n        header = headerEl.getText();\n    } catch (NoSuchElementException ignored) { }\n\n    if (!header.toLowerCase().contains(\"screening log\")) {\n        throw new AssertionError(\"Expected to be on the Screening Log page but header was: \" + header);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the Screenings page",
+    "step_definition_id": 1130,
+    "ground_truth_code": "    @When(\"^I am on the Screenings page$\")\n    public void i_am_on_the_screenings_page() {\n        generalSteps.clickLinkAssertTitle(\".screeningsLink\", \"Screenings\");\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I am on the Screenings page\")\npublic void iAmOnTheScreeningsPage() {\n    ScreeningsPage screeningsPage = new ScreeningsPage(DriverManager.getDriver());\n    screeningsPage.open();\n    if (!screeningsPage.isDisplayed()) {\n        throw new AssertionError(\"Screenings page did not load correctly\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I open the DMF Details page",
+    "step_definition_id": 1128,
+    "ground_truth_code": "    @Given(\"^I open the DMF Details page$\")\n    public void i_open_the_DMF_Details_page() {\n        adminSteps.openDmfDetailsPage();\n    }",
+    "generated_code": "@And(\"I open the DMF Details page\")\npublic void iOpenTheDMFDetailsPage() {\n    DmfDetailsPage dmfDetailsPage = new DmfDetailsPage(driver);\n    dmfDetailsPage.open();\n    dmfDetailsPage.waitForPageToLoad();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the Functions Provider Types page",
+    "step_definition_id": 1132,
+    "ground_truth_code": "    @When(\"^I am on the Functions Provider Types page$\")\n    public void i_am_on_the_functions_provider_types_page() {\n        generalSteps.clickLinkAssertTitle(\".functionsLink\", \"Provider Types - Functions (Service Admin)\");\n    }",
+    "generated_code": "@And(\"I am on the Functions Provider Types page\")\npublic void iAmOnTheFunctionsProviderTypesPage() {\n    FunctionsProviderTypesPage page = new FunctionsProviderTypesPage();\n    page.open();\n    page.waitForLoad(); // waits until essential elements are visible\n    if (!page.isAt()) {\n        throw new AssertionError(\"Expected to be on the Functions Provider Types page but was not.\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the Functions View Provider Type page",
+    "step_definition_id": 1133,
+    "ground_truth_code": "    @When(\"^I am on the Functions View Provider Type page$\")\n    public void i_am_on_the_functions_view_provider_type_page() {\n        i_am_on_the_functions_provider_types_page();\n        generalSteps.clickLinkAssertTitle(\".viewProviderLink\", \"View Provider Type - Functions (Service Admin)\");\n    }",
+    "generated_code": "@And(\"I am on the Functions View Provider Type page\")\npublic void iAmOnTheFunctionsViewProviderTypePage() {\n    FunctionsViewProviderTypePage page = new FunctionsViewProviderTypePage(driver);\n    page.open();\n    page.waitUntilVisible();\n    if (!page.isAt()) {\n        throw new AssertionError(\"Expected to be on the Functions View Provider Type page but was not.\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the Functions Edit Provider Type page",
+    "step_definition_id": 1134,
+    "ground_truth_code": "    @When(\"^I am on the Functions Edit Provider Type page$\")\n    public void i_am_on_the_functions_edit_provider_type_page() {\n        i_am_on_the_functions_provider_types_page();\n        generalSteps.clickLinkAssertTitle(\".editProviderLink\", \"Edit Provider Type - Functions (Service Admin)\");\n    }",
+    "generated_code": "@And(\"I am on the Functions Edit Provider Type page\")\npublic void iAmOnTheFunctionsEditProviderTypePage() {\n    // Navigate to the page using the page object\n    functionsEditProviderTypePage.open();\n    // Wait for expected elements and verify page is displayed\n    functionsEditProviderTypePage.waitForLoad();\n    org.junit.Assert.assertTrue(\"Functions Edit Provider Type page should be displayed\",\n        functionsEditProviderTypePage.isDisplayed());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the Functions Screening Schedules page",
+    "step_definition_id": 1135,
+    "ground_truth_code": "    @When(\"^I am on the Functions Screening Schedules page$\")\n    public void i_am_on_the_functions_screening_schedules_page() {\n        i_am_on_the_functions_provider_types_page();\n        generalSteps.clickLinkAssertTitle(\".screeningSchedulesTab\", \"Screening Schedules - Functions (Service Admin)\");\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I am on the Functions Screening Schedules page\")\npublic void iAmOnTheFunctionsScreeningSchedulesPage() {\n    String baseUrl = System.getProperty(\"baseUrl\", \"http://localhost:8080\");\n    String targetUrl = baseUrl + \"/functions/screening-schedules\";\n    driver.get(targetUrl);\n    new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10))\n        .until(org.openqa.selenium.support.ui.ExpectedConditions.or(\n            org.openqa.selenium.support.ui.ExpectedConditions.urlContains(\"/functions/screening-schedules\"),\n            org.openqa.selenium.support.ui.ExpectedConditions.titleContains(\"Functions Screening Schedules\")\n        ));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the Functions Edit Screening Schedule page",
+    "step_definition_id": 1136,
+    "ground_truth_code": "    @When(\"^I am on the Functions Edit Screening Schedule page$\")\n    public void i_am_on_the_functions_edit_screening_schedule_page() {\n        i_am_on_the_functions_screening_schedules_page();\n        generalSteps.clickLinkAssertTitle(\".changeScheduleBtn\", \"Edit Screening Schedule - Functions (Service Admin)\");\n    }",
+    "generated_code": "@And(\"I am on the Functions Edit Screening Schedule page\")\npublic void iAmOnTheFunctionsEditScreeningSchedulePage() {\n    FunctionsEditScreeningSchedulePage page = new FunctionsEditScreeningSchedulePage(driver);\n    if (!page.isDisplayed()) {\n        new FunctionsPage(driver).openEditScreeningSchedule();\n        page.waitForPageToLoad();\n    }\n    org.junit.Assert.assertTrue(\"Functions Edit Screening Schedule page should be displayed\", page.isDisplayed());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the Functions Agreements and Addendums page",
+    "step_definition_id": 1137,
+    "ground_truth_code": "    @When(\"^I am on the Functions Agreements and Addendums page$\")\n    public void i_am_on_the_functions_agreements_and_addendums_page() {\n        i_am_on_the_functions_provider_types_page();\n        generalSteps.clickLinkAssertTitle(\".agreementsAddendumsTab\", \"Agreements & Addendums - Functions (Service Admin)\");\n    }",
+    "generated_code": "@And(\"I am on the Functions Agreements and Addendums page\")\npublic void iAmOnTheFunctionsAgreementsAndAddendumsPage() {\n    // Navigate to the Functions Agreements and Addendums page (using a page object)\n    FunctionsAgreementsAndAddendumsPage.open();\n    FunctionsAgreementsAndAddendumsPage.waitForPageToLoad();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the Functions Add Agreement Document page",
+    "step_definition_id": 1138,
+    "ground_truth_code": "    @When(\"^I am on the Functions Add Agreement Document page$\")\n    public void i_am_on_the_functions_add_agreement_document_page() {\n        i_am_on_the_functions_agreements_and_addendums_page();\n        generalSteps.clickLinkAssertTitle(\".addAgreementBtn\", \"Edit Agreement Document - Functions (Service Admin)\");\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I am on the Functions Add Agreement Document page\")\npublic void iAmOnTheFunctionsAddAgreementDocumentPage() {\n    String expectedPath = \"/functions/add-agreement-document\";\n    if (driver == null) {\n        throw new IllegalStateException(\"WebDriver 'driver' is not initialized\");\n    }\n    if (!driver.getCurrentUrl().contains(expectedPath)) {\n        String target = (baseUrl != null ? baseUrl : \"\") + expectedPath;\n        driver.get(target);\n    }\n    new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10))\n        .until(org.openqa.selenium.support.ui.ExpectedConditions\n            .visibilityOfElementLocated(org.openqa.selenium.By.xpath(\"//h1[contains(.,'Add Agreement Document')]\")));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the Functions Edit Agreement Document page",
+    "step_definition_id": 1139,
+    "ground_truth_code": "    @When(\"^I am on the Functions Edit Agreement Document page$\")\n    public void i_am_on_the_functions_edit_agreement_document_page() {\n        i_am_on_the_functions_agreements_and_addendums_page();\n        generalSteps.clickLinkAssertTitle(\".editAgreementLink\", \"Edit Agreement Document - Functions (Service Admin)\");\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I am on the Functions Edit Agreement Document page\")\npublic void iAmOnTheFunctionsEditAgreementDocumentPage() throws Exception {\n    // TODO: navigate to or verify the Functions Edit Agreement Document page\n    // Example:\n    // FunctionsEditAgreementDocumentPage page = new FunctionsEditAgreementDocumentPage(driver);\n    // page.open();\n    // assertTrue(page.isDisplayed());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the Functions View Agreement Document page",
+    "step_definition_id": 1140,
+    "ground_truth_code": "    @When(\"^I am on the Functions View Agreement Document page$\")\n    public void i_am_on_the_functions_view_agreement_document_page() {\n        i_am_on_the_functions_agreements_and_addendums_page();\n        generalSteps.clickLinkAssertTitle(\".viewAgreementLink\", \"View Agreement Document - Functions (Service Admin)\");\n    }",
+    "generated_code": "@And(\"I am on the Functions View Agreement Document page\")\npublic void iAmOnTheFunctionsViewAgreementDocumentPage() {\n    FunctionsViewAgreementDocumentPage page = new FunctionsViewAgreementDocumentPage(getDriver());\n    page.open();\n    if (!page.isAt()) {\n        throw new AssertionError(\"Expected to be on the Functions View Agreement Document page, but was not.\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the View Application Organization Info page",
+    "step_definition_id": 1143,
+    "ground_truth_code": "    @When(\"^I am on the View Application Organization Info page$\")\n    public void i_am_on_the_view_application_organization_info_page() {\n        adminSteps.goToAdminPendingPage();\n        adminSteps.advanceFromPendingPageToViewOrganizationInfoPage();\n    }",
+    "generated_code": "@And(\"I am on the View Application Organization Info page\")\npublic void iAmOnTheViewApplicationOrganizationInfoPage() {\n    // TODO: navigate to or verify the View Application Organization Info page\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the View Application Facility Credentials page",
+    "step_definition_id": 1144,
+    "ground_truth_code": "    @When(\"^I am on the View Application Facility Credentials page$\")\n    public void i_am_on_the_view_application_facility_credentials_page() {\n        i_am_on_the_view_application_organization_info_page();\n        generalSteps.clickLinkAssertTitle(\".license\", \"Facility Credentials\");\n    }",
+    "generated_code": "@And(\"I am on the View Application Facility Credentials page\")\npublic void iAmOnTheViewApplicationFacilityCredentialsPage() {\n    String expected = \"View Application Facility Credentials\";\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\n    wait.until(ExpectedConditions.or(\n        ExpectedConditions.titleContains(expected),\n        ExpectedConditions.visibilityOfElementLocated(By.xpath(\"//h1[contains(., '\" + expected + \"')]\"))\n    ));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the View Application Individual Member Info page",
+    "step_definition_id": 1145,
+    "ground_truth_code": "    @When(\"^I am on the View Application Individual Member Info page$\")\n    public void i_am_on_the_view_application_individual_member_info_page() {\n        i_am_on_the_view_application_organization_info_page();\n        generalSteps.clickLinkAssertTitle(\".practice\", \"Member Information\");\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I am on the View Application Individual Member Info page\")\npublic void iAmOnTheViewApplicationIndividualMemberInfoPage() {\n    // Verify we're on the View Application Individual Member Info page using a page object\n    ViewApplicationIndividualMemberInfoPage page = new ViewApplicationIndividualMemberInfoPage(driver);\n    page.waitForLoad();\n    org.junit.jupiter.api.Assertions.assertTrue(page.isAt(), \"Not on the View Application Individual Member Info page\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the View Application Ownership Info page",
+    "step_definition_id": 1146,
+    "ground_truth_code": "    @When(\"^I am on the View Application Ownership Info page$\")\n    public void i_am_on_the_view_application_ownership_info_page() {\n        i_am_on_the_view_application_organization_info_page();\n        generalSteps.clickLinkAssertTitle(\".ownership\", \"Ownership Information\");\n    }",
+    "generated_code": "@And(\"I am on the View Application Ownership Info page\")\npublic void iAmOnTheViewApplicationOwnershipInfoPage() {\n    String expectedTitle = \"View Application Ownership Info\";\n    By header = By.xpath(\"//h1[contains(normalize-space(.),'View Application Ownership Info')]\");\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\n    wait.until(ExpectedConditions.or(\n        ExpectedConditions.titleContains(expectedTitle),\n        ExpectedConditions.visibilityOfElementLocated(header)\n    ));\n    if (!(driver.getTitle().contains(expectedTitle) || !driver.findElements(header).isEmpty())) {\n        throw new AssertionError(\"Not on the View Application Ownership Info page\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I am on the View Application Provider Statement page",
+    "step_definition_id": 1147,
+    "ground_truth_code": "    @When(\"^I am on the View Application Provider Statement page$\")\n    public void i_am_on_the_view_application_provider_statement_page() {\n        i_am_on_the_view_application_organization_info_page();\n        generalSteps.clickLinkAssertTitle(\".provider\", \"Provider Statement\");\n    }",
+    "generated_code": "@And(\"I am on the View Application Provider Statement page\")\npublic void iAmOnTheViewApplicationProviderStatementPage() {\n    // TODO: implement navigation/assertion to ensure we are on the View Application Provider Statement page\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I add Provider Type Agreements and Licenses",
+    "step_definition_id": 1141,
+    "ground_truth_code": "    @Given(\"^I add Provider Type Agreements and Licenses$\")\n    public void i_add_Provider_Type_Agreements_and_Licenses() {\n        providerTypeSteps.addProviderTypeAgreementsAndLicenses();\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I add Provider Type Agreements and Licenses\")\npublic void iAddProviderTypeAgreementsAndLicenses() {\n    // TODO: implement step to add provider type agreements and licenses\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I submit the Provider Type Edit",
+    "step_definition_id": 1142,
+    "ground_truth_code": "    @Given(\"^I submit the Provider Type Edit$\")\n    public void i_submit_the_Provider_Type_Edit() {\n        providerTypeSteps.submitProviderType();\n    }",
+    "generated_code": "@And(\"I submit the Provider Type Edit\")\npublic void iSubmitTheProviderTypeEdit() {\n    By[] selectors = new By[] {\n        By.cssSelector(\"form#providerTypeEdit button[type='submit']\"),\n        By.cssSelector(\"form#providerTypeEdit input[type='submit']\"),\n        By.cssSelector(\"button#submitProviderTypeEdit\"),\n        By.xpath(\"//button[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'submit') or contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'save') or contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'update')]\")\n    };\n\n    WebElement submit = null;\n    for (By sel : selectors) {\n        try {\n            submit = driver.findElement(sel);\n            if (submit != null && submit.isDisplayed() && submit.isEnabled()) {\n                break;\n            }\n        } catch (org.openqa.selenium.NoSuchElementException ignored) {\n        }\n    }\n\n    if (submit == null) {\n        throw new AssertionError(\"Could not find submit button for Provider Type Edit\");\n    }\n\n    submit.click();\n    new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10))\n        .until(org.openqa.selenium.support.ui.ExpectedConditions.stalenessOf(submit));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  }
+]

@@ -1,0 +1,179 @@
+"step_definition_id","original_keyword","keyword","annotation","glue_code","symbol","file_path","file_directory","file_name","file_extension","start_line","end_line"
+"33","Given","Given","
+
+    @Given(""^Groovy script engine is on test classpath$"")","
+    @Given(""^Groovy script engine is on test classpath$"")
+    public void Groovy_script_engine_is_on_test_classpath(String docstring) throws Throwable {
+        // Express the Regexp above with the code you wish you had
+        assertNotNull(docstring);
+    }","Groovy_script_engine_is_on_test_classpath","core/src/test/java/com/github/dbunit/rules/bdd/GeneralSteps.java","core/src/test/java/com/github/dbunit/rules/bdd","GeneralSteps.java",".java","13","17"
+"34","Then","Then","
+    @Then(""^Dataset script should be interpreted while seeding the database$"")","    @Then(""^Dataset script should be interpreted while seeding the database$"")
+    public void Dataset_script_should_be_interpreted_when_seeding_the_database() throws Throwable {
+        // Express the Regexp above with the code you wish you had
+    }","Dataset_script_should_be_interpreted_when_seeding_the_database","core/src/test/java/com/github/dbunit/rules/bdd/GeneralSteps.java","core/src/test/java/com/github/dbunit/rules/bdd","GeneralSteps.java",".java","19","22"
+"35","Then","Then","
+    @Then(""^Test must pass because database state is as in expected dataset.$"")","    @Then(""^Test must pass because database state is as in expected dataset.$"")
+    public void Test_must_pass_because_dataBase_state_is_as_expected_in_dataset() throws Throwable {
+        // Express the Regexp above with the code you wish you had
+    }","Test_must_pass_because_dataBase_state_is_as_expected_in_dataset","core/src/test/java/com/github/dbunit/rules/bdd/GeneralSteps.java","core/src/test/java/com/github/dbunit/rules/bdd","GeneralSteps.java",".java","24","27"
+"36","Then","Then","
+
+    @Then(""^Test must fail with following error:$"")","
+    @Then(""^Test must fail with following error:$"")
+    public void Test_must_fail_with_following_error(String docstring) throws Throwable {
+        assertNotNull(docstring);
+    }","Test_must_fail_with_following_error","core/src/test/java/com/github/dbunit/rules/bdd/GeneralSteps.java","core/src/test/java/com/github/dbunit/rules/bdd","GeneralSteps.java",".java","30","33"
+"37","Then","Then","
+    @Then(""^Test must pass because inserted users are commited to database and database state matches expected dataset.$"")","    @Then(""^Test must pass because inserted users are commited to database and database state matches expected dataset.$"")
+    public void Test_must_pass_because_inserted_users_are_commited_to_database_and_database_state_matches_in_expected_dataset() throws Throwable {
+    }","Test_must_pass_because_inserted_users_are_commited_to_database_and_database_state_matches_in_expected_dataset","core/src/test/java/com/github/dbunit/rules/bdd/GeneralSteps.java","core/src/test/java/com/github/dbunit/rules/bdd","GeneralSteps.java",".java","35","37"
+"28","Given","Given","
+
+    @Given(""^DBUnit interceptor is enabled in your test beans.xml:$"")","
+    @Given(""^DBUnit interceptor is enabled in your test beans.xml:$"")
+    public void DBUnit_interceptor_is_enabled_in_your_test_beans_xml(String docstring) throws Throwable {
+        assertTrue(true);
+    }","DBUnit_interceptor_is_enabled_in_your_test_beans_xml","core/src/test/java/com/github/dbunit/rules/bdd/cdi/CDISeedDatabaseStepdefs.java","core/src/test/java/com/github/dbunit/rules/bdd/cdi","CDISeedDatabaseStepdefs.java",".java","16","19"
+"29","And","Given","
+    @And(""^The following dataset$"")","    @And(""^The following dataset$"")
+    public void The_following_dataset(String docstring) throws Throwable {
+        assertNotNull(docstring);
+    }","The_following_dataset","core/src/test/java/com/github/dbunit/rules/bdd/cdi/CDISeedDatabaseStepdefs.java","core/src/test/java/com/github/dbunit/rules/bdd/cdi","CDISeedDatabaseStepdefs.java",".java","21","24"
+"30","When","When","
+    @When(""^The following test is executed:$"")","    @When(""^The following test is executed:$"")
+    public void The_test_below_is_executed(String docstring) throws Throwable {
+        assertNotNull(docstring);
+    }","The_test_below_is_executed","core/src/test/java/com/github/dbunit/rules/bdd/cdi/CDISeedDatabaseStepdefs.java","core/src/test/java/com/github/dbunit/rules/bdd/cdi","CDISeedDatabaseStepdefs.java",".java","26","29"
+"31","Then","Then","
+    @Then(""^The database should be seeded with the dataset content before test execution$"")","    @Then(""^The database should be seeded with the dataset content before test execution$"")
+    public void The_database_should_be_seeded_with_the_dataset_content() throws Throwable {
+
+    }","The_database_should_be_seeded_with_the_dataset_content","core/src/test/java/com/github/dbunit/rules/bdd/cdi/CDISeedDatabaseStepdefs.java","core/src/test/java/com/github/dbunit/rules/bdd/cdi","CDISeedDatabaseStepdefs.java",".java","31","34"
+"32","Then","Then","
+    @Then(""^The database should be seeded with the dataset content before test execution$"")","    @Then(""^The database should be seeded with the dataset content before test execution$"")
+    @DataSet(""yml/users.yml"")
+    public void The_database_should_be_seeded_with_the_dataset_content() throws Throwable {
+        List<User> users = em.createQuery(""select u from User u order by u.id asc"").getResultList();
+        User user1 = new User(1);
+        User user2 = new User(2);
+        Tweet tweetUser1 = new Tweet();
+        tweetUser1.setId(""abcdef12345"");
+        Tweet tweetUser2 = new Tweet();
+        tweetUser2.setId(""abcdef12233"");
+        assertThat(users).isNotNull().hasSize(2).contains(user1, user2);
+        List<Tweet> tweetsUser1 = users.get(0).getTweets();
+        assertThat(tweetsUser1).isNotNull().hasSize(1).contains(tweetUser1);
+
+        List<Tweet> tweetsUser2 = users.get(1).getTweets();
+        assertThat(tweetsUser2).isNotNull().hasSize(2).contains(tweetUser2);
+
+    }","The_database_should_be_seeded_with_the_dataset_content","core/src/test/java/com/github/dbunit/rules/bdd/cdi/CDISeedDatabaseStepdefs.java","core/src/test/java/com/github/dbunit/rules/bdd/cdi","CDISeedDatabaseStepdefs.java",".java","31","34"
+"42","Given","Given","
+
+    @Given(""^The following junit rules$"")","
+    @Given(""^The following junit rules$"")
+    public void the_following_junit_rules(String docString) throws Throwable {
+
+    }","the_following_junit_rules","core/src/test/java/com/github/dbunit/rules/bdd/core/CoreSeedDatabaseStepdefs.java","core/src/test/java/com/github/dbunit/rules/bdd/core","CoreSeedDatabaseStepdefs.java",".java","10","13"
+"38","Given","Given","
+
+
+    @Given(""^The following feature$"")","
+
+    @Given(""^The following feature$"")
+    public void The_following_feature(String docstring) throws Throwable {
+        assertNotNull(docstring);
+    }","The_following_feature","core/src/test/java/com/github/dbunit/rules/bdd/cucumber/CucumberDBUnitRulesStepdefs.java","core/src/test/java/com/github/dbunit/rules/bdd/cucumber","CucumberDBUnitRulesStepdefs.java",".java","17","20"
+"39","And","Given","
+    @And(""^The following Cucumber test$"")","    @And(""^The following Cucumber test$"")
+    public void The_following_Cucumber_test(String docstring) throws Throwable {
+      assertNotNull(docstring);
+    }","The_following_Cucumber_test","core/src/test/java/com/github/dbunit/rules/bdd/cucumber/CucumberDBUnitRulesStepdefs.java","core/src/test/java/com/github/dbunit/rules/bdd/cucumber","CucumberDBUnitRulesStepdefs.java",".java","22","25"
+"40","When","When","
+    @When(""^The following cucumber steps are executed$"")","    @When(""^The following cucumber steps are executed$"")
+    public void The_following_cucumber_steps_are_executed(String docstring) throws Throwable {
+        assertNotNull(docstring);
+    }","The_following_cucumber_steps_are_executed","core/src/test/java/com/github/dbunit/rules/bdd/cucumber/CucumberDBUnitRulesStepdefs.java","core/src/test/java/com/github/dbunit/rules/bdd/cucumber","CucumberDBUnitRulesStepdefs.java",".java","27","30"
+"41","Then","Then","
+    @Then(""^The database should be seeded with the dataset content before step execution$"")","    @Then(""^The database should be seeded with the dataset content before step execution$"")
+    public void The_database_should_be_seeded_with_the_dataset_content_before_step_execution() throws Throwable {
+        // Express the Regexp above with the code you wish you had
+    }","The_database_should_be_seeded_with_the_dataset_content_before_step_execution","core/src/test/java/com/github/dbunit/rules/bdd/cucumber/CucumberDBUnitRulesStepdefs.java","core/src/test/java/com/github/dbunit/rules/bdd/cucumber","CucumberDBUnitRulesStepdefs.java",".java","32","35"
+"43","Given","Given","
+
+
+    @Given(""^The following junit5 test is executed$"")","
+
+    @Given(""^The following junit5 test is executed$"")
+    public void the_following_junit_rules(String docString) throws Throwable {
+
+    }","the_following_junit_rules","core/src/test/java/com/github/dbunit/rules/bdd/junit5/JUnit5SeedDatabaseStepdefs.java","core/src/test/java/com/github/dbunit/rules/bdd/junit5","JUnit5SeedDatabaseStepdefs.java",".java","11","14"
+"44","When","When","
+    @When(""^^we search contacts by name \\""([^\\""]*)\\""$"")","    @When(""^^we search contacts by name \\""([^\\""]*)\\""$"")
+    public void we_search_contacts_by_name_(String name) throws Throwable {
+        Contact contact = new Contact();
+        contact.setName(name);
+        count = contactRepository.countLike(contact, Contact_.name);
+    }","we_search_contacts_by_name_","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber/ContactSteps.java","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber","ContactSteps.java",".java","24","29"
+"45","Then","Then","
+
+    @Then(""^we should find (\\\\d+) contacts$"")","
+    @Then(""^we should find (\\\\d+) contacts$"")
+    public void we_should_find_result_contacts(Long result) throws Throwable {
+        assertEquals(result, count);
+    }","we_should_find_result_contacts","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber/ContactSteps.java","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber","ContactSteps.java",".java","32","35"
+"46","Given","Given","
+    @Given(""^we have a list of contacts$"")","    @Given(""^we have a list of contacts$"")
+    @DataSet(""datasets/contacts.yml"") //<2>
+    public void given() {
+        assertEquals(contactRepository.count(), new Long(3));
+    }","given","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber/ContactSteps.java","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber","ContactSteps.java",".java","37","41"
+"47","When","When","
+    @When(""^we delete contact by id (\\\\d+)$"")","    @When(""^we delete contact by id (\\\\d+)$"")
+    public void we_delete_contact_by_id(long id) throws Throwable {
+        contactRepository.remove(contactRepository.findBy(id));
+    }","we_delete_contact_by_id","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber/ContactSteps.java","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber","ContactSteps.java",".java","43","46"
+"48","Then","Then","
+    @Then(""^we should not find contact (\\\\d+)$"")","    @Then(""^we should not find contact (\\\\d+)$"")
+    public void we_should_not_find_contacts_in_database(long id) throws Throwable {
+        assertNull(contactRepository.findBy(id));
+    }","we_should_not_find_contacts_in_database","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber/ContactSteps.java","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber","ContactSteps.java",".java","48","51"
+"49","Given","Given","
+
+    @Given(""^we have a list of contacts2$"")","
+    @Given(""^we have a list of contacts2$"")
+    public void given() {
+        dbunitExecutor.createDataSet(new DataSetConfig(""contacts.yml""));
+        assertEquals(em().createQuery(""select count(c.id) from Contact c"").getSingleResult(), new Long(3));
+    }","given","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber/withoutcdi/ContactStepsWithoutCDI.java","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber/withoutcdi","ContactStepsWithoutCDI.java",".java","37","41"
+"50","When","When","
+    @When(""^^we search contacts by name \\""([^\\""]*)\\""2$"")","    @When(""^^we search contacts by name \\""([^\\""]*)\\""2$"")
+    public void we_search_contacts_by_name_(String name) throws Throwable {
+        Contact contact = new Contact();
+        contact.setName(name);
+        Query query = em().createQuery(""select count(c.id) from Contact c where UPPER(c.name) like :name"");
+        query.setParameter(""name"", ""%"" + name.toUpperCase() + ""%"");
+        count = (Long) query.getSingleResult();
+    }","we_search_contacts_by_name_","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber/withoutcdi/ContactStepsWithoutCDI.java","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber/withoutcdi","ContactStepsWithoutCDI.java",".java","43","50"
+"51","Then","Then","
+
+    @Then(""^we should find (\\\\d+) contacts2$"")","
+    @Then(""^we should find (\\\\d+) contacts2$"")
+    public void we_should_find_result_contacts(Long result) throws Throwable {
+        assertEquals(result, count);
+    }","we_should_find_result_contacts","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber/withoutcdi/ContactStepsWithoutCDI.java","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber/withoutcdi","ContactStepsWithoutCDI.java",".java","53","56"
+"52","When","When","
+
+    @When(""^we delete contact by id (\\\\d+) 2$"")","
+    @When(""^we delete contact by id (\\\\d+) 2$"")
+    public void we_delete_contact_by_id(long id) throws Throwable {
+        tx().begin();
+        em().remove(em().find(Contact.class, id));
+        tx().commit();
+    }","we_delete_contact_by_id","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber/withoutcdi/ContactStepsWithoutCDI.java","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber/withoutcdi","ContactStepsWithoutCDI.java",".java","59","64"
+"53","Then","Then","
+    @Then(""^we should not find contact (\\\\d+) 2$"")","    @Then(""^we should not find contact (\\\\d+) 2$"")
+    public void we_should_not_find_contacts_in_database(long id) throws Throwable {
+        assertNull(em().find(Contact.class, id));
+    }","we_should_not_find_contacts_in_database","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber/withoutcdi/ContactStepsWithoutCDI.java","examples/jpa-productivity-boosters/src/test/java/com/github/dbunit/rules/examples/cucumber/withoutcdi","ContactStepsWithoutCDI.java",".java","66","69"

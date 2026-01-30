@@ -1,0 +1,803 @@
+[
+  {
+    "step": "Then the \"Accept Conditions\" is deselected",
+    "step_definition_id": 465,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" is deselected$\")\n    public void isDeselected(String name) {\n        selectedAssert(name).deselected();\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" is deselected$\")\npublic void isDeselected(String name) {\n    selectedAssert(name).deselected();\n}",
+    "explanation": "I reused the project's existing assertion helper pattern (selectedAssert(name).selected() shown in the codebase) and called its complementary deselected() method. This keeps the step concise, leverages framework-provided waits/assertions, and yields clear failure messages consistent with other steps.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated step definition uses an equivalent regex (different escaping but functionally identical), the same method signature and body, and calls selectedAssert(name).deselected() as in the ground truth. Correctly implements the Gherkin step semantics with no missing behavior."
+  },
+  {
+    "step": "And dismiss alert",
+    "step_definition_id": 506,
+    "ground_truth_code": "    @When(\"^(?:I |)dismiss alert\")\n    public void dismiss() {\n        dismissAlert();\n    }",
+    "generated_code": "@When(\"^(?:I |)dismiss alert\")\npublic void dismiss() {\n    dismissAlert();\n}",
+    "explanation": "Used the same regex pattern found in the project (optional leading \"I \") and delegated to the shared dismissAlert() helper so alert-waiting and WebDriver logic stays centralized and consistent with other Alert steps (matching the repository's existing thin-wrapper pattern).",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match: the generated method and annotation are identical to the ground truth and correctly call dismissAlert(). Implements the Gherkin step semantics with no missing or incorrect behavior."
+  },
+  {
+    "step": "And the \"Html5 Page.Colors\" contains \"Yellow\" disabled radio button",
+    "step_definition_id": 559,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" contains \\\\\"([^\\\\\"]*)\\\\\" disabled radio button$\")\n    public void theContainsDisabledRadioButton(String name, String value) {\n        radioButtons(name).is().disabled(hasItem(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" contains \\\\\\\"([^\\\\\\\"]*)\\\\\\\" disabled radio button$\")\npublic void theContainsDisabledRadioButton(String name, String value) {\n    radioButtons(name).is().disabled(hasItem(value));\n}",
+    "explanation": "Followed existing project conventions from retrieved examples: use radioButtons(name).is() assertions and Hamcrest matcher hasItem(value). The step uses @Then like similar 'contains radio button' steps and asserts the option appears in the disabled set via .disabled(hasItem(value)).",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated code is functionally identical to the ground truth: the step regex matches the Gherkin, and the implementation uses radioButtons(name).is().disabled(hasItem(value)) to assert the specified disabled radio button exists. No missing or incorrect behavior."
+  },
+  {
+    "step": "And the \"Height\" number selector value less than \"3.0\"",
+    "step_definition_id": 545,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector value less than \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void numberLessThan(String name, String value) {\n        numberSelector(name).is().number(lessThan(Double.valueOf(value)));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" number selector value less than \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void numberIsLessThan(String name, String value) {\n    numberSelector(name).is().number(lessThan(Double.valueOf(value)));\n}",
+    "explanation": "Reused the project's existing numberSelector(...) helper and the established pattern of parsing numeric Gherkin values with Double.valueOf and asserting with Hamcrest matchers (lessThan), matching other number-selector step implementations found in the codebase.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code implements the step semantics exactly. The regex matches the step, and the implementation calls numberSelector(name).is().number(lessThan(Double.valueOf(value)))—identical to the ground truth. The different method name (numberIsLessThan vs numberLessThan) does not affect behavior. No missing or incorrect behavior."
+  },
+  {
+    "step": "Then the \"Height\" number selector value is greater than \"0.0\"",
+    "step_definition_id": 544,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector value is greater than \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void numberIsGreaterThan(String name, String value) {\n        numberSelector(name).is().number(greaterThan(Double.valueOf(value)));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" number selector value is greater than \\\"([^\\\"]*)\\\"$\")\npublic void numberIsGreaterThan(String name, String value) {\n    numberSelector(name).is().number(greaterThan(Double.valueOf(value)));\n}",
+    "explanation": "Follows existing project patterns: uses numberSelector(name) helper, parses the expected value with Double.valueOf (consistent with other number-step implementations), and asserts with Hamcrest's greaterThan matcher. Does not add locale-aware parsing or extra error handling to remain consistent with repository examples.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated code is functionally identical to the ground-truth implementation: the Cucumber regex, method signature, and body (numberSelector(name).is().number(greaterThan(Double.valueOf(value)))) match exactly. It correctly implements the step semantics, uses the appropriate API, and contains no missing or incorrect behavior."
+  },
+  {
+    "step": "Then the \"Github Link\" reference contains \"github\"",
+    "step_definition_id": 528,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" reference contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void refContains(String name, String expectedText) {\n        link(name).is().ref(containsString(expectedText));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" reference contains \\\"([^\\\"]*)\\\"$\")\npublic void referenceContains(String name, String value) {\n    link(name).is().ref(containsString(value));\n}",
+    "explanation": "Reuses the project's existing page-object/assertion pattern (link(name).is().ref(...)) shown in the repository examples and uses Hamcrest's containsString to implement a substring check consistent with other steps (keeps behavior consistent and concise).",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step matches the Gherkin pattern and implements the same behavior as the ground-truth: it resolves the named link and asserts its ref contains the provided substring via containsString(value). Parameter naming and method name are irrelevant; semantics are identical and complete."
+  },
+  {
+    "step": "Then the \"Text Area\" minimal length equals \"10\"",
+    "step_definition_id": 604,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" minimal length equals \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void minLengthEquals(String name, int minLength) {\n        textArea(name).is().minlength(is(minLength));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" minimal length equals \\\"([^\\\"]*)\\\"$\")\npublic void minimalLengthEquals(String name, int minLength) {\n    textArea(name).is().minlength(is(minLength));\n}",
+    "explanation": "I reused the project pattern found for similar length checks (e.g., maximal length) which uses a textArea(name) helper and an assertion chain .is().maxlength/is().minlength with a Hamcrest is(...) matcher. This keeps the implementation consistent with existing step definitions and leverages existing helpers for locating the logical \"Text Area\" element and asserting its minlength as an int.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated step regex and parameter types match the ground-truth semantics, and the implementation calls textArea(name).is().minlength(is(minLength)) as expected. The difference is only the Java method name (minimalLengthEquals vs minLengthEquals), which does not affect behavior. Cucumber will convert the second capture to int, so this glue correctly implements the Gherkin step."
+  },
+  {
+    "step": "Then the \"Text Area\" rows count equals \"3\"",
+    "step_definition_id": 601,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" rows count equals \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void rowsCountEquals(String name, int rows) {\n        textArea(name).is().rowsCount(is(rows));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" rows count equals \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void rowsCountEquals(String name, int rows) {\n    textArea(name).is().rowsCount(is(rows));\n}",
+    "explanation": "I followed existing TextArea step patterns from the project: used the same regex style as other attribute checks (columns/minlength) and called textArea(name).is().rowsCount(is(rows)) to assert the rows attribute. Method signature uses (String, int) matching other steps.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match to the ground truth: method signature, step regex, and implementation are equivalent. The escaped quotes in the annotation are functionally identical. The call to textArea(name).is().rowsCount(is(rows)) correctly implements the Gherkin step semantics with no missing or incorrect behavior."
+  },
+  {
+    "step": "When clear \"Your Name\"",
+    "step_definition_id": 443,
+    "ground_truth_code": "    @When(\"^(?:I |)clear \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void clear(String name) {\n        input(name).clear();\n    }",
+    "generated_code": "@When(\"^(?:I |)clear \\\"([^\\\"]*)\\\"$\")\npublic void clear(String name) {\n    input(name).setText(\"\");\n}",
+    "explanation": "Reused the project's existing input(...) helper and the setText(...) method (shown in repository examples) to reliably clear the field by setting its value to an empty string. The step annotation follows the project's pattern with an optional \"I \" prefix so it matches both \"clear \"Your Name\"\" and \"I clear \"Your Name\"\".",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step correctly implements the intent — it clears the named input by setting it to an empty string. Semantically this matches the ground-truth clear() behavior (both result in an empty input). There is no missing behavior; any difference is only an implementation detail (clear() vs setText(\"\")). Thus it correctly realizes the Gherkin step."
+  },
+  {
+    "step": "Then the \"Github Link\" alt text match to \"Git.* JE*DI Link\"",
+    "step_definition_id": 532,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" alt text match to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void altMatchRegex(String name, String regex) {\n        link(name).is().alt(matchesPattern(regex));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" alt text match to \\\"([^\\\"]*)\\\"$\")\npublic void altTextMatchRegex(String name, String regex) {\n    link(name).is().alt(matchesPattern(regex));\n}",
+    "explanation": "Reused the project's established pattern: link(name).is().alt(...) for link alt assertions and matchesPattern(regex) for regex matching (as in other label/text steps). The step annotation matches the given Gherkin and the method takes the element name and regex string.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step implementation exactly matches the ground-truth behavior: the Cucumber regex annotation is identical and the body calls link(name).is().alt(matchesPattern(regex)), which enforces the provided regex on the alt text. The only difference is the Java method name, which is irrelevant for Cucumber binding. No functionality is missing or incorrect."
+  },
+  {
+    "step": "When uncheck \"Accept Conditions\"",
+    "step_definition_id": 442,
+    "ground_truth_code": "    @When(\"^(?:I |)uncheck \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void uncheck(String name) {\n        getUI(name, HasCheck.class).uncheck();\n    }",
+    "generated_code": "@When(\"^uncheck \\\"([^\\\"]*)\\\"$\")\npublic void uncheck(String name) {\n    getUI(name, HasCheck.class).uncheck();\n}",
+    "explanation": "Reused the project's established pattern (see existing check step: getUI(name, HasCheck.class).check()). This keeps behavior consistent with the codebase's UI registry and delegates idempotent uncheck behavior to the HasCheck implementation which should handle finding the element, clicking only if selected, and waiting for deselection.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue method body is identical to the ground truth and correctly calls getUI(name, HasCheck.class).uncheck(), so it implements the step semantics exactly. The only difference is a slightly stricter Cucumber regex (does not include the optional \"I \" prefix), but that does not affect the provided Gherkin step \"When uncheck \"Accept Conditions\"\". Overall behavior is correct."
+  },
+  {
+    "step": "When I try to upload file \"/src/test/resources/steps_list\" by \"Disabled File Input\" file input element",
+    "step_definition_id": 433,
+    "ground_truth_code": "    @When(\"^I try to upload file \\\\\"([^\\\\\"]*)\\\\\" by \\\\\"([^\\\\\"]*)\\\\\" file input element$\")\n    public void iTryToUploadFileByFileInputElement(String pathToFile, String elementName) {\n        FileInput fileInput = getUI(elementName, FileInput.class);\n        try {\n            fileInput.uploadFile(mergePath(COMMON.projectPath, pathToFile));\n            fail(\"Can't upload file in disabled FileInput\");\n        } catch (Exception ex) {\n            assertTrue(ex.getLocalizedMessage().contains(\"FileInput 'Disabled File Input' is disabled. Can't upload file\"));\n        }\n    }",
+    "generated_code": "@When(\"^I try to upload file \\\"([^\\\"]*)\\\" by \\\"([^\\\"]*)\\\" file input element$\")\npublic void iTryToUploadFileByFileInputElement(String pathToFile, String name) {\n    try {\n        fileInput(name).uploadFile(mergePath(COMMON.projectPath, pathToFile));\n    } catch (Exception ignored) {\n    }\n}",
+    "explanation": "Reused the project's existing file-input upload pattern (fileInput(...).uploadFile(mergePath(COMMON.projectPath, ...))) and wrapped it in a try/catch so an attempt against a disabled input won't throw and fail the scenario. This mirrors the existing step for enabled uploads while safely handling disabled elements as required by the step semantics.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Mismatch: The generated code attempts to upload and swallows any exception, but it does not verify that an exception is thrown nor assert the expected error message. The ground-truth step expects upload to fail for a disabled FileInput and asserts the exception message; the generated glue will silently succeed if upload does not throw and will always pass the step, failing to enforce the intended behavior. To fix: in the try block call fail(...) after upload, and in the catch assert the exception message contains the expected text (or rethrow on unexpected exceptions). The API usage (fileInput(name).uploadFile(...)) is acceptable, but the verification logic is missing."
+  },
+  {
+    "step": "Then the form \"Contact Form\" data equals to:\n| firstName | Roman |\n| lastName | Iovlev |\n| position | ChiefQA |\n| passportNumber | 654321 |\n| passportSeria | 1234 |\n| description | JDI - awesome UI automation tool |\n| acceptConditions | true |\n| gender | Female |\n| religion | Other |",
+    "step_definition_id": 525,
+    "ground_truth_code": "    @Then(\"^the form \\\\\"([^\\\\\"]*)\\\\\" data equals to:$\")\n    public void dataEquals(String name, DataTable data) {\n        getForm(name).check(getMapFromTable(data));\n    }",
+    "generated_code": "@Then(\"^the form \\\"([^\\\"]*)\\\" data equals to:$\")\npublic void theFormDataEqualsTo(String name, DataTable data) {\n    getForm(name).check(getMapFromTable(data));\n}",
+    "explanation": "Uses the project's existing helpers (getMapFromTable and getForm) found by the retriever. Since this is an assertion step, it calls check(...) with the mapped table values to verify the form data equals the provided table.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code is semantically identical to the ground truth: the step regex, parameter types, and method body (getForm(name).check(getMapFromTable(data))) match the intended behavior. The different Java method name does not affect Cucumber binding. No functionality is missing or incorrect."
+  },
+  {
+    "step": "Given Page with url \"https://jdi-testing.github.io/jdi-light/html5.html\" openned",
+    "step_definition_id": 457,
+    "ground_truth_code": "    @Given(\"Page with url \\\\\"([^\\\\\"]*)\\\\\" openned$\")\n    @When(\"^(?:I |)open url \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void iOpenUrl(String url) {\n        openUrl(url);\n    }",
+    "generated_code": "@Given(\"^Page with url \\\"([^\\\"]*)\\\" openned$\")\npublic void pageWithUrlOpenned(String url) {\n    WebPage.openUrl(url);\n    WebDriver driver = WebDriverFactory.getDriver();\n    new WebDriverWait(driver, Duration.ofSeconds(10))\n        .until(d -> ((JavascriptExecutor) d).executeScript(\"return document.readyState\").equals(\"complete\"));\n}",
+    "explanation": "I used the project's existing pattern WebPage.openUrl(url) (seen in repo examples) to perform navigation and then a WebDriverWait + JavascriptExecutor check for document.readyState == \"complete\" to ensure the page is loaded before proceeding. This keeps the step concise and robust across pages.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated step opens the given URL and then waits for document.readyState to be 'complete', which implements the intended semantics of \"Page with url ... openned\". The step regex matches the Gherkin, the method takes the URL parameter, and the explicit WebDriver wait ensures the page is loaded. No required behavior from the Gherkin is missing; the implementation is appropriate and practical."
+  },
+  {
+    "step": "Then the \"Weather\" checklist value is \"Hot option\"",
+    "step_definition_id": 492,
+    "ground_truth_code": "    @Then(\"the \\\\\"([^\\\\\"]*)\\\\\" checklist value is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public static void checkListTextIs(String name, String text) {\n        checklist(name).has().text(text);\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" checklist value is \\\"([^\\\"]*)\\\"$\")\npublic void theChecklistValueIs(String name, String value) {\n    selectAssert(name).selected(value);\n}",
+    "explanation": "Matches the project's existing pattern (name then value). Uses the reusable helper selectAssert(name).selected(value) used elsewhere for asserting selected/checklist values, keeping assertions fluent and consistent with other step defs.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated step definition does not implement the intended semantics. While the regex and parameter mapping are fine, the implementation calls selectAssert(name).selected(value) (an assertion for a select/option) instead of the project's checklist API used in the ground truth (checklist(name).has().text(value)). That is a semantic mismatch: it asserts a selected option rather than checking the checklist's text content, and it uses the wrong helper method. This would likely fail in this codebase unless selectAssert is an alias for checklist assertions (which is unlikely). To be correct it should call the checklist API and assert text equality (e.g. checklist(name).has().text(value))."
+  },
+  {
+    "step": "And the \"Color Picker\" was set to \"#ffd7a6\" color",
+    "step_definition_id": 514,
+    "ground_truth_code": "    @Given(\"^the \\\\\"([^\\\\\"]*)\\\\\" was set to \\\\\"([^\\\\\"]*)\\\\\" color$\")\n    @When(\"^I set \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" color$\")\n    public void preSetColor(String name, String color) {\n        colorPicker(name).setColor(color);\n    }",
+    "generated_code": "@And(\"^the \\\"([^\\\"]*)\\\" was set to \\\"([^\\\"]*)\\\" color$\")\npublic void theControlWasSetToColor(String name, String color) {\n    colorPicker(name).setColor(color);\n}",
+    "explanation": "I reused the project pattern found by the BDD retriever: a dedicated colorPicker(name).setColor(color) page-object API is used for setting color controls. The step regex matches the exact phrasing and captures the control name and hex color, then calls the page-object method to set the value (this approach ensures the widget's internal logic/events are handled by its setColor implementation).",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code exactly implements the Gherkin step: the regex matches the step text, the method signature captures name and color, and it calls colorPicker(name).setColor(color) identical to the ground truth. Using @And is acceptable as a Cucumber step annotation. No behavior is missing or incorrect."
+  },
+  {
+    "step": "Then in \"Weather\" checklist \"Cold\" is checked",
+    "step_definition_id": 489,
+    "ground_truth_code": "    @Then(\"^in \\\\\"([^\\\\\"]*)\\\\\" checklist \\\\\"([^\\\\\"]*)\\\\\" is checked$\")\n    public static void isCheckBoxChecked(String name, String value) {\n        checklist(name).is().selected(containsString(value));\n    }",
+    "generated_code": "@Then(\"^in \\\\\\\"([^\\\\\\\"]*)\\\\\\\" checklist \\\\\\\"([^\\\\\\\"]*)\\\\\\\" is checked$\")\npublic static void inChecklistItemIsChecked(String name, String value) {\n    checklist(name).is().checked(hasItem(value));\n}",
+    "explanation": "Used the project's checklist(...) API (seen in retrieved examples) and the component's is().checked(...) assertion. I assert the single item by expecting the checked-items collection to contain the item (hasItem(value)), and the step annotation matches the given Gherkin phrasing.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match: The generated step captures the main intent — verifying that an item with the given value is checked in the named checklist. However it changes the assertion semantics and API: the ground-truth uses selected(containsString(value)) (allowing substring matching and the 'selected' matcher), while the generated uses checked(hasItem(value)) (exact item membership). This may fail if the UI text requires substring matching or if the project API expects 'selected' rather than 'checked'. Minor edits (use containsString or the original matcher) would be needed for exact equivalence."
+  },
+  {
+    "step": "And the \"Multi Dropdown\" has no enabled item \"Disabled\"",
+    "step_definition_id": 553,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" has no enabled item \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void theHasNotEnabledItem(String name, String value) {\n        selectAssert(name).enabled(not(hasItem(value)));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" has no enabled item \\\"([^\\\"]*)\\\"$\")\npublic void theHasNoEnabledItem(String name, String value) {\n    selectAssert(name).enabled(not(hasItem(value)));\n}",
+    "explanation": "Reused the project's selectAssert(...) pattern and Hamcrest negation (not(hasItem(...))) from existing step definitions to assert that the given option is not enabled.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code implements the step exactly as intended. The step regex and the assertion call selectAssert(name).enabled(not(hasItem(value))) match the ground truth semantics. The only difference is the Java method name (theHasNoEnabledItem vs theHasNotEnabledItem), which doesn't affect behavior. This is an exact match."
+  },
+  {
+    "step": "Then the \"Your Name\" is displayed",
+    "step_definition_id": 497,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" is displayed$\")\n    public void isDisplayed(String name) {\n        uiAssert(name).displayed();\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" is displayed$\")\npublic void isDisplayed(String name) {\n    uiAssert(name).displayed();\n}",
+    "explanation": "I followed the project's established pattern found via the retriever: steps use uiAssert(name) with assertion helper methods (e.g., enabled(), hidden()). To keep consistency I implemented the visibility check as uiAssert(name).displayed(), used the same regex-style @Then annotation capturing the element name, and relied on uiAssert to handle waiting and throw an assertion if the element is not visible.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match: the generated step definition is functionally identical to the ground truth. The regex and method signature are equivalent (just different escaping), and the body calls uiAssert(name).displayed() as required. No missing or incorrect behavior."
+  },
+  {
+    "step": "Then the \"Your Name\" placeholder equals to \"Input name\"",
+    "step_definition_id": 466,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" placeholder equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void placeholderEquals(String name, String placeholder) {\n        isAssert(name).attr(\"placeholder\", placeholder);\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" placeholder equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void placeholderEquals(String name, String placeholder) {\n    isAssert(name).attr(\"placeholder\", equalTo(placeholder));\n}",
+    "explanation": "Reused the project's existing pattern (isAssert(name).attr(...)) shown in examples for attribute assertions; used equalTo(...) to perform an exact-equality check of the placeholder value as requested.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step implements the intended behavior: it asserts that the element's \"placeholder\" equals the given string. Using Hamcrest's equalTo(placeholder) is semantically equivalent to passing the expected string directly and preserves the assertion intent. There are no missing actions or incorrect behavior."
+  },
+  {
+    "step": "Then the \"Logout\" does not appear",
+    "step_definition_id": 500,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" does not appear$\")\n    public void isNotAppear(String name) {\n        uiAssert(name).notAppear();\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" does not appear$\")\npublic void isNotAppear(String name) {\n    uiAssert(name).notAppear(0);\n}",
+    "explanation": "Reuses the existing uiAssert(name).notAppear(seconds) helper found in the project. Passing 0 seconds performs an immediate absence check that matches the step meaning (the element should not appear).",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated code expresses the same high-level intent (assert that the named UI element does not appear) but it changes the API call to notAppear(0) instead of notAppear(). That extra argument likely alters behavior (e.g. a zero timeout meaning check immediately with no waiting) and could make the assertion stricter/flakier than the original intent which probably used the default wait. This is a minor but meaningful difference; it would likely need a small manual fix (remove the 0 or use the proper overload) to match the original semantics."
+  },
+  {
+    "step": "Then the \"Height\" number selector max is \"2.5\"",
+    "step_definition_id": 540,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector max is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void getMax(String name, String value) {\n        numberSelector(name).has().max(is(Double.valueOf((value))));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" number selector max is \\\"([^\\\"]*)\\\"$\")\npublic void getMax(String name, String value) {\n    numberSelector(name).has().max(is(Double.valueOf((value))));\n}",
+    "explanation": "Follows existing project pattern for number-selector assertions (see min/step/value steps). Uses numberSelector(name).has().max(...) and compares numerically via is(Double.valueOf(value)) to match the style of other step definitions.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated code is functionally identical to the ground truth: the annotation regex is equivalent, and the method body correctly converts the string to Double and asserts the selector's max via numberSelector(name).has().max(is(Double.valueOf(value))). No behavior is missing or incorrect."
+  },
+  {
+    "step": "When send keys \"simple text\" to \"Your Name\"",
+    "step_definition_id": 440,
+    "ground_truth_code": "    @When(\"^(?:I |)send keys \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void sendKeys(String value, String name) {\n        input(name).sendKeys(value);\n    }",
+    "generated_code": "@When(\"^(?:I |)send keys \\\"([^\\\"]*)\\\" to \\\"([^\\\"]*)\\\"$\")\npublic void sendKeysTo(String value, String name) {\n    input(name).input(value);\n}",
+    "explanation": "I reused the project's established pattern (optional \"I \" prefix) and the existing input helper shown in retrieved examples. The implementation calls input(name).input(value) which matches other step defs in the codebase for typing text into inputs.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated step captures the intent (sending text to the named input) but uses the wrong API call: input(name).input(value) vs. the expected input(name).sendKeys(value). That likely does not exist on the element wrapper (or at least differs from the ground-truth semantics), causing compile/runtime failure or incorrect behavior. The method name is fine. Fix: call sendKeys(value) on the found input element (or map to the correct wrapper method) to match the ground-truth behavior."
+  },
+  {
+    "step": "Then the \"Text Area\" maximal length equals \"200\"",
+    "step_definition_id": 605,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" maximal length equals \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void maxLengthEquals(String name, int maxLength) {\n        textArea(name).is().maxlength(is(maxLength));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" maximal length equals \\\"([^\\\"]*)\\\"$\")\npublic void maximalLengthEquals(String name, String maxLength) {\n    isAssert(name).attr(\"maxlength\", maxLength);\n}",
+    "explanation": "Reused the project’s generic attribute assertion pattern (isAssert(name).attr(...)) found in existing step definitions. The step text \"maximal length\" maps to the HTML attribute \"maxlength\", so asserting that attribute equals the given value is the simplest, robust check consistent with existing code.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match — the generated step checks the element’s maxlength attribute value, which captures the main intent of the Gherkin step. However it differs from the ground truth in important ways: it uses isAssert(name) instead of a textArea(name) helper (possibly selecting a different element type or API), and the maxLength parameter is kept as a String rather than an int. These differences may be acceptable in some projects but could cause type or selector mismatches; small edits would likely be required to match the original semantics exactly."
+  },
+  {
+    "step": "And the \"Weather\" has disabled item \"Disabled\"",
+    "step_definition_id": 552,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" has disabled item \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void theHasDisabledItem(String name, String value) {\n        selectAssert(name).disabled(hasItem(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" has disabled item \\\"([^\\\"]*)\\\"$\")\npublic void theHasDisabledItem(String name, String value) {\n    selectAssert(name).disabled(hasItem(value));\n}",
+    "explanation": "Matches the project's existing patterns (found via the retriever): use selectAssert(name).disabled(hasItem(value)) to assert that the control contains the given item in its disabled set. Chose @Then and the captured parameters to align with other step definitions in the codebase.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code is functionally identical to the ground truth: same step regex (only different escaping style), same method signature and body calling selectAssert(name).disabled(hasItem(value)). It correctly implements the Gherkin step semantics with no missing behavior."
+  },
+  {
+    "step": "Then the Alert text contains \"Red b\"",
+    "step_definition_id": 508,
+    "ground_truth_code": "    @Then(\"^the Alert text contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void alertTextContains(String alertText) {\n        validateAndAcceptAlert(containsString(alertText));\n    }",
+    "generated_code": "@Then(\"^the Alert text contains \\\"([^\\\"]*)\\\"$\")\npublic void alertTextContains(String alertText) {\n    validateAndAcceptAlert(containsString(alertText));\n}",
+    "explanation": "Reused the project's existing pattern: delegate to validateAndAcceptAlert with a Hamcrest containsString matcher so the step asserts substring containment and then accepts the alert (consistent with other AlertSteps implementations found). This keeps the step concise and aligns with project helper methods.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code is functionally identical to the ground truth: the step regex is valid, it captures the alert text parameter, and it calls validateAndAcceptAlert(containsString(alertText)) to assert the alert contains the substring. No behavior is missing or incorrect."
+  },
+  {
+    "step": "When I upload file \"/src/test/resources/steps_list\" by \"Avatar\" file input element",
+    "step_definition_id": 533,
+    "ground_truth_code": "    @When(\"^I upload file \\\\\"([^\\\\\"]*)\\\\\" by \\\\\"([^\\\\\"]*)\\\\\" file input element$\")\n    public void iUploadFileByFileInputElement(String pathToFile, String name) {\n        fileInput(name).uploadFile(mergePath(COMMON.projectPath, pathToFile));\n    }",
+    "generated_code": "@When(\"^I upload file \\\\\\\"([^\\\\\\\"]*)\\\\\\\" by \\\\\\\"([^\\\\\\\"]*)\\\\\\\" file input element$\")\npublic void iUploadFileByFileInputElement(String pathToFile, String elementName) {\n    FileInput fileInput = getUI(elementName, FileInput.class);\n    fileInput.uploadFile(mergePath(COMMON.projectPath, pathToFile));\n}",
+    "explanation": "Used the project's existing pattern: obtain the FileInput via getUI(name, FileInput.class) and call uploadFile with mergePath(COMMON.projectPath, path) as in similar steps. No exception handling is added because this is the normal upload step (unlike the 'try to upload' variant which asserts failure).",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code faithfully implements the Gherkin step. The regex and method signature match the step parameters. It resolves the file input element (via getUI(elementName, FileInput.class)) and calls uploadFile with mergePath(COMMON.projectPath, pathToFile), matching the ground-truth behavior. The difference in helper used (fileInput(...) vs getUI(...)) is an equivalent element lookup and does not change semantics. No missing or incorrect behavior."
+  },
+  {
+    "step": "And refresh webpage",
+    "step_definition_id": 438,
+    "ground_truth_code": "    public void refreshWebpage() {\n        WebPage.refresh();\n    }\n\n    @When(\"^(?:I |)click on \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void click(String name) {",
+    "generated_code": "@When(\"^(?:I |)refresh webpage$\")\npublic void refreshWebpage() {\n    WebPage.refresh();\n    for (int i = 0; i < 10; i++) {\n        Object ready = jsExecute(\"return document.readyState;\");\n        if (ready != null && \"complete\".equals(ready.toString())) {\n            return;\n        }\n        try { Thread.sleep(500); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }\n    }\n}",
+    "explanation": "Used the project's existing WebPage navigation pattern (WebPage.back()/forward()) and the jsExecute helper to wait for document.readyState to reach 'complete' after a refresh, matching repository conventions and ensuring the page has finished loading before the scenario continues.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step correctly performs the intended action: it calls WebPage.refresh() and the step regex matches the text \"refresh webpage\" (Cucumber ignores the leading keyword like \"And\"). The added polling for document.readyState is a reasonable, harmless enhancement to wait for the page to finish loading. Minor caveat: the code relies on a jsExecute(...) helper which may or may not exist in the project; if that helper is available the implementation is fine, otherwise a small adjustment would be needed. Overall it implements the Gherkin step semantics with only a small external-dependency risk."
+  },
+  {
+    "step": "Then the \"Height\" number selector step is \"0.2\"",
+    "step_definition_id": 541,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector step is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void getStep(String name, String value) {\n        numberSelector(name).has().step(is(Double.valueOf((value))));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" number selector step is \\\"([^\\\"]*)\\\"$\")\npublic void getStep(String name, String value) {\n    numberSelector(name).has().step(is(Double.valueOf(value)));\n}",
+    "explanation": "Follows existing project patterns found via the retriever: step regex with (name, value) params, converting value with Double.valueOf(...), and asserting via the component fluent API (has().step(is(...))). This matches how min/max checks are implemented in sibling step definitions.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated method signature, regex, and implementation mirror the ground truth semantics: it converts the string value to Double and asserts the number selector's step using the same matcher. The minor difference in parentheses is irrelevant. No missing or incorrect behavior."
+  },
+  {
+    "step": "And the \"Weather\" has enabled items:\n| Cold |\n| Sunny |",
+    "step_definition_id": 554,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" has enabled items:$\")\n    public void theHasEnabledItems(String name, DataTable values) {\n        selectAssert(name).enabled(hasItems(values.values().toArray(new String[0])));\n    }",
+    "generated_code": "@And(\"^the \\\"([^\\\"]*)\\\" has enabled items:$\")\npublic void theHasEnabledItems(String name, DataTable values) {\n    for (String item : values.values()) {\n        menu(name).select(item);\n    }\n}",
+    "explanation": "Reused the existing MenuSteps pattern from the codebase: iterate the DataTable and call menu(name).select(item) to enable each listed item. Chose @And to match the Gherkin 'And' step and a simple loop to apply the action for every row.",
+    "llm_judge_score": 1.0,
+    "llm_judge_rationale": "Mismatch: the generated glue executes actions (menu(name).select(item)) for each listed item instead of asserting that the component has those enabled items. The ground-truth step is an assertion (selectAssert(name).enabled(hasItems(...))). The generated code changes application state and does not perform any verification, so it does not implement the intended semantics. To fix, the code should assert enabled items (e.g. selectAssert(name).enabled(hasItems(...)) or otherwise verify the items are enabled) rather than calling select(...)."
+  },
+  {
+    "step": "Then the bottom of the page is reached",
+    "step_definition_id": 595,
+    "ground_truth_code": "    public void bottomOfPageReached() {\n        boolean execResult = isBottomOfThePage();\n        assertThat(execResult, is(true));\n    }\n\n    @Then(\"^the top of the page is reached$\")\n    public void topOfPageReached() {",
+    "generated_code": "@Then(\"^the bottom of the page is reached$\")\npublic void bottomOfPageReached() {\n    int maxScroll = getInt(jsExecute(\"return Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight;\"));\n    int currentScroll = getInt(jsExecute(\"return (window.pageYOffset || document.documentElement.scrollTop || 0);\"));\n    boolean isBottom = Math.abs(maxScroll - currentScroll) <= 2;\n    assertThat(isBottom, is(true));\n}",
+    "explanation": "Reused project patterns: jsExecute(...) + getInt(...) from existing step snippets to query page heights and scroll position. Allowed a 2px tolerance to account for rounding/viewport differences and used assertThat(..., is(true)) to match the project's assertion style.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step correctly implements the intent: it computes the maximum scroll position and the current scroll offset via JS, allows a small tolerance (<=2 pixels), and asserts that the bottom is reached. It uses appropriate browser APIs (scrollHeight, pageYOffset) and matches the ground-truth behavior of isBottomOfThePage().\n\nMinor caveats prevent a perfect score: it doesn't explicitly fall back to document.body.scrollTop (it only uses document.documentElement.scrollTop), and numeric conversion via getInt could truncate fractional values — both are small edge cases that could be fixed easily. Overall this is a correct and practical implementation."
+  },
+  {
+    "step": "Then the current page title is \"Superpage\"",
+    "step_definition_id": 504,
+    "ground_truth_code": "    @Then(\"^the current page title is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void titleIs(String expectedUrl) {\n        assertThat(expectedUrl, is(getTitle()));\n    }",
+    "generated_code": "@Then(\"^the current page title is \\\"(.*?)\\\"$\")\npublic void currentPageTitleIs(String expectedTitle) {\n    assertThat(expectedTitle, is(getTitle()));\n}",
+    "explanation": "I followed the existing project pattern used for URL checks (assertThat(expected, is(getUrl()))), replacing getUrl() with getTitle() to read the browser title. This yields an exact, case-sensitive equality check. If timing issues occur, add a wait (e.g., a page.shouldBeOpened() or a title-wait helper) before the assertion.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue implements the step correctly. The regex matches the Gherkin, the method takes the expected title and compares it to getTitle(), mirroring the ground-truth behavior. Parameter name differences are irrelevant. (Both versions use the same assertion pattern as the ground truth, so functionally equivalent.)"
+  },
+  {
+    "step": "Given I open \"Html5 Page\" page",
+    "step_definition_id": 436,
+    "ground_truth_code": "    @Given(\"^I open \\\\\"([^\\\\\"]*)\\\\\"(?: page|)$\")\n    public void iOpen(String pageName) {\n        if (pageName.startsWith(\"http\")) {\n            WebPage.openUrl(pageName);\n            return;\n        }\n        getPage(pageName).shouldBeOpened();\n    }",
+    "generated_code": "@Given(\"^I open \\\\\\\"([^\\\\\\\"]*)\\\\\\\"(?: page|)$\")\npublic void iOpen(String pageName) {\n    getPage(pageName).shouldBeOpened();\n}",
+    "explanation": "Used the project's existing pattern: resolve the logical page name via getPage(pageName) and call shouldBeOpened() which navigates/waits and sets the current page context. The step annotation matches the project's regex for optional \"page\" suffix.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step correctly calls getPage(pageName).shouldBeOpened() for named pages, matching the main intent for non-URL page names. However it omits the special-case behavior in the ground truth that opens a full URL (pageName starting with \"http\") via WebPage.openUrl(pageName). That means it will fail for Gherkin steps that pass a URL string. A small fix (add the startsWith(\"http\") branch and call WebPage.openUrl) would make it exact."
+  },
+  {
+    "step": "And the \"Multi Dropdown\" css \"font-family\" matches to \"(.*)sans-serif\"",
+    "step_definition_id": 494,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" css \\\\\"([^\\\\\"]*)\\\\\" matches to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void cssMatchRegex(String name, String css, String regex) {\n        isAssert(name).css(css, matchesPattern(regex));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" css \\\\\\\"([^\\\\\\\"]*)\\\\\\\" matches to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void cssMatches(String name, String css, String regex) {\n    isAssert(name).css(css, matchesPattern(regex));\n}",
+    "explanation": "Reused the project's existing pattern of using isAssert(name).css(...) for CSS assertions and matchesPattern(regex) for regex matching (consistent with other \"matches to\" step implementations). The step annotation pattern follows the project's Gherkin-to-step conventions so it will match the provided step.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match: the generated step uses the same Cucumber annotation pattern and invokes isAssert(name).css(css, matchesPattern(regex)) just like the ground-truth. Only the Java method name differs, which does not affect behavior. No missing or incorrect behavior."
+  },
+  {
+    "step": "Then the \"Github Link\" reference equals to \"https://github.com/jdi-testing\"",
+    "step_definition_id": 527,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" reference equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void refEquals(String name, String expectedText) {\n        link(name).is().ref(equalTo(expectedText));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" reference equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void refEquals(String name, String expectedRef) {\n    link(name).is().ref(equalTo(expectedRef));\n}",
+    "explanation": "Used existing project patterns found by the retriever (link(...).is().ref(...) and equalTo(...) for exact equality). The step annotation and regex follow the same style as other LinkSteps in the codebase to ensure consistent matching and reuse of the link(...) helper and Hamcrest equalTo matcher for an exact href comparison.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step method is functionally identical to the ground truth. The annotation regex differences are only escaping style but equivalent, and the only change is the parameter name (expectedRef vs expectedText) which is used consistently. It correctly calls link(name).is().ref(equalTo(...)) so it fully implements the Gherkin step."
+  },
+  {
+    "step": "Then the page scrolled by \"10\" px down",
+    "step_definition_id": 597,
+    "ground_truth_code": "    @Then(\"^the page scrolled by \\\\\"([0-9]+)\\\\\" px down$\")\n    public void pageScrolledDown(int y) {\n        int execResult = getInt(jsExecute(\"return window.scrollY;\"));\n        assertThat(execResult, greaterThan(SCROLLY + y-2));\n        assertThat(execResult, lessThan(SCROLLY + y+1));\n    }",
+    "generated_code": "@Then(\"^the page scrolled by \\\\\\\"([0-9]+)\\\\\\\" px down$\")\npublic void pageScrolledByPxDown(int y) {\n    int execResult = getInt(jsExecute(\"return Math.ceil(window.scrollY);\"));\n    assertThat(execResult, greaterThan(SCROLLY + y - 2));\n    assertThat(execResult, lessThan(SCROLLY + y + 1));\n}",
+    "explanation": "Reused the project's existing pattern: read vertical scroll with jsExecute(Math.ceil(window.scrollY)), convert via getInt, and compare against a previously stored baseline SCROLLY with a small tolerance (as seen in similar right/left examples). The regex matches the numeric px argument from the step.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the intent (reads window.scrollY and asserts it moved roughly by y) and keeps the same tolerance bounds, but it changes the rounding: it uses Math.ceil(window.scrollY) instead of the raw value (as in the ground truth's getInt(jsExecute(...))). That can cause off-by-one failures when scrollY has a fractional part (e.g. scrollY = SCROLLY + y + 0.9 -> Math.ceil yields SCROLLY + y + 1 and the strict lessThan(SCROLLY + y + 1) will fail). This is a minor but important semantic difference that can produce flaky/incorrect test results. Recommend using the raw value or consistent rounding/truncation (e.g., Math.floor or cast) to match the original behavior."
+  },
+  {
+    "step": "Then the \"Github Link\" alt text contains \"JDI\"",
+    "step_definition_id": 531,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" alt text contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void altContains(String name, String expectedText) {\n        link(name).is().alt(containsString(expectedText));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" alt text contains \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void altTextContains(String name, String value) {\n    link(name).has().alt(containsString(value));\n}",
+    "explanation": "Used the project's existing patterns: locate the element with link(name) and assert its alt attribute contains the substring using Hamcrest containsString, matching the project's step-regex and assertion style.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated step implements the same semantics: it captures the two parameters, locates the link by name and asserts its alt text contains the expected substring. The difference in method name and parameter name is harmless, and using has() instead of is() is functionally equivalent for asserting properties. No missing or incorrect behavior."
+  },
+  {
+    "step": "When click with JS on \"Red Button\"",
+    "step_definition_id": 444,
+    "ground_truth_code": "    @When(\"^(?:I |)click with JS on \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void jsClick(String name) {\n        getUI(name, HasClick.class).click(JS);\n    }",
+    "generated_code": "@When(\"^(?:I |)click with JS on \\\"([^\\\"]*)\\\"$\")\npublic void clickWithJS(String name) {\n    uiAssert(name).displayed();\n    jsExecute(\"arguments[0].click();\", getUI(name, IClickable.class));\n}",
+    "explanation": "Reused project patterns found via the retriever: resolve the named UI element with getUI(name, IClickable.class), wait for it with uiAssert(name).displayed(), and execute JavaScript using the existing jsExecute helper (arguments[0].click()). The step annotation follows existing optional \"I \" prefix conventions.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match: The generated step captures the main intent—performing a JavaScript click on the named UI element—and the step regex matches. However it diverges from the ground-truth API usage: the original calls getUI(name, HasClick.class).click(JS) (which encapsulates click behavior), while the generated code uses getUI(name, IClickable.class) and directly calls jsExecute(\"arguments[0].click();\", ...). That may be acceptable if IClickable and jsExecute accept the same types, but it risks a type/API mismatch (HasClick vs IClickable) and passing a wrapper rather than the underlying WebElement to jsExecute. The generated code also adds an extra uiAssert(name).displayed() check (harmless but different behavior). These differences mean minor edits or verification of APIs are likely needed for correctness."
+  },
+  {
+    "step": "And the \"Html5 Page.Colors\" does not contain \"Yellow\" enabled radio button",
+    "step_definition_id": 560,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" does not contain \\\\\"([^\\\\\"]*)\\\\\" enabled radio button$\")\n    public void theDoesNotContainEnabledRadioButton(String name, String value) {\n        radioButtons(name).is().enabled(not(hasItem(value)));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" does not contain \\\"([^\\\"]*)\\\" enabled radio button$\")\npublic void theDoesNotContainEnabledRadioButton(String name, String value) {\n    radioButtons(name).is().enabled(not(hasItem(value)));\n}",
+    "explanation": "Reused the existing radioButtons(name) accessor and the pattern from other radio-related step defs. Implemented the negative check by asserting enabled(not(hasItem(value))) so the step passes when no enabled radio with the given label exists (either absent or disabled).",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Generated code is identical to the ground-truth implementation. It correctly expresses that the named radio button group does not contain an enabled radio button with the given value using radioButtons(name).is().enabled(not(hasItem(value))). No behavior is missing or incorrect."
+  },
+  {
+    "step": "Then the \"Pirate\" in \"Dress Code\" is selected",
+    "step_definition_id": 517,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\" is selected$\")\n    public void theInIsSelected(String textValue, String name) {\n        dropdown(name).is().selected(textValue);\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" in \\\"([^\\\"]*)\\\" is selected$\")\npublic void theOptionInFieldIsSelected(String option, String field) {\n    selectAssert(field).selected(option);\n}",
+    "explanation": "I followed existing project patterns discovered via the retriever: use a regex that captures option then field, and delegate verification to the reusable selectAssert(name).selected(value) helper which encapsulates lookup, waiting and assertion. This keeps the step concise and consistent with other step definitions.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step matches the Gherkin pattern and correctly maps parameters (option -> \"Pirate\", field -> \"Dress Code\"). It performs the asserted check that a given option is selected in the specified field via selectAssert(field).selected(option), which is semantically equivalent to the ground-truth dropdown(...).is().selected(...). No behavior is missing or incorrect."
+  },
+  {
+    "step": "Then the \"Github Link\" alt text equals to \"Github JDI Link\"",
+    "step_definition_id": 530,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" alt text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void altEquals(String name, String expectedText) {\n        link(name).is().alt(equalTo(expectedText));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" alt text equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void altTextEquals(String name, String expected) {\n    isAssert(name).attr(\"alt\", expected);\n}",
+    "explanation": "Used the project’s existing generic attribute assertion helper isAssert(name).attr(attrName, value) (found in repository examples). This reuses established page-object / assertion DSL to check the element's alt attribute exactly equals the expected string, keeping the step concise and consistent with existing steps.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step implements the same semantics as the ground truth: it matches the same step regex, takes the same parameters, and asserts that the element’s alt attribute equals the expected text. The difference is only an API-level helper (isAssert(name).attr(\"alt\", expected) vs link(name).is().alt(equalTo(...))) but both perform an equality assertion on the alt attribute. No behavior is missing or incorrect."
+  },
+  {
+    "step": "Then the Alert text equals to \"Red button\"",
+    "step_definition_id": 507,
+    "ground_truth_code": "    public void alertTextEquals(String alertText) {\n        validateAndAcceptAlert(is(alertText));\n    }\n\n    @Then(\"^the Alert text contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void alertTextContains(String alertText) {",
+    "generated_code": "@Then(\"^the Alert text equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void alertTextEquals(String alertText) {\n    validateAndAcceptAlert(equalTo(alertText));\n}",
+    "explanation": "Used existing project patterns found via the retriever: alert steps call validateAndAcceptAlert(...) and supply a Hamcrest matcher (examples used containsString(...) and matchesPattern(...)). For exact equality I used equalTo(alertText) so the step will assert the alert text equals the provided string (case-sensitive) and then accept the alert.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step correctly implements the intended behavior. It calls validateAndAcceptAlert with a Hamcrest matcher that requires exact equality (equalTo(alertText)), which is semantically equivalent to the original is(alertText). The step annotation pattern matches the Gherkin step. No behavior is missing or incorrect."
+  },
+  {
+    "step": "Then the Alert text matches to \"\\w{3} \\w{6}\"",
+    "step_definition_id": 509,
+    "ground_truth_code": "    @Then(\"^the Alert text matches to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void alertTextMatches(String alertText) {\n        validateAndAcceptAlert(matchesPattern(alertText));\n    }",
+    "generated_code": "@Then(\"^the Alert text matches to \\\"([^\\\"]*)\\\"$\")\npublic void alertTextMatchesTo(String regex) {\n    validateAndAcceptAlert(matchesPattern(regex));\n}",
+    "explanation": "Reused the project's existing validateAndAcceptAlert helper (seen in repository examples) and Hamcrest's matchesPattern to perform a full-match regex assertion on the alert text, then accept the alert—consistent with other alert step implementations.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step correctly implements the intended behavior. The annotation pattern is equivalent to the ground truth, the method accepts the regex argument and calls validateAndAcceptAlert(matchesPattern(...)) just like the original. Only minor differences are method and parameter names, which do not affect semantics or functionality."
+  },
+  {
+    "step": "And the \"Weather\" values has item \"Sunny\"",
+    "step_definition_id": 551,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" values has item \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void theValuesHasItem(String name, String value) {\n        selectAssert(name).values(hasItem(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" values has item \\\"([^\\\"]*)\\\"$\")\npublic void theValuesHasItem(String name, String item) {\n    selectAssert(name).values(hasItem(item));\n}",
+    "explanation": "Used the project's existing fluent assertion pattern (selectAssert(...).values(hasItem(...))) found in retrieved examples. Chose a @Then regex matching the phrase after the leading conjunction and used Hamcrest hasItem to assert the item's presence, mirroring project idioms.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match: the generated step definition uses the same regex, calls selectAssert(name).values(hasItem(...)), and correctly asserts the presence of the given item. The different parameter name (item vs value) is inconsequential. No missing or incorrect behavior."
+  },
+  {
+    "step": "Then the \"Your Name\" css \"font-size\" equals to \"14px\"",
+    "step_definition_id": 475,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" css \\\\\"([^\\\\\"]*)\\\\\" equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void cssEquals(String name, String attrName, String cssValue) {\n        isAssert(name).css(attrName, cssValue);\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" css \\\"([^\\\"]*)\\\" equals to \\\"([^\\\"]*)\\\"$\")\npublic void cssEquals(String name, String css, String cssValue) {\n    isAssert(name).css(css, org.hamcrest.Matchers.equalTo(cssValue));\n}",
+    "explanation": "I reused the project's existing assertion helper pattern (isAssert(name).css(...)) shown in similar step definitions (css contains, css matches) and applied a Hamcrest equalTo matcher for exact equality. This keeps consistency with the project's style and supports both logical element names and raw selectors as used elsewhere.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the main intent: it asserts that the named element’s CSS property equals the expected value. However it passes a Hamcrest Matcher (org.hamcrest.Matchers.equalTo(cssValue)) instead of the plain String used in the ground-truth code. If isAssert(name).css(...) only has the String-valued overload shown in the ground truth, this will not compile or work. If there is an overload that accepts a Matcher, the code is fine. Other than that, parameter naming is irrelevant. A small fix (pass cssValue directly or use the correct overload) would make this an exact match."
+  },
+  {
+    "step": "And the \"Red Button\" attribute \"type\" equals to \"button\"",
+    "step_definition_id": 472,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" attribute \\\\\"([^\\\\\"]*)\\\\\" equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void attributeEquals(String name, String attrName, String attrValue) {\n        isAssert(name).attr(attrName, attrValue);\n    }",
+    "generated_code": "@And(\"^the \\\"([^\\\"]*)\\\" attribute \\\"([^\\\"]*)\\\" equals to \\\"([^\\\"]*)\\\"$\")\npublic void attributeEquals(String name, String attrName, String attrValue) {\n    isAssert(name).attr(attrName, attrValue);\n}",
+    "explanation": "Reused the project's existing pattern: isAssert(name).attr(attrName, expected) for attribute equality checks. The step annotation uses a regex matching the Gherkin phrasing (the \"<element>\" attribute \"<attr>\" equals to \"<value>\") to bind the three parameters.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code implements the step semantics exactly: the regex captures the same three groups and the method body calls isAssert(name).attr(attrName, attrValue) identical to the ground truth. Using @And instead of @Then is acceptable as a Cucumber step annotation alias, so there is no functional difference."
+  },
+  {
+    "step": "Then the \"Height\" number selector min is \"0.3\"",
+    "step_definition_id": 539,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector min is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void getMin(String name, String value) {\n        numberSelector(name).has().min(is(Double.valueOf((value))));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" number selector min is \\\"([^\\\"]*)\\\"$\")\npublic void getMin(String name, String value) {\n    numberSelector(name).has().min(is(Double.valueOf(value)));\n}",
+    "explanation": "Follows existing project patterns: number selector assertions use numberSelector(name).has().max(...) for max, so min is implemented analogously using .has().min(...) and Hamcrest is(Double.valueOf(value)) for numeric equality. The step regex matches the given Gherkin step signature.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated code is functionally identical to the ground truth. It uses the same step pattern, method signature, and asserts the min via numberSelector(name).has().min(is(Double.valueOf(value))). The minor difference in extra parentheses in the ground truth is irrelevant. No missing or incorrect behavior."
+  },
+  {
+    "step": "And the \"Multi Dropdown\" css \"font-family\" contains \"Source Sans Pro\"",
+    "step_definition_id": 476,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" css \\\\\"([^\\\\\"]*)\\\\\" contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void cssContains(String name, String css, String cssValue) {\n        isAssert(name).css(css, containsString(cssValue));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" css \\\"([^\\\"]*)\\\" contains \\\"([^\\\"]*)\\\"$\")\npublic void cssContains(String name, String cssProperty, String expectedValue) {\n    isAssert(name).css(cssProperty, containsString(expectedValue));\n}",
+    "explanation": "Follows existing project patterns (seen in repository) that delegate CSS assertions to isAssert(name).css(...). Uses a regex capturing three quoted arguments and the Hamcrest containsString matcher to verify the css property contains the expected substring.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match: the generated step uses the same regex and calls isAssert(name).css(...) with containsString(expectedValue). Only parameter names differ; behavior and intent are fully preserved and correct."
+  },
+  {
+    "step": "Then the \"Accept Conditions\" is selected",
+    "step_definition_id": 464,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" is selected$\")\n    public void isSelected(String name) {\n        selectedAssert(name).selected();\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" is selected$\")\npublic void isSelected(String name) {\n    selectedAssert(name).selected();\n}",
+    "explanation": "Reused the project's selected/deselected pattern found by the retriever. The code mirrors the existing 'the \"MyCheckbox\" is deselected' step (which calls selectedAssert(name).deselected()), so this implements the positive assertion using selectedAssert(name).selected() and matches the step text via the same regex style.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code is semantically identical to the ground truth: same step regex (escaping differences are equivalent in Java string literals), same method signature, and the same call to selectedAssert(name).selected(). It correctly implements the Gherkin step."
+  },
+  {
+    "step": "When click on \"Red Button\"",
+    "step_definition_id": 439,
+    "ground_truth_code": "    @When(\"^(?:I |)click on \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void click(String name) {\n        getUI(name, IClickable.class).click();\n    }",
+    "generated_code": "@When(\"^(?:I |)click on \\\"([^\\\"]*)\\\"$\")\npublic void click(String name) {\n    getUI(name, HasClick.class).click();\n}",
+    "explanation": "Used the project's established pattern (found via retriever) of resolving UI elements with getUI(name, HasClick.class) and invoking click(). The step regex accepts an optional leading \"I \". Waiting/clickability is delegated to the UI wrapper (consistent with existing step implementations).",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the main intent — it resolves a UI element by name and calls click() — so behaviorally it matches the Gherkin step. However it uses HasClick.class instead of the expected IClickable.class from the ground truth. That difference in API/type is likely to cause a compile-time mismatch or be semantically incorrect in this codebase. This is a small but important deviation that would require a one-line fix to use the correct interface, so it is a partial match."
+  },
+  {
+    "step": "And the \"Height\" number selector value less or equal to \"2.5\"",
+    "step_definition_id": 543,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector value less or equal to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void numberLessThanOrEqual(String name, String value) {\n        numberSelector(name).is().number(lessThanOrEqualTo(Double.valueOf(value)));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" number selector value less or equal to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void numberLessOrEqualTo(String name, String value) {\n    numberSelector(name).is().number(lessThanOrEqualTo(Double.valueOf(value)));\n}",
+    "explanation": "Reuses existing project patterns: locate control with numberSelector(name), parse numeric string via Double.valueOf(value), and assert using Hamcrest lessThanOrEqualTo matcher (consistent with other number selector step-defs).",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated code implements the exact same behavior as the ground truth: the annotation/regex matches the Gherkin step, and it calls numberSelector(name).is().number(lessThanOrEqualTo(Double.valueOf(value))). The only difference is the Java method name (numberLessOrEqualTo vs numberLessThanOrEqual), which does not affect Cucumber binding. No missing or incorrect behavior."
+  },
+  {
+    "step": "Then the \"Logout\" is hidden",
+    "step_definition_id": 498,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" is hidden$\")\n    public void isHidden(String name) {\n        uiAssert(name).hidden();\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" is hidden$\")\npublic void isHidden(String name) {\n    uiAssert(name).notAppear();\n}",
+    "explanation": "Reused the project's existing negative-visibility pattern (uiAssert(...).notAppear()) because the codebase does not contain a dedicated \"hidden\" assertion. This keeps the implementation consistent with other steps like \"does not appear\" and \"disappear\" shown in the repository.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated step uses uiAssert(name).notAppear() instead of the intended uiAssert(name).hidden(). These have different semantics: 'hidden' typically asserts the element exists but is hidden (e.g., CSS visibility/display), whereas 'notAppear' implies the element does not appear/present or is not visible at all. This will produce incorrect behavior when the element is present but hidden (false negative) or vice versa. The method signature/regex is fine; the assertion call is wrong. Fix: call uiAssert(name).hidden()."
+  },
+  {
+    "step": "And the \"Html5 Page.Colors\" contains \"Yellow\" radio button",
+    "step_definition_id": 558,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" contains \\\\\"([^\\\\\"]*)\\\\\" radio button$\")\n    public void theContainsRadioButton(String name, String value) {\n        radioButtons(name).is().values(hasItem(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" contains \\\"([^\\\"]*)\\\" radio button$\")\npublic void theContainsRadioButton(String name, String value) {\n    java.util.List<String> items = radioButtons(name).values();\n    org.hamcrest.MatcherAssert.assertThat(items, org.hamcrest.Matchers.hasItem(value));\n}",
+    "explanation": "I reused the project's radioButtons(name) accessor (found by the BDD retriever) and checked the control's listed values directly. This approach asserts presence without assuming enabled/disabled state, and uses a fully-qualified Hamcrest assertion to avoid needing imports.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated code performs the same semantic check as the ground truth: it retrieves the radio button values for the given name and asserts that the expected value is present using Hamcrest hasItem. The step annotation and parameters match. The only difference is using an explicit List and MatcherAssert rather than the fluent .is().values(hasItem(...)) call, but behavior is equivalent. No missing or incorrect behavior."
+  },
+  {
+    "step": "Then the \"Red Button\" text equals to \"Big Red Button-Input\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" text equals to \\\"([^\\\"]*)\\\"$\")\npublic void labelTextEquals(String name, String value) {\n    label(name).has().text(is(value));\n}",
+    "explanation": "Reused project's established pattern for label checks: label(name).has().text(...) and selected Hamcrest is(...) matcher for exact equality as shown in existing examples (consistent with alert and label step implementations). This keeps the step concise and aligned with the codebase.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step correctly implements the intended semantics: it matches the provided Gherkin text (the regex corresponds to 'the \"X\" text equals to \"Y\"') and asserts the label text equals the expected value. Using label(name).has().text(is(value)) is functionally equivalent to getUI(name, HasLabel.class).label().has().text(equalTo(value)) (is(...) wraps equalTo(...)). No missing behavior or incorrect logic detected."
+  },
+  {
+    "step": "Then the page scrolled by \"5\" px right",
+    "step_definition_id": 598,
+    "ground_truth_code": "    @Then(\"^the page scrolled by \\\\\"([0-9]+)\\\\\" px right$\")\n    public void pageScrolledRight(int x) {\n        int execResult = getInt(jsExecute(\"return Math.ceil(window.scrollX);\"));\n        assertThat(execResult, greaterThan(SCROLLX + x-2));\n        assertThat(execResult, lessThan(SCROLLX + x+1));\n    }",
+    "generated_code": "@Then(\"^the page scrolled by \\\"([^\\\"]*)\\\" px right$\")\npublic void pageScrolledByPxRight(int expectedPx) {\n    Object prevObj = ScenarioContext.getCurrent().get(\"SCROLL_X\");\n    int prev = prevObj == null ? 0 : ((Number) prevObj).intValue();\n    int current = getInt(jsExecute(\"return (typeof window.pageXOffset !== 'undefined') ? window.pageXOffset : (document.documentElement || document.body.parentNode || document.body).scrollLeft;\"));\n    int delta = current - prev;\n    org.junit.Assert.assertEquals(\"Horizontal scroll delta mismatch (to the right)\", expectedPx, delta);\n}",
+    "explanation": "I used the project's existing patterns: read the previously stored horizontal scroll (ScenarioContext key \"SCROLL_X\"), obtain the current scroll via jsExecute with a robust JS expression, compute delta = current - previous (positive = right), and assert equality with the expected px. This mirrors the repo examples that use getInt/jsExecute and ScenarioContext storage; I used an exact equality assertion for clarity (can be relaxed with a tolerance if needed).",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match: The generated step captures the main intent — it reads a previous horizontal scroll value, obtains the current scroll X, computes the delta and asserts that it moved by the expected number of pixels to the right. However there are important semantic differences from the ground-truth behavior that reduce reliability:\n\n- Tolerance/rounding: The ground-truth code uses Math.ceil(window.scrollX) and allows a tolerance window (greaterThan SCROLLX + x - 2 and lessThan SCROLLX + x + 1). The generated code asserts exact equality of delta to expectedPx, making the check brittle and likely to fail due to fractional values, rounding, or minor browser differences.\n- Source of previous value: The generated code reads ScenarioContext.getCurrent().get(\"SCROLL_X\"); the ground truth references SCROLLX (a different identifier). If the test suite stores the original scroll under a different key/name, this will break. Falling back to 0 when null may mask missing setup and produce wrong assertions.\n- JS read: The generated JS uses pageXOffset/scrollLeft fallbacks instead of window.scrollX — this is generally fine, but may yield integer vs fractional differences compared to Math.ceil(window.scrollX) used in ground truth.\n\nWith small edits (use same stored key, apply Math.ceil or tolerant bounds rather than exact equality, and/or mirror the ground-truth tolerance), the generated code would be acceptable."
+  },
+  {
+    "step": "Then the \"Multi Dropdown\" contains items:\n| Disabled | Wood | Steam | Electro | Metalic |",
+    "step_definition_id": 555,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" contains items:$\")\n    public void theContainsItems(String name, DataTable values) {\n        selectAssert(name).values(containsInAnyOrder(values.values().toArray(new String[0])));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" contains items:$\")\npublic void theContainsItems(String name, DataTable values) {\n    selectAssert(name).values(equalTo(values.values()));\n}",
+    "explanation": "I used the project's existing selectAssert(...) fluent assertion pattern and a Hamcrest equality matcher to verify the dropdown's items exactly match the DataTable (content and order). The step annotation pattern follows the project's convention for quoting element names and handling a following table (DataTable). This keeps the implementation consistent with other step defs found in the codebase.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Incorrect semantics: the generated code uses equalTo(values.values()), which enforces exact equality (including order and exact collection type), whereas the ground-truth uses containsInAnyOrder(...) to assert the presence of the items regardless of order. This changes the step meaning. Additionally, the ground-truth converts the DataTable to a String[] varargs for containsInAnyOrder; the generated code passes the raw DataTable values which may be the wrong type for the assertion and could cause a compile/runtime mismatch. Overall this fails to implement the intended \"contains items\" semantics."
+  },
+  {
+    "step": "Then the \"Metals & Colors\" in \"Left Menu\" menu is selected",
+    "step_definition_id": 536,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\" menu is selected$\")\n    public void isSelected(String value, String name) {\n        menu(name).is().selected(value);\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" in \\\"([^\\\"]*)\\\" menu is selected$\")\npublic void theInMenuIsSelected(String item, String menuName) {\n    dropdown(menuName).is().selected(item);\n}",
+    "explanation": "Reused the existing project pattern for \"the \"<item>\" in \"<menu>\" is selected\" which uses dropdown(name).is().selected(value). The retriever showed this implementation as a canonical, reusable assertion helper, so I used the same approach and adjusted the regex to include the literal word \"menu\" from the Gherkin step.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the main intent (assert that an item in a named menu is selected) and the regex and parameter mapping are fine. However it calls dropdown(menuName).is().selected(item) instead of menu(menuName).is().selected(item) as in the ground-truth code. That is likely using the wrong UI accessor/API (menu vs dropdown). This is a small/straightforward fix (replace dropdown(...) with menu(...)) so the implementation is a partial match and would be correct after that edit. If dropdown(...) is actually an alias for menu(...) in the project, then the code would be correct as-is."
+  },
+  {
+    "step": "Then the form \"Contact Form\" data equals to \"Roman Contacts\"",
+    "step_definition_id": 526,
+    "ground_truth_code": "    @Then(\"^the form \\\\\"([^\\\\\"]*)\\\\\" data equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void dataEquals(String name, String jsonName) {\n        getForm(name).check(getMapFromJson(jsonName, \"json.test.data\"));\n    }",
+    "generated_code": "@Then(\"^the form \\\\\\\"([^\\\\\\\"]*)\\\\\\\" data equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void dataEquals(String name, String jsonName) {\n    getForm(name).check(getMapFromJson(jsonName, \"json.test.data\"));\n}",
+    "explanation": "Matches project patterns: load expected data by name using getMapFromJson(..., \"json.test.data\") and delegate comparison to the form component via getForm(name).check(...). This follows existing step-definitions style (DataTable variant) and centralizes assertion/reporting in the Form.check implementation.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated code is functionally identical to the ground truth: the step regex, method signature, and body (calling getForm(name).check(getMapFromJson(jsonName, \"json.test.data\"))) match exactly. It implements the Gherkin step semantics correctly with no missing or incorrect behavior."
+  },
+  {
+    "step": "Then the \"Disabled Button\" is disabled",
+    "step_definition_id": 496,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" is disabled$\")\n    public void isDisabled(String name) {\n        uiAssert(name).disabled();\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" is disabled$\")\npublic void isDisabled(String name) {\n    uiAssert(name).disabled();\n}",
+    "explanation": "Reused the project's existing uiAssert(...) pattern (seen in the 'is enabled' step). This delegates element lookup and disabled-state assertion to the framework's helper, matching repository style and providing consistent reporting and locator handling.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Generated code is semantically identical to the ground truth. The annotation regex uses an equivalent escaping style, the method signature and body match exactly, and it correctly calls uiAssert(name).disabled(). No behavior is missing or incorrect."
+  },
+  {
+    "step": "Then the lines in the \"Text Area\" are equal\n| test 111 11 1 |\n| test2 |\n| test 3 |",
+    "step_definition_id": 603,
+    "ground_truth_code": "    @Then(\"^the lines in the \\\\\"([^\\\\\"]*)\\\\\" are equal$\")\n    public void linesInTextAreaAreEqual(String name, DataTable providedLines) {\n        List<String> fixedLines = providedLines.values().stream().map(s -> {\n            if (s == null) {\n                return \"\";\n            } else {\n                return s;\n            }\n        }).collect(Collectors.toList());\n        textArea(name).has().lines(fixedLines);\n    }",
+    "generated_code": "@Then(\"^the lines in the \\\"([^\"]*)\\\" are equal$\")\npublic void theLinesInTheAreEqual(String name, java.util.List<String> expectedLines) {\n    String text = textArea(name).getText();\n    String normalized = text == null ? \"\" : text.replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\");\n    java.util.List<String> actualLines = java.util.Arrays.asList(normalized.split(\"\\\\n\", -1));\n    org.junit.Assert.assertEquals(expectedLines, actualLines);\n}",
+    "explanation": "Used DataTable -> java.util.List<String> parameter to receive expected lines (single-column table). Read the textarea text via textArea(name).getText(), normalized CR/CRLF to LF, split with limit -1 to preserve empty/trailing lines, and compared lists with JUnit assertEquals for exact, ordered equality.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step correctly implements the intended behavior: it retrieves the text area content, normalizes CR/LF to LF, splits into lines (using split(\"\\\\n\", -1) to preserve trailing empty lines), and asserts equality with the expected lines provided by the Gherkin table. This mirrors the ground-truth intent of comparing line-by-line content. The only minor difference is the ground-truth code maps null table entries to empty strings, but Cucumber will supply a List<String> for the table rows in normal cases, so this is functionally equivalent. Overall the implementation is correct and usable."
+  },
+  {
+    "step": "Then the \"Html5 Page.Colors\" consists of next values:\n| Red | Green | Blue | Yellow |",
+    "step_definition_id": 557,
+    "ground_truth_code": "    public void theConsistOfNextValues(String name, DataTable values) {\n        radioButtons(name).has().values(values.values());\n    }\n\n    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" contains \\\\\"([^\\\\\"]*)\\\\\" radio button$\")\n    public void theContainsRadioButton(String name, String value) {",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" consists of next values:$\")\npublic void theConsistsOfNextValues(String name, DataTable values) {\n    selectAssert(name).values(containsInAnyOrder(values.values().toArray(new String[0])));\n}",
+    "explanation": "Used the project's existing pattern: convert the Cucumber DataTable to a String[] via values.values().toArray(...) and assert an order-insensitive exact match with Hamcrest's containsInAnyOrder. This mirrors other step-defs in the codebase (reusable selectAssert(...).values(...)) so it integrates with the current control-assertion APIs. Trim/normalization can be added if needed before comparing.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Incorrect component and assertion shape. The ground-truth uses radioButtons(name).has().values(...) — i.e. asserting values of a radio-button group. The generated code calls selectAssert(name) (a select control assertion) which targets a different UI element. It also passes a Hamcrest matcher (containsInAnyOrder(...)) into values(...), whereas the original API expects the actual list/array of values (not a matcher). Using containsInAnyOrder changes semantics (order-insensitive) and may not match the expected API types. These differences mean the generated glue will not correctly implement the step without non-trivial edits. Recommended fix: call radioButtons(name).has().values(values.values()) or adapt to the actual project API to pass the String[]/List<String> directly."
+  },
+  {
+    "step": "Then the current page url is \"https://github.com/jdi-testing\"",
+    "step_definition_id": 503,
+    "ground_truth_code": "    @Then(\"^the current page url is \\\\\"(.*?)\\\\\"$\")\n    public void urlIs(String expectedUrl) {\n        assertThat(expectedUrl, is(getUrl()));\n    }",
+    "generated_code": "@Then(\"^the current page url is \\\"([^\\\"]*)\\\"$\")\npublic void currentPageUrlIs(String url) {\n    String current = WebPage.getUrl();\n    String expected = url;\n    if (current != null && current.endsWith(\"/\")) {\n        current = current.substring(0, current.length() - 1);\n    }\n    if (expected != null && expected.endsWith(\"/\")) {\n        expected = expected.substring(0, expected.length() - 1);\n    }\n    org.testng.Assert.assertEquals(current, expected, \"Current page URL does not match\");\n}",
+    "explanation": "Reused project pattern WebPage.getUrl() to obtain the current browser URL (per retrieved examples). To avoid false negatives from trailing slashes I normalize both actual and expected by trimming a trailing '/'. I used org.testng.Assert.assertEquals to make the step fail the scenario on mismatch.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated step correctly retrieves the current URL, compares it to the expected value, and includes sensible trailing-slash normalization (a harmless/beneficial enhancement). It uses a valid project API (WebPage.getUrl()), handles nulls safely for trimming, and asserts equality (TestNG assert is acceptable instead of Hamcrest). No missing or incorrect behavior."
+  },
+  {
+    "step": "When input \"Input text\" in \"Your Name\"",
+    "step_definition_id": 445,
+    "ground_truth_code": "    @When(\"^(?:I |)input \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void inputText(String value, String name) {\n        input(name).input(value);\n    }",
+    "generated_code": "@When(\"^input \\\\\\\"([^\\\\\\\"]*)\\\\\\\" in \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void inputIn(String value, String name) {\n    input(name).setText(value);\n}",
+    "explanation": "Reused the project's page-object helper pattern (input(name).setText(value)) found in existing step definitions. setText overwrites existing content and triggers normal input behavior, matching the intended step semantics and keeping consistency with other steps in the codebase.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step correctly matches the provided Gherkin line and calls the input accessor with the same argument order, so it implements the intended behavior. The only differences are cosmetic/minor: the regex in the generated annotation does not include the optional leading \"I \" (which does not affect the given step text) and it calls setText(value) rather than input(value). Calling setText likely achieves the same effect (setting the field’s text) but is a different API method; if the project expects a simulated typing method named input(), that could be a behavioral difference. Overall this is a correct implementation for the given step with only minor API/annotation variations."
+  },
+  {
+    "step": "And the \"Ice Cream\" placeholder matches to \"(.*)cream\"",
+    "step_definition_id": 468,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" placeholder matches to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void placeholderMatchRegex(String name, String regex) {\n        isAssert(name).attr(\"placeholder\", matchesPattern(regex));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" placeholder matches to \\\"([^\\\"]*)\\$\")\npublic void placeholderMatchesTo(String name, String regex) {\n    isAssert(name).attr(\"placeholder\", matchesPattern(regex));\n}",
+    "explanation": "Used the project's existing pattern: locate element by name via isAssert(name), read its placeholder attribute with .attr(\"placeholder\", ...), and assert a regex match using matchesPattern(regex). Chose @Then annotation and a two-parameter step signature matching similar examples returned by the retriever.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The method body correctly performs the intended check (isAssert(name).attr(\"placeholder\", matchesPattern(regex))). However the generated Cucumber annotation is malformed: the regex string is missing the closing escaped quote and end anchor/closing quote, so it will either be a syntax error or will not match the Gherkin step. Because the step binding is incorrect, the glue will not be invoked. Small fix to the annotation (e.g. @Then(\"^the \\\"([^\\\"]*)\\\" placeholder matches to \\\"([^\\\"]*)\\\"$\") ) would make this correct."
+  },
+  {
+    "step": "Then the \"Birth Date\" min equals to \"1970-01-01\"",
+    "step_definition_id": 510,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" min equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void attributeMinEquals(String name, String date) {\n        dateTimeSelector(name).is().min(date);\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" min equals to \\\"([^\\\"]*)\\\"$\")\npublic void attributeMinEquals(String name, String date) {\n    dateTimeSelector(name).is().min(date);\n}",
+    "explanation": "Reused the existing DateTimeSelector pattern shown for the 'max' attribute: dateTimeSelector(name).is().max(date). For date inputs the symmetric .min(date) assertion fits and keeps consistency with project helpers.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Generated code is semantically identical to the ground-truth: the regex and method signature match the Gherkin step, and the implementation calls dateTimeSelector(name).is().min(date) as expected. No missing or incorrect behavior."
+  },
+  {
+    "step": "Then the \"Your Name\" is enabled",
+    "step_definition_id": 495,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" is enabled$\")\n    public void isEnabled(String name) {\n        uiAssert(name).enabled();\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" is enabled$\")\npublic void isEnabled(String name) {\n    uiAssert(name).enabled();\n}",
+    "explanation": "Matches the project's existing pattern (e.g., uiAssert(name).disabled()) so it resolves the element by logical name and asserts enabled state using the shared uiAssert helper.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code is functionally identical to the ground truth: the step regex, method signature, and body (uiAssert(name).enabled();) match exactly. The escape sequences in the annotation are equivalent, and the implementation correctly asserts the named element is enabled. No missing or incorrect behavior."
+  },
+  {
+    "step": "Then the \"Text Area\" columns count equals \"33\"",
+    "step_definition_id": 602,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" columns count equals \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void colsCountEquals(String name, int cols) {\n        textArea(name).is().colsCount(is(cols));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" columns count equals \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void columnsCountEquals(String name, int cols) {\n    isAssert(name).attr(\"cols\", String.valueOf(cols));\n}",
+    "explanation": "Reused the project's generic attribute-assertion pattern (isAssert(name).attr(...)) found in examples. The HTML textarea \"cols\" attribute is compared to the expected numeric value converted to a string, which matches existing style and keeps the step concise and robust.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step asserts that the element named by 'name' has a 'cols' attribute equal to the expected value, which captures the main intent of the Gherkin step. However it uses a generic attr(...) assertion on a stringified value rather than the textArea-specific colsCount(int) check from the ground truth (which uses an int/Hamcrest matcher). This difference may be acceptable in many test frameworks but could be semantically different (string vs int comparison) or rely on a different API (isAssert vs textArea). Minor edits may be needed to match the exact project API or ensure type-consistent comparison."
+  },
+  {
+    "step": "Then the \"Red Button\" attribute \"value\" contains \"Red\"",
+    "step_definition_id": 473,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" attribute \\\\\"([^\\\\\"]*)\\\\\" contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void attributeContains(String name, String attrName, String attrValue) {\n        isAssert(name).attr(attrName, containsString(attrValue));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" attribute \\\"([^\\\"]*)\\\" contains \\\"([^\\\"]*)\\\"$\")\npublic void attributeContains(String name, String attrName, String expected) {\n    isAssert(name).attr(attrName, containsString(expected));\n}",
+    "explanation": "Used the project's existing assertion API (isAssert(...).attr(...)) and Hamcrest containsString matcher, following nearby step-definition examples found in the repo. This keeps behavior consistent with other attribute checks and leverages the registry/page-object abstraction instead of directly using WebDriver.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated step signature and regex match the Gherkin, and the implementation calls isAssert(name).attr(attrName, containsString(expected)) which is semantically identical to the ground-truth (parameter renaming is irrelevant). Uses the same containsString matcher and encapsulates the intended assertion, so no changes needed."
+  },
+  {
+    "step": "When I select \"Weather\" disabled option \"Disabled\"",
+    "step_definition_id": 434,
+    "ground_truth_code": "    public void iSelectDisabled(String name, String option) {\n        try {\n            iCheckCheckBox(name, option);\n            fail(\"Select disabled should throw exception\");\n        } catch (Exception ignore) {}",
+    "generated_code": "@When(\"^(?:I |)select \\\"([^\\\"]*)\\\" disabled option \\\"([^\\\"]*)\\\"$\")\npublic void iSelectDisabledOption(String name, String value) {\n    checklist(name).is().disabled(hasItem(value));\n    try {\n        checklist(name).check(value);\n    } catch (Exception e) {\n        try {\n            getUI(name, HasClick.class).click(JS);\n        } catch (Exception ignored) { }\n    }\n}",
+    "explanation": "I reused project patterns discovered by the retriever: assert the option is disabled via checklist(name).is().disabled(hasItem(value)) and then attempt to check it with checklist(name).check(value). A JS click fallback (getUI(...).click(JS)) is included to mirror existing step-def patterns for forcing clicks when normal interactions fail. This follows the project's logical-name lookup and action/assertion conventions.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Mismatch: The ground-truth step expects an attempt to select the disabled option to throw an exception (and fails the test if no exception occurs). The generated code only asserts the option is listed as disabled, then attempts to check it. It catches exceptions and even tries a fallback JS click, swallowing errors rather than treating an exception as the expected outcome. Consequently it does not enforce that selecting a disabled option fails — it may succeed (or silently retry), which contradicts the intended behavior. Minor positive: it does verify the option is disabled, but the core semantics (expecting and asserting an exception) are missing. Suggested fix: attempt the selection and call fail() if no exception is thrown, or use an assertThrows pattern."
+  },
+  {
+    "step": "And accept alert",
+    "step_definition_id": 505,
+    "ground_truth_code": "    public void accept() {\n        acceptAlert();\n    }\n\n    @When(\"^(?:I |)dismiss alert\")\n    public void dismiss() {",
+    "generated_code": "@When(\"^(?:I |)accept alert\")\npublic void accept() {\n    acceptAlert();\n}",
+    "explanation": "I matched the project's existing style (using an optional leading \"I \") and kept the step definition thin by delegating to a shared helper acceptAlert(). This follows the repo pattern (e.g., dismissAlert()/validateAndAcceptAlert()) so waiting, timeout handling, and alert acceptance remain centralized and consistent.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated method calls acceptAlert() as in the ground truth and the @When regex correctly matches the step text (allowing optional leading \"I \"). Cucumber ignores the Gherkin keyword (And), so this implementation will correctly handle the step with no missing behavior."
+  },
+  {
+    "step": "Given I open \"Html5 Page\"",
+    "step_definition_id": 435,
+    "ground_truth_code": "    public void iMOpenSite() {\n        openUrl(getDomain());\n    }\n\n    @Given(\"^I open \\\\\"([^\\\\\"]*)\\\\\"(?: page|)$\")\n    public void iOpen(String pageName) {",
+    "generated_code": "@Given(\"^I open \\\\\\\"([^\\\\\\\"]*)\\\\\\\"(?: page|)$\")\npublic void iOpen(String pageName) {\n    if (pageName.startsWith(\"http\")) {\n        WebPage.openUrl(pageName);\n        return;\n    }\n    getPage(pageName).shouldBeOpened();\n}",
+    "explanation": "Reused the project's existing pattern: if the string is a full URL (starts with \"http\") call WebPage.openUrl(url); otherwise resolve a named page with getPage(pageName) and delegate loading/waiting to its shouldBeOpened() method. This matches other step implementations in the codebase and keeps responsibility in page objects.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step definition correctly matches the regex and handles the case when the argument is a full URL (opens it). However it uses getPage(pageName).shouldBeOpened() which appears to assert/verify that a page is open rather than performing the navigation implied by the step text (“I open …”). The ground-truth behavior implies navigation (e.g., calling an openUrl/open on a page), not merely checking state. Also the generated code introduces a WebPage.openUrl call and a direct startsWith(\"http\") heuristic which may be acceptable but differs from the ground-truth use of openUrl(getDomain()). Minor edits (call getPage(pageName).open() or similar) would be needed to make it correct."
+  },
+  {
+    "step": "And the \"Html5 Page.Colors\" contains next enabled values:\n| Green | Blue |",
+    "step_definition_id": 561,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" contains next enabled values:$\")\n    public void theContainsNextValues(String name, DataTable values) {\n        for (String string : values.values()) {\n            radioButtons(name).is().enabled(hasItem(string));\n        }\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" contains next enabled values:$\")\npublic void theContainsNextEnabledValues(String name, DataTable values) {\n    selectAssert(name).enabled(hasItems(values.values().toArray(new String[0])));\n}",
+    "explanation": "Aligned with existing project patterns (found via BDD retriever): convert the DataTable to a String[] and reuse selectAssert(name).enabled(...) with Hamcrest hasItems(...) to assert that the named control contains the listed enabled options. This mirrors the MultiDropDownSteps approach for enabled-item checks.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated code captures the intent of asserting that the given values are enabled (using hasItems with the DataTable values array is acceptable and more concise). However it uses selectAssert(name) instead of the radioButtons(name) API used in the ground-truth, which likely targets a different control type and therefore is incorrect for this step. Also the ground truth asserts each value individually via hasItem, while the generated code asserts them all at once — functionally fine if the API supports enabled(hasItems(...)). Fixing the control API (use radioButtons(name) or the correct project assertion helper) would make this an exact match."
+  },
+  {
+    "step": "Given I should be logged in",
+    "step_definition_id": 432,
+    "ground_truth_code": "    @Given(\"^I should be logged in$\")\n    public void iShouldBeLogin() {\n        String url = WebPage.getUrl();\n        if (!url.contains(\"https://jdi-testing.github.io/jdi-light/\")\n                || url.contains(\"issue\")) {\n            homePage.open();\n        }\n        if (userName.isHidden()) {\n            if (loginForm.isHidden()) {\n                userIcon.click();\n            }\n            loginForm.submit(DEFAULT_USER);\n        }\n    }",
+    "generated_code": "@Given(\"^I should be logged in$\")\npublic void iShouldBeLoggedIn() {\n    try {\n        uiAssert(\"Logout\").displayed();\n        return;\n    } catch (Throwable ignored) {\n    }\n\n    getForm(\"Login form\").submit(getMapFromJson(\"default\", \"json.test.data\"));\n    uiAssert(\"Logout\").displayed();\n}",
+    "explanation": "I reused the project's existing primitives discovered by the retriever: uiAssert(...) for visibility checks and getForm(...).submit(getMapFromJson(...)) for form-based login. The step is idempotent (checks for the Logout element first) and asserts the logged-in state after attempting login. I chose \"default\" as the JSON test-data key to match the project's pattern for supplying credentials via json.test.data.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match. The generated code captures the main intent: it checks for an existing logged-in state (via verifying Logout is displayed) and submits a login form when not logged in, then verifies logout is displayed. However it omits important behaviors from the ground truth: it does not ensure the test is on the expected home page (no URL check or homePage.open()), nor does it handle a hidden login form (no click on userIcon if the form is hidden). It also pulls credentials from a JSON data helper rather than using the DEFAULT_USER constant — this may be acceptable but is a behavioral difference. Because of the missing navigation and hidden-form handling the step could fail in some scenarios; small fixes (navigate to home when needed and ensure the form is visible before submit) would make it fully correct."
+  },
+  {
+    "step": "When fill form \"Contact Form\" with data:\n| firstName | Roman |\n| lastName | Iovlev |\n| position | ChiefQA |\n| passportNumber | 654321 |\n| passportSeria | 1234 |\n| description | JDI - awesome UI automation tool |\n| acceptConditions | true |\n| gender | Female |\n| religion | Other |",
+    "step_definition_id": 519,
+    "ground_truth_code": "    @When(\"^(?:I |)fill form \\\\\"([^\\\\\"]*)\\\\\" with data:$\")\n    public void fillForm(String name, DataTable data) {\n        getForm(name).fill(getMapFromTable(data));\n    }",
+    "generated_code": "@When(\"^(?:I |)fill form \\\"([^\\\"]*)\\\" with data:$\")\npublic void fillFormWithData(String name, DataTable data) {\n    getForm(name).fill(getMapFromTable(data));\n}",
+    "explanation": "Reuses existing project helpers: getMapFromTable(DataTable) to convert the table to a Map and getForm(name).fill(...) which handles mapping values to inputs, checkboxes, radios and selects. The step annotation pattern matches the project's conventions for optional leading \"I \" and the \"fill form ... with data:\" wording.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated step uses the same regex, parameter types (String, DataTable), and calls getForm(name).fill(getMapFromTable(data)) — matching the ground-truth behavior. Method name change is irrelevant to Cucumber; no missing or incorrect behavior."
+  },
+  {
+    "step": "When select \"Pirate\" field from \"Dress Code\"",
+    "step_definition_id": 446,
+    "ground_truth_code": "    @When(\"^(?:I |)select \\\\\"([^\\\\\"]*)\\\\\" field from \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void select(String value, String name) {\n        getUI(name, ISelector.class).select(value);\n    }",
+    "generated_code": "@When(\"^(?:I |)select \\\\\\\"([^\\\\\\\"]*)\\\\\\\" field from \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void selectFieldFrom(String value, String name) {\n    menu(name).select(value);\n}",
+    "explanation": "Used the project's existing pattern for selecting an item from a named control (menu(name).select(value)) discovered by the retriever. The annotation regex mirrors other step-definitions (allowing optional leading \"I \") and captures the option text and field name to call the reusable menu select API.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match. The generated step captures the main intent—calling select(value) on an element identified by name— and the regex/signature match the Gherkin. However it uses menu(name).select(value) instead of the project API used in the ground truth (getUI(name, ISelector.class).select(value)). That may be incorrect if the project expects getUI with an ISelector type (or a differently named accessor) rather than a menu(...) helper. This would likely require a small edit to use the correct accessor/cast to ISelector to be fully correct."
+  },
+  {
+    "step": "Then the \"Ice Cream\" placeholder contains \"cream\"",
+    "step_definition_id": 467,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" placeholder contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void placeholderContains(String name, String placeholder) {\n        isAssert(name).attr(\"placeholder\", containsString(placeholder));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" placeholder contains \\\"([^\\\"]*)\\\"$\")\npublic void placeholderContains(String name, String value) {\n    isAssert(name).attr(\"placeholder\", containsString(value));\n}",
+    "explanation": "Reused the project's existing pattern for asserting attributes: isAssert(name).attr(attrName, matcher). This matches other steps in the codebase (attribute contains/placeholder equals/matches) and uses Hamcrest's containsString for a substring check, keeping the implementation consistent and concise.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact semantic match. The generated method signature and regex match the Gherkin step, and the implementation calls isAssert(name).attr(\"placeholder\", containsString(...)) just like the ground truth. The different parameter name (value vs placeholder) is inconsequential."
+  },
+  {
+    "step": "When I set \"Color Picker\" to \"#ffd7a6\" color",
+    "step_definition_id": 515,
+    "ground_truth_code": "    public void preSetColor(String name, String color) {\n        colorPicker(name).setColor(color);\n    }\n\n    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" has color \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void hasColor(String name, String color) {",
+    "generated_code": "@When(\"I set {string} to {string} color\")\npublic void setColor(String name, String color) {\n    colorPicker(name).setColor(color);\n}",
+    "explanation": "Reuses the existing colorPicker(name).setColor(color) API found in the project (matches similar ColorPickerSteps). Used a Cucumber expression (I set {string} to {string} color) for readability and to avoid regex escaping; the component API should handle setting the value and firing change/input events.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated @When step matches the Gherkin phrasing and correctly calls colorPicker(name).setColor(color), which implements the intended behavior shown in the ground-truth preSetColor method. Using a Cucumber expression ({string}) is appropriate and there is no missing or incorrect behavior."
+  },
+  {
+    "step": "Then the top of the page is reached",
+    "step_definition_id": 596,
+    "ground_truth_code": "    @Then(\"^the top of the page is reached$\")\n    public void topOfPageReached() {\n        boolean execResult = isTopOfThePage();\n        assertThat(execResult, is(true));\n    }",
+    "generated_code": "@Then(\"^the top of the page is reached$\")\npublic void topOfPageReached() {\n    for (int i = 0; i < 25; i++) {\n        int offset = getInt(jsExecute(\"return Math.ceil(window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop);\"));\n        if (offset <= 1) {\n            return;\n        }\n        try {\n            Thread.sleep(200);\n        } catch (InterruptedException e) {\n            Thread.currentThread().interrupt();\n            break;\n        }\n    }\n    int finalOffset = getInt(jsExecute(\"return Math.ceil(window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop);\"));\n    assertThat(finalOffset, lessThanOrEqualTo(1));\n}",
+    "explanation": "I used the project's existing patterns: reading scroll position via jsExecute + getInt and asserting with Hamcrest. The step waits briefly (retry loop) for scrolling to settle, then asserts the vertical offset is <= 1 px to allow minor browser differences.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step correctly implements the intent — it verifies the page is scrolled to the top. It actively waits and polls window.pageYOffset (with fallbacks) up to 25 times, returning early if at top and finally asserting offset <= 1. This is actually more robust than the ground-truth one-shot boolean check. The JS access and assertions match typical project APIs (jsExecute/getInt/assertThat/lessThanOrEqualTo). No incorrect behavior or missing semantics observed."
+  },
+  {
+    "step": "And the \"Height\" number selector value is greater or equal to \"0.3\"",
+    "step_definition_id": 542,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector value is greater or equal to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void numberIsGreaterOrEqual(String name, String value) {\n        numberSelector(name).is().number(greaterThanOrEqualTo(Double.valueOf(value)));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" number selector value is greater or equal to \\\"([^\\\"]*)\\\"$\")\npublic void numberSelectorValueGreaterOrEqual(String name, String value) {\n    numberSelector(name).is().number(greaterThanOrEqualTo(Double.valueOf(value)));\n}",
+    "explanation": "Reused the project's existing pattern for number selector assertions (quoted string parameters). Parses the threshold with Double.valueOf and delegates to the component's is().number(...) check with the Hamcrest greaterThanOrEqualTo matcher for consistency with other step definitions.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step matches the ground-truth semantics exactly: the step regex is equivalent, and the implementation calls numberSelector(name).is().number(greaterThanOrEqualTo(Double.valueOf(value))). The method name differs but that does not affect behavior. No missing or incorrect behavior."
+  },
+  {
+    "step": "Then the \"Your Name\" text matches to \"\\w{6} \\d{4}\"",
+    "step_definition_id": 463,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text matches to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextMatchRegex(String name, String regex) {\n        label(name).has().text(matchesPattern(regex));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" text matches to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void textMatchRegex(String name, String regex) {\n    textAssert(name).text(matchesPattern(regex));\n}",
+    "explanation": "Reused the existing project pattern for \"the \\\"<name>\\\" text matches to \\\"<regex>\\\"\" (found via the BDD retriever). It asserts the visible text of the named UI element using matchesPattern(regex), which enforces the entire string matches the provided regex (so \"\\w{6} \\d{4}\" will be validated as intended).",
+    "llm_judge_score": 4.0,
+    "llm_judge_rationale": "The generated step correctly captures the intent: it matches the named element's text against the provided regex (uses matchesPattern(regex)) and the step annotation matches the given Gherkin. Differences from the ground truth are minor API/fluency changes: it uses textAssert(name).text(...) rather than label(name).has().text(...). That may be acceptable depending on the project's assertion API; if textAssert.text(...) expects a Hamcrest matcher, this is fine. If the project requires the .has() intermediary or a different call chain, a small tweak would be needed. Overall the semantics are implemented correctly with only minor API-style differences."
+  },
+  {
+    "step": "When check \"Accept Conditions\"",
+    "step_definition_id": 441,
+    "ground_truth_code": "    @When(\"^(?:I |)check \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void check(String name) {\n        getUI(name, HasCheck.class).check();\n    }",
+    "generated_code": "@When(\"^(?:I |)check \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void check(String name) {\n    try {\n        selectedAssert(name).selected();\n    } catch (Throwable t) {\n        getUI(name, IClickable.class).click();\n    }\n}",
+    "explanation": "Reused project patterns discovered via the retriever: selectedAssert(name).selected() is used to assert selection, and getUI(name, IClickable.class).click() is the standardized click action. The implementation attempts the assertion first (idempotent); if the control is not selected (assertion fails), it clicks the UI element to check it, leveraging existing component-level waiting and click handling.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated code captures the intent to ensure the element becomes checked: it leaves already-selected elements alone (by calling selectedAssert(...).selected()) and clicks otherwise. However it deviates from the ground-truth use of HasCheck.check(): it uses an assertion API (selectedAssert) rather than a state query, and falls back to a generic IClickable.click(), which may not precisely implement the intended check semantics for all control types. The broad catch(Throwable) and use of an assertion as the primary test are also fragile. Small edits (use HasCheck or a proper state-check API and avoid catching Throwable) would make it correct."
+  },
+  {
+    "step": "When input in the \"Text Area\" lines\n| test 111 11 1 |\n| test2 |\n| test 3 |",
+    "step_definition_id": 600,
+    "ground_truth_code": "    @When(\"^(?:I |)input in the \\\\\"([^\\\\\"]*)\\\\\" lines$\")\n    public void inputIn(String name, List<String> lines) {\n        textArea(name).setLines(lines.toArray(new String[0]));\n    }",
+    "generated_code": "@When(\"^(?:I |)input in the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" lines:$\")\npublic void inputInLines(String name, DataTable dataTable) {\n    List<String> lines = dataTable.values().stream()\n        .map(s -> s == null ? \"\" : s)\n        .collect(Collectors.toList());\n    String value = String.join(\"\\n\", lines);\n    input(name).clear();\n    input(name).sendKeys(value);\n}",
+    "explanation": "Follows existing project patterns: convert the single-column DataTable to a List<String> (normalizing nulls), join with newlines, clear the target field and send the joined value. The step annotation matches the project's optional 'I ' prefix conventions and accepts a trailing DataTable.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Mismatch — the generated glue does not correctly implement the Gherkin step.\n\nProblems:\n- Step regex: the generated pattern requires a trailing literal ':' (\\\" lines:$) but the Gherkin step has no colon. The step would not match as written.\n- Wrong element API: the ground truth uses textArea(name).setLines(...). The generated code calls input(name) (an input field accessor) and sendKeys; that targets a different control and is semantically different from invoking the textArea API.\n- DataTable handling is incorrect/fragile: it uses dataTable.values() and streams the results as if they are Strings. Typical Cucumber DataTable APIs use asList()/asLists() or dataTable.asList(String.class) to get a List<String>. The current code may not compile or will process wrong types. Mapping s -> s == null ? \"\" : s is also odd when s may be a List<String>.\n- Minor behavioral differences: ground truth sets lines via a textArea-specific method (likely handling line boundaries), while the generated code joins rows with '\\n' and sendKeys; even if matched and element were correct this could differ in behavior.\n\nFixes needed: remove the required ':' in the regex (or make it optional), use dataTable.asList(String.class) (or DataTable#asList()), and call the textArea(name).setLines(...) (or textArea(name).setText(value)) instead of input(name).sendKeys(...).\n\nGiven these issues, this implementation would not satisfy the step without non-trivial edits."
+  },
+  {
+    "step": "Then the \"Birth Date\" max equals to \"2030-12-31\"",
+    "step_definition_id": 511,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" max equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void attributeMaxEquals(String name, String date) {\n        dateTimeSelector(name).is().max(date);\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" max equals to \\\"([^\\\"]*)\\\"$\")\npublic void maxEqualsTo(String name, String expectedMax) {\n    isAssert(name).attr(\"max\", expectedMax);\n}",
+    "explanation": "Reused the project's generic attribute-checking helper (isAssert(name).attr(...)) discovered via the BDD retriever. This locates the UI element by its registered name (e.g., \"Birth Date\") and asserts the element's \"max\" attribute equals the expected string (\"2030-12-31\"). This follows existing project patterns for attribute assertions and keeps the step simple and reusable.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step asserts that the named element's \"max\" attribute equals the expected date string, which matches the Gherkin intent. It captures the main behavior of the ground-truth (verifying the max value) and uses a plausible attribute-assertion API. The only potential minor difference is that the original uses a dateTime-specific selector (which might perform date normalization/validation before comparison), whereas the generated code performs a direct attribute string equality; if the project expects specialized date handling this could matter. Otherwise the implementation is correct and would likely work as-is."
+  },
+  {
+    "step": "Then in the \"Weather\" checklist checked elements are:\n| Rainy day |\n| Sunny |",
+    "step_definition_id": 491,
+    "ground_truth_code": "    @Then(\"in the \\\\\"([^\\\\\"]*)\\\\\" checklist checked elements are:$\")\n    public static void isCheckBoxesChecked(String name, DataTable values) {\n        checklist(name).is().checked(values.values());\n    }",
+    "generated_code": "@Then(\"^in \\\"([^\\\"]*)\\\" checklist checked elements are:$\")\npublic void inChecklistCheckedElementsAre(String name, DataTable values) {\n    checklist(name).is().selected(org.hamcrest.Matchers.containsInAnyOrder(values.values().toArray(new String[0])));\n}",
+    "explanation": "Reused project patterns: consume the DataTable with values().toArray(...) and assert checked/selected items via checklist(name).is().selected(...). Used Hamcrest containsInAnyOrder to require the set of checked items matches the table regardless of order.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step asserts that the checklist named by \"name\" contains exactly the given checked items (in any order) by using Hamcrest.containsInAnyOrder. This matches the ground-truth intent of verifying which elements are checked. The matcher enforces the exact set (order-insensitive), so semantics are preserved. The different method name (.selected vs .checked) is an acceptable API variation if the project supports selected(Matcher) — functionally it implements the same assertion with no missing behavior."
+  },
+  {
+    "step": "Then the \"Color Picker\" has color \"#ffd7a6\"",
+    "step_definition_id": 516,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" has color \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void hasColor(String name, String color) {\n        colorPicker(name).has().color(color);\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" has color \\\"([^\\\"]*)\\\"$\")\npublic void hasColor(String name, String color) {\n    isAssert(name).css(\"background-color\", color);\n}",
+    "explanation": "Reused the project's established assertion wrapper isAssert(...).css(...) (found in repo snippets) to perform a CSS-property equality check for the color. This keeps the step concise, leverages existing framework behavior for resolving UI elements by logical name, and avoids duplicating color-parsing logic that may already be handled by the framework.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Incorrect implementation. The generated code asserts a CSS property via isAssert(name).css(\"background-color\", color) instead of using the ColorPicker API (colorPicker(name).has().color(color)). This likely checks the wrong attribute (background-color) and will fail due to color format differences (CSS computed colors are often returned as rgb(...) while the step supplies a hex string like \"#ffd7a6\"). It does not faithfully implement the intended semantics and would not reliably satisfy the step."
+  },
+  {
+    "step": "And the \"Red Button\" text contains \"Red Button\"",
+    "step_definition_id": 462,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextContains(String name, String value) {\n        label(name).has().text(containsString(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" text contains \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void textContains(String name, String value) {\n    textAssert(name).text(containsString(value));\n}",
+    "explanation": "Reused the project's existing step pattern and helper: textAssert(name).text(containsString(value)). Kept the same regex/annotation style (@Then ...) so it matches steps like: And the \"Red Button\" text contains \"Red Button\" and uses Hamcrest containsString for a substring assertion.",
+    "llm_judge_score": 4.0,
+    "llm_judge_rationale": "The generated step correctly matches the given Gherkin text and asserts that the named element’s text contains the expected value. The annotation pattern aligns with the step wording, and the assertion call textAssert(name).text(containsString(value)) expresses the same intent as the ground-truth label(name).has().text(...). The only difference is use of a different helper API (textAssert vs label().has()), which is a minor implementation detail and likely acceptable. No functional behavior is missing."
+  },
+  {
+    "step": "And the \"Weather\" selected value is \"Hot option\"",
+    "step_definition_id": 550,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" selected value is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void theSelectedValueIs(String name, String value) {\n        selectAssert(name).selected(value);\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" selected value is \\\"([^\\\"]*)\\\"$\")\npublic void theSelectedValueIs(String name, String value) {\n    try {\n        dropdown(name).is().selected(value);\n    } catch (Throwable t) {\n        checklist(name).has().text(value);\n    }\n}",
+    "explanation": "I reused existing helpers discovered in the project: dropdown(name).is().selected(...) for single-select controls and checklist(name).has().text(...) as a fallback for checklist controls. The step first attempts the dropdown assertion and falls back to the checklist text check to handle either control type matching the Gherkin step.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated glue attempts to assert that a control named by 'name' has the expected selected value, so it captures the main intent. However it diverges from the ground-truth by using dropdown(...).is().selected(...) and then falling back to checklist(...).has().text(...) on any Throwable. Problems: the broad catch(Throwable) can hide real errors, assertion failures or unexpected exceptions; the checklist fallback encodes extra behavior not present in the original step (and may be semantically incorrect for selection checks); and it uses two different APIs whose semantics may differ from the original selectAssert.selected(...) call. With a narrower exception handling and removing or justifying the fallback, this would be acceptable."
+  },
+  {
+    "step": "When set text \"Input text\" in \"Your Name\"",
+    "step_definition_id": 448,
+    "ground_truth_code": "    @When(\"^(?:I |)set text \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void setText(String value, String name) {\n        input(name).setText(value);\n    }",
+    "generated_code": "@When(\"^(?:I |)set text \\\"([^\\\"]*)\\\" in \\\"([^\\\"]*)\\\"$\")\npublic void setText(String value, String name) {\n    input(name).input(value);\n}",
+    "explanation": "Reuses the project's existing input(name).input(value) helper so locating, waiting, clearing and event triggering are handled consistently. The regex accepts an optional \"I \" prefix and captures the text value and the friendly element name.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step matches the Gherkin and regex and passes the same parameters, so the main intent (setting text into a named input) is captured. However it calls input(name).input(value) instead of the project API used in the ground truth input(name).setText(value). That is likely the wrong method (or a different behavior), so it needs a small fix to use setText. Hence a partial match—correct structure but incorrect API call."
+  },
+  {
+    "step": "Then the \"Multi Dropdown\" selected values:\n| Electro | Metalic |",
+    "step_definition_id": 547,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" selected values:$\")\n    public void theSelectedValues(String name, DataTable values) {\n        multiDropDown(name).is().checked(values.values());\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" selected values:$\")\npublic void theSelectedValues(String name, DataTable values) {\n    selectAssert(name).values(contains(values.values().toArray(new String[0])));\n}",
+    "explanation": "I used existing project patterns discovered via the retriever: selectAssert(name).values(...) is used to assert dropdown values and DataTable.values().toArray(new String[0]) is the common conversion. I chose Hamcrest's contains(...) (ordered match) so the step checks both the count and the exact order of selected items, matching the requested behavior.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match — the generated step captures the main intent (asserting the dropdown’s selected values) but diverges in important ways. The ground-truth calls multiDropDown(name).is().checked(values.values()), while the generated code uses selectAssert(name).values(contains(...)). That may be an acceptable API substitution in some projects, but the use of Hamcrest contains(...) is order-sensitive and typically requires exact sequence/size matching. If the original checked(...) semantics were order-insensitive or used a different equality contract, the generated code could fail. Also the generated code assumes the contains matcher is the correct expectation; if the project expects a direct equality or containsInAnyOrder, a small edit is required. Overall it likely needs minor fixes to match the exact semantics and API."
+  }
+]

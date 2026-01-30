@@ -1,0 +1,47 @@
+[
+  {
+    "step": "Given a calculator I just turned on",
+    "step_definition_id": 1188,
+    "ground_truth_code": "  @Given(\"a calculator I just turned on\")\n  public void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n  }",
+    "generated_code": "  @Given(\"a calculator I just turned on\")\n  public void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n  }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated glue method exactly implements the Gherkin step by instantiating a new Calculator (calc = new Calculator()), matching the ground truth and the intended semantics with no missing or incorrect behavior."
+  },
+  {
+    "step": "Given a flaky calculator I just turned on",
+    "step_definition_id": 1198,
+    "ground_truth_code": "  @Given(\"a flaky calculator I just turned on\")\n  public void a_flaky_calculator_I_just_turned_on() {\n    calc = new Calculator(++flakyCounter < 3);\n  }",
+    "generated_code": "  @Given(\"a flaky calculator I just turned on\")\n  public void a_flaky_calculator_I_just_turned_on() {\n    calc = new FlakyCalculator();\n  }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Mismatch. The original step constructs a Calculator with flakiness determined by a shared flakyCounter (++flakyCounter < 3), meaning the instance is flaky only for the first few startups. The generated code always creates a FlakyCalculator(), ignoring the flakyCounter and the intended stateful behavior. This changes semantics (always flaky vs conditionally flaky) and likely breaks tests that rely on the counter-driven transition out of flakiness. The generated code does not implement the intended behavior or use the same API/contract."
+  },
+  {
+    "step": "Given the previous entries:\n| first | second | operation |\n| 1 | 1 | + |\n| 2 | 1 | + |",
+    "step_definition_id": 1196,
+    "ground_truth_code": "  @Given(\"the previous entries:\")\n  public void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n      calc.push(entry.first);\n      calc.push(entry.second);\n      calc.push(entry.operation);\n    }\n  }",
+    "generated_code": "@Given(\"the previous entries:\")\npublic void the_previous_entries(io.cucumber.datatable.DataTable table) {\n  java.util.List<java.util.Map<String, String>> rows = table.asMaps(String.class, String.class);\n  for (java.util.Map<String, String> row : rows) {\n    int first = Integer.parseInt(row.get(\"first\"));\n    int second = Integer.parseInt(row.get(\"second\"));\n    String operation = row.get(\"operation\");\n    calc.push(first);\n    calc.push(second);\n    calc.press(operation);\n  }\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated code mostly captures the intent: it parses the DataTable correctly, converts first/second to ints, and pushes the numeric operands in the same order as the ground-truth. However, it calls calc.press(operation) instead of calc.push(entry.operation) as in the ground-truth. That likely changes semantics (executing the operation immediately versus pushing the operation token onto the stack) and is the primary incorrect detail. This is a small, easily-fixed issue (replace press with push), so the implementation is a partial match."
+  },
+  {
+    "step": "And I add <a> and <b>",
+    "step_definition_id": 1189,
+    "ground_truth_code": "  @When(\"I add {int} and {int}\")\n  public void adding(int arg1, int arg2) {\n    calc.push(arg1);\n    calc.push(arg2);\n    calc.push(\"+\");\n  }",
+    "generated_code": "@And(\"I add {int} and {int}\")\npublic void i_add_and(int a, int b) {\n  result = calc.add(a, b);\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent (compute the sum of two integers) but deviates from the ground-truth implementation in important ways: it calls calc.add(a, b) and assigns to result rather than pushing the two values and the \"+\" operator onto the calculator stack. If the project expects stack semantics (other steps inspect stack contents) or does not provide a calc.add(int,int) API, this will be incorrect. The use of @And vs @When is a minor annotation difference but generally acceptable. Small edits (either implement calc.add to mirror the stack behavior or change the method to push the values and \"+\") would be required."
+  },
+  {
+    "step": "Then the result is <c>",
+    "step_definition_id": 1190,
+    "ground_truth_code": "  @Then(\"the result is {int}\")\n  public void the_result_is(double expected) {\n    assertEquals(expected, calc.value());\n  }",
+    "generated_code": "@Then(\"the result is {int}\")\npublic void the_result_is(int c) {\n  org.junit.Assert.assertEquals(c, calc.value());\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated step captures the high-level intent (compare an expected numeric value to calc.value()) but is semantically incorrect. The ground truth expects a double and compares as a double; the generated code uses an int parameter and calls org.junit.Assert.assertEquals(c, calc.value()). If calc.value() returns double (as implied by the ground truth), that assertEquals overload does not exist and the code will not compile or will behave incorrectly. Even if calc.value() were an int, the ground truth intentionally used double (likely to allow fractional results). The generated code also omits a proper double comparison with a delta. To fix: accept double (or cast to double) and use the correct assertEquals(double expected, double actual, double delta) or a suitable assertion for floating-point equality."
+  }
+]

@@ -1,0 +1,322 @@
+"step_definition_id","original_keyword","keyword","annotation","glue_code","symbol","file_path","file_directory","file_name","file_extension","start_line","end_line"
+"0","Given","Given","
+    @Given(""^I have a web application with the config locations \\""([^\\""]*)\\""$"")","    @Given(""^I have a web application with the config locations \\""([^\\""]*)\\""$"")
+    public void I_have_a_web_applications_with_the_config_locations(String locations) throws Throwable {
+        I_have_a_web_application_configured_locations_servletPath_contextPath(locations,"""","""");
+    }","I_have_a_web_applications_with_the_config_locations","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","46","49"
+"1","Given","Given","
+
+    @Given(""^I have a web application configured locations \\""([^\\""]*)\\"" servletPath \\""([^\\""]*)\\"" contextPath \\""([^\\""]*)\\""$"")","
+    @Given(""^I have a web application configured locations \\""([^\\""]*)\\"" servletPath \\""([^\\""]*)\\"" contextPath \\""([^\\""]*)\\""$"")
+    public void I_have_a_web_application_configured_locations_servletPath_contextPath(String locations, String servletPath, String contextPath) throws Throwable {
+
+        this.servletPath = servletPath;
+        this.contextPath = contextPath;
+
+        MockServletContext sc = new MockServletContext();
+        sc.setContextPath(contextPath);
+
+        this.wac = new XmlWebApplicationContext();
+        this.wac.setServletContext(sc);
+        this.wac.setConfigLocations(locations.split("",""));
+        this.wac.refresh();
+
+        this.hm = this.wac.getBean(RouterHandlerMapping.class);
+        this.ha = this.wac.getBean(RequestMappingHandlerAdapter.class);
+    }","I_have_a_web_application_configured_locations_servletPath_contextPath","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","52","68"
+"2","Given","Given","
+    @Given(""^I have a web application with javaconfig in package \\""([^\\""]*)\\""$"")","    @Given(""^I have a web application with javaconfig in package \\""([^\\""]*)\\""$"")
+    public void I_have_a_web_application_with_javaconfig_in_package(String scanPackage) throws Throwable {
+        MockServletContext sc = new MockServletContext("""");
+        AnnotationConfigWebApplicationContext appContext = new AnnotationConfigWebApplicationContext();
+        appContext.scan(scanPackage);
+        appContext.setServletContext(sc);
+        appContext.refresh();
+
+        this.wac = appContext;
+
+        this.hm = appContext.getBean(RouterHandlerMapping.class);
+        this.ha = appContext.getBean(RequestMappingHandlerAdapter.class);
+    }","I_have_a_web_application_with_javaconfig_in_package","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","70","82"
+"3","Given","Given","
+    @Given(""^a current request \\""([^\\""]*)\\"" \\""([^\\""]*)\\"" with servlet path \\""([^\\""]*)\\"" and context path \\""([^\\""]*)\\""$"")","    @Given(""^a current request \\""([^\\""]*)\\"" \\""([^\\""]*)\\"" with servlet path \\""([^\\""]*)\\"" and context path \\""([^\\""]*)\\""$"")
+    public void a_current_request_with_servlet_path_and_context_path(String method, String url, String servletPath, String contextPath) throws Throwable {
+
+        MockServletContext sc = new MockServletContext();
+        sc.setContextPath(contextPath);
+
+        int pathLength = 0;
+        if(contextPath.length() > 0) {
+            pathLength += contextPath.length();
+        }
+
+        if(servletPath.length() > 0) {
+            pathLength += servletPath.length();
+        }
+
+        request = new MockHttpServletRequest(sc, method, url);
+        request.setContextPath(contextPath);
+        request.setServletPath(servletPath);
+        request.addHeader(""host"", host);
+
+        request.setPathInfo(url.substring(pathLength));
+
+	    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);
+	    RequestContextHolder.setRequestAttributes(requestAttributes);
+
+        HTTPRequestAdapter.parseRequest(request);
+    }","a_current_request_with_servlet_path_and_context_path","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","84","110"
+"4","When","When","
+
+
+    @When(""^I send the HTTP request \\""([^\\""]*)\\"" \\""([^\\""]*)\\""$"")","
+
+    @When(""^I send the HTTP request \\""([^\\""]*)\\"" \\""([^\\""]*)\\""$"")
+    public void I_send_the_HTTP_request(String method, String url) throws Throwable {
+
+        int pathLength = 0;
+        if(this.contextPath.length() > 0) {
+            pathLength += this.contextPath.length();
+        }
+
+        if(this.servletPath.length() > 0) {
+            pathLength += this.servletPath.length();
+        }
+
+        request = new MockHttpServletRequest(this.wac.getServletContext(),method, url);
+        request.setContextPath(this.contextPath);
+        request.setServletPath(this.servletPath);
+        request.addHeader(""host"", host);
+
+	    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);
+	    RequestContextHolder.setRequestAttributes(requestAttributes);
+
+        for (HTTPHeader header : headers) {
+            request.addHeader(header.name, header.value);
+        }
+
+        for (HTTPParam param : queryParams) {
+            request.addParameter(param.name, param.value);
+        }
+
+        request.setPathInfo(url.substring(pathLength));
+        chain = this.hm.getHandler(request);
+    }","I_send_the_HTTP_request","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","114","144"
+"5","When","When","
+    @When(""^I send the HTTP request \\""([^\\""]*)\\"" \\""([^\\""]*)\\"" with a null pathInfo$"")","    @When(""^I send the HTTP request \\""([^\\""]*)\\"" \\""([^\\""]*)\\"" with a null pathInfo$"")
+    public void I_send_the_HTTP_request_with_a_null_pathInfo(String method, String url) throws Throwable {
+
+        request = new MockHttpServletRequest(this.wac.getServletContext());
+        request.setMethod(method);
+        request.setContextPath(this.contextPath);
+        request.setServletPath(url.replaceFirst(this.contextPath,""""));
+        request.addHeader(""host"", host);
+
+        for (HTTPHeader header : headers) {
+            request.addHeader(header.name, header.value);
+        }
+
+        for (HTTPParam param : queryParams) {
+            request.addParameter(param.name, param.value);
+        }
+
+        request.setPathInfo(null);
+
+	    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);
+	    RequestContextHolder.setRequestAttributes(requestAttributes);
+
+        chain = this.hm.getHandler(request);
+    }","I_send_the_HTTP_request_with_a_null_pathInfo","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","146","169"
+"6","When","When","
+
+
+    @When(""^I send the HTTP request \\""([^\\""]*)\\"" \\""([^\\""]*)\\"" to host \\""([^\\""]*)\\""$"")","
+
+    @When(""^I send the HTTP request \\""([^\\""]*)\\"" \\""([^\\""]*)\\"" to host \\""([^\\""]*)\\""$"")
+    public void I_send_the_HTTP_request_to_host(String method, String url, String host) throws Throwable {
+
+        this.host = host;
+        I_send_the_HTTP_request(method,url);
+    }","I_send_the_HTTP_request_to_host","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","173","178"
+"7","When","When","
+    @When(""^I send the HTTP request \\""([^\\""]*)\\"" \\""([^\\""]*)\\"" with query params:$"")","    @When(""^I send the HTTP request \\""([^\\""]*)\\"" \\""([^\\""]*)\\"" with query params:$"")
+    public void I_send_the_HTTP_request_with_query_params(String method, String url, List<HTTPParam> queryParams) throws Throwable {
+
+        this.queryParams = queryParams;
+        I_send_the_HTTP_request(method,url);
+    }","I_send_the_HTTP_request_with_query_params","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","180","185"
+"8","When","When","
+    @When(""^I send the HTTP request \\""([^\\""]*)\\"" \\""([^\\""]*)\\"" with headers:$"")","    @When(""^I send the HTTP request \\""([^\\""]*)\\"" \\""([^\\""]*)\\"" with headers:$"")
+    public void I_send_the_HTTP_request_with_headers(String method, String url, List<HTTPHeader> headers) throws Throwable {
+
+        this.headers = headers;
+        I_send_the_HTTP_request(method,url);
+    }","I_send_the_HTTP_request_with_headers","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","187","192"
+"9","When","When","
+    @When(""^I build a link for controller \\""([^\\""]*)\\"" and action \\""([^\\""]*)\\""$"")","    @When(""^I build a link for controller \\""([^\\""]*)\\"" and action \\""([^\\""]*)\\""$"")
+    public void I_build_a_link_for_controller_and_action(String controller, String action) throws Throwable {
+
+         linkBuilder = RouterLinkBuilder.linkTo(controller,action);
+    }","I_build_a_link_for_controller_and_action","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","194","198"
+"10","When","When","
+    @When(""^I add an argument named \\""([^\\""]*)\\"" with value \\""([^\\""]*)\\""$"")","    @When(""^I add an argument named \\""([^\\""]*)\\"" with value \\""([^\\""]*)\\""$"")
+    public void I_add_a_argument_named_with_value(String name, String value) throws Throwable {
+        linkBuilder = linkBuilder.slash(name, value);
+    }","I_add_a_argument_named_with_value","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","200","203"
+"11","When","When","
+    @When(""^I add an argument \\""([^\\""]*)\\""$"")","    @When(""^I add an argument \\""([^\\""]*)\\""$"")
+    public void I_add_a_argument(String argument) throws Throwable {
+        linkBuilder = linkBuilder.slash(argument);
+    }","I_add_a_argument","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","205","208"
+"12","Then","Then","
+    @Then(""^no handler should be found$"")","    @Then(""^no handler should be found$"")
+    public void no_handler_should_be_found() throws Throwable {
+
+        assertThat(chain).isNull();
+    }","no_handler_should_be_found","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","210","214"
+"13","Then","Then","
+    @Then(""^the request should be handled by \\""([^\\""]*)\\""$"")","    @Then(""^the request should be handled by \\""([^\\""]*)\\""$"")
+    public void the_request_should_be_handled_by(String controllerAction) throws Throwable {
+
+        assertThat(chain).isNotNull();
+        RouterHandler handler = (RouterHandler) chain.getHandler();
+
+        assertThat(handler).isNotNull();
+        assertThat(handler.getRoute()).isNotNull();
+        assertThat(handler.getRoute().action).isNotNull().isEqualToIgnoringCase(controllerAction);
+    }","the_request_should_be_handled_by","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","216","225"
+"14","Then","Then","
+
+    @Then(""^the handler should raise a security exception$"")","
+    @Then(""^the handler should raise a security exception$"")
+    public void the_handler_should_raise_a_security_exception() throws Throwable {
+
+        assertThat(chain).isNotNull();
+        RouterHandler handler = (RouterHandler) chain.getHandler();
+
+        Exception securityException = null;
+
+        try {
+            ha.handle(request, new MockHttpServletResponse(), handler);
+        } catch(Exception exc) {
+            securityException = exc;
+        }
+
+        assertThat(securityException).isNotNull().isInstanceOf(AuthenticationCredentialsNotFoundException.class);
+    }","the_handler_should_raise_a_security_exception","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","228","243"
+"15","Then","Then","
+    @Then(""^the controller should respond with a ModelAndView containing:$"")","    @Then(""^the controller should respond with a ModelAndView containing:$"")
+    public void the_controller_should_respond_with_a_ModelAndView_containing(List<MaVParams> mavparams) throws Throwable {
+
+        assertThat(chain).isNotNull();
+        RouterHandler handler = (RouterHandler) chain.getHandler();
+
+        ModelAndView mv = ha.handle(request, new MockHttpServletResponse(), handler);
+
+        for (MaVParams param : mavparams) {
+            assertThat(param.value).isEqualTo(mv.getModel().get(param.key).toString());
+        }
+    }","the_controller_should_respond_with_a_ModelAndView_containing","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","245","256"
+"16","Then","Then","
+    @Then(""^the server should send an HTTP response with status \\""([^\\""]*)\\""$"")","    @Then(""^the server should send an HTTP response with status \\""([^\\""]*)\\""$"")
+    public void the_server_should_send_an_HTTP_response_with_status(int status) throws Throwable {
+
+        RouterHandler handler = null;
+        MockHttpServletResponse response = new MockHttpServletResponse();
+
+        if(chain != null) {
+            handler = (RouterHandler) chain.getHandler();
+        }
+
+        HandlerInterceptor[] interceptors = chain.getInterceptors();
+
+        for(HandlerInterceptor interceptor : Arrays.asList(interceptors)) {
+            interceptor.preHandle(request,response, handler);
+        }
+
+        ha.handle(request, response, handler);
+        assertThat(response.getStatus()).isEqualTo(status);
+    }","the_server_should_send_an_HTTP_response_with_status","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","258","276"
+"17","Then","Then","
+    @Then(""^the raw link should be \\""([^\\""]*)\\""$"")","    @Then(""^the raw link should be \\""([^\\""]*)\\""$"")
+    public void the_raw_link_should_be(String link) throws Throwable {
+
+        assertThat(linkBuilder.toString()).isEqualTo(link);
+    }","the_raw_link_should_be","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","278","282"
+"18","Then","Then","
+    @Then(""^the self rel link should be \\""(.*)\\""$"")","    @Then(""^the self rel link should be \\""(.*)\\""$"")
+    public void the_self_rel_link_should_be(String link) throws Throwable {
+
+        assertThat(linkBuilder.withSelfRel().toString()).isEqualTo(link);
+    }","the_self_rel_link_should_be","src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","HandlersStepdefs.java",".java","284","288"
+"19","Given","Given","
+    @Given(""^an empty Router$"")","    @Given(""^an empty Router$"")
+    public void an_empty_Router() throws Throwable {
+        // clear routes from the static Router
+        Router.clear();
+	    // clear RequestContextHolder from previous tests
+	    MockHttpServletRequest request = new MockHttpServletRequest(""GET"",""http://localhost/"");
+	    request.addHeader(""host"", ""localhost"");
+	    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);
+	    RequestContextHolder.setRequestAttributes(requestAttributes);
+    }","an_empty_Router","src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","ReverseRoutingStepdefs.java",".java","26","35"
+"20","Given","Given","
+    @Given(""^I have a route with method \\""([^\\""]*)\\"" path \\""([^\\""]*)\\"" action \\""([^\\""]*)\\""$"")","    @Given(""^I have a route with method \\""([^\\""]*)\\"" path \\""([^\\""]*)\\"" action \\""([^\\""]*)\\""$"")
+    public void I_have_a_route_with_method_url_action(String method, String path, String action) throws Throwable {
+        Router.prependRoute(method, path, action);
+    }","I_have_a_route_with_method_url_action","src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","ReverseRoutingStepdefs.java",".java","37","40"
+"21","Given","Given","
+    @Given(""^I have routes:$"")","    @Given(""^I have routes:$"")
+    public void I_have_routes(List<RouteItem> routes) throws Throwable {
+        for(RouteItem item : routes) {
+            Router.addRoute(item.method,item.path,item.action,item.params,null);
+        }
+    }","I_have_routes","src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","ReverseRoutingStepdefs.java",".java","42","47"
+"22","Given","Given","
+    @Given(""^the current request is processed within a context path \\""([^\\""]*)\\"" and servlet path \\""([^\\""]*)\\""$"")","    @Given(""^the current request is processed within a context path \\""([^\\""]*)\\"" and servlet path \\""([^\\""]*)\\""$"")
+    public void the_current_request_is_processed_within_a_context_path_and_servlet_path(String contextPath, String servletPath) throws Throwable {
+
+        MockHttpServletRequest request = new MockHttpServletRequest(""GET"", ""/reverse-routing"");
+        request.addHeader(""host"",""example.org"");
+        request.setContextPath(contextPath);
+        request.setServletPath(servletPath);
+
+	    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);
+	    RequestContextHolder.setRequestAttributes(requestAttributes);
+
+        this.requestAdapter = HTTPRequestAdapter.parseRequest(request);
+    }","the_current_request_is_processed_within_a_context_path_and_servlet_path","src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","ReverseRoutingStepdefs.java",".java","49","61"
+"23","When","When","
+    @When(""^I try to reverse route \\""([^\\""]*)\\"" with params:$"")","    @When(""^I try to reverse route \\""([^\\""]*)\\"" with params:$"")
+    public void I_try_to_reverse_route_with_params(String path, List<ParamItem> params) throws Throwable {
+        Map<String,Object> routeParams = new HashMap<String, Object>();
+        for(ParamItem param : params) {
+              routeParams.put(param.key,param.value);
+        }
+        try {
+            resolvedAction = Router.reverse(path,routeParams);
+        } catch(Exception exc) {
+            this.thrownException = exc;
+        }
+    }","I_try_to_reverse_route_with_params","src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","ReverseRoutingStepdefs.java",".java","63","74"
+"24","When","When","
+    @When(""^I try to reverse route \\""([^\\""]*)\\""$"")","    @When(""^I try to reverse route \\""([^\\""]*)\\""$"")
+    public void I_try_to_reverse_route(String action) throws Throwable {
+        resolvedAction = Router.reverse(action);
+    }","I_try_to_reverse_route","src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","ReverseRoutingStepdefs.java",".java","76","79"
+"25","Then","Then","
+    @Then(""^I should get an action with path \\""([^\\""]*)\\""$"")","    @Then(""^I should get an action with path \\""([^\\""]*)\\""$"")
+    public void I_should_get_an_action_with_URL(String path) throws Throwable {
+         assertThat(path).isEqualTo(resolvedAction.url);
+    }","I_should_get_an_action_with_URL","src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","ReverseRoutingStepdefs.java",".java","81","84"
+"26","Then","Then","
+    @Then(""^I should get an action with path \\""([^\\""]*)\\"" and host \\""([^\\""]*)\\""$"")","    @Then(""^I should get an action with path \\""([^\\""]*)\\"" and host \\""([^\\""]*)\\""$"")
+    public void I_should_get_an_action_with_path_and_host(String path, String host) throws Throwable {
+        assertThat(path).isEqualTo(resolvedAction.url);
+        assertThat(host).isEqualTo(resolvedAction.host);
+    }","I_should_get_an_action_with_path_and_host","src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","ReverseRoutingStepdefs.java",".java","86","90"
+"27","Then","Then","
+    @Then(""^no action should match$"")","    @Then(""^no action should match$"")
+    public void no_action_should_match() throws Throwable {
+        assertThat(this.thrownException).isNotNull().isInstanceOf(NoHandlerFoundException.class);
+    }","no_action_should_match","src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java","src/test/java/org/resthub/web/springmvc/router/test","ReverseRoutingStepdefs.java",".java","92","95"

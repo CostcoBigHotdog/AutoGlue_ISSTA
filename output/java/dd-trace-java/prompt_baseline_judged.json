@@ -1,0 +1,47 @@
+[
+  {
+    "step": "And I add <a> and <b>",
+    "step_definition_id": 1189,
+    "ground_truth_code": "  @When(\"I add {int} and {int}\")\n  public void adding(int arg1, int arg2) {\n    calc.push(arg1);\n    calc.push(arg2);\n    calc.push(\"+\");\n  }",
+    "generated_code": "@And(\"I add {int} and {int}\")\npublic void i_add_and(int a, int b) {\n    int result = a + b;\n}",
+    "explanation": "Generated using plain prompt baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Mismatch. The generated step only computes a local int result = a + b and does not interact with the system under test (e.g., the calc object used in the ground-truth glue). It neither pushes the operands and operator nor stores or asserts the result, so it has no effect on test state. Also the ground truth used @When; using @And is acceptable but the main functional behaviour is missing. To fix, the step should call the calculator API (e.g., calc.push(a); calc.push(b); calc.push(\"+\") or calc.add(a,b)) or otherwise record the result into the test fixture."
+  },
+  {
+    "step": "Given the previous entries:\n| first | second | operation |\n| 1 | 1 | + |\n| 2 | 1 | + |",
+    "step_definition_id": 1196,
+    "ground_truth_code": "  @Given(\"the previous entries:\")\n  public void thePreviousEntries(List<Entry> entries) {\n    for (Entry entry : entries) {\n      calc.push(entry.first);\n      calc.push(entry.second);\n      calc.push(entry.operation);\n    }\n  }",
+    "generated_code": "@io.cucumber.java.en.Given(\"the previous entries:\")\npublic void the_previous_entries(io.cucumber.datatable.DataTable table) {\n    java.util.List<java.util.Map<String, String>> rows = table.asMaps(String.class, String.class);\n    for (java.util.Map<String, String> row : rows) {\n        int first = Integer.parseInt(row.get(\"first\"));\n        int second = Integer.parseInt(row.get(\"second\"));\n        String operation = row.get(\"operation\");\n        // process entry as needed\n    }\n}",
+    "explanation": "Generated using plain prompt baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated step correctly reads the DataTable into rows and parses the 'first', 'second', and 'operation' values, but it fails to implement the required behavior: it does not push the values to the calculator (calc.push(...)) or otherwise process the entries. The ground-truth glue explicitly pushes first, second and operation for each entry; the generated code leaves a placeholder comment instead. Also the generated code uses String for operation (which may be acceptable) but does not interact with the project API at all. Because the main intent (feeding entries into the calculator) is not implemented, this is a mismatch and will not satisfy the step without non-trivial edits."
+  },
+  {
+    "step": "Then the result is <c>",
+    "step_definition_id": 1190,
+    "ground_truth_code": "  @Then(\"the result is {int}\")\n  public void the_result_is(double expected) {\n    assertEquals(expected, calc.value());\n  }",
+    "generated_code": "@Then(\"^the result is (.*)$\")\npublic void theResultIs(String c) {\n    // TODO: implement step\n}",
+    "explanation": "Generated using plain prompt baseline.",
+    "llm_judge_score": 1.0,
+    "llm_judge_rationale": "The generated glue method is just a TODO and does not implement the step. It neither parses the captured value to a number nor asserts anything against the calculator result (calc.value()). It also uses a String parameter and a broad regex instead of a numeric placeholder; the step should convert the input to an int/double and call assertEquals(expected, calc.value()) (with an appropriate delta for floating-point comparison). As written it fails to implement the intended behavior."
+  },
+  {
+    "step": "Given a calculator I just turned on",
+    "step_definition_id": 1188,
+    "ground_truth_code": "  @Given(\"a calculator I just turned on\")\n  public void a_calculator_I_just_turned_on() {\n    calc = new Calculator();\n  }",
+    "generated_code": "@Given(\"a calculator I just turned on\")\npublic void a_calculator_i_just_turned_on() {\n    calculator = new Calculator();\n    calculator.turnOn();\n    calculator.clear();\n}",
+    "explanation": "Generated using plain prompt baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step correctly creates a new Calculator, ensures it is powered on, and clears its state — which matches the intent of \"a calculator I just turned on\". The additional clear() is appropriate to guarantee a fresh state. The only minor difference is the field name (calculator vs calc), which is an implementation detail and does not affect semantics."
+  },
+  {
+    "step": "Given a flaky calculator I just turned on",
+    "step_definition_id": 1198,
+    "ground_truth_code": "  @Given(\"a flaky calculator I just turned on\")\n  public void a_flaky_calculator_I_just_turned_on() {\n    calc = new Calculator(++flakyCounter < 3);\n  }",
+    "generated_code": "@io.cucumber.java.en.Given(\"a flaky calculator I just turned on\")\npublic void aFlakyCalculatorIJustTurnedOn() {\n    FlakyCalculator calculator = new FlakyCalculator();\n    calculator.turnOn();\n}",
+    "explanation": "Generated using plain prompt baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Mismatch. The ground-truth step creates and stores a Calculator instance in shared state (calc) and uses ++flakyCounter < 3 to control flakiness across invocations. The generated code only creates a local FlakyCalculator and calls turnOn(), ignoring flakyCounter and not assigning the instance to any shared context field, so subsequent steps cannot access it and the flaky-behavior semantics are lost. To fix: instantiate the same project Calculator type, apply the flaky boolean using the counter expression, and assign it to the shared calc field (or context) before turning it on."
+  }
+]

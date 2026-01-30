@@ -1,0 +1,4393 @@
+name,kind,container,file_path,start_line,end_line,code
+RouterModelAttribute,5,,src/main/java/org/resthub/web/springmvc/view/freemarker/RouterModelAttribute.java,8,33,"/**
+ * An interceptor to inject an instance of {@link Router} into the model for all Spring MVC views. By default the
+ * attribute name used is ""route"". This can be changed using {@link #setAttributeName(String)}.
+ */
+public class RouterModelAttribute extends HandlerInterceptorAdapter {
+
+  private static final String DEFAULT_ATTRIBUTE_NAME = ""route"";
+
+  private String attributeName = DEFAULT_ATTRIBUTE_NAME;
+
+  private final Router router = new Router();
+
+  @Override
+  public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler,
+      ModelAndView mav) throws Exception {
+
+    if (mav != null && mav.getModelMap() != null) {
+      mav.getModelMap().addAttribute(attributeName, router);
+    }
+  }
+
+  public void setAttributeName(String attributeName) {
+    this.attributeName = attributeName;
+  }
+
+"
+"postHandle(HttpServletRequest, HttpServletResponse, Object, ModelAndView)",6,RouterModelAttribute,src/main/java/org/resthub/web/springmvc/view/freemarker/RouterModelAttribute.java,20,27,"  @Override
+  public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler,
+      ModelAndView mav) throws Exception {
+
+    if (mav != null && mav.getModelMap() != null) {
+      mav.getModelMap().addAttribute(attributeName, router);
+    }
+"
+setAttributeName(String),6,RouterModelAttribute,src/main/java/org/resthub/web/springmvc/view/freemarker/RouterModelAttribute.java,29,31,"  public void setAttributeName(String attributeName) {
+    this.attributeName = attributeName;
+"
+URLRouteTag,5,,src/main/java/org/resthub/web/springmvc/view/jsp/URLRouteTag.java,16,41,"public class URLRouteTag extends SimpleTagSupport implements DynamicAttributes {
+    
+    private String action;
+    
+    /**
+     * Stores key/value pairs to pass as parameters to the URL.
+     */
+    private Map<String, Object> attrMap = new HashMap<String, Object>();
+        
+    public void doTag() throws JspException, IOException, IllegalArgumentException {
+        JspWriter out = getJspContext().getOut();
+
+        ActionDefinition urlAction = Router.reverse(action, attrMap);
+        
+        out.println(urlAction);
+    }
+    
+    @Override
+    public void setDynamicAttribute(String uri, String name, Object value) throws JspException {
+        attrMap.put(name, value);
+    }
+
+    public void setAction(String action) {
+        this.action = action;
+    }
+"
+doTag(),6,URLRouteTag,src/main/java/org/resthub/web/springmvc/view/jsp/URLRouteTag.java,25,31,"    public void doTag() throws JspException, IOException, IllegalArgumentException {
+        JspWriter out = getJspContext().getOut();
+
+        ActionDefinition urlAction = Router.reverse(action, attrMap);
+        
+        out.println(urlAction);
+"
+"setDynamicAttribute(String, String, Object)",6,URLRouteTag,src/main/java/org/resthub/web/springmvc/view/jsp/URLRouteTag.java,33,36,"    @Override
+    public void setDynamicAttribute(String uri, String name, Object value) throws JspException {
+        attrMap.put(name, value);
+"
+setAction(String),6,URLRouteTag,src/main/java/org/resthub/web/springmvc/view/jsp/URLRouteTag.java,38,40,"    public void setAction(String action) {
+        this.action = action;
+"
+RouteDirective,5,,src/main/java/org/resthub/web/springmvc/view/velocity/RouteDirective.java,18,119,"/**
+ * #route directive for the Velocity engine.
+ * Computes an URL given a Controller.action(argName:'argValue',...) argument.
+ * 
+ * Examples:
+ * <ul>
+ * <li> #route(""helloWorldController.sayHelloName(name:'yourname')"")
+ * will resolve '/hello/yourname' because the route configured is ""GET /hello/{name} helloWorldController.sayHelloName""
+ * <li> #route(""helloWorldController.sayHello"")
+ * will resolve '/hello' because the route configured is ""GET /hello helloWorldController.sayHello""
+ * </ul>
+ * 
+ * @author Brian Clozel
+ * @see org.resthub.web.springmvc.router.Router
+ */
+public class RouteDirective extends Directive {
+
+
+    /**
+     * Regex pattern that matches params (paramName:'paramValue')
+     */
+    private static Pattern paramPattern = new Pattern(""([a-zA-Z_0-9]+)\\s*:\\s*'(.*)'"");
+
+    private static Logger logger = LoggerFactory.getLogger(RouteDirective.class);
+
+
+    /**
+     * Name of the Velocity directive to be called from the .vm views
+     * #route
+     */
+    @Override
+    public String getName() {
+        return ""route"";
+    }
+
+
+    /**
+     * This directive is a ""LINE directive"", meaning it <em>has to be
+     * written on a single line</em>.
+     * @return org.apache.velocity.runtime.directive.DirectiveConstants.LINE
+     */
+    @Override
+    public int getType() {
+        return LINE;
+    }
+
+    /**
+     * Renders the directive
+     * @param context velocity context
+     * @param writer used for writing directive result in the view
+     * @param node body of the directive (params, content)
+     * @return true if the directive rendered ok.
+     * @throws IOException
+     * @throws ResourceNotFoundException
+     * @throws ParseErrorException
+     * @throws MethodInvocationException
+     */
+    @Override
+    public boolean render(InternalContextAdapter context, Writer writer, Node node) throws IOException, ResourceNotFoundException, ParseErrorException, MethodInvocationException {
+
+        String route = null;
+        String action = null;
+        String params = null;
+        Map<String, Object> args = new HashMap<String, Object>();
+
+        //reading the unique param
+        if (node.jjtGetChild(0) != null) {
+
+            route = String.valueOf(node.jjtGetChild(0).value(context));
+            logger.debug(""-- RouteDirective "" + route);
+
+            // check if arguments are provided with the ""controller.action""
+            int index = route.indexOf('(');
+            if (index > 0) {
+                action = route.substring(0, index);
+                params = route.substring(index+1, route.length()-1);
+            } else {
+                action = route;
+            }
+
+            // extract arguments if params is not null
+            if (params != null && params.length() > 1) {
+
+                for (String param : params.split("","")) {
+                    Matcher matcher = paramPattern.matcher(param);
+                    if (matcher.matches()) {
+                        // add arguments to the args map
+                        args.put(matcher.group(1), matcher.group(2));
+                    } else {
+                        logger.warn(""Ignoring "" + params + "" (static params must be specified as key:'value',...)"");
+                    }
+                }
+
+            }
+        }
+
+        // resolve URL and write it to the view
+        writer.write(Router.reverse(action, args).url);
+
+        return true;
+    }
+"
+getName(),6,RouteDirective,src/main/java/org/resthub/web/springmvc/view/velocity/RouteDirective.java,44,51,"    /**
+     * Name of the Velocity directive to be called from the .vm views
+     * #route
+     */
+    @Override
+    public String getName() {
+        return ""route"";
+"
+getType(),6,RouteDirective,src/main/java/org/resthub/web/springmvc/view/velocity/RouteDirective.java,54,62,"    /**
+     * This directive is a ""LINE directive"", meaning it <em>has to be
+     * written on a single line</em>.
+     * @return org.apache.velocity.runtime.directive.DirectiveConstants.LINE
+     */
+    @Override
+    public int getType() {
+        return LINE;
+"
+"render(InternalContextAdapter, Writer, Node)",6,RouteDirective,src/main/java/org/resthub/web/springmvc/view/velocity/RouteDirective.java,64,118,"    /**
+     * Renders the directive
+     * @param context velocity context
+     * @param writer used for writing directive result in the view
+     * @param node body of the directive (params, content)
+     * @return true if the directive rendered ok.
+     * @throws IOException
+     * @throws ResourceNotFoundException
+     * @throws ParseErrorException
+     * @throws MethodInvocationException
+     */
+    @Override
+    public boolean render(InternalContextAdapter context, Writer writer, Node node) throws IOException, ResourceNotFoundException, ParseErrorException, MethodInvocationException {
+
+        String route = null;
+        String action = null;
+        String params = null;
+        Map<String, Object> args = new HashMap<String, Object>();
+
+        //reading the unique param
+        if (node.jjtGetChild(0) != null) {
+
+            route = String.valueOf(node.jjtGetChild(0).value(context));
+            logger.debug(""-- RouteDirective "" + route);
+
+            // check if arguments are provided with the ""controller.action""
+            int index = route.indexOf('(');
+            if (index > 0) {
+                action = route.substring(0, index);
+                params = route.substring(index+1, route.length()-1);
+            } else {
+                action = route;
+            }
+
+            // extract arguments if params is not null
+            if (params != null && params.length() > 1) {
+
+                for (String param : params.split("","")) {
+                    Matcher matcher = paramPattern.matcher(param);
+                    if (matcher.matches()) {
+                        // add arguments to the args map
+                        args.put(matcher.group(1), matcher.group(2));
+                    } else {
+                        logger.warn(""Ignoring "" + params + "" (static params must be specified as key:'value',...)"");
+                    }
+                }
+
+            }
+        }
+
+        // resolve URL and write it to the view
+        writer.write(Router.reverse(action, args).url);
+
+        return true;
+"
+RouterHandlerMapping,5,,src/main/java/org/resthub/web/springmvc/router/RouterHandlerMapping.java,22,182,"/**
+ * Implementation of the {@link org.springframework.web.servlet.HandlerMapping}
+ * interface that maps handlers based on HTTP routes defined in a route
+ * configuration file.
+ *
+ * <p> RouterHandlerMapping is not the default HandlerMapping registered in
+ * {@link org.springframework.web.servlet.DispatcherServlet} in SpringMVC. You
+ * need to declare and configure it in your DispatcherServlet context, by adding
+ * a RouterHandlerMapping bean explicitly. RouterHandlerMapping needs the name
+ * of the route configuration file (available in the application classpath); it
+ * also allows for registering custom interceptors:
+ *
+ * <pre class=""code""> &lt;bean
+ * class=""org.resthub.web.springmvc.router.RouterHandlerMapping""&gt;
+ * &lt;property name=""routeFiles""&gt; 
+ * &lt;list&gt;
+ *   &lt;value&gt;bindingroutes.conf&lt;/value&gt;
+ *   &lt;value&gt;addroutes.conf&lt;/value&gt;
+ * &lt;/list&gt;
+ * &lt;/property&gt; &lt;property
+ * name=""interceptors"" &gt; ... &lt;/property&gt; &lt;/bean&gt;
+ * </pre>
+ *
+ * <p> Annotated controllers should be marked with the {@link Controller}
+ * stereotype at the type level. This is not strictly necessary because the
+ * methodeInvoker will try to map the Controller.invoker anyway using the
+ * current ApplicationContext. The {@link RequestMapping} is not taken into
+ * account here.
+ *
+ * <p> RouterHandlerMapping loads routes configuration from a file for route
+ * configuration syntax (the Router implementation is adapted from Play!
+ * Framework {@link http://www.playframework.org/documentation/1.0.3/routes#syntax}).
+ *
+ * Example:
+ *
+ * <pre class=""code""> GET /home PageController.showPage(id:'home') GET
+ * /page/{id} PageController.showPage POST /customer/{<[0-9]+>customerid}
+ * CustomerController.createCustomer
+ * </pre> <p> The {@link org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter} is responsible for choosing and
+ * invoking the right controller method, as mapped by this HandlerMapping.
+ *
+ * @author Brian Clozel
+ * @see org.springframework.web.servlet.handler.AbstractHandlerMapping
+ */
+public class RouterHandlerMapping extends AbstractHandlerMapping {
+
+    private static final Logger logger = LoggerFactory.getLogger(RouterHandlerMapping.class);
+    private List<String> routeFiles;
+    private boolean autoReloadEnabled = false;
+    private RouterHandlerResolver methodResolver;
+
+    public RouterHandlerMapping() {
+        this.methodResolver = new RouterHandlerResolver();
+    }
+
+    /**
+     * Routes configuration Files names Injected by bean configuration (in
+     * servlet.xml)
+     */
+    public List<String> getRouteFiles() {
+        return routeFiles;
+    }
+
+    public void setRouteFiles(List<String> routeFiles) {
+        Assert.notEmpty(routeFiles,""routes configuration files list should not be empty"");
+        this.routeFiles = routeFiles;
+    }
+
+    /**
+     * Route files auto-reloading
+     * Injected by bean configuration (in servlet.xml)
+     */
+    public boolean isAutoReloadEnabled() {
+        return autoReloadEnabled;
+    }
+
+    public void setAutoReloadEnabled(boolean autoReloadEnabled) {
+        this.autoReloadEnabled = autoReloadEnabled;
+    }
+    
+    /**
+     * Reload routes configuration at runtime. No-op if configuration files
+     * didn't change since last reload.
+     */
+    public void reloadRoutesConfiguration() {
+        List<Resource> fileResources = new ArrayList<Resource>();
+        
+        try {
+            for (String fileName : this.routeFiles) {
+                fileResources.addAll(Arrays.asList(getApplicationContext().getResources(fileName)));
+            }
+            
+            Router.detectChanges(fileResources);
+        } catch (IOException ex) {
+            throw new RouteFileParsingException(
+                    ""Could not read route configuration files"", ex);
+        }
+    }
+
+    /**
+     * Inits Routes from route configuration file
+     */
+    @Override
+    protected void initApplicationContext() throws BeansException {
+
+        super.initApplicationContext();
+
+        // Scan beans for Controllers
+        this.methodResolver.setCachedControllers(getApplicationContext().getBeansWithAnnotation(Controller.class));
+        List<Resource> fileResources = new ArrayList<Resource>();
+
+        try {
+            for(String fileName : this.routeFiles) {
+                fileResources.addAll(Arrays.asList(getApplicationContext().getResources(fileName)));
+            }
+            Router.load(fileResources);
+
+        } catch (IOException e) {
+            throw new RouteFileParsingException(
+                    ""Could not read route configuration files"", e);
+        }
+    }
+
+    /**
+     * Resolves a HandlerMethod (of type RouterHandler) given the current HTTP
+     * request, using the Router instance.
+     *
+     * @param request the HTTP Servlet request
+     * @return a RouterHandler, containing matching route + wrapped request
+     */
+    @Override
+    protected Object getHandlerInternal(HttpServletRequest request)
+            throws Exception {
+
+        HandlerMethod handler;
+        
+        // reload routes files if configured in servlet-context
+        if(this.autoReloadEnabled) {
+            this.reloadRoutesConfiguration();
+        }
+        
+        try {
+            // Adapt HTTPServletRequest for Router
+            HTTPRequestAdapter rq = HTTPRequestAdapter.parseRequest(request);
+            // Route request and resolve format
+            Router.Route route = Router.route(rq);
+            logger.debug(""Looking up handler method for path {} ({} {} {})"", route.path, route.method, route.path, route.action);
+            handler = this.methodResolver.resolveHandler(route, rq.action, rq);
+            // Add resolved route arguments to the request
+            request.setAttribute(HandlerMapping.URI_TEMPLATE_VARIABLES_ATTRIBUTE, rq.routeArgs);
+            request.setAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE, route.pattern.toString());
+
+        } catch (NoRouteFoundException nrfe) {
+            handler = null;
+            logger.trace(""no route found for method["" + nrfe.method
+                    + ""] and path["" + nrfe.path + ""]"");
+        }
+
+        return handler;
+    }
+"
+RouterHandlerMapping(),9,RouterHandlerMapping,src/main/java/org/resthub/web/springmvc/router/RouterHandlerMapping.java,73,75,"    public RouterHandlerMapping() {
+        this.methodResolver = new RouterHandlerResolver();
+"
+getRouteFiles(),6,RouterHandlerMapping,src/main/java/org/resthub/web/springmvc/router/RouterHandlerMapping.java,77,83,"    /**
+     * Routes configuration Files names Injected by bean configuration (in
+     * servlet.xml)
+     */
+    public List<String> getRouteFiles() {
+        return routeFiles;
+"
+setRouteFiles(List<String>),6,RouterHandlerMapping,src/main/java/org/resthub/web/springmvc/router/RouterHandlerMapping.java,85,88,"    public void setRouteFiles(List<String> routeFiles) {
+        Assert.notEmpty(routeFiles,""routes configuration files list should not be empty"");
+        this.routeFiles = routeFiles;
+"
+isAutoReloadEnabled(),6,RouterHandlerMapping,src/main/java/org/resthub/web/springmvc/router/RouterHandlerMapping.java,90,96,"    /**
+     * Route files auto-reloading
+     * Injected by bean configuration (in servlet.xml)
+     */
+    public boolean isAutoReloadEnabled() {
+        return autoReloadEnabled;
+"
+setAutoReloadEnabled(boolean),6,RouterHandlerMapping,src/main/java/org/resthub/web/springmvc/router/RouterHandlerMapping.java,98,100,"    public void setAutoReloadEnabled(boolean autoReloadEnabled) {
+        this.autoReloadEnabled = autoReloadEnabled;
+"
+reloadRoutesConfiguration(),6,RouterHandlerMapping,src/main/java/org/resthub/web/springmvc/router/RouterHandlerMapping.java,102,119,"    /**
+     * Reload routes configuration at runtime. No-op if configuration files
+     * didn't change since last reload.
+     */
+    public void reloadRoutesConfiguration() {
+        List<Resource> fileResources = new ArrayList<Resource>();
+        
+        try {
+            for (String fileName : this.routeFiles) {
+                fileResources.addAll(Arrays.asList(getApplicationContext().getResources(fileName)));
+            }
+            
+            Router.detectChanges(fileResources);
+        } catch (IOException ex) {
+            throw new RouteFileParsingException(
+                    ""Could not read route configuration files"", ex);
+        }
+"
+initApplicationContext(),6,RouterHandlerMapping,src/main/java/org/resthub/web/springmvc/router/RouterHandlerMapping.java,121,143,"    /**
+     * Inits Routes from route configuration file
+     */
+    @Override
+    protected void initApplicationContext() throws BeansException {
+
+        super.initApplicationContext();
+
+        // Scan beans for Controllers
+        this.methodResolver.setCachedControllers(getApplicationContext().getBeansWithAnnotation(Controller.class));
+        List<Resource> fileResources = new ArrayList<Resource>();
+
+        try {
+            for(String fileName : this.routeFiles) {
+                fileResources.addAll(Arrays.asList(getApplicationContext().getResources(fileName)));
+            }
+            Router.load(fileResources);
+
+        } catch (IOException e) {
+            throw new RouteFileParsingException(
+                    ""Could not read route configuration files"", e);
+        }
+"
+getHandlerInternal(HttpServletRequest),6,RouterHandlerMapping,src/main/java/org/resthub/web/springmvc/router/RouterHandlerMapping.java,145,181,"    /**
+     * Resolves a HandlerMethod (of type RouterHandler) given the current HTTP
+     * request, using the Router instance.
+     *
+     * @param request the HTTP Servlet request
+     * @return a RouterHandler, containing matching route + wrapped request
+     */
+    @Override
+    protected Object getHandlerInternal(HttpServletRequest request)
+            throws Exception {
+
+        HandlerMethod handler;
+        
+        // reload routes files if configured in servlet-context
+        if(this.autoReloadEnabled) {
+            this.reloadRoutesConfiguration();
+        }
+        
+        try {
+            // Adapt HTTPServletRequest for Router
+            HTTPRequestAdapter rq = HTTPRequestAdapter.parseRequest(request);
+            // Route request and resolve format
+            Router.Route route = Router.route(rq);
+            logger.debug(""Looking up handler method for path {} ({} {} {})"", route.path, route.method, route.path, route.action);
+            handler = this.methodResolver.resolveHandler(route, rq.action, rq);
+            // Add resolved route arguments to the request
+            request.setAttribute(HandlerMapping.URI_TEMPLATE_VARIABLES_ATTRIBUTE, rq.routeArgs);
+            request.setAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE, route.pattern.toString());
+
+        } catch (NoRouteFoundException nrfe) {
+            handler = null;
+            logger.trace(""no route found for method["" + nrfe.method
+                    + ""] and path["" + nrfe.path + ""]"");
+        }
+
+        return handler;
+"
+HTTPRequestAdapter,5,,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,14,291,"/**
+ * Adapter class for HTTP class defined in Play! Framework Maps
+ * HTTPServletRequest to HTTP.Request and HTTP.Header
+ *
+ * @author Brian Clozel
+ * @see org.resthub.web.springmvc.router.Router
+ */
+public class HTTPRequestAdapter {
+
+    private static final Logger logger = LoggerFactory.getLogger(HTTPRequestAdapter.class);
+    
+    /**
+     * Server host
+     */
+    public String host;
+    /**
+     * Request path
+     */
+    public String path;
+    /**
+     * Context path
+     */
+    public String contextPath;
+    /**
+     * Servlet path
+     */
+    public String servletPath;
+    /**
+     * QueryString
+     */
+    public String querystring;
+    /**
+     * Full url
+     */
+    public String url;
+    /**
+     * HTTP method
+     */
+    public String method;
+    /**
+     * Server domain
+     */
+    public String domain;
+    /**
+     * Client address
+     */
+    public String remoteAddress;
+    /**
+     * Request content-type
+     */
+    public String contentType;
+    /**
+     * Controller to invoke
+     */
+    public String controller;
+    /**
+     * Action method name
+     */
+    public String actionMethod;
+    /**
+     * HTTP port
+     */
+    public Integer port;
+    /**
+     * HTTP Headers
+     */
+    public Map<String, HTTPRequestAdapter.Header> headers = new HashMap<String, HTTPRequestAdapter.Header>();
+    /**
+     * Additinal HTTP params extracted from route
+     */
+    public Map<String, String> routeArgs;
+    /**
+     * Format (html,xml,json,text)
+     */
+    public String format = null;
+    /**
+     * Full action (ex: Application.index)
+     */
+    public String action;
+    /**
+     * The really invoker Java methid
+     */
+    public transient Method invokedMethod;
+    /**
+     * The invoked controller class
+     */
+    public transient Class controllerClass;
+    /**
+     * Free space to store your request specific data
+     */
+    public Map<String, Object> args = new HashMap<String, Object>();
+    /**
+     * When the request has been received
+     */
+    public Date date = new Date();
+    /**
+     * is HTTPS ?
+     */
+    public Boolean secure = false;
+
+    public HTTPRequestAdapter() {
+
+        this.headers = new HashMap<String, Header>();
+    }
+
+    public void setFormat(String _format) {
+
+        this.format = _format;
+    }
+
+    public boolean isSecure() {
+        return secure;
+    }
+
+    public void setSecure(boolean secure) {
+        this.secure = secure;
+    }
+
+    public String getContentType() {
+        return contentType;
+    }
+
+    public void setContentType(String contentType) {
+        this.contentType = contentType;
+    }
+
+    public String getQueryString() {
+        return querystring;
+    }
+
+    public void setQueryString(String queryString) {
+        this.querystring = queryString;
+    }
+
+    /**
+     * Get the request base (ex: http://localhost:9000
+     *
+     * @return the request base of the url (protocol, host and port)
+     */
+    public String getBase() {
+        if (port == 80 || port == 443) {
+            return String.format(""%s://%s"", secure ? ""https"" : ""http"", domain).intern();
+        }
+        return String.format(""%s://%s:%s"", secure ? ""https"" : ""http"", domain,
+                port).intern();
+    }
+
+    public static HTTPRequestAdapter parseRequest(
+            HttpServletRequest httpServletRequest) {
+        HTTPRequestAdapter request = new HTTPRequestAdapter();
+
+        request.method = httpServletRequest.getMethod().intern();
+        request.path = httpServletRequest.getPathInfo() != null ? httpServletRequest.getPathInfo() : httpServletRequest.getServletPath() ;
+        request.servletPath = httpServletRequest.getServletPath() != null ? httpServletRequest.getServletPath() : """";
+        request.contextPath = httpServletRequest.getContextPath() != null ? httpServletRequest.getContextPath() : """";
+        request.setQueryString(httpServletRequest.getQueryString() == null ? """"
+                : httpServletRequest.getQueryString());
+
+        logger.trace(""contextPath: ""
+                + request.contextPath,"" servletPath: "" + request.servletPath);
+        logger.trace(""request.path: "" + request.path
+                + "", request.querystring: "" + request.getQueryString());
+
+        if (httpServletRequest.getHeader(""Content-Type"") != null) {
+            request.contentType = httpServletRequest.getHeader(""Content-Type"").split("";"")[0].trim().toLowerCase().intern();
+        } else {
+            request.contentType = ""text/html"".intern();
+        }
+
+        if (httpServletRequest.getHeader(""X-HTTP-Method-Override"") != null) {
+            request.method = httpServletRequest.getHeader(
+                    ""X-HTTP-Method-Override"").intern();
+        }
+
+        request.setSecure(httpServletRequest.isSecure());
+
+        request.url = httpServletRequest.getRequestURI();
+        request.host = httpServletRequest.getHeader(""host"");
+        if (request.host != null && request.host.contains("":"")) {
+            request.port = Integer.parseInt(request.host.split("":"")[1]);
+            request.domain = request.host.split("":"")[0];
+        } else {
+            request.port = 80;
+            request.domain = request.host;
+        }
+
+        request.remoteAddress = httpServletRequest.getRemoteAddr();
+
+        Enumeration headersNames = httpServletRequest.getHeaderNames();
+        while (headersNames.hasMoreElements()) {
+            HTTPRequestAdapter.Header hd = request.new Header();
+            hd.name = (String) headersNames.nextElement();
+            hd.values = new ArrayList<String>();
+            Enumeration enumValues = httpServletRequest.getHeaders(hd.name);
+            while (enumValues.hasMoreElements()) {
+                String value = (String) enumValues.nextElement();
+                hd.values.add(value);
+            }
+            request.headers.put(hd.name.toLowerCase(), hd);
+        }
+
+        request.resolveFormat();
+
+        return request;
+    }
+
+	public static HTTPRequestAdapter getCurrent() {
+		RequestAttributes requestAttributes = RequestContextHolder.currentRequestAttributes();
+		Assert.notNull(requestAttributes, ""Could not find current request via RequestContextHolder"");
+		HttpServletRequest servletRequest = ((ServletRequestAttributes) requestAttributes).getRequest();
+		Assert.state(servletRequest != null, ""Could not find current HttpServletRequest"");
+		return HTTPRequestAdapter.parseRequest(servletRequest);
+	}
+
+    /**
+     * Automatically resolve request format from the Accept header (in this
+     * order : html > xml > json > text)
+     */
+    public void resolveFormat() {
+
+        if (format != null) {
+            return;
+        }
+
+        if (headers.get(""accept"") == null) {
+            format = ""html"".intern();
+            return;
+        }
+
+        String accept = headers.get(""accept"").value();
+
+        if (accept.contains(""application/xhtml"")
+                || accept.contains(""text/html"")
+                || accept.startsWith(""*/*"")) {
+            format = ""html"".intern();
+            return;
+        }
+
+        if (accept.contains(""application/xml"")
+                || accept.contains(""text/xml"")) {
+            format = ""xml"".intern();
+            return;
+        }
+
+        if (accept.contains(""text/plain"")) {
+            format = ""txt"".intern();
+            return;
+        }
+
+        if (accept.contains(""application/json"")
+                || accept.contains(""text/javascript"")) {
+            format = ""json"".intern();
+            return;
+        }
+
+        if (accept.endsWith(""*/*"")) {
+            format = ""html"".intern();
+        }
+    }
+
+    public class Header {
+
+        public String name;
+        public List<String> values;
+
+        public Header() {
+        }
+
+        /**
+         * First value
+         *
+         * @return The first value
+         */
+        public String value() {
+            return values.get(0);
+        }
+    }
+"
+HTTPRequestAdapter(),9,HTTPRequestAdapter,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,114,117,"    public HTTPRequestAdapter() {
+
+        this.headers = new HashMap<String, Header>();
+"
+setFormat(String),6,HTTPRequestAdapter,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,119,122,"    public void setFormat(String _format) {
+
+        this.format = _format;
+"
+isSecure(),6,HTTPRequestAdapter,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,124,126,"    public boolean isSecure() {
+        return secure;
+"
+setSecure(boolean),6,HTTPRequestAdapter,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,128,130,"    public void setSecure(boolean secure) {
+        this.secure = secure;
+"
+getContentType(),6,HTTPRequestAdapter,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,132,134,"    public String getContentType() {
+        return contentType;
+"
+setContentType(String),6,HTTPRequestAdapter,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,136,138,"    public void setContentType(String contentType) {
+        this.contentType = contentType;
+"
+getQueryString(),6,HTTPRequestAdapter,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,140,142,"    public String getQueryString() {
+        return querystring;
+"
+setQueryString(String),6,HTTPRequestAdapter,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,144,146,"    public void setQueryString(String queryString) {
+        this.querystring = queryString;
+"
+getBase(),6,HTTPRequestAdapter,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,148,159,"    /**
+     * Get the request base (ex: http://localhost:9000
+     *
+     * @return the request base of the url (protocol, host and port)
+     */
+    public String getBase() {
+        if (port == 80 || port == 443) {
+            return String.format(""%s://%s"", secure ? ""https"" : ""http"", domain).intern();
+        }
+        return String.format(""%s://%s:%s"", secure ? ""https"" : ""http"", domain,
+                port).intern();
+"
+parseRequest(HttpServletRequest),6,HTTPRequestAdapter,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,161,218,"    public static HTTPRequestAdapter parseRequest(
+            HttpServletRequest httpServletRequest) {
+        HTTPRequestAdapter request = new HTTPRequestAdapter();
+
+        request.method = httpServletRequest.getMethod().intern();
+        request.path = httpServletRequest.getPathInfo() != null ? httpServletRequest.getPathInfo() : httpServletRequest.getServletPath() ;
+        request.servletPath = httpServletRequest.getServletPath() != null ? httpServletRequest.getServletPath() : """";
+        request.contextPath = httpServletRequest.getContextPath() != null ? httpServletRequest.getContextPath() : """";
+        request.setQueryString(httpServletRequest.getQueryString() == null ? """"
+                : httpServletRequest.getQueryString());
+
+        logger.trace(""contextPath: ""
+                + request.contextPath,"" servletPath: "" + request.servletPath);
+        logger.trace(""request.path: "" + request.path
+                + "", request.querystring: "" + request.getQueryString());
+
+        if (httpServletRequest.getHeader(""Content-Type"") != null) {
+            request.contentType = httpServletRequest.getHeader(""Content-Type"").split("";"")[0].trim().toLowerCase().intern();
+        } else {
+            request.contentType = ""text/html"".intern();
+        }
+
+        if (httpServletRequest.getHeader(""X-HTTP-Method-Override"") != null) {
+            request.method = httpServletRequest.getHeader(
+                    ""X-HTTP-Method-Override"").intern();
+        }
+
+        request.setSecure(httpServletRequest.isSecure());
+
+        request.url = httpServletRequest.getRequestURI();
+        request.host = httpServletRequest.getHeader(""host"");
+        if (request.host != null && request.host.contains("":"")) {
+            request.port = Integer.parseInt(request.host.split("":"")[1]);
+            request.domain = request.host.split("":"")[0];
+        } else {
+            request.port = 80;
+            request.domain = request.host;
+        }
+
+        request.remoteAddress = httpServletRequest.getRemoteAddr();
+
+        Enumeration headersNames = httpServletRequest.getHeaderNames();
+        while (headersNames.hasMoreElements()) {
+            HTTPRequestAdapter.Header hd = request.new Header();
+            hd.name = (String) headersNames.nextElement();
+            hd.values = new ArrayList<String>();
+            Enumeration enumValues = httpServletRequest.getHeaders(hd.name);
+            while (enumValues.hasMoreElements()) {
+                String value = (String) enumValues.nextElement();
+                hd.values.add(value);
+            }
+            request.headers.put(hd.name.toLowerCase(), hd);
+        }
+
+        request.resolveFormat();
+
+        return request;
+"
+getCurrent(),6,HTTPRequestAdapter,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,220,226,"	public static HTTPRequestAdapter getCurrent() {
+		RequestAttributes requestAttributes = RequestContextHolder.currentRequestAttributes();
+		Assert.notNull(requestAttributes, ""Could not find current request via RequestContextHolder"");
+		HttpServletRequest servletRequest = ((ServletRequestAttributes) requestAttributes).getRequest();
+		Assert.state(servletRequest != null, ""Could not find current HttpServletRequest"");
+		return HTTPRequestAdapter.parseRequest(servletRequest);
+"
+resolveFormat(),6,HTTPRequestAdapter,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,228,272,"    /**
+     * Automatically resolve request format from the Accept header (in this
+     * order : html > xml > json > text)
+     */
+    public void resolveFormat() {
+
+        if (format != null) {
+            return;
+        }
+
+        if (headers.get(""accept"") == null) {
+            format = ""html"".intern();
+            return;
+        }
+
+        String accept = headers.get(""accept"").value();
+
+        if (accept.contains(""application/xhtml"")
+                || accept.contains(""text/html"")
+                || accept.startsWith(""*/*"")) {
+            format = ""html"".intern();
+            return;
+        }
+
+        if (accept.contains(""application/xml"")
+                || accept.contains(""text/xml"")) {
+            format = ""xml"".intern();
+            return;
+        }
+
+        if (accept.contains(""text/plain"")) {
+            format = ""txt"".intern();
+            return;
+        }
+
+        if (accept.contains(""application/json"")
+                || accept.contains(""text/javascript"")) {
+            format = ""json"".intern();
+            return;
+        }
+
+        if (accept.endsWith(""*/*"")) {
+            format = ""html"".intern();
+        }
+"
+Header,5,HTTPRequestAdapter,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,274,290,"    public class Header {
+
+        public String name;
+        public List<String> values;
+
+        public Header() {
+        }
+
+        /**
+         * First value
+         *
+         * @return The first value
+         */
+        public String value() {
+            return values.get(0);
+        }
+"
+Header(),9,Header,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,279,280,"        public Header() {
+"
+value(),6,Header,src/main/java/org/resthub/web/springmvc/router/HTTPRequestAdapter.java,282,289,"        /**
+         * First value
+         *
+         * @return The first value
+         */
+        public String value() {
+            return values.get(0);
+"
+Router,5,,src/main/java/org/resthub/web/springmvc/router/Router.java,20,795,"/**
+ * <p>The router matches HTTP requests to action invocations.
+ * <p>Courtesy of Play! Framework Router
+ *
+ * @author Play! Framework developers
+ * @author Brian Clozel
+ * @see org.resthub.web.springmvc.router.RouterHandlerMapping
+ */
+public class Router {
+
+    static Pattern routePattern = new Pattern(""^({method}GET|POST|PUT|DELETE|PATCH|OPTIONS|HEAD|\\*)[(]?({headers}[^)]*)(\\))?\\s+({path}.*/[^\\s]*)\\s+({action}[^\\s(]+)({params}.+)?(\\s*)$"");
+    /**
+     * Pattern used to locate a method override instruction
+     */
+    static Pattern methodOverride = new Pattern(""^.*x-http-method-override=({method}GET|PUT|POST|DELETE|PATCH).*$"");
+
+    /**
+     * Timestamp the routes file was last loaded at.
+     */
+    public static long lastLoading = -1;
+    private static final Logger logger = LoggerFactory.getLogger(Router.class);
+
+    public static void clear() {
+        routes.clear();
+    }
+
+    /**
+     * Parse the routes file. This is called at startup.
+     *
+     */
+    public static void load(List<Resource> fileResources) throws IOException {
+        routes.clear();
+        for (Resource res : fileResources) {
+            parse(res);
+        }
+
+        lastLoading = System.currentTimeMillis();
+    }
+
+    /**
+     * This one can be called to add new route. Last added is first in the route
+     * list.
+     */
+    public static void prependRoute(String method, String path, String action, String headers) {
+        prependRoute(method, path, action, null, headers);
+    }
+
+    /**
+     * This one can be called to add new route. Last added is first in the route
+     * list.
+     */
+    public static void prependRoute(String method, String path, String action) {
+        prependRoute(method, path, action, null, null);
+    }
+
+    /**
+     * Add a route at the given position
+     */
+    public static void addRoute(int position, String method, String path, String action, String params, String headers) {
+        if (position > routes.size()) {
+            position = routes.size();
+        }
+        routes.add(position, getRoute(method, path, action, params, headers));
+    }
+
+    /**
+     * Add a route at the given position
+     */
+    public static void addRoute(int position, String method, String path, String headers) {
+        addRoute(position, method, path, null, null, headers);
+    }
+
+    /**
+     * Add a route at the given position
+     */
+    public static void addRoute(int position, String method, String path, String action, String headers) {
+        addRoute(position, method, path, action, null, headers);
+    }
+
+    /**
+     * Add a new route. Will be first in the route list
+     */
+    public static void addRoute(String method, String path, String action) {
+        prependRoute(method, path, action);
+    }
+
+    /**
+     * Add a route at the given position
+     */
+    public static void addRoute(String method, String path, String action, String headers) {
+        addRoute(method, path, action, null, headers);
+    }
+
+    /**
+     * Add a route
+     */
+    public static void addRoute(String method, String path, String action, String params, String headers) {
+        appendRoute(method, path, action, params, headers, null, 0);
+    }
+
+    /**
+     * This is used internally when reading the route file. The order the routes
+     * are added matters and we want the method to append the routes to the
+     * list.
+     */
+    public static void appendRoute(String method, String path, String action, String params, String headers, String sourceFile, int line) {
+        routes.add(getRoute(method, path, action, params, headers, sourceFile, line));
+    }
+
+    public static Route getRoute(String method, String path, String action, String params, String headers) {
+        return getRoute(method, path, action, params, headers, null, 0);
+    }
+
+    public static Route getRoute(String method, String path, String action, String params, String headers, String sourceFile, int line) {
+        Route route = new Route();
+        route.method = method;
+        route.path = path.replace(""//"", ""/"");
+        route.action = action;
+        route.routesFile = sourceFile;
+        route.routesFileLine = line;
+        route.addFormat(headers);
+        route.addParams(params);
+        route.compute();
+        if (logger.isDebugEnabled()) {
+            logger.debug(""Adding ["" + route.toString() + ""] with params ["" + params + ""] and headers ["" + headers + ""]"");
+        }
+
+        return route;
+    }
+
+    /**
+     * Add a new route at the beginning of the route list
+     */
+    public static void prependRoute(String method, String path, String action, String params, String headers) {
+        routes.add(0, getRoute(method, path, action, params, headers));
+    }
+
+    /**
+     * Parse a route file.
+     *
+     * @param fileResource
+     * @throws IOException
+     */
+    static void parse(Resource fileResource) throws IOException {
+
+        String fileAbsolutePath = fileResource.getFile().getAbsolutePath();
+        String content = IOUtils.toString(fileResource.getInputStream());
+
+        parse(content, fileAbsolutePath);
+    }
+
+    static void parse(String content, String fileAbsolutePath) throws IOException {
+        int lineNumber = 0;
+        for (String line : content.split(""\n"")) {
+            lineNumber++;
+            line = line.trim().replaceAll(""\\s+"", "" "");
+            if (line.length() == 0 || line.startsWith(""#"")) {
+                continue;
+            }
+            Matcher matcher = routePattern.matcher(line);
+            if (matcher.matches()) {
+
+                String action = matcher.group(""action"");
+                String method = matcher.group(""method"");
+                String path = matcher.group(""path"");
+                String params = matcher.group(""params"");
+                String headers = matcher.group(""headers"");
+                appendRoute(method, path, action, params, headers, fileAbsolutePath, lineNumber);
+            } else {
+                logger.error(""Invalid route definition : "" + line);
+            }
+        }
+    }
+
+    public static void detectChanges(List<Resource> fileResources) throws IOException {
+
+        boolean hasChanged = false;
+
+        for (Resource res : fileResources) {
+            if (FileUtils.isFileNewer(res.getFile(), lastLoading)) {
+                hasChanged = true;
+                break;
+            }
+        }
+
+        if (hasChanged) {
+            load(fileResources);
+        }
+    }
+
+    public static List<Route> routes = new ArrayList<Route>(500);
+
+    public static Route route(HTTPRequestAdapter request) {
+        if (logger.isTraceEnabled()) {
+            logger.trace(""Route: "" + request.path + "" - "" + request.querystring);
+        }
+        // request method may be overriden if a x-http-method-override parameter is given
+        if (request.querystring != null && methodOverride.matches(request.querystring)) {
+            Matcher matcher = methodOverride.matcher(request.querystring);
+            if (matcher.matches()) {
+                if (logger.isTraceEnabled()) {
+                    logger.trace(""request method %s overriden to %s "", request.method, matcher.group(""method""));
+                }
+                request.method = matcher.group(""method"");
+            }
+        }
+
+        for (Route route : routes) {
+            String format = request.format;
+            String host = request.host;
+            Map<String, String> args = route.matches(request.method, request.path, format, host);
+
+            if (args != null) {
+                request.routeArgs = args;
+                request.action = route.action;
+                if (args.containsKey(""format"")) {
+                    request.setFormat(args.get(""format""));
+                }
+                if (request.action.indexOf(""{"") > -1) { // more optimization ?
+                    for (String arg : request.routeArgs.keySet()) {
+                        request.action = request.action.replace(""{"" + arg + ""}"", request.routeArgs.get(arg));
+                    }
+                }
+                return route;
+            }
+        }
+        // Not found - if the request was a HEAD, let's see if we can find a corresponding GET
+        if (request.method.equalsIgnoreCase(""head"")) {
+            request.method = ""GET"";
+            Route route = route(request);
+            request.method = ""HEAD"";
+            if (route != null) {
+                return route;
+            }
+        }
+        throw new NoRouteFoundException(request.method, request.path);
+    }
+
+    public static Map<String, String> route(String method, String path) {
+        return route(method, path, null, null);
+    }
+
+    public static Map<String, String> route(String method, String path, String headers) {
+        return route(method, path, headers, null);
+    }
+
+    public static Map<String, String> route(String method, String path, String headers, String host) {
+        for (Route route : routes) {
+            Map<String, String> args = route.matches(method, path, headers, host);
+            if (args != null) {
+                args.put(""action"", route.action);
+                return args;
+            }
+        }
+        return new HashMap<String, String>(16);
+    }
+
+    public static ActionDefinition reverse(String action) {
+        // Note the map is not <code>Collections.EMPTY_MAP</code> because it will be copied and changed.
+        return reverse(action, new HashMap<String, Object>(16));
+    }
+
+    public static String getFullUrl(String action, Map<String, Object> args) {
+        return HTTPRequestAdapter.getCurrent().getBase() + reverse(action, args);
+    }
+
+    public static String getFullUrl(String action) {
+        // Note the map is not <code>Collections.EMPTY_MAP</code> because it will be copied and changed.
+        return getFullUrl(action, new HashMap<String, Object>(16));
+    }
+
+    public static Collection<Route> resolveActions(String action) {
+
+        List<Route> candidateRoutes = new ArrayList<Route>(3);
+
+        for (Route route : routes) {
+            if (route.actionPattern != null) {
+                Matcher matcher = route.actionPattern.matcher(action);
+                if (matcher.matches()) {
+                    candidateRoutes.add(route);
+                }
+            }
+        }
+
+        return candidateRoutes;
+    }
+
+    public static ActionDefinition reverse(String action, Map<String, Object> args) {
+
+	    HTTPRequestAdapter currentRequest = HTTPRequestAdapter.getCurrent();
+
+        Map<String, Object> argsbackup = new HashMap<String, Object>(args);
+        for (Route route : routes) {
+            if (route.actionPattern != null) {
+                Matcher matcher = route.actionPattern.matcher(action);
+                if (matcher.matches()) {
+                    for (String group : route.actionArgs) {
+                        String v = matcher.group(group);
+                        if (v == null) {
+                            continue;
+                        }
+                        args.put(group, v.toLowerCase());
+                    }
+                    List<String> inPathArgs = new ArrayList<String>(16);
+                    boolean allRequiredArgsAreHere = true;
+                    // les noms de parametres matchent ils ?
+                    for (Route.Arg arg : route.args) {
+                        inPathArgs.add(arg.name);
+                        Object value = args.get(arg.name);
+                        if (value == null) {
+                            // This is a hack for reverting on hostname that are a regex expression.
+                            // See [#344] for more into. This is not optimal and should retough. However,
+                            // it allows us to do things like {(.*)}.domain.com
+                            String host = route.host.replaceAll(""\\{"", """").replaceAll(""\\}"", """");
+                            if (host.equals(arg.name) || host.matches(arg.name)) {
+                                args.put(arg.name, """");
+                                value = """";
+                            } else {
+                                allRequiredArgsAreHere = false;
+                                break;
+                            }
+                        } else {
+                            if (value instanceof List<?>) {
+                                @SuppressWarnings(""unchecked"")
+                                List<Object> l = (List<Object>) value;
+                                value = l.get(0);
+                            }
+                            if (!value.toString().startsWith("":"") && !arg.constraint.matches(value.toString())) {
+                                allRequiredArgsAreHere = false;
+                                break;
+                            }
+                        }
+                    }
+                    // les parametres codes en dur dans la route matchent-ils ?
+                    for (String staticKey : route.staticArgs.keySet()) {
+                        if (staticKey.equals(""format"")) {
+                            if (!currentRequest.format.equals(route.staticArgs.get(""format""))) {
+                                allRequiredArgsAreHere = false;
+                                break;
+                            }
+                            continue; // format is a special key
+                        }
+                        if (!args.containsKey(staticKey) || (args.get(staticKey) == null)
+                                || !args.get(staticKey).toString().equals(route.staticArgs.get(staticKey))) {
+                            allRequiredArgsAreHere = false;
+                            break;
+                        }
+                    }
+                    if (allRequiredArgsAreHere) {
+                        StringBuilder queryString = new StringBuilder();
+                        String path = route.path;
+                        //add contextPath and servletPath if set in the current request
+                        if( currentRequest != null) {
+
+                            if(!currentRequest.servletPath.isEmpty() && !currentRequest.servletPath.equals(""/"")) {
+                            	String servletPath = currentRequest.servletPath;
+                                path = (servletPath.startsWith(""/"") ?  servletPath : ""/"" + servletPath) + path;
+                            }
+                            if(!currentRequest.contextPath.isEmpty() && !currentRequest.contextPath.equals(""/"")) {
+                            	String contextPath = currentRequest.contextPath; 
+                                path = (contextPath.startsWith(""/"") ? contextPath : ""/"" + contextPath) + path;
+                            }
+                        }
+                        String host = route.host;
+                        if (path.endsWith(""/?"")) {
+                            path = path.substring(0, path.length() - 2);
+                        }
+                        for (Map.Entry<String, Object> entry : args.entrySet()) {
+                            String key = entry.getKey();
+                            Object value = entry.getValue();
+                            if (inPathArgs.contains(key) && value != null) {
+                                if (List.class.isAssignableFrom(value.getClass())) {
+                                    @SuppressWarnings(""unchecked"")
+                                    List<Object> vals = (List<Object>) value;
+                                    try {
+                                        path = path.replaceAll(""\\{(<[^>]+>)?"" + key + ""\\}"", URLEncoder.encode(vals.get(0).toString().replace(""$"", ""\\$""), ""utf-8""));
+                                    } catch (UnsupportedEncodingException e) {
+                                        throw new RouteFileParsingException(""RouteFile encoding exception"", e);
+                                    }
+                                } else {
+                                    try {
+                                        path = path.replaceAll(""\\{(<[^>]+>)?"" + key + ""\\}"", URLEncoder.encode(value.toString().replace(""$"", ""\\$""), ""utf-8""));
+                                        host = host.replaceAll(""\\{(<[^>]+>)?"" + key + ""\\}"", URLEncoder.encode(value.toString().replace(""$"", ""\\$""), ""utf-8""));
+                                    } catch (UnsupportedEncodingException e) {
+                                        throw new RouteFileParsingException(""RouteFile encoding exception"", e);
+                                    }
+                                }
+                            } else if (route.staticArgs.containsKey(key)) {
+                                // Do nothing -> The key is static
+                            } else if (value != null) {
+                                if (List.class.isAssignableFrom(value.getClass())) {
+                                    @SuppressWarnings(""unchecked"")
+                                    List<Object> vals = (List<Object>) value;
+                                    for (Object object : vals) {
+                                        try {
+                                            queryString.append(URLEncoder.encode(key, ""utf-8""));
+                                            queryString.append(""="");
+                                            if (object.toString().startsWith("":"")) {
+                                                queryString.append(object.toString());
+                                            } else {
+                                                queryString.append(URLEncoder.encode(object.toString() + """", ""utf-8""));
+                                            }
+                                            queryString.append(""&"");
+                                        } catch (UnsupportedEncodingException ex) {
+                                        }
+                                    }
+//                                } else if (value.getClass().equals(Default.class)) {
+//                                    // Skip defaults in queryString
+                                } else {
+                                    try {
+                                        queryString.append(URLEncoder.encode(key, ""utf-8""));
+                                        queryString.append(""="");
+                                        if (value.toString().startsWith("":"")) {
+                                            queryString.append(value.toString());
+                                        } else {
+                                            queryString.append(URLEncoder.encode(value.toString() + """", ""utf-8""));
+                                        }
+                                        queryString.append(""&"");
+                                    } catch (UnsupportedEncodingException ex) {
+                                    }
+                                }
+                            }
+                        }
+                        String qs = queryString.toString();
+                        if (qs.endsWith(""&"")) {
+                            qs = qs.substring(0, qs.length() - 1);
+                        }
+                        ActionDefinition actionDefinition = new ActionDefinition();
+                        actionDefinition.url = qs.length() == 0 ? path : path + ""?"" + qs;
+                        actionDefinition.method = route.method == null || route.method.equals(""*"") ? ""GET"" : route.method.toUpperCase();
+                        actionDefinition.star = ""*"".equals(route.method);
+                        actionDefinition.action = action;
+                        actionDefinition.args = argsbackup;
+                        actionDefinition.host = host;
+                        return actionDefinition;
+                    }
+                }
+            }
+        }
+        throw new NoHandlerFoundException(action, args);
+    }
+
+    private static void addToQuerystring(StringBuilder queryString, String key, Object value) {
+        if (List.class.isAssignableFrom(value.getClass())) {
+            @SuppressWarnings(""unchecked"")
+            List<Object> vals = (List<Object>) value;
+            for (Object object : vals) {
+                try {
+                    queryString.append(URLEncoder.encode(key, ""utf-8""));
+                    queryString.append(""="");
+                    if (object.toString().startsWith("":"")) {
+                        queryString.append(object.toString());
+                    } else {
+                        queryString.append(URLEncoder.encode(object.toString() + """", ""utf-8""));
+                    }
+                    queryString.append(""&"");
+                } catch (UnsupportedEncodingException ex) {
+                }
+            }
+//        } else if (value.getClass().equals(Default.class)) {
+//            // Skip defaults in queryString
+        } else {
+            try {
+                queryString.append(URLEncoder.encode(key, ""utf-8""));
+                queryString.append(""="");
+                if (value.toString().startsWith("":"")) {
+                    queryString.append(value.toString());
+                } else {
+                    queryString.append(URLEncoder.encode(value.toString() + """", ""utf-8""));
+                }
+                queryString.append(""&"");
+            } catch (UnsupportedEncodingException ex) {
+            }
+        }
+    }
+
+    public static class ActionDefinition {
+
+        /**
+         * The domain/host name.
+         */
+        public String host;
+        /**
+         * The HTTP method, e.g. ""GET"".
+         */
+        public String method;
+        /**
+         * @todo - what is this? does it include the domain?
+         */
+        public String url;
+        /**
+         * Whether the route contains an astericks *.
+         */
+        public boolean star;
+        /**
+         * @todo - what is this? does it include the class and package?
+         */
+        public String action;
+        /**
+         * @todo - are these the required args in the routing file, or the query
+         * string in a request?
+         */
+        public Map<String, Object> args;
+
+        public ActionDefinition add(String key, Object value) {
+            args.put(key, value);
+            return reverse(action, args);
+        }
+
+        public ActionDefinition remove(String key) {
+            args.remove(key);
+            return reverse(action, args);
+        }
+
+        public ActionDefinition addRef(String fragment) {
+            url += ""#"" + fragment;
+            return this;
+        }
+
+        @Override
+        public String toString() {
+            return url;
+        }
+
+        public void absolute() {
+	        HTTPRequestAdapter currentRequest = HTTPRequestAdapter.getCurrent();
+            if (!url.startsWith(""http"")) {
+                if (host == null || host.isEmpty()) {
+                    url = currentRequest.getBase() + url;
+                } else {
+                    url = (currentRequest.secure ? ""https://"" : ""http://"") + host + url;
+                }
+            }
+        }
+
+        public ActionDefinition secure() {
+            if (!url.contains(""http://"") && !url.contains(""https://"")) {
+                absolute();
+            }
+            url = url.replace(""http:"", ""https:"");
+            return this;
+        }
+    }
+
+    public static class Route {
+
+        public String getAction() {
+            return action;
+        }
+
+        public String getHost() {
+            return host;
+        }
+
+        public String getMethod() {
+            return method;
+        }
+
+        public String getPath() {
+            return path;
+        }
+
+        public List<Arg> getArgs() {
+            return args;
+        }
+
+        public Map<String, String> getStaticArgs() {
+            return staticArgs;
+        }
+
+
+
+        /**
+         * HTTP method, e.g. ""GET"".
+         */
+        public String method;
+        public String path;
+        public String action;
+        Pattern actionPattern;
+        List<String> actionArgs = new ArrayList<String>(3);
+        Pattern pattern;
+        Pattern hostPattern;
+        List<Arg> args = new ArrayList<Arg>(3);
+        Map<String, String> staticArgs = new HashMap<String, String>(3);
+        List<String> formats = new ArrayList<String>(1);
+        String host;
+        Arg hostArg = null;
+        public int routesFileLine;
+        public String routesFile;
+        static Pattern customRegexPattern = new Pattern(""\\{([a-zA-Z_0-9]+)\\}"");
+        static Pattern argsPattern = new Pattern(""\\{<([^>]+)>([a-zA-Z_0-9]+)\\}"");
+        static Pattern paramPattern = new Pattern(""\\s*([a-zA-Z_0-9]+)\\s*:\\s*'(.*)'\\s*"");
+
+        public void compute() {
+            this.host = """";
+            this.hostPattern = new Pattern("".*"");
+
+
+            // URL pattern
+            // Is there is a host argument, append it.
+            if (!path.startsWith(""/"")) {
+                String p = this.path;
+                this.path = p.substring(p.indexOf(""/""));
+                this.host = p.substring(0, p.indexOf(""/""));
+                String pattern = host.replaceAll(""\\."", ""\\\\."").replaceAll(""\\{.*\\}"", ""(.*)"");
+
+                if (logger.isTraceEnabled()) {
+                    logger.trace(""pattern ["" + pattern + ""]"");
+                    logger.trace(""host ["" + host + ""]"");
+                }
+
+                Matcher m = new Pattern(pattern).matcher(host);
+                this.hostPattern = new Pattern(pattern);
+
+                if (m.matches()) {
+                    if (this.host.contains(""{"")) {
+                        String name = m.group(1).replace(""{"", """").replace(""}"", """");
+                        hostArg = new Arg();
+                        hostArg.name = name;
+                        if (logger.isTraceEnabled()) {
+                            logger.trace(""hostArg name ["" + name + ""]"");
+                        }
+                        // The default value contains the route version of the host ie {client}.bla.com
+                        // It is temporary and it indicates it is an url route.
+                        // TODO Check that default value is actually used for other cases.
+                        hostArg.defaultValue = host;
+                        hostArg.constraint = new Pattern("".*"");
+
+                        if (logger.isTraceEnabled()) {
+                            logger.trace(""adding hostArg ["" + hostArg + ""]"");
+                        }
+
+                        args.add(hostArg);
+                    }
+                }
+            }
+            String patternString = path;
+            patternString = customRegexPattern.replacer(""\\{<[^/]+>$1\\}"").replace(patternString);
+            Matcher matcher = argsPattern.matcher(patternString);
+            while (matcher.find()) {
+                Arg arg = new Arg();
+                arg.name = matcher.group(2);
+                arg.constraint = new Pattern(matcher.group(1));
+                args.add(arg);
+            }
+
+            patternString = argsPattern.replacer(""({$2}$1)"").replace(patternString);
+            this.pattern = new Pattern(patternString);
+            // Action pattern
+            patternString = action;
+            patternString = patternString.replace(""."", ""[.]"");
+            for (Arg arg : args) {
+                if (patternString.contains(""{"" + arg.name + ""}"")) {
+                    patternString = patternString.replace(""{"" + arg.name + ""}"", ""({"" + arg.name + ""}"" + arg.constraint.toString() + "")"");
+                    actionArgs.add(arg.name);
+                }
+            }
+            actionPattern = new Pattern(patternString, REFlags.IGNORE_CASE);
+        }
+
+        public void addParams(String params) {
+            if (params == null || params.length() < 1) {
+                return;
+            }
+            params = params.substring(1, params.length() - 1);
+            for (String param : params.split("","")) {
+                Matcher matcher = paramPattern.matcher(param);
+                if (matcher.matches()) {
+                    staticArgs.put(matcher.group(1), matcher.group(2));
+                } else {
+                    logger.warn(""Ignoring "" + param + "" (static params must be specified as key:'value',...)"");
+                }
+            }
+        }
+
+        // TODO: Add args names
+        public void addFormat(String params) {
+            if (params == null || params.length() < 1) {
+                return;
+            }
+            params = params.trim();
+            formats.addAll(Arrays.asList(params.split("","")));
+        }
+
+        private boolean contains(String accept) {
+            boolean contains = (accept == null);
+            if (accept != null) {
+                if (this.formats.isEmpty()) {
+                    return true;
+                }
+                for (String format : this.formats) {
+                    contains = format.startsWith(accept);
+                    if (contains) {
+                        break;
+                    }
+                }
+            }
+            return contains;
+        }
+
+        public Map<String, String> matches(String method, String path) {
+            return matches(method, path, null, null);
+        }
+
+        public Map<String, String> matches(String method, String path, String accept) {
+            return matches(method, path, accept, null);
+        }
+
+        /**
+         * Check if the parts of a HTTP request equal this Route.
+         *
+         * @param method GET/POST/etc.
+         * @param path   Part after domain and before query-string. Starts with a
+         *               ""/"".
+         * @param accept Format, e.g. html.
+         * @param domain the domain.
+         * @return ???
+         */
+        public Map<String, String> matches(String method, String path, String accept, String domain) {
+            // If method is HEAD and we have a GET
+            if (method == null || this.method.equals(""*"") || method.equalsIgnoreCase(this.method) || (method.equalsIgnoreCase(""head"") && (""get"").equalsIgnoreCase(this.method))) {
+
+                Matcher matcher = pattern.matcher(path);
+
+                boolean hostMatches = (domain == null);
+                if (domain != null) {
+                    Matcher hostMatcher = hostPattern.matcher(domain);
+                    hostMatches = hostMatcher.matches();
+                }
+                // Extract the host variable
+                if (matcher.matches() && contains(accept) && hostMatches) {
+
+                    Map<String, String> localArgs = new HashMap<String, String>();
+                    for (Arg arg : args) {
+                        // FIXME: Careful with the arguments that are not matching as they are part of the hostname
+                        // Defaultvalue indicates it is a one of these urls. This is a trick and should be changed.
+                        if (arg.defaultValue == null) {
+                            localArgs.put(arg.name, matcher.group(arg.name));
+                        }
+                    }
+                    if (hostArg != null && domain != null) {
+                        // Parse the hostname and get only the part we are interested in
+                        String routeValue = hostArg.defaultValue.replaceAll(""\\{.*}"", """");
+                        domain = domain.replace(routeValue, """");
+                        localArgs.put(hostArg.name, domain);
+                    }
+                    localArgs.putAll(staticArgs);
+                    return localArgs;
+                }
+            }
+            return null;
+        }
+
+        public static class Arg {
+
+            String name;
+            Pattern constraint;
+            String defaultValue;
+            Boolean optional = false;
+
+            public String getName() {
+                return name;
+            }
+
+            public String getDefaultValue() {
+                return defaultValue;
+            }
+        }
+
+        @Override
+        public String toString() {
+            return method + "" "" + path + "" -> "" + action;
+        }
+    }
+
+"
+clear(),6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,42,44,"    public static void clear() {
+        routes.clear();
+"
+load(List<Resource>),6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,46,57,"    /**
+     * Parse the routes file. This is called at startup.
+     *
+     */
+    public static void load(List<Resource> fileResources) throws IOException {
+        routes.clear();
+        for (Resource res : fileResources) {
+            parse(res);
+        }
+
+        lastLoading = System.currentTimeMillis();
+"
+"prependRoute(String, String, String, String)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,59,65,"    /**
+     * This one can be called to add new route. Last added is first in the route
+     * list.
+     */
+    public static void prependRoute(String method, String path, String action, String headers) {
+        prependRoute(method, path, action, null, headers);
+"
+"prependRoute(String, String, String)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,67,73,"    /**
+     * This one can be called to add new route. Last added is first in the route
+     * list.
+     */
+    public static void prependRoute(String method, String path, String action) {
+        prependRoute(method, path, action, null, null);
+"
+"addRoute(int, String, String, String, String, String)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,75,83,"    /**
+     * Add a route at the given position
+     */
+    public static void addRoute(int position, String method, String path, String action, String params, String headers) {
+        if (position > routes.size()) {
+            position = routes.size();
+        }
+        routes.add(position, getRoute(method, path, action, params, headers));
+"
+"addRoute(int, String, String, String)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,85,90,"    /**
+     * Add a route at the given position
+     */
+    public static void addRoute(int position, String method, String path, String headers) {
+        addRoute(position, method, path, null, null, headers);
+"
+"addRoute(int, String, String, String, String)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,92,97,"    /**
+     * Add a route at the given position
+     */
+    public static void addRoute(int position, String method, String path, String action, String headers) {
+        addRoute(position, method, path, action, null, headers);
+"
+"addRoute(String, String, String)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,99,104,"    /**
+     * Add a new route. Will be first in the route list
+     */
+    public static void addRoute(String method, String path, String action) {
+        prependRoute(method, path, action);
+"
+"addRoute(String, String, String, String)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,106,111,"    /**
+     * Add a route at the given position
+     */
+    public static void addRoute(String method, String path, String action, String headers) {
+        addRoute(method, path, action, null, headers);
+"
+"addRoute(String, String, String, String, String)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,113,118,"    /**
+     * Add a route
+     */
+    public static void addRoute(String method, String path, String action, String params, String headers) {
+        appendRoute(method, path, action, params, headers, null, 0);
+"
+"appendRoute(String, String, String, String, String, String, int)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,120,127,"    /**
+     * This is used internally when reading the route file. The order the routes
+     * are added matters and we want the method to append the routes to the
+     * list.
+     */
+    public static void appendRoute(String method, String path, String action, String params, String headers, String sourceFile, int line) {
+        routes.add(getRoute(method, path, action, params, headers, sourceFile, line));
+"
+"getRoute(String, String, String, String, String)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,129,131,"    public static Route getRoute(String method, String path, String action, String params, String headers) {
+        return getRoute(method, path, action, params, headers, null, 0);
+"
+"getRoute(String, String, String, String, String, String, int)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,133,148,"    public static Route getRoute(String method, String path, String action, String params, String headers, String sourceFile, int line) {
+        Route route = new Route();
+        route.method = method;
+        route.path = path.replace(""//"", ""/"");
+        route.action = action;
+        route.routesFile = sourceFile;
+        route.routesFileLine = line;
+        route.addFormat(headers);
+        route.addParams(params);
+        route.compute();
+        if (logger.isDebugEnabled()) {
+            logger.debug(""Adding ["" + route.toString() + ""] with params ["" + params + ""] and headers ["" + headers + ""]"");
+        }
+
+        return route;
+"
+"prependRoute(String, String, String, String, String)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,150,155,"    /**
+     * Add a new route at the beginning of the route list
+     */
+    public static void prependRoute(String method, String path, String action, String params, String headers) {
+        routes.add(0, getRoute(method, path, action, params, headers));
+"
+parse(Resource),6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,157,169,"    /**
+     * Parse a route file.
+     *
+     * @param fileResource
+     * @throws IOException
+     */
+    static void parse(Resource fileResource) throws IOException {
+
+        String fileAbsolutePath = fileResource.getFile().getAbsolutePath();
+        String content = IOUtils.toString(fileResource.getInputStream());
+
+        parse(content, fileAbsolutePath);
+"
+"parse(String, String)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,171,192,"    static void parse(String content, String fileAbsolutePath) throws IOException {
+        int lineNumber = 0;
+        for (String line : content.split(""\n"")) {
+            lineNumber++;
+            line = line.trim().replaceAll(""\\s+"", "" "");
+            if (line.length() == 0 || line.startsWith(""#"")) {
+                continue;
+            }
+            Matcher matcher = routePattern.matcher(line);
+            if (matcher.matches()) {
+
+                String action = matcher.group(""action"");
+                String method = matcher.group(""method"");
+                String path = matcher.group(""path"");
+                String params = matcher.group(""params"");
+                String headers = matcher.group(""headers"");
+                appendRoute(method, path, action, params, headers, fileAbsolutePath, lineNumber);
+            } else {
+                logger.error(""Invalid route definition : "" + line);
+            }
+        }
+"
+detectChanges(List<Resource>),6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,194,208,"    public static void detectChanges(List<Resource> fileResources) throws IOException {
+
+        boolean hasChanged = false;
+
+        for (Resource res : fileResources) {
+            if (FileUtils.isFileNewer(res.getFile(), lastLoading)) {
+                hasChanged = true;
+                break;
+            }
+        }
+
+        if (hasChanged) {
+            load(fileResources);
+        }
+"
+route(HTTPRequestAdapter),6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,212,256,"    public static Route route(HTTPRequestAdapter request) {
+        if (logger.isTraceEnabled()) {
+            logger.trace(""Route: "" + request.path + "" - "" + request.querystring);
+        }
+        // request method may be overriden if a x-http-method-override parameter is given
+        if (request.querystring != null && methodOverride.matches(request.querystring)) {
+            Matcher matcher = methodOverride.matcher(request.querystring);
+            if (matcher.matches()) {
+                if (logger.isTraceEnabled()) {
+                    logger.trace(""request method %s overriden to %s "", request.method, matcher.group(""method""));
+                }
+                request.method = matcher.group(""method"");
+            }
+        }
+
+        for (Route route : routes) {
+            String format = request.format;
+            String host = request.host;
+            Map<String, String> args = route.matches(request.method, request.path, format, host);
+
+            if (args != null) {
+                request.routeArgs = args;
+                request.action = route.action;
+                if (args.containsKey(""format"")) {
+                    request.setFormat(args.get(""format""));
+                }
+                if (request.action.indexOf(""{"") > -1) { // more optimization ?
+                    for (String arg : request.routeArgs.keySet()) {
+                        request.action = request.action.replace(""{"" + arg + ""}"", request.routeArgs.get(arg));
+                    }
+                }
+                return route;
+            }
+        }
+        // Not found - if the request was a HEAD, let's see if we can find a corresponding GET
+        if (request.method.equalsIgnoreCase(""head"")) {
+            request.method = ""GET"";
+            Route route = route(request);
+            request.method = ""HEAD"";
+            if (route != null) {
+                return route;
+            }
+        }
+        throw new NoRouteFoundException(request.method, request.path);
+"
+"route(String, String)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,258,260,"    public static Map<String, String> route(String method, String path) {
+        return route(method, path, null, null);
+"
+"route(String, String, String)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,262,264,"    public static Map<String, String> route(String method, String path, String headers) {
+        return route(method, path, headers, null);
+"
+"route(String, String, String, String)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,266,275,"    public static Map<String, String> route(String method, String path, String headers, String host) {
+        for (Route route : routes) {
+            Map<String, String> args = route.matches(method, path, headers, host);
+            if (args != null) {
+                args.put(""action"", route.action);
+                return args;
+            }
+        }
+        return new HashMap<String, String>(16);
+"
+reverse(String),6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,277,280,"    public static ActionDefinition reverse(String action) {
+        // Note the map is not <code>Collections.EMPTY_MAP</code> because it will be copied and changed.
+        return reverse(action, new HashMap<String, Object>(16));
+"
+"getFullUrl(String, Map<String, Object>)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,282,284,"    public static String getFullUrl(String action, Map<String, Object> args) {
+        return HTTPRequestAdapter.getCurrent().getBase() + reverse(action, args);
+"
+getFullUrl(String),6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,286,289,"    public static String getFullUrl(String action) {
+        // Note the map is not <code>Collections.EMPTY_MAP</code> because it will be copied and changed.
+        return getFullUrl(action, new HashMap<String, Object>(16));
+"
+resolveActions(String),6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,291,305,"    public static Collection<Route> resolveActions(String action) {
+
+        List<Route> candidateRoutes = new ArrayList<Route>(3);
+
+        for (Route route : routes) {
+            if (route.actionPattern != null) {
+                Matcher matcher = route.actionPattern.matcher(action);
+                if (matcher.matches()) {
+                    candidateRoutes.add(route);
+                }
+            }
+        }
+
+        return candidateRoutes;
+"
+"reverse(String, Map<String, Object>)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,307,460,"    public static ActionDefinition reverse(String action, Map<String, Object> args) {
+
+	    HTTPRequestAdapter currentRequest = HTTPRequestAdapter.getCurrent();
+
+        Map<String, Object> argsbackup = new HashMap<String, Object>(args);
+        for (Route route : routes) {
+            if (route.actionPattern != null) {
+                Matcher matcher = route.actionPattern.matcher(action);
+                if (matcher.matches()) {
+                    for (String group : route.actionArgs) {
+                        String v = matcher.group(group);
+                        if (v == null) {
+                            continue;
+                        }
+                        args.put(group, v.toLowerCase());
+                    }
+                    List<String> inPathArgs = new ArrayList<String>(16);
+                    boolean allRequiredArgsAreHere = true;
+                    // les noms de parametres matchent ils ?
+                    for (Route.Arg arg : route.args) {
+                        inPathArgs.add(arg.name);
+                        Object value = args.get(arg.name);
+                        if (value == null) {
+                            // This is a hack for reverting on hostname that are a regex expression.
+                            // See [#344] for more into. This is not optimal and should retough. However,
+                            // it allows us to do things like {(.*)}.domain.com
+                            String host = route.host.replaceAll(""\\{"", """").replaceAll(""\\}"", """");
+                            if (host.equals(arg.name) || host.matches(arg.name)) {
+                                args.put(arg.name, """");
+                                value = """";
+                            } else {
+                                allRequiredArgsAreHere = false;
+                                break;
+                            }
+                        } else {
+                            if (value instanceof List<?>) {
+                                @SuppressWarnings(""unchecked"")
+                                List<Object> l = (List<Object>) value;
+                                value = l.get(0);
+                            }
+                            if (!value.toString().startsWith("":"") && !arg.constraint.matches(value.toString())) {
+                                allRequiredArgsAreHere = false;
+                                break;
+                            }
+                        }
+                    }
+                    // les parametres codes en dur dans la route matchent-ils ?
+                    for (String staticKey : route.staticArgs.keySet()) {
+                        if (staticKey.equals(""format"")) {
+                            if (!currentRequest.format.equals(route.staticArgs.get(""format""))) {
+                                allRequiredArgsAreHere = false;
+                                break;
+                            }
+                            continue; // format is a special key
+                        }
+                        if (!args.containsKey(staticKey) || (args.get(staticKey) == null)
+                                || !args.get(staticKey).toString().equals(route.staticArgs.get(staticKey))) {
+                            allRequiredArgsAreHere = false;
+                            break;
+                        }
+                    }
+                    if (allRequiredArgsAreHere) {
+                        StringBuilder queryString = new StringBuilder();
+                        String path = route.path;
+                        //add contextPath and servletPath if set in the current request
+                        if( currentRequest != null) {
+
+                            if(!currentRequest.servletPath.isEmpty() && !currentRequest.servletPath.equals(""/"")) {
+                            	String servletPath = currentRequest.servletPath;
+                                path = (servletPath.startsWith(""/"") ?  servletPath : ""/"" + servletPath) + path;
+                            }
+                            if(!currentRequest.contextPath.isEmpty() && !currentRequest.contextPath.equals(""/"")) {
+                            	String contextPath = currentRequest.contextPath; 
+                                path = (contextPath.startsWith(""/"") ? contextPath : ""/"" + contextPath) + path;
+                            }
+                        }
+                        String host = route.host;
+                        if (path.endsWith(""/?"")) {
+                            path = path.substring(0, path.length() - 2);
+                        }
+                        for (Map.Entry<String, Object> entry : args.entrySet()) {
+                            String key = entry.getKey();
+                            Object value = entry.getValue();
+                            if (inPathArgs.contains(key) && value != null) {
+                                if (List.class.isAssignableFrom(value.getClass())) {
+                                    @SuppressWarnings(""unchecked"")
+                                    List<Object> vals = (List<Object>) value;
+                                    try {
+                                        path = path.replaceAll(""\\{(<[^>]+>)?"" + key + ""\\}"", URLEncoder.encode(vals.get(0).toString().replace(""$"", ""\\$""), ""utf-8""));
+                                    } catch (UnsupportedEncodingException e) {
+                                        throw new RouteFileParsingException(""RouteFile encoding exception"", e);
+                                    }
+                                } else {
+                                    try {
+                                        path = path.replaceAll(""\\{(<[^>]+>)?"" + key + ""\\}"", URLEncoder.encode(value.toString().replace(""$"", ""\\$""), ""utf-8""));
+                                        host = host.replaceAll(""\\{(<[^>]+>)?"" + key + ""\\}"", URLEncoder.encode(value.toString().replace(""$"", ""\\$""), ""utf-8""));
+                                    } catch (UnsupportedEncodingException e) {
+                                        throw new RouteFileParsingException(""RouteFile encoding exception"", e);
+                                    }
+                                }
+                            } else if (route.staticArgs.containsKey(key)) {
+                                // Do nothing -> The key is static
+                            } else if (value != null) {
+                                if (List.class.isAssignableFrom(value.getClass())) {
+                                    @SuppressWarnings(""unchecked"")
+                                    List<Object> vals = (List<Object>) value;
+                                    for (Object object : vals) {
+                                        try {
+                                            queryString.append(URLEncoder.encode(key, ""utf-8""));
+                                            queryString.append(""="");
+                                            if (object.toString().startsWith("":"")) {
+                                                queryString.append(object.toString());
+                                            } else {
+                                                queryString.append(URLEncoder.encode(object.toString() + """", ""utf-8""));
+                                            }
+                                            queryString.append(""&"");
+                                        } catch (UnsupportedEncodingException ex) {
+                                        }
+                                    }
+//                                } else if (value.getClass().equals(Default.class)) {
+//                                    // Skip defaults in queryString
+                                } else {
+                                    try {
+                                        queryString.append(URLEncoder.encode(key, ""utf-8""));
+                                        queryString.append(""="");
+                                        if (value.toString().startsWith("":"")) {
+                                            queryString.append(value.toString());
+                                        } else {
+                                            queryString.append(URLEncoder.encode(value.toString() + """", ""utf-8""));
+                                        }
+                                        queryString.append(""&"");
+                                    } catch (UnsupportedEncodingException ex) {
+                                    }
+                                }
+                            }
+                        }
+                        String qs = queryString.toString();
+                        if (qs.endsWith(""&"")) {
+                            qs = qs.substring(0, qs.length() - 1);
+                        }
+                        ActionDefinition actionDefinition = new ActionDefinition();
+                        actionDefinition.url = qs.length() == 0 ? path : path + ""?"" + qs;
+                        actionDefinition.method = route.method == null || route.method.equals(""*"") ? ""GET"" : route.method.toUpperCase();
+                        actionDefinition.star = ""*"".equals(route.method);
+                        actionDefinition.action = action;
+                        actionDefinition.args = argsbackup;
+                        actionDefinition.host = host;
+                        return actionDefinition;
+                    }
+                }
+            }
+        }
+        throw new NoHandlerFoundException(action, args);
+"
+"addToQuerystring(StringBuilder, String, Object)",6,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,462,494,"    private static void addToQuerystring(StringBuilder queryString, String key, Object value) {
+        if (List.class.isAssignableFrom(value.getClass())) {
+            @SuppressWarnings(""unchecked"")
+            List<Object> vals = (List<Object>) value;
+            for (Object object : vals) {
+                try {
+                    queryString.append(URLEncoder.encode(key, ""utf-8""));
+                    queryString.append(""="");
+                    if (object.toString().startsWith("":"")) {
+                        queryString.append(object.toString());
+                    } else {
+                        queryString.append(URLEncoder.encode(object.toString() + """", ""utf-8""));
+                    }
+                    queryString.append(""&"");
+                } catch (UnsupportedEncodingException ex) {
+                }
+            }
+//        } else if (value.getClass().equals(Default.class)) {
+//            // Skip defaults in queryString
+        } else {
+            try {
+                queryString.append(URLEncoder.encode(key, ""utf-8""));
+                queryString.append(""="");
+                if (value.toString().startsWith("":"")) {
+                    queryString.append(value.toString());
+                } else {
+                    queryString.append(URLEncoder.encode(value.toString() + """", ""utf-8""));
+                }
+                queryString.append(""&"");
+            } catch (UnsupportedEncodingException ex) {
+            }
+        }
+"
+ActionDefinition,5,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,496,562,"    public static class ActionDefinition {
+
+        /**
+         * The domain/host name.
+         */
+        public String host;
+        /**
+         * The HTTP method, e.g. ""GET"".
+         */
+        public String method;
+        /**
+         * @todo - what is this? does it include the domain?
+         */
+        public String url;
+        /**
+         * Whether the route contains an astericks *.
+         */
+        public boolean star;
+        /**
+         * @todo - what is this? does it include the class and package?
+         */
+        public String action;
+        /**
+         * @todo - are these the required args in the routing file, or the query
+         * string in a request?
+         */
+        public Map<String, Object> args;
+
+        public ActionDefinition add(String key, Object value) {
+            args.put(key, value);
+            return reverse(action, args);
+        }
+
+        public ActionDefinition remove(String key) {
+            args.remove(key);
+            return reverse(action, args);
+        }
+
+        public ActionDefinition addRef(String fragment) {
+            url += ""#"" + fragment;
+            return this;
+        }
+
+        @Override
+        public String toString() {
+            return url;
+        }
+
+        public void absolute() {
+	        HTTPRequestAdapter currentRequest = HTTPRequestAdapter.getCurrent();
+            if (!url.startsWith(""http"")) {
+                if (host == null || host.isEmpty()) {
+                    url = currentRequest.getBase() + url;
+                } else {
+                    url = (currentRequest.secure ? ""https://"" : ""http://"") + host + url;
+                }
+            }
+        }
+
+        public ActionDefinition secure() {
+            if (!url.contains(""http://"") && !url.contains(""https://"")) {
+                absolute();
+            }
+            url = url.replace(""http:"", ""https:"");
+            return this;
+        }
+"
+"add(String, Object)",6,ActionDefinition,src/main/java/org/resthub/web/springmvc/router/Router.java,524,527,"        public ActionDefinition add(String key, Object value) {
+            args.put(key, value);
+            return reverse(action, args);
+"
+remove(String),6,ActionDefinition,src/main/java/org/resthub/web/springmvc/router/Router.java,529,532,"        public ActionDefinition remove(String key) {
+            args.remove(key);
+            return reverse(action, args);
+"
+addRef(String),6,ActionDefinition,src/main/java/org/resthub/web/springmvc/router/Router.java,534,537,"        public ActionDefinition addRef(String fragment) {
+            url += ""#"" + fragment;
+            return this;
+"
+toString(),6,ActionDefinition,src/main/java/org/resthub/web/springmvc/router/Router.java,539,542,"        @Override
+        public String toString() {
+            return url;
+"
+absolute(),6,ActionDefinition,src/main/java/org/resthub/web/springmvc/router/Router.java,544,553,"        public void absolute() {
+	        HTTPRequestAdapter currentRequest = HTTPRequestAdapter.getCurrent();
+            if (!url.startsWith(""http"")) {
+                if (host == null || host.isEmpty()) {
+                    url = currentRequest.getBase() + url;
+                } else {
+                    url = (currentRequest.secure ? ""https://"" : ""http://"") + host + url;
+                }
+            }
+"
+secure(),6,ActionDefinition,src/main/java/org/resthub/web/springmvc/router/Router.java,555,561,"        public ActionDefinition secure() {
+            if (!url.contains(""http://"") && !url.contains(""https://"")) {
+                absolute();
+            }
+            url = url.replace(""http:"", ""https:"");
+            return this;
+"
+Route,5,Router,src/main/java/org/resthub/web/springmvc/router/Router.java,564,793,"    public static class Route {
+
+        public String getAction() {
+            return action;
+        }
+
+        public String getHost() {
+            return host;
+        }
+
+        public String getMethod() {
+            return method;
+        }
+
+        public String getPath() {
+            return path;
+        }
+
+        public List<Arg> getArgs() {
+            return args;
+        }
+
+        public Map<String, String> getStaticArgs() {
+            return staticArgs;
+        }
+
+
+
+        /**
+         * HTTP method, e.g. ""GET"".
+         */
+        public String method;
+        public String path;
+        public String action;
+        Pattern actionPattern;
+        List<String> actionArgs = new ArrayList<String>(3);
+        Pattern pattern;
+        Pattern hostPattern;
+        List<Arg> args = new ArrayList<Arg>(3);
+        Map<String, String> staticArgs = new HashMap<String, String>(3);
+        List<String> formats = new ArrayList<String>(1);
+        String host;
+        Arg hostArg = null;
+        public int routesFileLine;
+        public String routesFile;
+        static Pattern customRegexPattern = new Pattern(""\\{([a-zA-Z_0-9]+)\\}"");
+        static Pattern argsPattern = new Pattern(""\\{<([^>]+)>([a-zA-Z_0-9]+)\\}"");
+        static Pattern paramPattern = new Pattern(""\\s*([a-zA-Z_0-9]+)\\s*:\\s*'(.*)'\\s*"");
+
+        public void compute() {
+            this.host = """";
+            this.hostPattern = new Pattern("".*"");
+
+
+            // URL pattern
+            // Is there is a host argument, append it.
+            if (!path.startsWith(""/"")) {
+                String p = this.path;
+                this.path = p.substring(p.indexOf(""/""));
+                this.host = p.substring(0, p.indexOf(""/""));
+                String pattern = host.replaceAll(""\\."", ""\\\\."").replaceAll(""\\{.*\\}"", ""(.*)"");
+
+                if (logger.isTraceEnabled()) {
+                    logger.trace(""pattern ["" + pattern + ""]"");
+                    logger.trace(""host ["" + host + ""]"");
+                }
+
+                Matcher m = new Pattern(pattern).matcher(host);
+                this.hostPattern = new Pattern(pattern);
+
+                if (m.matches()) {
+                    if (this.host.contains(""{"")) {
+                        String name = m.group(1).replace(""{"", """").replace(""}"", """");
+                        hostArg = new Arg();
+                        hostArg.name = name;
+                        if (logger.isTraceEnabled()) {
+                            logger.trace(""hostArg name ["" + name + ""]"");
+                        }
+                        // The default value contains the route version of the host ie {client}.bla.com
+                        // It is temporary and it indicates it is an url route.
+                        // TODO Check that default value is actually used for other cases.
+                        hostArg.defaultValue = host;
+                        hostArg.constraint = new Pattern("".*"");
+
+                        if (logger.isTraceEnabled()) {
+                            logger.trace(""adding hostArg ["" + hostArg + ""]"");
+                        }
+
+                        args.add(hostArg);
+                    }
+                }
+            }
+            String patternString = path;
+            patternString = customRegexPattern.replacer(""\\{<[^/]+>$1\\}"").replace(patternString);
+            Matcher matcher = argsPattern.matcher(patternString);
+            while (matcher.find()) {
+                Arg arg = new Arg();
+                arg.name = matcher.group(2);
+                arg.constraint = new Pattern(matcher.group(1));
+                args.add(arg);
+            }
+
+            patternString = argsPattern.replacer(""({$2}$1)"").replace(patternString);
+            this.pattern = new Pattern(patternString);
+            // Action pattern
+            patternString = action;
+            patternString = patternString.replace(""."", ""[.]"");
+            for (Arg arg : args) {
+                if (patternString.contains(""{"" + arg.name + ""}"")) {
+                    patternString = patternString.replace(""{"" + arg.name + ""}"", ""({"" + arg.name + ""}"" + arg.constraint.toString() + "")"");
+                    actionArgs.add(arg.name);
+                }
+            }
+            actionPattern = new Pattern(patternString, REFlags.IGNORE_CASE);
+        }
+
+        public void addParams(String params) {
+            if (params == null || params.length() < 1) {
+                return;
+            }
+            params = params.substring(1, params.length() - 1);
+            for (String param : params.split("","")) {
+                Matcher matcher = paramPattern.matcher(param);
+                if (matcher.matches()) {
+                    staticArgs.put(matcher.group(1), matcher.group(2));
+                } else {
+                    logger.warn(""Ignoring "" + param + "" (static params must be specified as key:'value',...)"");
+                }
+            }
+        }
+
+        // TODO: Add args names
+        public void addFormat(String params) {
+            if (params == null || params.length() < 1) {
+                return;
+            }
+            params = params.trim();
+            formats.addAll(Arrays.asList(params.split("","")));
+        }
+
+        private boolean contains(String accept) {
+            boolean contains = (accept == null);
+            if (accept != null) {
+                if (this.formats.isEmpty()) {
+                    return true;
+                }
+                for (String format : this.formats) {
+                    contains = format.startsWith(accept);
+                    if (contains) {
+                        break;
+                    }
+                }
+            }
+            return contains;
+        }
+
+        public Map<String, String> matches(String method, String path) {
+            return matches(method, path, null, null);
+        }
+
+        public Map<String, String> matches(String method, String path, String accept) {
+            return matches(method, path, accept, null);
+        }
+
+        /**
+         * Check if the parts of a HTTP request equal this Route.
+         *
+         * @param method GET/POST/etc.
+         * @param path   Part after domain and before query-string. Starts with a
+         *               ""/"".
+         * @param accept Format, e.g. html.
+         * @param domain the domain.
+         * @return ???
+         */
+        public Map<String, String> matches(String method, String path, String accept, String domain) {
+            // If method is HEAD and we have a GET
+            if (method == null || this.method.equals(""*"") || method.equalsIgnoreCase(this.method) || (method.equalsIgnoreCase(""head"") && (""get"").equalsIgnoreCase(this.method))) {
+
+                Matcher matcher = pattern.matcher(path);
+
+                boolean hostMatches = (domain == null);
+                if (domain != null) {
+                    Matcher hostMatcher = hostPattern.matcher(domain);
+                    hostMatches = hostMatcher.matches();
+                }
+                // Extract the host variable
+                if (matcher.matches() && contains(accept) && hostMatches) {
+
+                    Map<String, String> localArgs = new HashMap<String, String>();
+                    for (Arg arg : args) {
+                        // FIXME: Careful with the arguments that are not matching as they are part of the hostname
+                        // Defaultvalue indicates it is a one of these urls. This is a trick and should be changed.
+                        if (arg.defaultValue == null) {
+                            localArgs.put(arg.name, matcher.group(arg.name));
+                        }
+                    }
+                    if (hostArg != null && domain != null) {
+                        // Parse the hostname and get only the part we are interested in
+                        String routeValue = hostArg.defaultValue.replaceAll(""\\{.*}"", """");
+                        domain = domain.replace(routeValue, """");
+                        localArgs.put(hostArg.name, domain);
+                    }
+                    localArgs.putAll(staticArgs);
+                    return localArgs;
+                }
+            }
+            return null;
+        }
+
+        public static class Arg {
+
+            String name;
+            Pattern constraint;
+            String defaultValue;
+            Boolean optional = false;
+
+            public String getName() {
+                return name;
+            }
+
+            public String getDefaultValue() {
+                return defaultValue;
+            }
+        }
+
+        @Override
+        public String toString() {
+            return method + "" "" + path + "" -> "" + action;
+        }
+"
+getAction(),6,Route,src/main/java/org/resthub/web/springmvc/router/Router.java,566,568,"        public String getAction() {
+            return action;
+"
+getHost(),6,Route,src/main/java/org/resthub/web/springmvc/router/Router.java,570,572,"        public String getHost() {
+            return host;
+"
+getMethod(),6,Route,src/main/java/org/resthub/web/springmvc/router/Router.java,574,576,"        public String getMethod() {
+            return method;
+"
+getPath(),6,Route,src/main/java/org/resthub/web/springmvc/router/Router.java,578,580,"        public String getPath() {
+            return path;
+"
+getArgs(),6,Route,src/main/java/org/resthub/web/springmvc/router/Router.java,582,584,"        public List<Arg> getArgs() {
+            return args;
+"
+getStaticArgs(),6,Route,src/main/java/org/resthub/web/springmvc/router/Router.java,586,588,"        public Map<String, String> getStaticArgs() {
+            return staticArgs;
+"
+compute(),6,Route,src/main/java/org/resthub/web/springmvc/router/Router.java,613,678,"        public void compute() {
+            this.host = """";
+            this.hostPattern = new Pattern("".*"");
+
+
+            // URL pattern
+            // Is there is a host argument, append it.
+            if (!path.startsWith(""/"")) {
+                String p = this.path;
+                this.path = p.substring(p.indexOf(""/""));
+                this.host = p.substring(0, p.indexOf(""/""));
+                String pattern = host.replaceAll(""\\."", ""\\\\."").replaceAll(""\\{.*\\}"", ""(.*)"");
+
+                if (logger.isTraceEnabled()) {
+                    logger.trace(""pattern ["" + pattern + ""]"");
+                    logger.trace(""host ["" + host + ""]"");
+                }
+
+                Matcher m = new Pattern(pattern).matcher(host);
+                this.hostPattern = new Pattern(pattern);
+
+                if (m.matches()) {
+                    if (this.host.contains(""{"")) {
+                        String name = m.group(1).replace(""{"", """").replace(""}"", """");
+                        hostArg = new Arg();
+                        hostArg.name = name;
+                        if (logger.isTraceEnabled()) {
+                            logger.trace(""hostArg name ["" + name + ""]"");
+                        }
+                        // The default value contains the route version of the host ie {client}.bla.com
+                        // It is temporary and it indicates it is an url route.
+                        // TODO Check that default value is actually used for other cases.
+                        hostArg.defaultValue = host;
+                        hostArg.constraint = new Pattern("".*"");
+
+                        if (logger.isTraceEnabled()) {
+                            logger.trace(""adding hostArg ["" + hostArg + ""]"");
+                        }
+
+                        args.add(hostArg);
+                    }
+                }
+            }
+            String patternString = path;
+            patternString = customRegexPattern.replacer(""\\{<[^/]+>$1\\}"").replace(patternString);
+            Matcher matcher = argsPattern.matcher(patternString);
+            while (matcher.find()) {
+                Arg arg = new Arg();
+                arg.name = matcher.group(2);
+                arg.constraint = new Pattern(matcher.group(1));
+                args.add(arg);
+            }
+
+            patternString = argsPattern.replacer(""({$2}$1)"").replace(patternString);
+            this.pattern = new Pattern(patternString);
+            // Action pattern
+            patternString = action;
+            patternString = patternString.replace(""."", ""[.]"");
+            for (Arg arg : args) {
+                if (patternString.contains(""{"" + arg.name + ""}"")) {
+                    patternString = patternString.replace(""{"" + arg.name + ""}"", ""({"" + arg.name + ""}"" + arg.constraint.toString() + "")"");
+                    actionArgs.add(arg.name);
+                }
+            }
+            actionPattern = new Pattern(patternString, REFlags.IGNORE_CASE);
+"
+addParams(String),6,Route,src/main/java/org/resthub/web/springmvc/router/Router.java,680,693,"        public void addParams(String params) {
+            if (params == null || params.length() < 1) {
+                return;
+            }
+            params = params.substring(1, params.length() - 1);
+            for (String param : params.split("","")) {
+                Matcher matcher = paramPattern.matcher(param);
+                if (matcher.matches()) {
+                    staticArgs.put(matcher.group(1), matcher.group(2));
+                } else {
+                    logger.warn(""Ignoring "" + param + "" (static params must be specified as key:'value',...)"");
+                }
+            }
+"
+addFormat(String),6,Route,src/main/java/org/resthub/web/springmvc/router/Router.java,695,702,"        // TODO: Add args names
+        public void addFormat(String params) {
+            if (params == null || params.length() < 1) {
+                return;
+            }
+            params = params.trim();
+            formats.addAll(Arrays.asList(params.split("","")));
+"
+contains(String),6,Route,src/main/java/org/resthub/web/springmvc/router/Router.java,704,718,"        private boolean contains(String accept) {
+            boolean contains = (accept == null);
+            if (accept != null) {
+                if (this.formats.isEmpty()) {
+                    return true;
+                }
+                for (String format : this.formats) {
+                    contains = format.startsWith(accept);
+                    if (contains) {
+                        break;
+                    }
+                }
+            }
+            return contains;
+"
+"matches(String, String)",6,Route,src/main/java/org/resthub/web/springmvc/router/Router.java,720,722,"        public Map<String, String> matches(String method, String path) {
+            return matches(method, path, null, null);
+"
+"matches(String, String, String)",6,Route,src/main/java/org/resthub/web/springmvc/router/Router.java,724,726,"        public Map<String, String> matches(String method, String path, String accept) {
+            return matches(method, path, accept, null);
+"
+"matches(String, String, String, String)",6,Route,src/main/java/org/resthub/web/springmvc/router/Router.java,728,771,"        /**
+         * Check if the parts of a HTTP request equal this Route.
+         *
+         * @param method GET/POST/etc.
+         * @param path   Part after domain and before query-string. Starts with a
+         *               ""/"".
+         * @param accept Format, e.g. html.
+         * @param domain the domain.
+         * @return ???
+         */
+        public Map<String, String> matches(String method, String path, String accept, String domain) {
+            // If method is HEAD and we have a GET
+            if (method == null || this.method.equals(""*"") || method.equalsIgnoreCase(this.method) || (method.equalsIgnoreCase(""head"") && (""get"").equalsIgnoreCase(this.method))) {
+
+                Matcher matcher = pattern.matcher(path);
+
+                boolean hostMatches = (domain == null);
+                if (domain != null) {
+                    Matcher hostMatcher = hostPattern.matcher(domain);
+                    hostMatches = hostMatcher.matches();
+                }
+                // Extract the host variable
+                if (matcher.matches() && contains(accept) && hostMatches) {
+
+                    Map<String, String> localArgs = new HashMap<String, String>();
+                    for (Arg arg : args) {
+                        // FIXME: Careful with the arguments that are not matching as they are part of the hostname
+                        // Defaultvalue indicates it is a one of these urls. This is a trick and should be changed.
+                        if (arg.defaultValue == null) {
+                            localArgs.put(arg.name, matcher.group(arg.name));
+                        }
+                    }
+                    if (hostArg != null && domain != null) {
+                        // Parse the hostname and get only the part we are interested in
+                        String routeValue = hostArg.defaultValue.replaceAll(""\\{.*}"", """");
+                        domain = domain.replace(routeValue, """");
+                        localArgs.put(hostArg.name, domain);
+                    }
+                    localArgs.putAll(staticArgs);
+                    return localArgs;
+                }
+            }
+            return null;
+"
+Arg,5,Route,src/main/java/org/resthub/web/springmvc/router/Router.java,773,787,"        public static class Arg {
+
+            String name;
+            Pattern constraint;
+            String defaultValue;
+            Boolean optional = false;
+
+            public String getName() {
+                return name;
+            }
+
+            public String getDefaultValue() {
+                return defaultValue;
+            }
+"
+getName(),6,Arg,src/main/java/org/resthub/web/springmvc/router/Router.java,780,782,"            public String getName() {
+                return name;
+"
+getDefaultValue(),6,Arg,src/main/java/org/resthub/web/springmvc/router/Router.java,784,786,"            public String getDefaultValue() {
+                return defaultValue;
+"
+toString(),6,Route,src/main/java/org/resthub/web/springmvc/router/Router.java,789,792,"        @Override
+        public String toString() {
+            return method + "" "" + path + "" -> "" + action;
+"
+RouterConfigurationSupport,5,,src/main/java/org/resthub/web/springmvc/router/RouterConfigurationSupport.java,10,90,"/**
+ * This class provides MVC Java config support for the {@link RouterHandlerMapping},
+ * on top of the existing {@link WebMvcConfigurationSupport}.
+ *
+ * Unlike {@link WebMvcConfigurationSupport}, you SHOULD NOT import it using
+ * {@link org.springframework.web.servlet.config.annotation.EnableWebMvc @EnableWebMvc} within an application
+ * {@link org.springframework.context.annotation.Configuration @Configuration} class.
+ *
+ * Extending this class and adding {@link org.springframework.context.annotation.Configuration @Configuration}
+ * is enough. You should also implement the configureRouteFiles method to add the list of route
+ * configuration files.
+ *
+ * You can then instantiate your own beans and override {@link WebMvcConfigurationSupport} methods.
+ *
+ * <p>This class registers the following {@link org.springframework.web.servlet.HandlerMapping}s:</p>
+ * <ul>
+ *  <li>{@link RouterHandlerMapping}
+ *  ordered at 0 for mapping requests to annotated controller methods.
+ * 	<li>{@link org.springframework.web.servlet.HandlerMapping}
+ * 	ordered at 1 to map URL paths directly to view names.
+ * 	<li>{@link org.springframework.web.servlet.handler.BeanNameUrlHandlerMapping}
+ * 	ordered at 2 to map URL paths to controller bean names.
+ * 	<li>{@link RequestMappingHandlerMapping}
+ * 	ordered at 3 for mapping requests to annotated controller methods.
+ * 	<li>{@link org.springframework.web.servlet.HandlerMapping}
+ * 	ordered at {@code Integer.MAX_VALUE-1} to serve static resource requests.
+ * 	<li>{@link org.springframework.web.servlet.HandlerMapping}
+ * 	ordered at {@code Integer.MAX_VALUE} to forward requests to the default servlet.
+ * </ul>
+ *
+ * @see WebMvcConfigurationSupport
+ *
+ * @author Brian Clozel
+ */
+public abstract class RouterConfigurationSupport extends DelegatingWebMvcConfiguration {
+
+    /**
+     * Return a {@link RouterHandlerMapping} ordered at 0 for mapping
+     * requests to controllers' actions mapped by routes.
+     */
+    @Bean
+    public RouterHandlerMapping createRouterHandlerMapping() {
+
+        RouterHandlerMapping handlerMapping = new RouterHandlerMapping();
+        handlerMapping.setRouteFiles(listRouteFiles());
+        handlerMapping.setAutoReloadEnabled(isHandlerMappingReloadEnabled());
+        handlerMapping.setInterceptors(getInterceptors());
+        handlerMapping.setOrder(0);
+        return handlerMapping;
+    }
+
+    /**
+     * By default, route configuration files auto-reload is not enabled.
+     * You can override this method to enable this feature.
+     * @see RouterHandlerMapping
+     */
+    protected boolean isHandlerMappingReloadEnabled() {
+        return false;
+    }
+
+    /**
+     * Return a {@link RequestMappingHandlerMapping} ordered at 3 for mapping
+     * requests to annotated controllers.
+     */
+    @Bean
+    @Override
+    public RequestMappingHandlerMapping requestMappingHandlerMapping() {
+	    RequestMappingHandlerMapping handlerMapping = new RequestMappingHandlerMapping();
+	    handlerMapping.setOrder(3);
+	    handlerMapping.setInterceptors(getInterceptors());
+	    handlerMapping.setContentNegotiationManager(mvcContentNegotiationManager());
+	    return handlerMapping;
+    }
+
+    /**
+     * Return the ordered list of route configuration files to be loaded
+     * by the Router at startup.
+     */
+    public abstract List<String> listRouteFiles();
+
+"
+createRouterHandlerMapping(),6,RouterConfigurationSupport,src/main/java/org/resthub/web/springmvc/router/RouterConfigurationSupport.java,46,59,"    /**
+     * Return a {@link RouterHandlerMapping} ordered at 0 for mapping
+     * requests to controllers' actions mapped by routes.
+     */
+    @Bean
+    public RouterHandlerMapping createRouterHandlerMapping() {
+
+        RouterHandlerMapping handlerMapping = new RouterHandlerMapping();
+        handlerMapping.setRouteFiles(listRouteFiles());
+        handlerMapping.setAutoReloadEnabled(isHandlerMappingReloadEnabled());
+        handlerMapping.setInterceptors(getInterceptors());
+        handlerMapping.setOrder(0);
+        return handlerMapping;
+"
+isHandlerMappingReloadEnabled(),6,RouterConfigurationSupport,src/main/java/org/resthub/web/springmvc/router/RouterConfigurationSupport.java,61,68,"    /**
+     * By default, route configuration files auto-reload is not enabled.
+     * You can override this method to enable this feature.
+     * @see RouterHandlerMapping
+     */
+    protected boolean isHandlerMappingReloadEnabled() {
+        return false;
+"
+requestMappingHandlerMapping(),6,RouterConfigurationSupport,src/main/java/org/resthub/web/springmvc/router/RouterConfigurationSupport.java,70,82,"    /**
+     * Return a {@link RequestMappingHandlerMapping} ordered at 3 for mapping
+     * requests to annotated controllers.
+     */
+    @Bean
+    @Override
+    public RequestMappingHandlerMapping requestMappingHandlerMapping() {
+	    RequestMappingHandlerMapping handlerMapping = new RequestMappingHandlerMapping();
+	    handlerMapping.setOrder(3);
+	    handlerMapping.setInterceptors(getInterceptors());
+	    handlerMapping.setContentNegotiationManager(mvcContentNegotiationManager());
+	    return handlerMapping;
+"
+listRouteFiles(),6,RouterConfigurationSupport,src/main/java/org/resthub/web/springmvc/router/RouterConfigurationSupport.java,84,88,"    /**
+     * Return the ordered list of route configuration files to be loaded
+     * by the Router at startup.
+     */
+"
+NoRouteFoundException,5,,src/main/java/org/resthub/web/springmvc/router/exceptions/NoRouteFoundException.java,2,22,"/**
+ * Exception: No route found (during reverse routing)
+ * @author Brian Clozel
+ * @see org.resthub.web.springmvc.router.Router
+ */
+public class NoRouteFoundException extends RuntimeException {
+
+    public String method;
+    public String path;
+
+    public NoRouteFoundException(String method, String path) {
+        super(""No route found"");
+        this.method = method;
+        this.path = path;
+    }
+
+    public String toString() {
+
+        return this.getMessage() + "" method["" + this.method + ""] path["" + this.path + ""]"";
+    }
+"
+"NoRouteFoundException(String, String)",9,NoRouteFoundException,src/main/java/org/resthub/web/springmvc/router/exceptions/NoRouteFoundException.java,12,16,"    public NoRouteFoundException(String method, String path) {
+        super(""No route found"");
+        this.method = method;
+        this.path = path;
+"
+toString(),6,NoRouteFoundException,src/main/java/org/resthub/web/springmvc/router/exceptions/NoRouteFoundException.java,18,21,"    public String toString() {
+
+        return this.getMessage() + "" method["" + this.method + ""] path["" + this.path + ""]"";
+"
+ActionNotFoundException,5,,src/main/java/org/resthub/web/springmvc/router/exceptions/ActionNotFoundException.java,3,29,"public class ActionNotFoundException extends Exception {
+
+	    private String action;
+	   
+	    public ActionNotFoundException(String action, Throwable cause) {
+	        super(String.format(""Action %s not found"", action), cause);
+	        this.action = action;
+	    }
+
+	    public ActionNotFoundException(String action, String message) {
+	    	super(String.format(""Action %s not found"", action));
+	        this.action = action;
+	    }
+	    
+	    public String getAction() {
+	        return action;
+	    }
+	    
+	    public String getErrorDescription() {
+	        return String.format(
+	                ""Action <strong>%s</strong> could not be found. Error raised is <strong>%s</strong>"", 
+	                action, 
+	                getCause() instanceof ClassNotFoundException ? ""ClassNotFound: ""+getCause().getMessage() : getCause().getMessage()
+	        );
+	    }
+	    
+"
+"ActionNotFoundException(String, Throwable)",9,ActionNotFoundException,src/main/java/org/resthub/web/springmvc/router/exceptions/ActionNotFoundException.java,7,10,"	    public ActionNotFoundException(String action, Throwable cause) {
+	        super(String.format(""Action %s not found"", action), cause);
+	        this.action = action;
+"
+"ActionNotFoundException(String, String)",9,ActionNotFoundException,src/main/java/org/resthub/web/springmvc/router/exceptions/ActionNotFoundException.java,12,15,"	    public ActionNotFoundException(String action, String message) {
+	    	super(String.format(""Action %s not found"", action));
+	        this.action = action;
+"
+getAction(),6,ActionNotFoundException,src/main/java/org/resthub/web/springmvc/router/exceptions/ActionNotFoundException.java,17,19,"	    public String getAction() {
+	        return action;
+"
+getErrorDescription(),6,ActionNotFoundException,src/main/java/org/resthub/web/springmvc/router/exceptions/ActionNotFoundException.java,21,27,"	    public String getErrorDescription() {
+	        return String.format(
+	                ""Action <strong>%s</strong> could not be found. Error raised is <strong>%s</strong>"", 
+	                action, 
+	                getCause() instanceof ClassNotFoundException ? ""ClassNotFound: ""+getCause().getMessage() : getCause().getMessage()
+	        );
+"
+RouteFileParsingException,5,,src/main/java/org/resthub/web/springmvc/router/exceptions/RouteFileParsingException.java,4,18,"/**
+ * Exception: Error while parsing route file
+ * @author Brian Clozel
+ * @see org.resthub.web.springmvc.router.Router
+ */
+public class RouteFileParsingException extends BeansException {
+
+	public RouteFileParsingException(String msg) {
+		super(msg);
+	}
+
+	public RouteFileParsingException(String msg, Throwable e) {
+		super(msg, e);
+	}
+"
+RouteFileParsingException(String),9,RouteFileParsingException,src/main/java/org/resthub/web/springmvc/router/exceptions/RouteFileParsingException.java,11,13,"	public RouteFileParsingException(String msg) {
+		super(msg);
+"
+"RouteFileParsingException(String, Throwable)",9,RouteFileParsingException,src/main/java/org/resthub/web/springmvc/router/exceptions/RouteFileParsingException.java,15,17,"	public RouteFileParsingException(String msg, Throwable e) {
+		super(msg, e);
+"
+NoHandlerFoundException,5,,src/main/java/org/resthub/web/springmvc/router/exceptions/NoHandlerFoundException.java,4,34,"/**
+ * Exception: No handler found (during routing)
+ * @author Brian Clozel
+ * @see org.resthub.web.springmvc.router.Router
+ */
+public class NoHandlerFoundException extends RuntimeException {
+
+    String action;
+    Map<String, Object> args;
+
+    public NoHandlerFoundException(String action, Map<String, Object> args) {
+        super(""No handler found"");
+        this.action = action;
+        this.args = args;
+    } 
+    
+    public String getAction() {
+        return action;
+    }
+
+    public Map<String, Object> getArgs() {
+        return args;
+    }
+    
+    public String toString() {
+    	
+    	return this.getMessage()+"" action[""+this.action+""] args[""+this.args+""]"";
+    }
+
+
+"
+"NoHandlerFoundException(String, Map<String, Object>)",9,NoHandlerFoundException,src/main/java/org/resthub/web/springmvc/router/exceptions/NoHandlerFoundException.java,14,18,"    public NoHandlerFoundException(String action, Map<String, Object> args) {
+        super(""No handler found"");
+        this.action = action;
+        this.args = args;
+"
+getAction(),6,NoHandlerFoundException,src/main/java/org/resthub/web/springmvc/router/exceptions/NoHandlerFoundException.java,20,22,"    public String getAction() {
+        return action;
+"
+getArgs(),6,NoHandlerFoundException,src/main/java/org/resthub/web/springmvc/router/exceptions/NoHandlerFoundException.java,24,26,"    public Map<String, Object> getArgs() {
+        return args;
+"
+toString(),6,NoHandlerFoundException,src/main/java/org/resthub/web/springmvc/router/exceptions/NoHandlerFoundException.java,28,31,"    public String toString() {
+    	
+    	return this.getMessage()+"" action[""+this.action+""] args[""+this.args+""]"";
+"
+RouterHandler,5,,src/main/java/org/resthub/web/springmvc/router/support/RouterHandler.java,7,34,"/**
+ * Bears the request mapping information to be handled by the RequestMappingHandlerAdapter
+ * to invoke the corresponding Controller.action.
+ * <p>Encapsulates a HandlerMethod object + additional info:
+ * <ul>
+ * <li>the matching Controller</li>
+ * <li>the Matching Method</li>
+ * <li>the Route that matches that request</li>
+ * <li>the HTTPRequestAdapter, containing the actual request</li>
+ * 
+ * @see HandlerMethod
+ * @author Brian Clozel
+ */
+public class RouterHandler extends HandlerMethod {
+ 
+    private Router.Route route;
+    
+    public RouterHandler(Object bean, Method method, Router.Route route) {
+        // calling the actual HandlerMethod constructor
+        super(bean, method);
+        this.route = route;
+    }
+
+    public Route getRoute() {
+        return route;
+    }
+    
+"
+"RouterHandler(Object, Method, Route)",9,RouterHandler,src/main/java/org/resthub/web/springmvc/router/support/RouterHandler.java,24,28,"    public RouterHandler(Object bean, Method method, Router.Route route) {
+        // calling the actual HandlerMethod constructor
+        super(bean, method);
+        this.route = route;
+"
+getRoute(),6,RouterHandler,src/main/java/org/resthub/web/springmvc/router/support/RouterHandler.java,30,32,"    public Route getRoute() {
+        return route;
+"
+RouterHandlerResolver,5,,src/main/java/org/resthub/web/springmvc/router/support/RouterHandlerResolver.java,16,108,"/**
+ * Resolve Controller and Action for the given route (that contains the
+ * fullAction ""controller.action"")
+ *
+ * @author Brian Clozel
+ */
+public class RouterHandlerResolver {
+    
+    private Map<String, Object> cachedControllers = new LinkedHashMap<String, Object>();
+    
+    private final Map<String, HandlerMethod> cachedHandlers = new LinkedHashMap<String, HandlerMethod>();
+
+    private static final Logger logger = LoggerFactory.getLogger(RouterHandlerResolver.class);
+    
+    public void setCachedControllers(Map<String, Object> controllers) {
+        
+        for(String key : controllers.keySet()) {
+            this.cachedControllers.put(key.toLowerCase(), controllers.get(key));            
+        }
+    }
+
+    /**
+     * Returns a proper HandlerMethod given the matching Route
+     * @param route the matching Route for the current request
+     * @param fullAction string ""controller.action""
+     * @return HandlerMethod to be used by the RequestAdapter
+     * @throws ActionNotFoundException
+     */
+    public HandlerMethod resolveHandler(Router.Route route, String fullAction, HTTPRequestAdapter req) throws ActionNotFoundException {
+
+        HandlerMethod handlerMethod;
+        
+        // check if the Handler is already cached
+        if(this.cachedHandlers.containsKey(fullAction)) {
+            handlerMethod = this.cachedHandlers.get(fullAction);
+        } else {
+            handlerMethod = this.doResolveHandler(route, fullAction);
+            this.cachedHandlers.put(fullAction, handlerMethod);
+        }
+
+        return handlerMethod;
+    }
+    
+    private HandlerMethod doResolveHandler(Router.Route route, String fullAction) throws ActionNotFoundException {
+        
+        Method actionMethod;
+        Object controllerObject;
+
+        String controller = fullAction.substring(0, fullAction.lastIndexOf(""."")).toLowerCase();
+        String action = fullAction.substring(fullAction.lastIndexOf(""."") + 1);
+        controllerObject = cachedControllers.get(controller);
+
+        if (controllerObject == null) {
+            logger.debug(""Did not find handler {} for [{} {}]"", controller, route.method, route.path);
+            throw new ActionNotFoundException(fullAction, new Exception(""Controller "" + controller + "" not found""));
+        }
+
+        // find actionMethod on target
+        actionMethod = findActionMethod(action, controllerObject);
+
+        if (actionMethod == null) {
+            logger.debug(""Did not find handler method {}.{} for [{} {}]"", controller, action, route.method, route.path);
+            throw new ActionNotFoundException(fullAction, new Exception(""No method public static void "" + action + ""() was found in class "" + controller));
+        }
+        
+        return new RouterHandler(controllerObject, actionMethod, route);
+    }
+
+    /**
+     * Find the first public static method of a controller class
+     *
+     * @param name The method name
+     * @param controller The controller
+     * @return The method or null
+     */
+    private Method findActionMethod(String name, Object controller) {
+
+        //get the controller class
+        //(or the corresponding target class if the current controller
+        // instance is an AOP proxy
+        Class clazz = AopUtils.getTargetClass(controller);
+
+        while (!clazz.getName().equals(""java.lang.Object"")) {
+            for (Method m : clazz.getDeclaredMethods()) {
+                if (m.getName().equalsIgnoreCase(name) && Modifier.isPublic(m.getModifiers())) {
+                    return BridgeMethodResolver.findBridgedMethod(m);
+                }
+            }
+            clazz = clazz.getSuperclass();
+        }
+        return null;
+    }
+"
+"setCachedControllers(Map<String, Object>)",6,RouterHandlerResolver,src/main/java/org/resthub/web/springmvc/router/support/RouterHandlerResolver.java,30,35,"    public void setCachedControllers(Map<String, Object> controllers) {
+        
+        for(String key : controllers.keySet()) {
+            this.cachedControllers.put(key.toLowerCase(), controllers.get(key));            
+        }
+"
+"resolveHandler(Route, String, HTTPRequestAdapter)",6,RouterHandlerResolver,src/main/java/org/resthub/web/springmvc/router/support/RouterHandlerResolver.java,37,57,"    /**
+     * Returns a proper HandlerMethod given the matching Route
+     * @param route the matching Route for the current request
+     * @param fullAction string ""controller.action""
+     * @return HandlerMethod to be used by the RequestAdapter
+     * @throws ActionNotFoundException
+     */
+    public HandlerMethod resolveHandler(Router.Route route, String fullAction, HTTPRequestAdapter req) throws ActionNotFoundException {
+
+        HandlerMethod handlerMethod;
+        
+        // check if the Handler is already cached
+        if(this.cachedHandlers.containsKey(fullAction)) {
+            handlerMethod = this.cachedHandlers.get(fullAction);
+        } else {
+            handlerMethod = this.doResolveHandler(route, fullAction);
+            this.cachedHandlers.put(fullAction, handlerMethod);
+        }
+
+        return handlerMethod;
+"
+"doResolveHandler(Route, String)",6,RouterHandlerResolver,src/main/java/org/resthub/web/springmvc/router/support/RouterHandlerResolver.java,59,82,"    private HandlerMethod doResolveHandler(Router.Route route, String fullAction) throws ActionNotFoundException {
+        
+        Method actionMethod;
+        Object controllerObject;
+
+        String controller = fullAction.substring(0, fullAction.lastIndexOf(""."")).toLowerCase();
+        String action = fullAction.substring(fullAction.lastIndexOf(""."") + 1);
+        controllerObject = cachedControllers.get(controller);
+
+        if (controllerObject == null) {
+            logger.debug(""Did not find handler {} for [{} {}]"", controller, route.method, route.path);
+            throw new ActionNotFoundException(fullAction, new Exception(""Controller "" + controller + "" not found""));
+        }
+
+        // find actionMethod on target
+        actionMethod = findActionMethod(action, controllerObject);
+
+        if (actionMethod == null) {
+            logger.debug(""Did not find handler method {}.{} for [{} {}]"", controller, action, route.method, route.path);
+            throw new ActionNotFoundException(fullAction, new Exception(""No method public static void "" + action + ""() was found in class "" + controller));
+        }
+        
+        return new RouterHandler(controllerObject, actionMethod, route);
+"
+"findActionMethod(String, Object)",6,RouterHandlerResolver,src/main/java/org/resthub/web/springmvc/router/support/RouterHandlerResolver.java,84,107,"    /**
+     * Find the first public static method of a controller class
+     *
+     * @param name The method name
+     * @param controller The controller
+     * @return The method or null
+     */
+    private Method findActionMethod(String name, Object controller) {
+
+        //get the controller class
+        //(or the corresponding target class if the current controller
+        // instance is an AOP proxy
+        Class clazz = AopUtils.getTargetClass(controller);
+
+        while (!clazz.getName().equals(""java.lang.Object"")) {
+            for (Method m : clazz.getDeclaredMethods()) {
+                if (m.getName().equalsIgnoreCase(name) && Modifier.isPublic(m.getModifiers())) {
+                    return BridgeMethodResolver.findBridgedMethod(m);
+                }
+            }
+            clazz = clazz.getSuperclass();
+        }
+        return null;
+"
+RouterLinkBuilder,5,,src/main/java/org/resthub/web/springmvc/router/hateoas/RouterLinkBuilder.java,12,165,"/**
+ * SpringMVC-Router's own take on Spring-HATEOAS LinkBuilder.
+ * The RouterLinkBuilder helps you build links to Controller+Action+Arguments
+ * when using Spring HATEOAS.
+ *
+ * This class implements the LinkBuilder interface, but you should use methods with
+ * action names and/or controller names for better performance and determinism.
+ *
+ * @author Brian Clozel
+ * @see <a href=""https://github.com/springSource/spring-hateoas"">Spring HATEOAS</a>
+ * @see LinkBuilder
+ */
+public class RouterLinkBuilder implements LinkBuilder {
+
+    private String controllerName;
+    private String actionName;
+    private List<Object> unresolvedArgs = new ArrayList<Object>(3);
+    private Map<String, Object> resolvedArgs = new HashMap<String, Object>(3);
+
+    public RouterLinkBuilder(String controllerAction) {
+
+        Assert.hasLength(controllerAction, ""Controller.action should not be empty"");
+        String[] names = controllerAction.split(""\\."");
+
+        this.controllerName = names[0];
+        if (names.length == 2) {
+            this.actionName = names[1];
+        }
+    }
+
+    public static RouterLinkBuilder linkTo(String controllerAction) {
+
+        return new RouterLinkBuilder(controllerAction);
+    }
+
+    public static RouterLinkBuilder linkTo(String controllerName, String actionName) {
+
+        return new RouterLinkBuilder(controllerName + ""."" + actionName);
+    }
+
+    public static RouterLinkBuilder linkTo(Class<?> controller) {
+
+        return new RouterLinkBuilder(controller.getSimpleName());
+    }
+
+    public RouterLinkBuilder action(String actionName) {
+        this.actionName = actionName;
+        return this;
+    }
+
+    @Override
+    public RouterLinkBuilder slash(Object object) {
+
+        if (object == null) {
+            return this;
+        }
+
+        if (object instanceof Identifiable) {
+            return slash((Identifiable<?>) object);
+        }
+
+        this.unresolvedArgs.add(object);
+        return this;
+    }
+
+    public RouterLinkBuilder slash(String name, Object object) {
+
+        if (object == null) {
+            return this;
+        }
+
+        if (object instanceof Identifiable) {
+            return slash(name, (Identifiable<?>) object);
+        }
+
+        this.resolvedArgs.put(name, object);
+        return this;
+    }
+
+    @Override
+    public RouterLinkBuilder slash(Identifiable<?> identifiable) {
+        return slash(identifiable.getId());
+    }
+
+    public RouterLinkBuilder slash(String name, Identifiable<?> identifiable) {
+        return slash(name, identifiable.getId());
+    }
+
+    @Override
+    public URI toUri() {
+
+        try {
+            return new URI(toString());
+        } catch (URISyntaxException e) {
+            throw new IllegalArgumentException(""Could not reverse controller.action to an URI"", e);
+        }
+    }
+
+    @Override
+    public String toString() {
+        return Router.getFullUrl(controllerName + ""."" + actionName,resolveArgs());
+    }
+
+    @Override
+    public Link withRel(String rel) {
+        return new Link(this.toString(), rel);
+    }
+
+    @Override
+    public Link withSelfRel() {
+        return new Link(this.toString());
+    }
+
+    private Map<String, Object> resolveArgs() {
+
+        if (unresolvedArgs.size() > 0) {
+
+            Collection<Router.Route> routes = Router.resolveActions(controllerName + ""."" + actionName);
+            int argsCount = unresolvedArgs.size() + resolvedArgs.size();
+
+            for (Router.Route route : routes) {
+
+                int routeArgsCount = route.getArgs().size();
+
+                // if args number doesn't match, check next route
+                if (argsCount != routeArgsCount) {
+                    continue;
+                }
+
+                List<String> argNames = new ArrayList<String>();
+                for (Router.Route.Arg arg : route.getArgs()) {
+                    argNames.add(arg.getName());
+                }
+
+                // if all resolved args aren't in this route, check next route
+                if(!argNames.containsAll(resolvedArgs.keySet())) {
+                    continue;
+                }
+
+                // resolve missing arguments
+                for(String argName : argNames) {
+                    //this is an unresolved arg
+                    if(!resolvedArgs.containsKey(argName)) {
+                        resolvedArgs.put(argName,unresolvedArgs.remove(0));
+                    }
+
+                }
+
+            }
+        }
+        return resolvedArgs;
+    }
+
+"
+RouterLinkBuilder(String),9,RouterLinkBuilder,src/main/java/org/resthub/web/springmvc/router/hateoas/RouterLinkBuilder.java,31,40,"    public RouterLinkBuilder(String controllerAction) {
+
+        Assert.hasLength(controllerAction, ""Controller.action should not be empty"");
+        String[] names = controllerAction.split(""\\."");
+
+        this.controllerName = names[0];
+        if (names.length == 2) {
+            this.actionName = names[1];
+        }
+"
+linkTo(String),6,RouterLinkBuilder,src/main/java/org/resthub/web/springmvc/router/hateoas/RouterLinkBuilder.java,42,45,"    public static RouterLinkBuilder linkTo(String controllerAction) {
+
+        return new RouterLinkBuilder(controllerAction);
+"
+"linkTo(String, String)",6,RouterLinkBuilder,src/main/java/org/resthub/web/springmvc/router/hateoas/RouterLinkBuilder.java,47,50,"    public static RouterLinkBuilder linkTo(String controllerName, String actionName) {
+
+        return new RouterLinkBuilder(controllerName + ""."" + actionName);
+"
+linkTo(Class<?>),6,RouterLinkBuilder,src/main/java/org/resthub/web/springmvc/router/hateoas/RouterLinkBuilder.java,52,55,"    public static RouterLinkBuilder linkTo(Class<?> controller) {
+
+        return new RouterLinkBuilder(controller.getSimpleName());
+"
+action(String),6,RouterLinkBuilder,src/main/java/org/resthub/web/springmvc/router/hateoas/RouterLinkBuilder.java,57,60,"    public RouterLinkBuilder action(String actionName) {
+        this.actionName = actionName;
+        return this;
+"
+slash(Object),6,RouterLinkBuilder,src/main/java/org/resthub/web/springmvc/router/hateoas/RouterLinkBuilder.java,62,75,"    @Override
+    public RouterLinkBuilder slash(Object object) {
+
+        if (object == null) {
+            return this;
+        }
+
+        if (object instanceof Identifiable) {
+            return slash((Identifiable<?>) object);
+        }
+
+        this.unresolvedArgs.add(object);
+        return this;
+"
+"slash(String, Object)",6,RouterLinkBuilder,src/main/java/org/resthub/web/springmvc/router/hateoas/RouterLinkBuilder.java,77,89,"    public RouterLinkBuilder slash(String name, Object object) {
+
+        if (object == null) {
+            return this;
+        }
+
+        if (object instanceof Identifiable) {
+            return slash(name, (Identifiable<?>) object);
+        }
+
+        this.resolvedArgs.put(name, object);
+        return this;
+"
+slash(Identifiable<?>),6,RouterLinkBuilder,src/main/java/org/resthub/web/springmvc/router/hateoas/RouterLinkBuilder.java,91,94,"    @Override
+    public RouterLinkBuilder slash(Identifiable<?> identifiable) {
+        return slash(identifiable.getId());
+"
+"slash(String, Identifiable<?>)",6,RouterLinkBuilder,src/main/java/org/resthub/web/springmvc/router/hateoas/RouterLinkBuilder.java,96,98,"    public RouterLinkBuilder slash(String name, Identifiable<?> identifiable) {
+        return slash(name, identifiable.getId());
+"
+toUri(),6,RouterLinkBuilder,src/main/java/org/resthub/web/springmvc/router/hateoas/RouterLinkBuilder.java,100,108,"    @Override
+    public URI toUri() {
+
+        try {
+            return new URI(toString());
+        } catch (URISyntaxException e) {
+            throw new IllegalArgumentException(""Could not reverse controller.action to an URI"", e);
+        }
+"
+toString(),6,RouterLinkBuilder,src/main/java/org/resthub/web/springmvc/router/hateoas/RouterLinkBuilder.java,110,113,"    @Override
+    public String toString() {
+        return Router.getFullUrl(controllerName + ""."" + actionName,resolveArgs());
+"
+withRel(String),6,RouterLinkBuilder,src/main/java/org/resthub/web/springmvc/router/hateoas/RouterLinkBuilder.java,115,118,"    @Override
+    public Link withRel(String rel) {
+        return new Link(this.toString(), rel);
+"
+withSelfRel(),6,RouterLinkBuilder,src/main/java/org/resthub/web/springmvc/router/hateoas/RouterLinkBuilder.java,120,123,"    @Override
+    public Link withSelfRel() {
+        return new Link(this.toString());
+"
+resolveArgs(),6,RouterLinkBuilder,src/main/java/org/resthub/web/springmvc/router/hateoas/RouterLinkBuilder.java,125,163,"    private Map<String, Object> resolveArgs() {
+
+        if (unresolvedArgs.size() > 0) {
+
+            Collection<Router.Route> routes = Router.resolveActions(controllerName + ""."" + actionName);
+            int argsCount = unresolvedArgs.size() + resolvedArgs.size();
+
+            for (Router.Route route : routes) {
+
+                int routeArgsCount = route.getArgs().size();
+
+                // if args number doesn't match, check next route
+                if (argsCount != routeArgsCount) {
+                    continue;
+                }
+
+                List<String> argNames = new ArrayList<String>();
+                for (Router.Route.Arg arg : route.getArgs()) {
+                    argNames.add(arg.getName());
+                }
+
+                // if all resolved args aren't in this route, check next route
+                if(!argNames.containsAll(resolvedArgs.keySet())) {
+                    continue;
+                }
+
+                // resolve missing arguments
+                for(String argName : argNames) {
+                    //this is an unresolved arg
+                    if(!resolvedArgs.containsKey(argName)) {
+                        resolvedArgs.put(argName,unresolvedArgs.remove(0));
+                    }
+
+                }
+
+            }
+        }
+        return resolvedArgs;
+"
+TeapotHandlerInterceptor,5,,src/test/java/org/resthub/web/springmvc/router/support/TeapotHandlerInterceptor.java,7,19,"public class TeapotHandlerInterceptor extends HandlerInterceptorAdapter {
+
+    @Override
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+
+        if(request.getParameter(""teapot"").equals(""true"")) {
+            // I'm a teapot
+            response.sendError(418);
+            return false;
+        }
+        return true;
+    }
+"
+"preHandle(HttpServletRequest, HttpServletResponse, Object)",6,TeapotHandlerInterceptor,src/test/java/org/resthub/web/springmvc/router/support/TeapotHandlerInterceptor.java,9,18,"    @Override
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+
+        if(request.getParameter(""teapot"").equals(""true"")) {
+            // I'm a teapot
+            response.sendError(418);
+            return false;
+        }
+        return true;
+"
+HandlersStepdefs,5,,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,27,305,"public class HandlersStepdefs {
+
+    private AbstractRefreshableWebApplicationContext wac;
+    private HandlerMapping hm;
+    private HandlerAdapter ha;
+
+    private RouterLinkBuilder linkBuilder;
+
+    private String servletPath = """";
+    private String contextPath = """";
+    private List<HTTPParam> queryParams = new ArrayList<HTTPParam>();
+    private List<HTTPHeader> headers = new ArrayList<HTTPHeader>();
+
+    private MockHttpServletRequest request;
+
+    private String host = ""example.org"";
+
+    private HandlerExecutionChain chain;
+
+    @Given(""^I have a web application with the config locations \""([^\""]*)\""$"")
+    public void I_have_a_web_applications_with_the_config_locations(String locations) throws Throwable {
+        I_have_a_web_application_configured_locations_servletPath_contextPath(locations,"""","""");
+    }
+
+
+    @Given(""^I have a web application configured locations \""([^\""]*)\"" servletPath \""([^\""]*)\"" contextPath \""([^\""]*)\""$"")
+    public void I_have_a_web_application_configured_locations_servletPath_contextPath(String locations, String servletPath, String contextPath) throws Throwable {
+
+        this.servletPath = servletPath;
+        this.contextPath = contextPath;
+
+        MockServletContext sc = new MockServletContext();
+        sc.setContextPath(contextPath);
+
+        this.wac = new XmlWebApplicationContext();
+        this.wac.setServletContext(sc);
+        this.wac.setConfigLocations(locations.split("",""));
+        this.wac.refresh();
+
+        this.hm = this.wac.getBean(RouterHandlerMapping.class);
+        this.ha = this.wac.getBean(RequestMappingHandlerAdapter.class);
+    }
+
+    @Given(""^I have a web application with javaconfig in package \""([^\""]*)\""$"")
+    public void I_have_a_web_application_with_javaconfig_in_package(String scanPackage) throws Throwable {
+        MockServletContext sc = new MockServletContext("""");
+        AnnotationConfigWebApplicationContext appContext = new AnnotationConfigWebApplicationContext();
+        appContext.scan(scanPackage);
+        appContext.setServletContext(sc);
+        appContext.refresh();
+
+        this.wac = appContext;
+
+        this.hm = appContext.getBean(RouterHandlerMapping.class);
+        this.ha = appContext.getBean(RequestMappingHandlerAdapter.class);
+    }
+
+    @Given(""^a current request \""([^\""]*)\"" \""([^\""]*)\"" with servlet path \""([^\""]*)\"" and context path \""([^\""]*)\""$"")
+    public void a_current_request_with_servlet_path_and_context_path(String method, String url, String servletPath, String contextPath) throws Throwable {
+
+        MockServletContext sc = new MockServletContext();
+        sc.setContextPath(contextPath);
+
+        int pathLength = 0;
+        if(contextPath.length() > 0) {
+            pathLength += contextPath.length();
+        }
+
+        if(servletPath.length() > 0) {
+            pathLength += servletPath.length();
+        }
+
+        request = new MockHttpServletRequest(sc, method, url);
+        request.setContextPath(contextPath);
+        request.setServletPath(servletPath);
+        request.addHeader(""host"", host);
+
+        request.setPathInfo(url.substring(pathLength));
+
+	    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);
+	    RequestContextHolder.setRequestAttributes(requestAttributes);
+
+        HTTPRequestAdapter.parseRequest(request);
+    }
+
+
+
+    @When(""^I send the HTTP request \""([^\""]*)\"" \""([^\""]*)\""$"")
+    public void I_send_the_HTTP_request(String method, String url) throws Throwable {
+
+        int pathLength = 0;
+        if(this.contextPath.length() > 0) {
+            pathLength += this.contextPath.length();
+        }
+
+        if(this.servletPath.length() > 0) {
+            pathLength += this.servletPath.length();
+        }
+
+        request = new MockHttpServletRequest(this.wac.getServletContext(),method, url);
+        request.setContextPath(this.contextPath);
+        request.setServletPath(this.servletPath);
+        request.addHeader(""host"", host);
+
+	    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);
+	    RequestContextHolder.setRequestAttributes(requestAttributes);
+
+        for (HTTPHeader header : headers) {
+            request.addHeader(header.name, header.value);
+        }
+
+        for (HTTPParam param : queryParams) {
+            request.addParameter(param.name, param.value);
+        }
+
+        request.setPathInfo(url.substring(pathLength));
+        chain = this.hm.getHandler(request);
+    }
+
+    @When(""^I send the HTTP request \""([^\""]*)\"" \""([^\""]*)\"" with a null pathInfo$"")
+    public void I_send_the_HTTP_request_with_a_null_pathInfo(String method, String url) throws Throwable {
+
+        request = new MockHttpServletRequest(this.wac.getServletContext());
+        request.setMethod(method);
+        request.setContextPath(this.contextPath);
+        request.setServletPath(url.replaceFirst(this.contextPath,""""));
+        request.addHeader(""host"", host);
+
+        for (HTTPHeader header : headers) {
+            request.addHeader(header.name, header.value);
+        }
+
+        for (HTTPParam param : queryParams) {
+            request.addParameter(param.name, param.value);
+        }
+
+        request.setPathInfo(null);
+
+	    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);
+	    RequestContextHolder.setRequestAttributes(requestAttributes);
+
+        chain = this.hm.getHandler(request);
+    }
+
+
+
+    @When(""^I send the HTTP request \""([^\""]*)\"" \""([^\""]*)\"" to host \""([^\""]*)\""$"")
+    public void I_send_the_HTTP_request_to_host(String method, String url, String host) throws Throwable {
+
+        this.host = host;
+        I_send_the_HTTP_request(method,url);
+    }
+
+    @When(""^I send the HTTP request \""([^\""]*)\"" \""([^\""]*)\"" with query params:$"")
+    public void I_send_the_HTTP_request_with_query_params(String method, String url, List<HTTPParam> queryParams) throws Throwable {
+
+        this.queryParams = queryParams;
+        I_send_the_HTTP_request(method,url);
+    }
+
+    @When(""^I send the HTTP request \""([^\""]*)\"" \""([^\""]*)\"" with headers:$"")
+    public void I_send_the_HTTP_request_with_headers(String method, String url, List<HTTPHeader> headers) throws Throwable {
+
+        this.headers = headers;
+        I_send_the_HTTP_request(method,url);
+    }
+
+    @When(""^I build a link for controller \""([^\""]*)\"" and action \""([^\""]*)\""$"")
+    public void I_build_a_link_for_controller_and_action(String controller, String action) throws Throwable {
+
+         linkBuilder = RouterLinkBuilder.linkTo(controller,action);
+    }
+
+    @When(""^I add an argument named \""([^\""]*)\"" with value \""([^\""]*)\""$"")
+    public void I_add_a_argument_named_with_value(String name, String value) throws Throwable {
+        linkBuilder = linkBuilder.slash(name, value);
+    }
+
+    @When(""^I add an argument \""([^\""]*)\""$"")
+    public void I_add_a_argument(String argument) throws Throwable {
+        linkBuilder = linkBuilder.slash(argument);
+    }
+
+    @Then(""^no handler should be found$"")
+    public void no_handler_should_be_found() throws Throwable {
+
+        assertThat(chain).isNull();
+    }
+
+    @Then(""^the request should be handled by \""([^\""]*)\""$"")
+    public void the_request_should_be_handled_by(String controllerAction) throws Throwable {
+
+        assertThat(chain).isNotNull();
+        RouterHandler handler = (RouterHandler) chain.getHandler();
+
+        assertThat(handler).isNotNull();
+        assertThat(handler.getRoute()).isNotNull();
+        assertThat(handler.getRoute().action).isNotNull().isEqualToIgnoringCase(controllerAction);
+    }
+
+
+    @Then(""^the handler should raise a security exception$"")
+    public void the_handler_should_raise_a_security_exception() throws Throwable {
+
+        assertThat(chain).isNotNull();
+        RouterHandler handler = (RouterHandler) chain.getHandler();
+
+        Exception securityException = null;
+
+        try {
+            ha.handle(request, new MockHttpServletResponse(), handler);
+        } catch(Exception exc) {
+            securityException = exc;
+        }
+
+        assertThat(securityException).isNotNull().isInstanceOf(AuthenticationCredentialsNotFoundException.class);
+    }
+
+    @Then(""^the controller should respond with a ModelAndView containing:$"")
+    public void the_controller_should_respond_with_a_ModelAndView_containing(List<MaVParams> mavparams) throws Throwable {
+
+        assertThat(chain).isNotNull();
+        RouterHandler handler = (RouterHandler) chain.getHandler();
+
+        ModelAndView mv = ha.handle(request, new MockHttpServletResponse(), handler);
+
+        for (MaVParams param : mavparams) {
+            assertThat(param.value).isEqualTo(mv.getModel().get(param.key).toString());
+        }
+    }
+
+    @Then(""^the server should send an HTTP response with status \""([^\""]*)\""$"")
+    public void the_server_should_send_an_HTTP_response_with_status(int status) throws Throwable {
+
+        RouterHandler handler = null;
+        MockHttpServletResponse response = new MockHttpServletResponse();
+
+        if(chain != null) {
+            handler = (RouterHandler) chain.getHandler();
+        }
+
+        HandlerInterceptor[] interceptors = chain.getInterceptors();
+
+        for(HandlerInterceptor interceptor : Arrays.asList(interceptors)) {
+            interceptor.preHandle(request,response, handler);
+        }
+
+        ha.handle(request, response, handler);
+        assertThat(response.getStatus()).isEqualTo(status);
+    }
+
+    @Then(""^the raw link should be \""([^\""]*)\""$"")
+    public void the_raw_link_should_be(String link) throws Throwable {
+
+        assertThat(linkBuilder.toString()).isEqualTo(link);
+    }
+
+    @Then(""^the self rel link should be \""(.*)\""$"")
+    public void the_self_rel_link_should_be(String link) throws Throwable {
+
+        assertThat(linkBuilder.withSelfRel().toString()).isEqualTo(link);
+    }
+
+    public static class HTTPHeader {
+        public String name;
+        public String value;
+    }
+
+    public static class HTTPParam {
+        public String name;
+        public String value;
+    }
+
+    public static class MaVParams {
+        public String key;
+        public String value;
+    }
+
+"
+I_have_a_web_applications_with_the_config_locations(String),6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,46,49,"    @Given(""^I have a web application with the config locations \""([^\""]*)\""$"")
+    public void I_have_a_web_applications_with_the_config_locations(String locations) throws Throwable {
+        I_have_a_web_application_configured_locations_servletPath_contextPath(locations,"""","""");
+"
+"I_have_a_web_application_configured_locations_servletPath_contextPath(String, String, String)",6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,52,68,"    @Given(""^I have a web application configured locations \""([^\""]*)\"" servletPath \""([^\""]*)\"" contextPath \""([^\""]*)\""$"")
+    public void I_have_a_web_application_configured_locations_servletPath_contextPath(String locations, String servletPath, String contextPath) throws Throwable {
+
+        this.servletPath = servletPath;
+        this.contextPath = contextPath;
+
+        MockServletContext sc = new MockServletContext();
+        sc.setContextPath(contextPath);
+
+        this.wac = new XmlWebApplicationContext();
+        this.wac.setServletContext(sc);
+        this.wac.setConfigLocations(locations.split("",""));
+        this.wac.refresh();
+
+        this.hm = this.wac.getBean(RouterHandlerMapping.class);
+        this.ha = this.wac.getBean(RequestMappingHandlerAdapter.class);
+"
+I_have_a_web_application_with_javaconfig_in_package(String),6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,70,82,"    @Given(""^I have a web application with javaconfig in package \""([^\""]*)\""$"")
+    public void I_have_a_web_application_with_javaconfig_in_package(String scanPackage) throws Throwable {
+        MockServletContext sc = new MockServletContext("""");
+        AnnotationConfigWebApplicationContext appContext = new AnnotationConfigWebApplicationContext();
+        appContext.scan(scanPackage);
+        appContext.setServletContext(sc);
+        appContext.refresh();
+
+        this.wac = appContext;
+
+        this.hm = appContext.getBean(RouterHandlerMapping.class);
+        this.ha = appContext.getBean(RequestMappingHandlerAdapter.class);
+"
+"a_current_request_with_servlet_path_and_context_path(String, String, String, String)",6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,84,110,"    @Given(""^a current request \""([^\""]*)\"" \""([^\""]*)\"" with servlet path \""([^\""]*)\"" and context path \""([^\""]*)\""$"")
+    public void a_current_request_with_servlet_path_and_context_path(String method, String url, String servletPath, String contextPath) throws Throwable {
+
+        MockServletContext sc = new MockServletContext();
+        sc.setContextPath(contextPath);
+
+        int pathLength = 0;
+        if(contextPath.length() > 0) {
+            pathLength += contextPath.length();
+        }
+
+        if(servletPath.length() > 0) {
+            pathLength += servletPath.length();
+        }
+
+        request = new MockHttpServletRequest(sc, method, url);
+        request.setContextPath(contextPath);
+        request.setServletPath(servletPath);
+        request.addHeader(""host"", host);
+
+        request.setPathInfo(url.substring(pathLength));
+
+	    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);
+	    RequestContextHolder.setRequestAttributes(requestAttributes);
+
+        HTTPRequestAdapter.parseRequest(request);
+"
+"I_send_the_HTTP_request(String, String)",6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,114,144,"    @When(""^I send the HTTP request \""([^\""]*)\"" \""([^\""]*)\""$"")
+    public void I_send_the_HTTP_request(String method, String url) throws Throwable {
+
+        int pathLength = 0;
+        if(this.contextPath.length() > 0) {
+            pathLength += this.contextPath.length();
+        }
+
+        if(this.servletPath.length() > 0) {
+            pathLength += this.servletPath.length();
+        }
+
+        request = new MockHttpServletRequest(this.wac.getServletContext(),method, url);
+        request.setContextPath(this.contextPath);
+        request.setServletPath(this.servletPath);
+        request.addHeader(""host"", host);
+
+	    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);
+	    RequestContextHolder.setRequestAttributes(requestAttributes);
+
+        for (HTTPHeader header : headers) {
+            request.addHeader(header.name, header.value);
+        }
+
+        for (HTTPParam param : queryParams) {
+            request.addParameter(param.name, param.value);
+        }
+
+        request.setPathInfo(url.substring(pathLength));
+        chain = this.hm.getHandler(request);
+"
+"I_send_the_HTTP_request_with_a_null_pathInfo(String, String)",6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,146,169,"    @When(""^I send the HTTP request \""([^\""]*)\"" \""([^\""]*)\"" with a null pathInfo$"")
+    public void I_send_the_HTTP_request_with_a_null_pathInfo(String method, String url) throws Throwable {
+
+        request = new MockHttpServletRequest(this.wac.getServletContext());
+        request.setMethod(method);
+        request.setContextPath(this.contextPath);
+        request.setServletPath(url.replaceFirst(this.contextPath,""""));
+        request.addHeader(""host"", host);
+
+        for (HTTPHeader header : headers) {
+            request.addHeader(header.name, header.value);
+        }
+
+        for (HTTPParam param : queryParams) {
+            request.addParameter(param.name, param.value);
+        }
+
+        request.setPathInfo(null);
+
+	    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);
+	    RequestContextHolder.setRequestAttributes(requestAttributes);
+
+        chain = this.hm.getHandler(request);
+"
+"I_send_the_HTTP_request_to_host(String, String, String)",6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,173,178,"    @When(""^I send the HTTP request \""([^\""]*)\"" \""([^\""]*)\"" to host \""([^\""]*)\""$"")
+    public void I_send_the_HTTP_request_to_host(String method, String url, String host) throws Throwable {
+
+        this.host = host;
+        I_send_the_HTTP_request(method,url);
+"
+"I_send_the_HTTP_request_with_query_params(String, String, List<HTTPParam>)",6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,180,185,"    @When(""^I send the HTTP request \""([^\""]*)\"" \""([^\""]*)\"" with query params:$"")
+    public void I_send_the_HTTP_request_with_query_params(String method, String url, List<HTTPParam> queryParams) throws Throwable {
+
+        this.queryParams = queryParams;
+        I_send_the_HTTP_request(method,url);
+"
+"I_send_the_HTTP_request_with_headers(String, String, List<HTTPHeader>)",6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,187,192,"    @When(""^I send the HTTP request \""([^\""]*)\"" \""([^\""]*)\"" with headers:$"")
+    public void I_send_the_HTTP_request_with_headers(String method, String url, List<HTTPHeader> headers) throws Throwable {
+
+        this.headers = headers;
+        I_send_the_HTTP_request(method,url);
+"
+"I_build_a_link_for_controller_and_action(String, String)",6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,194,198,"    @When(""^I build a link for controller \""([^\""]*)\"" and action \""([^\""]*)\""$"")
+    public void I_build_a_link_for_controller_and_action(String controller, String action) throws Throwable {
+
+         linkBuilder = RouterLinkBuilder.linkTo(controller,action);
+"
+"I_add_a_argument_named_with_value(String, String)",6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,200,203,"    @When(""^I add an argument named \""([^\""]*)\"" with value \""([^\""]*)\""$"")
+    public void I_add_a_argument_named_with_value(String name, String value) throws Throwable {
+        linkBuilder = linkBuilder.slash(name, value);
+"
+I_add_a_argument(String),6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,205,208,"    @When(""^I add an argument \""([^\""]*)\""$"")
+    public void I_add_a_argument(String argument) throws Throwable {
+        linkBuilder = linkBuilder.slash(argument);
+"
+no_handler_should_be_found(),6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,210,214,"    @Then(""^no handler should be found$"")
+    public void no_handler_should_be_found() throws Throwable {
+
+        assertThat(chain).isNull();
+"
+the_request_should_be_handled_by(String),6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,216,225,"    @Then(""^the request should be handled by \""([^\""]*)\""$"")
+    public void the_request_should_be_handled_by(String controllerAction) throws Throwable {
+
+        assertThat(chain).isNotNull();
+        RouterHandler handler = (RouterHandler) chain.getHandler();
+
+        assertThat(handler).isNotNull();
+        assertThat(handler.getRoute()).isNotNull();
+        assertThat(handler.getRoute().action).isNotNull().isEqualToIgnoringCase(controllerAction);
+"
+the_handler_should_raise_a_security_exception(),6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,228,243,"    @Then(""^the handler should raise a security exception$"")
+    public void the_handler_should_raise_a_security_exception() throws Throwable {
+
+        assertThat(chain).isNotNull();
+        RouterHandler handler = (RouterHandler) chain.getHandler();
+
+        Exception securityException = null;
+
+        try {
+            ha.handle(request, new MockHttpServletResponse(), handler);
+        } catch(Exception exc) {
+            securityException = exc;
+        }
+
+        assertThat(securityException).isNotNull().isInstanceOf(AuthenticationCredentialsNotFoundException.class);
+"
+the_controller_should_respond_with_a_ModelAndView_containing(List<MaVParams>),6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,245,256,"    @Then(""^the controller should respond with a ModelAndView containing:$"")
+    public void the_controller_should_respond_with_a_ModelAndView_containing(List<MaVParams> mavparams) throws Throwable {
+
+        assertThat(chain).isNotNull();
+        RouterHandler handler = (RouterHandler) chain.getHandler();
+
+        ModelAndView mv = ha.handle(request, new MockHttpServletResponse(), handler);
+
+        for (MaVParams param : mavparams) {
+            assertThat(param.value).isEqualTo(mv.getModel().get(param.key).toString());
+        }
+"
+the_server_should_send_an_HTTP_response_with_status(int),6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,258,276,"    @Then(""^the server should send an HTTP response with status \""([^\""]*)\""$"")
+    public void the_server_should_send_an_HTTP_response_with_status(int status) throws Throwable {
+
+        RouterHandler handler = null;
+        MockHttpServletResponse response = new MockHttpServletResponse();
+
+        if(chain != null) {
+            handler = (RouterHandler) chain.getHandler();
+        }
+
+        HandlerInterceptor[] interceptors = chain.getInterceptors();
+
+        for(HandlerInterceptor interceptor : Arrays.asList(interceptors)) {
+            interceptor.preHandle(request,response, handler);
+        }
+
+        ha.handle(request, response, handler);
+        assertThat(response.getStatus()).isEqualTo(status);
+"
+the_raw_link_should_be(String),6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,278,282,"    @Then(""^the raw link should be \""([^\""]*)\""$"")
+    public void the_raw_link_should_be(String link) throws Throwable {
+
+        assertThat(linkBuilder.toString()).isEqualTo(link);
+"
+the_self_rel_link_should_be(String),6,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,284,288,"    @Then(""^the self rel link should be \""(.*)\""$"")
+    public void the_self_rel_link_should_be(String link) throws Throwable {
+
+        assertThat(linkBuilder.withSelfRel().toString()).isEqualTo(link);
+"
+HTTPHeader,5,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,290,293,"    public static class HTTPHeader {
+        public String name;
+        public String value;
+"
+HTTPParam,5,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,295,298,"    public static class HTTPParam {
+        public String name;
+        public String value;
+"
+MaVParams,5,HandlersStepdefs,src/test/java/org/resthub/web/springmvc/router/test/HandlersStepdefs.java,300,303,"    public static class MaVParams {
+        public String key;
+        public String value;
+"
+ReverseRoutingStepdefs,5,,src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java,18,108,"public class ReverseRoutingStepdefs {
+
+    private HTTPRequestAdapter requestAdapter;
+
+    private Router.ActionDefinition resolvedAction;
+
+    private Exception thrownException;
+
+    @Given(""^an empty Router$"")
+    public void an_empty_Router() throws Throwable {
+        // clear routes from the static Router
+        Router.clear();
+	    // clear RequestContextHolder from previous tests
+	    MockHttpServletRequest request = new MockHttpServletRequest(""GET"",""http://localhost/"");
+	    request.addHeader(""host"", ""localhost"");
+	    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);
+	    RequestContextHolder.setRequestAttributes(requestAttributes);
+    }
+
+    @Given(""^I have a route with method \""([^\""]*)\"" path \""([^\""]*)\"" action \""([^\""]*)\""$"")
+    public void I_have_a_route_with_method_url_action(String method, String path, String action) throws Throwable {
+        Router.prependRoute(method, path, action);
+    }
+
+    @Given(""^I have routes:$"")
+    public void I_have_routes(List<RouteItem> routes) throws Throwable {
+        for(RouteItem item : routes) {
+            Router.addRoute(item.method,item.path,item.action,item.params,null);
+        }
+    }
+
+    @Given(""^the current request is processed within a context path \""([^\""]*)\"" and servlet path \""([^\""]*)\""$"")
+    public void the_current_request_is_processed_within_a_context_path_and_servlet_path(String contextPath, String servletPath) throws Throwable {
+
+        MockHttpServletRequest request = new MockHttpServletRequest(""GET"", ""/reverse-routing"");
+        request.addHeader(""host"",""example.org"");
+        request.setContextPath(contextPath);
+        request.setServletPath(servletPath);
+
+	    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);
+	    RequestContextHolder.setRequestAttributes(requestAttributes);
+
+        this.requestAdapter = HTTPRequestAdapter.parseRequest(request);
+    }
+
+    @When(""^I try to reverse route \""([^\""]*)\"" with params:$"")
+    public void I_try_to_reverse_route_with_params(String path, List<ParamItem> params) throws Throwable {
+        Map<String,Object> routeParams = new HashMap<String, Object>();
+        for(ParamItem param : params) {
+              routeParams.put(param.key,param.value);
+        }
+        try {
+            resolvedAction = Router.reverse(path,routeParams);
+        } catch(Exception exc) {
+            this.thrownException = exc;
+        }
+    }
+
+    @When(""^I try to reverse route \""([^\""]*)\""$"")
+    public void I_try_to_reverse_route(String action) throws Throwable {
+        resolvedAction = Router.reverse(action);
+    }
+
+    @Then(""^I should get an action with path \""([^\""]*)\""$"")
+    public void I_should_get_an_action_with_URL(String path) throws Throwable {
+         assertThat(path).isEqualTo(resolvedAction.url);
+    }
+
+    @Then(""^I should get an action with path \""([^\""]*)\"" and host \""([^\""]*)\""$"")
+    public void I_should_get_an_action_with_path_and_host(String path, String host) throws Throwable {
+        assertThat(path).isEqualTo(resolvedAction.url);
+        assertThat(host).isEqualTo(resolvedAction.host);
+    }
+
+    @Then(""^no action should match$"")
+    public void no_action_should_match() throws Throwable {
+        assertThat(this.thrownException).isNotNull().isInstanceOf(NoHandlerFoundException.class);
+    }
+
+    public static class RouteItem {
+        public String method;
+        public String path;
+        public String action;
+        public String params;
+    }
+
+    public static class ParamItem {
+        public String key;
+        public String value;
+    }
+"
+an_empty_Router(),6,ReverseRoutingStepdefs,src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java,26,35,"    @Given(""^an empty Router$"")
+    public void an_empty_Router() throws Throwable {
+        // clear routes from the static Router
+        Router.clear();
+	    // clear RequestContextHolder from previous tests
+	    MockHttpServletRequest request = new MockHttpServletRequest(""GET"",""http://localhost/"");
+	    request.addHeader(""host"", ""localhost"");
+	    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);
+	    RequestContextHolder.setRequestAttributes(requestAttributes);
+"
+"I_have_a_route_with_method_url_action(String, String, String)",6,ReverseRoutingStepdefs,src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java,37,40,"    @Given(""^I have a route with method \""([^\""]*)\"" path \""([^\""]*)\"" action \""([^\""]*)\""$"")
+    public void I_have_a_route_with_method_url_action(String method, String path, String action) throws Throwable {
+        Router.prependRoute(method, path, action);
+"
+I_have_routes(List<RouteItem>),6,ReverseRoutingStepdefs,src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java,42,47,"    @Given(""^I have routes:$"")
+    public void I_have_routes(List<RouteItem> routes) throws Throwable {
+        for(RouteItem item : routes) {
+            Router.addRoute(item.method,item.path,item.action,item.params,null);
+        }
+"
+"the_current_request_is_processed_within_a_context_path_and_servlet_path(String, String)",6,ReverseRoutingStepdefs,src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java,49,61,"    @Given(""^the current request is processed within a context path \""([^\""]*)\"" and servlet path \""([^\""]*)\""$"")
+    public void the_current_request_is_processed_within_a_context_path_and_servlet_path(String contextPath, String servletPath) throws Throwable {
+
+        MockHttpServletRequest request = new MockHttpServletRequest(""GET"", ""/reverse-routing"");
+        request.addHeader(""host"",""example.org"");
+        request.setContextPath(contextPath);
+        request.setServletPath(servletPath);
+
+	    ServletRequestAttributes requestAttributes = new ServletRequestAttributes(request);
+	    RequestContextHolder.setRequestAttributes(requestAttributes);
+
+        this.requestAdapter = HTTPRequestAdapter.parseRequest(request);
+"
+"I_try_to_reverse_route_with_params(String, List<ParamItem>)",6,ReverseRoutingStepdefs,src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java,63,74,"    @When(""^I try to reverse route \""([^\""]*)\"" with params:$"")
+    public void I_try_to_reverse_route_with_params(String path, List<ParamItem> params) throws Throwable {
+        Map<String,Object> routeParams = new HashMap<String, Object>();
+        for(ParamItem param : params) {
+              routeParams.put(param.key,param.value);
+        }
+        try {
+            resolvedAction = Router.reverse(path,routeParams);
+        } catch(Exception exc) {
+            this.thrownException = exc;
+        }
+"
+I_try_to_reverse_route(String),6,ReverseRoutingStepdefs,src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java,76,79,"    @When(""^I try to reverse route \""([^\""]*)\""$"")
+    public void I_try_to_reverse_route(String action) throws Throwable {
+        resolvedAction = Router.reverse(action);
+"
+I_should_get_an_action_with_URL(String),6,ReverseRoutingStepdefs,src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java,81,84,"    @Then(""^I should get an action with path \""([^\""]*)\""$"")
+    public void I_should_get_an_action_with_URL(String path) throws Throwable {
+         assertThat(path).isEqualTo(resolvedAction.url);
+"
+"I_should_get_an_action_with_path_and_host(String, String)",6,ReverseRoutingStepdefs,src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java,86,90,"    @Then(""^I should get an action with path \""([^\""]*)\"" and host \""([^\""]*)\""$"")
+    public void I_should_get_an_action_with_path_and_host(String path, String host) throws Throwable {
+        assertThat(path).isEqualTo(resolvedAction.url);
+        assertThat(host).isEqualTo(resolvedAction.host);
+"
+no_action_should_match(),6,ReverseRoutingStepdefs,src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java,92,95,"    @Then(""^no action should match$"")
+    public void no_action_should_match() throws Throwable {
+        assertThat(this.thrownException).isNotNull().isInstanceOf(NoHandlerFoundException.class);
+"
+RouteItem,5,ReverseRoutingStepdefs,src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java,97,102,"    public static class RouteItem {
+        public String method;
+        public String path;
+        public String action;
+        public String params;
+"
+ParamItem,5,ReverseRoutingStepdefs,src/test/java/org/resthub/web/springmvc/router/test/ReverseRoutingStepdefs.java,104,107,"    public static class ParamItem {
+        public String key;
+        public String value;
+"
+RunCucumberTest,5,,src/test/java/org/resthub/web/springmvc/router/test/RunCucumberTest.java,5,8,"@RunWith(Cucumber.class)
+public class RunCucumberTest {
+
+"
+MyTestController,5,,src/test/java/org/resthub/web/springmvc/router/controllers/MyTestController.java,5,40,"@Controller
+public class MyTestController {
+
+    public void simpleAction() {
+    }
+
+    public void additionalRouteFile() {
+    }
+
+    public void wildcardA() {
+    }
+
+    public void wildcardB() {
+    }
+
+    public void caseInsensitive() {
+    }
+
+    public void overrideMethod() {
+    }
+
+    public void paramAction(@PathVariable(value = ""param"") String param) {
+    }
+
+    public void httpAction(@PathVariable(value = ""type"") String type) {
+    }
+
+    public void regexNumberAction(@PathVariable(value = ""number"") int number) {
+    }
+
+    public void regexStringAction(@PathVariable(value = ""string"") String string) {
+    }
+
+    public void hostAction(@PathVariable(value = ""host"") String host) {
+    }
+"
+simpleAction(),6,MyTestController,src/test/java/org/resthub/web/springmvc/router/controllers/MyTestController.java,8,9,"    public void simpleAction() {
+"
+additionalRouteFile(),6,MyTestController,src/test/java/org/resthub/web/springmvc/router/controllers/MyTestController.java,11,12,"    public void additionalRouteFile() {
+"
+wildcardA(),6,MyTestController,src/test/java/org/resthub/web/springmvc/router/controllers/MyTestController.java,14,15,"    public void wildcardA() {
+"
+wildcardB(),6,MyTestController,src/test/java/org/resthub/web/springmvc/router/controllers/MyTestController.java,17,18,"    public void wildcardB() {
+"
+caseInsensitive(),6,MyTestController,src/test/java/org/resthub/web/springmvc/router/controllers/MyTestController.java,20,21,"    public void caseInsensitive() {
+"
+overrideMethod(),6,MyTestController,src/test/java/org/resthub/web/springmvc/router/controllers/MyTestController.java,23,24,"    public void overrideMethod() {
+"
+paramAction(String),6,MyTestController,src/test/java/org/resthub/web/springmvc/router/controllers/MyTestController.java,26,27,"    public void paramAction(@PathVariable(value = ""param"") String param) {
+"
+httpAction(String),6,MyTestController,src/test/java/org/resthub/web/springmvc/router/controllers/MyTestController.java,29,30,"    public void httpAction(@PathVariable(value = ""type"") String type) {
+"
+regexNumberAction(int),6,MyTestController,src/test/java/org/resthub/web/springmvc/router/controllers/MyTestController.java,32,33,"    public void regexNumberAction(@PathVariable(value = ""number"") int number) {
+"
+regexStringAction(String),6,MyTestController,src/test/java/org/resthub/web/springmvc/router/controllers/MyTestController.java,35,36,"    public void regexStringAction(@PathVariable(value = ""string"") String string) {
+"
+hostAction(String),6,MyTestController,src/test/java/org/resthub/web/springmvc/router/controllers/MyTestController.java,38,39,"    public void hostAction(@PathVariable(value = ""host"") String host) {
+"
+BindTestController,5,,src/test/java/org/resthub/web/springmvc/router/controllers/BindTestController.java,13,103,"@Controller
+public class BindTestController {
+
+    @ModelAttribute(""simpleModelAttributeOnMethod"")
+    public boolean simpleModelAttribute() {
+        return true;
+    }
+
+    @ModelAttribute
+    public void multipleModelAttribute(Model model) {
+        model.addAttribute(""firstModelAttributeOnMethod"", true);
+        model.addAttribute(""secondModelAttributeOnMethod"", true);
+    }
+    
+    public ModelAndView bindNameAction(@PathVariable(value = ""myName"") String myName) {
+
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""name"", myName);
+
+        return mav;
+    }
+
+    public ModelAndView bindIdAction(@PathVariable(value = ""myId"") Long myId) {
+
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""id"", myId);
+
+        return mav;
+    }
+
+    public ModelAndView bindSlugAction(@PathVariable(value = ""slug"") String mySlug,
+            @RequestParam(value = ""hash"", required = true) String myHash) {
+
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""slug"", mySlug);
+        mav.addObject(""hash"", myHash);
+
+        return mav;
+    }
+    
+    public ModelAndView bindHostSlugAction(@PathVariable(value = ""slug"") String mySlug,
+            @PathVariable(value = ""hostname"") String hostname) {
+
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""slug"", mySlug);
+        mav.addObject(""hostname"", hostname);
+
+        return mav;
+    }
+
+    public ModelAndView bindSpecificHostAction() {
+
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""host"", ""specific"");
+
+        return mav;
+    }
+
+    public ModelAndView bindRegexpHostAction(@PathVariable(value = ""subdomain"") String subdomain) {
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""subdomain"", subdomain);
+
+        return mav;
+    }
+    
+    public ModelAndView bindModelAttributeOnMethodsAction() {
+        
+        ModelAndView mav = new ModelAndView(""testView"");
+        
+        return mav;
+    }
+
+    public ModelAndView addBestMatchingPatternAction(@PathVariable(""value"") String value, HttpServletRequest request) {
+
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""pattern"", (String) request.getAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE));
+        mav.addObject(""value"", value);
+
+        return mav;
+    }
+    
+    @Secured(""ROLE_ADMIN"")
+    public ModelAndView securityAction(@PathVariable(value = ""name"") String name) {
+
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""name"", name);
+
+        return mav;
+    }
+    
+"
+simpleModelAttribute(),6,BindTestController,src/test/java/org/resthub/web/springmvc/router/controllers/BindTestController.java,16,19,"    @ModelAttribute(""simpleModelAttributeOnMethod"")
+    public boolean simpleModelAttribute() {
+        return true;
+"
+multipleModelAttribute(Model),6,BindTestController,src/test/java/org/resthub/web/springmvc/router/controllers/BindTestController.java,21,25,"    @ModelAttribute
+    public void multipleModelAttribute(Model model) {
+        model.addAttribute(""firstModelAttributeOnMethod"", true);
+        model.addAttribute(""secondModelAttributeOnMethod"", true);
+"
+bindNameAction(String),6,BindTestController,src/test/java/org/resthub/web/springmvc/router/controllers/BindTestController.java,27,33,"    public ModelAndView bindNameAction(@PathVariable(value = ""myName"") String myName) {
+
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""name"", myName);
+
+        return mav;
+"
+bindIdAction(Long),6,BindTestController,src/test/java/org/resthub/web/springmvc/router/controllers/BindTestController.java,35,41,"    public ModelAndView bindIdAction(@PathVariable(value = ""myId"") Long myId) {
+
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""id"", myId);
+
+        return mav;
+"
+"bindSlugAction(String, String)",6,BindTestController,src/test/java/org/resthub/web/springmvc/router/controllers/BindTestController.java,43,51,"    public ModelAndView bindSlugAction(@PathVariable(value = ""slug"") String mySlug,
+            @RequestParam(value = ""hash"", required = true) String myHash) {
+
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""slug"", mySlug);
+        mav.addObject(""hash"", myHash);
+
+        return mav;
+"
+"bindHostSlugAction(String, String)",6,BindTestController,src/test/java/org/resthub/web/springmvc/router/controllers/BindTestController.java,53,61,"    public ModelAndView bindHostSlugAction(@PathVariable(value = ""slug"") String mySlug,
+            @PathVariable(value = ""hostname"") String hostname) {
+
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""slug"", mySlug);
+        mav.addObject(""hostname"", hostname);
+
+        return mav;
+"
+bindSpecificHostAction(),6,BindTestController,src/test/java/org/resthub/web/springmvc/router/controllers/BindTestController.java,63,69,"    public ModelAndView bindSpecificHostAction() {
+
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""host"", ""specific"");
+
+        return mav;
+"
+bindRegexpHostAction(String),6,BindTestController,src/test/java/org/resthub/web/springmvc/router/controllers/BindTestController.java,71,76,"    public ModelAndView bindRegexpHostAction(@PathVariable(value = ""subdomain"") String subdomain) {
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""subdomain"", subdomain);
+
+        return mav;
+"
+bindModelAttributeOnMethodsAction(),6,BindTestController,src/test/java/org/resthub/web/springmvc/router/controllers/BindTestController.java,78,83,"    public ModelAndView bindModelAttributeOnMethodsAction() {
+        
+        ModelAndView mav = new ModelAndView(""testView"");
+        
+        return mav;
+"
+"addBestMatchingPatternAction(String, HttpServletRequest)",6,BindTestController,src/test/java/org/resthub/web/springmvc/router/controllers/BindTestController.java,85,92,"    public ModelAndView addBestMatchingPatternAction(@PathVariable(""value"") String value, HttpServletRequest request) {
+
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""pattern"", (String) request.getAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE));
+        mav.addObject(""value"", value);
+
+        return mav;
+"
+securityAction(String),6,BindTestController,src/test/java/org/resthub/web/springmvc/router/controllers/BindTestController.java,94,101,"    @Secured(""ROLE_ADMIN"")
+    public ModelAndView securityAction(@PathVariable(value = ""name"") String name) {
+
+        ModelAndView mav = new ModelAndView(""testView"");
+        mav.addObject(""name"", name);
+
+        return mav;
+"
+WebAppConfig,5,,src/test/java/org/resthub/web/springmvc/router/javaconfig/WebAppConfig.java,13,31,"@Configuration
+@ComponentScan(basePackages = ""org.resthub.web.springmvc.router.controllers"")
+public class WebAppConfig extends RouterConfigurationSupport {
+
+    @Override
+    protected void addInterceptors(InterceptorRegistry registry) {
+
+        registry.addInterceptor(new TeapotHandlerInterceptor());
+    }
+
+    @Override
+    public List<String> listRouteFiles() {
+
+        List<String> routeFiles = new ArrayList<String>();
+        routeFiles.add(""mappingroutes.conf"");
+
+        return routeFiles;
+    }
+"
+addInterceptors(InterceptorRegistry),6,WebAppConfig,src/test/java/org/resthub/web/springmvc/router/javaconfig/WebAppConfig.java,17,21,"    @Override
+    protected void addInterceptors(InterceptorRegistry registry) {
+
+        registry.addInterceptor(new TeapotHandlerInterceptor());
+"
+listRouteFiles(),6,WebAppConfig,src/test/java/org/resthub/web/springmvc/router/javaconfig/WebAppConfig.java,23,30,"    @Override
+    public List<String> listRouteFiles() {
+
+        List<String> routeFiles = new ArrayList<String>();
+        routeFiles.add(""mappingroutes.conf"");
+
+        return routeFiles;
+"

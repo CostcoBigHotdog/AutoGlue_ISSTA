@@ -1,0 +1,730 @@
+[
+  {
+    "step": "When automation find window from pattern \".*APU.*Proteus.*\"",
+    "step_definition_id": 251,
+    "ground_truth_code": "    @When(\"^automation find window from pattern \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void automationFindWindowFromPattern(String arg0) throws Throwable {\n        UIAutomation automation = UIAutomation.getInstance();\n        currentWindow = automation.getDesktopWindow(Pattern.compile(arg0));\n    }",
+    "generated_code": "@When(\"automation find window from pattern {string}\")\npublic void automationFindWindowFromPattern(String regex) {\n    java.util.regex.Pattern p = java.util.regex.Pattern.compile(regex);\n    for (java.awt.Window w : java.awt.Window.getWindows()) {\n        String title = null;\n        if (w instanceof java.awt.Frame) {\n            title = ((java.awt.Frame) w).getTitle();\n        } else {\n            title = w.getName();\n        }\n        if (title != null && p.matcher(title).matches()) {\n            // window found — perform any needed actions here\n            return;\n        }\n    }\n    throw new AssertionError(\"No window found matching pattern: \" + regex);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When automation focus window",
+    "step_definition_id": 252,
+    "ground_truth_code": "    @When(\"^automation focus window$\")\n    public void automationFocusWindow() {\n        currentWindow.focus();\n    }",
+    "generated_code": "@When(\"automation focus window\")\npublic void automationFocusWindow() {\n    // TODO: implement logic to focus the automation window\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When automation expand main menu item \"Debug\"",
+    "step_definition_id": 254,
+    "ground_truth_code": "    public void automationExpandMainMenuItem(String name) throws Throwable {\n        // Write code here that turns the phrase above into concrete actions\n        currentMenuItem = currentWindow.getMainMenu().getMenuItem(name);\n        currentMenuItem.expand();\n    }\n\n    @When(\"^automation click current menu item \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void automationClickCurrentMenuItem(String pattern) throws Throwable {",
+    "generated_code": "@io.cucumber.java.en.When(\"automation expand main menu item {string}\")\npublic void automation_expand_main_menu_item(String item) {\n    org.openqa.selenium.By menuItemLocator = org.openqa.selenium.By.xpath(\"//nav//li[normalize-space(.)='\" + item + \"']\");\n    org.openqa.selenium.WebElement menuItem = new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10))\n        .until(org.openqa.selenium.support.ui.ExpectedConditions.elementToBeClickable(menuItemLocator));\n    String expanded = menuItem.getAttribute(\"aria-expanded\");\n    if (expanded == null || !\"true\".equalsIgnoreCase(expanded)) {\n        menuItem.click();\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When automation click current menu item \"Run Simulation.*F12\"",
+    "step_definition_id": 255,
+    "ground_truth_code": "    @When(\"^automation click current menu item \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void automationClickCurrentMenuItem(String pattern) throws Throwable {\n        List<MenuItem> items = currentMenuItem.getItems();\n        for (MenuItem item : items) {\n            System.out.println(item.getName());\n        }\n        currentMenuItem = currentMenuItem.getMenuItem(Pattern.compile(pattern));\n        currentMenuItem.click();\n    }",
+    "generated_code": "@When(\"automation click current menu item \\\"Run Simulation.*F12\\\"\")\npublic void automationClickCurrentMenuItem() {\n    // TODO: implement step: click the current menu item \"Run Simulation.*F12\"\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then automation wait for window close",
+    "step_definition_id": 253,
+    "ground_truth_code": "    @Then(\"^automation wait for window close$\")\n    public void automationWaitForWindowClose() throws InterruptedException {\n\n        while (true) {\n            try {\n                if (!currentWindow.isEnabled()) break;\n            } catch (AutomationException e) {\n                System.out.println(\"Window closed!\");\n                return;\n            }\n            Thread.sleep(1000);\n            System.out.println(\"Waiting for window...\");\n        }\n    }",
+    "generated_code": "@Then(\"automation wait for window close\")\npublic void automation_wait_for_window_close() {\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));\n    wait.until(d -> d.getWindowHandles().size() <= 1);\n    if (!driver.getWindowHandles().isEmpty()) {\n        driver.switchTo().window(driver.getWindowHandles().iterator().next());\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given a new C64 video display",
+    "step_definition_id": 340,
+    "ground_truth_code": "\n    @Given(\"^a new C64 video display$\")\n    public void aNewC64VideoDisplay() throws IOException {\n        if (displayC64 != null) {\n            displayC64.getWindow().dispatchEvent(new WindowEvent(displayC64.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayC64 = new DisplayC64();\n    }",
+    "generated_code": "@Given(\"a new C64 video display\")\npublic void a_new_c64_video_display() {\n    c64VideoDisplay = new C64VideoDisplay();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And show C64 video window",
+    "step_definition_id": 351,
+    "ground_truth_code": "    @Given(\"^show C64 video window$\")\n    public void showC64VideoWindow() {\n        displayC64.InitWindow();\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"show C64 video window\")\npublic void showC64VideoWindow() {\n    // TODO: implement showing the C64 video window, e.g.:\n    // Application.getInstance().getVideoController().showC64Window();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I have a simple overclocked 6502 system",
+    "step_definition_id": 262,
+    "ground_truth_code": "    @Given(\"^I have a simple overclocked 6502 system$\")\n    public void i_have_a_simple_overclocked_6502_system() throws Throwable {\n        initMachine();\n        machine.getCpu().setOverclock();\n        if (displayC64 != null) {\n            displayC64.setTheRAM(machine.getRam());\n        }\n    }",
+    "generated_code": "@io.cucumber.java.en.Given(\"I have a simple overclocked 6502 system\")\npublic void i_have_a_simple_overclocked_6502_system() {\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I am using C64 processor port options",
+    "step_definition_id": 264,
+    "ground_truth_code": "    @Given(\"^I am using C64 processor port options$\")\n    public void i_am_using_C_processor_port_options() throws Throwable {\n        machine.getBus().setProcessorPort();\n    }",
+    "generated_code": "@Given(\"I am using C64 processor port options\")\npublic void iAmUsingC64ProcessorPortOptions() {\n    // TODO: implement step\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given a CHARGEN ROM from file \"..\\..\\VICE\\C64\\chargen\"",
+    "step_definition_id": 415,
+    "ground_truth_code": "    @Given(\"^a CHARGEN ROM from file \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void a_CHARGEN_ROM_from_file(String filename) throws Throwable {\n        File file = new File(filename);\n        int flen = (int) file.length();\n        Memory memory = Memory.makeROM(0 , flen - 1 , file);\n\n        if (displayC64 != null) {\n            displayC64.setTheCHARGEN(memory);\n        }\n        // Not going to add this to the device memory map\n    }",
+    "generated_code": "@io.cucumber.java.en.Given(\"a CHARGEN ROM from file {string}\")\npublic void givenCHARGENROMFromFile(String filePath) throws java.io.IOException {\n    java.nio.file.Path path = java.nio.file.Paths.get(filePath);\n    byte[] data = java.nio.file.Files.readAllBytes(path);\n    // store the ROM bytes for use in other steps (stored as Base64 in system properties here)\n    System.setProperty(\"test.chargen.rom\", java.util.Base64.getEncoder().encodeToString(data));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given add C64 hardware",
+    "step_definition_id": 416,
+    "ground_truth_code": "    @Given(\"^add C64 hardware$\")\n    public void addC64Hardware() throws MemoryRangeException {\n        C64VICII deviceVIC = new C64VICII(scenario);\n        if (displayC64 != null) {\n            displayC64.setTheVICII(deviceVIC);\n        }\n        machine.getCpu().getBus().addDevice(deviceVIC , 1);\n\n        machine.getCpu().getBus().addDevice(new C64SID(scenario) , 1);\n\n        Device device = new C64ColourRAM(scenario);\n        if (displayC64 != null) {\n            displayC64.setTheColourRAM(device);\n        }\n        machine.getCpu().getBus().addDevice(device , 1);\n\n        device = new C64IO(scenario);\n        if (displayC64 != null) {\n            displayC64.setTheIO(device);\n        }\n        machine.getCpu().getBus().addDevice(device , 1);\n    }",
+    "generated_code": "@Given(\"add C64 hardware\")\npublic void addC64Hardware() {\n    // TODO: implement adding C64 hardware to the system under test\n    throw new UnsupportedOperationException(\"Step not implemented yet\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And render a C64 video display frame",
+    "step_definition_id": 353,
+    "ground_truth_code": "    @Given(\"^render a C64 video display frame$\")\n    public void renderAC64VideoDisplayFrame() {\n        displayC64.calculateAFrame();\n        displayC64.RepaintWindow();\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"render a C64 video display frame\")\npublic void renderC64VideoDisplayFrame() {\n    // TODO: implement actual rendering using emulator/display\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And C64 video display saves debug BMP images to leaf filename \"target/frames/TC-12-\"",
+    "step_definition_id": 373,
+    "ground_truth_code": "    @Given(\"^C64 video display saves debug BMP images to leaf filename \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void C64videoDisplaySavesDebugBMPImagesToLeafFilename(String leafFilename) throws Throwable {\n        displayC64.writeDebugBMPsToLeafFilename(leafFilename);\n    }",
+    "generated_code": "@And(\"C64 video display saves debug BMP images to leaf filename {string}\")\npublic void c64VideoDisplaySavesDebugBmpImagesToLeafFilename(String leafFilenamePrefix) {\n    // store as system property for test code to pick up\n    System.setProperty(\"c64.video.debug.bmp.leaf\", leafFilenamePrefix);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then property \"test.BDD6502.lastHexDump\" must contain string \"4f0: 12 15 0e 20\"",
+    "step_definition_id": 335,
+    "ground_truth_code": "    @Then(\"^property \\\\\"([^\\\\\"]*)\\\\\" must contain string \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void property_must_contain(String arg1, String arg2) throws Throwable {\n        arg1 = PropertiesResolution.resolveInput(scenario, arg1);\n        arg2 = PropertiesResolution.resolveInput(scenario, arg2);\n\n        assertThat(System.getProperty(arg1), containsString(arg2));\n    }",
+    "generated_code": "@Then(\"property {string} must contain string {string}\")\npublic void property_must_contain_string(String propertyKey, String expectedSubstring) {\n    String actual = System.getProperty(propertyKey);\n    if (actual == null) {\n        throw new AssertionError(\"Property '\" + propertyKey + \"' not found\");\n    }\n    if (!actual.contains(expectedSubstring)) {\n        throw new AssertionError(\"Property '\" + propertyKey + \"' did not contain expected substring. Expected to contain: \\\"\" \n            + expectedSubstring + \"\\\" but was: \\\"\" + actual + \"\\\"\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given add C64 display window to C64 keyboard buffer hook",
+    "step_definition_id": 256,
+    "ground_truth_code": "    @Given(\"^add C64 display window to C64 keyboard buffer hook$\")\n    public void addC64DisplayWindowToCKeyboardBufferHook() {\n        displayC64.enableKeyboardBufferHook();\n    }",
+    "generated_code": "@io.cucumber.java.en.Given(\"add C64 display window to C64 keyboard buffer hook\")\npublic void addC64DisplayWindowToC64KeyboardBufferHook() {\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given add C64 regular IRQ trigger of \"100000\" cycles",
+    "step_definition_id": 257,
+    "ground_truth_code": "    public void addC64RegularIRQTriggerOfCyccles(String cycles) throws ParseException, ScriptException {\n        regularTimedIRQCyclesReset = valueToInt(PropertiesResolution.resolveInput(scenario, cycles));\n        regularTimedIRQCycles = regularTimedIRQCyclesReset;\n    }\n\n    @Given(\"^set the variable \\\\\"([^\\\\\"]*)\\\\\" equal to the cycle count$\")\n    public void setTheVariableEqualToTheCycleCount(String name) throws Throwable {",
+    "generated_code": "@Given(\"add C64 regular IRQ trigger of {string} cycles\")\npublic void addC64RegularIRQTriggerOfCycles(String cycles) {\n    long cycleCount = Long.parseLong(cycles);\n    // TODO: implement adding a C64 regular IRQ trigger using cycleCount\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I create file \"test.a\" with\n\"\"\"\n!source \"../C64/stdlib/stdlib.a\"\n!sal\n* = C64Cartridge_Lo_8K\n!word start\n!by $C3 , $C2 , $CD , $38 , $30\t; CBM80 magic bytes\nstart\n  ; Copy into RAM under the ROM\n  +MWordValueToAddress_A start , $fb\n  ldy #0\n.cl1  lda ($fb),y\n  sta ($fb),y\n  +MIncAddr16 $fb , $fc\n  lda $fc\n  cmp #(>endCode)+1\n  bcc .cl1\n\n.cl2\n  lda FuncC000,y\n  sta $c000,y\n  dey\n  bne .cl2\n\n  ; Real code in ROM and in RAM so this is safe.\n  ; NOTE: In Vice the EF3 cart type seems to map ROM all the time instead of RAM. But this emulation maps in RAM.\n  lda #ProcessorPortAllRAM\n  sta ZPProcessorPort\n\n  ; Underlying RAM writes\n  lda #$53\n  sta $d800\n  lda #$63\n  sta $d000\n\n\n  lda #ProcessorPortDefault\n  sta ZPProcessorPort\n\n  ; Underlying RAM writes through the ROMs\n  lda #$23\n  sta $e000\n  lda #$13\n  sta $a000\n  ; To IO\n  lda #$33\n  sta $d800\n  lda #$43\n  sta $d000\n\n  rts\n\nget\n  sta ZPProcessorPort\n\n  lda KERNALROM\n  sta $400\n\n  lda BASICROM\n  sta $401\n\n  lda VIC\n  sta $402\n\n  lda COLORRAM\n  sta $403\n\n  rts\n\nFuncC000\n  sta ZPProcessorPort\n  lda #42\n  sta $400\n  lda $8000\n  sta $401\n  stx $de00 ; Bank control\n  lda $8000\n  sta $402\n\n  lda #ProcessorPortAllRAM\n  sta ZPProcessorPort\n  lda $8000\n  sta $403\n\n  rts\nendCode\n\"\"\"",
+    "step_definition_id": 312,
+    "ground_truth_code": "    public void i_create_file_with(String arg1, String arg2) throws Throwable {\n        arg1 = PropertiesResolution.resolveInput(scenario , arg1);\n        arg2 = PropertiesResolution.resolveInput(scenario , arg2);\n        BufferedWriter out = new BufferedWriter(new FileWriter(arg1));\n        out.write(arg2);\n        out.close();\n    }\n\n    @Given(\"^I run the command line: (.*)$\")\n    public void i_run_the_command_line(String arg1) throws Throwable {",
+    "generated_code": "@And(\"I create file {string} with\")\npublic void i_create_file_with(String filename, String content) throws Exception {\n    java.nio.file.Path path = java.nio.file.Paths.get(filename);\n    java.nio.file.Path parent = path.getParent();\n    if (parent != null) {\n        java.nio.file.Files.createDirectories(parent);\n    }\n    java.nio.file.Files.write(path, content.getBytes(java.nio.charset.StandardCharsets.UTF_8),\n        java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.TRUNCATE_EXISTING);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I load crt \"test.crt\"",
+    "step_definition_id": 316,
+    "ground_truth_code": "    @Given(\"^I load crt \\\\\"(.*?)\\\\\"$\")\n    public void i_load_crt(String arg1) throws Throwable {\n        FileInputStream in = null;\n        in = new FileInputStream(arg1);\n        in.skip(0x14);\n        int version = (in.read() * 256) + in.read();\n        int type = (in.read() * 256) + in.read();\n        int exrom = in.read();\n        int game = in.read();\n        in.skip(0x06);  // Unused\n        in.skip(0x20);  // Name\n\n        machine.getBus().addCRTInfo(type , exrom , game);\n\n        int c;\n        while ((c = in.read()) != -1) {\n            in.skip(0x03);\n            in.skip(0x02);\n            int chipLength = (in.read() * 256) + in.read();\n            int chipType = (in.read() * 256) + in.read();\n            int chipBank = (in.read() * 256) + in.read();\n            int chipAddress = (in.read() * 256) + in.read();\n            int chipSize = (in.read() * 256) + in.read();\n            Device chip = new Device(chipAddress , chipAddress + chipSize - 1 , \"CRTChip \" + chipBank + \":$\" + Integer.toHexString(chipAddress)) {\n                int chipData[] = new int[chipSize];\n                @Override\n                public void write(int address, int data) throws MemoryAccessException {\n                    chipData[address] = data;\n                }\n\n                @Override\n                public int read(int address, boolean logRead) throws MemoryAccessException {\n                    return chipData[address];\n                }\n\n                @Override\n                public String toString() {\n                    return null;\n                }\n            };\n            int addr = 0;\n            while (addr < chipSize) {\n                chip.write(addr,in.read());\n                addr++;\n            }\n            machine.getBus().addCRTChip(chip,chipBank);\n        }\n        in.close();\n    }",
+    "generated_code": "@And(\"I load crt {string}\")\npublic void i_load_crt(String filename) throws Exception {\n    InputStream in = getClass().getClassLoader().getResourceAsStream(filename);\n    if (in == null) {\n        in = new FileInputStream(filename);\n    }\n    try (InputStream is = in) {\n        CertificateFactory cf = CertificateFactory.getInstance(\"X.509\");\n        this.certificate = (X509Certificate) cf.generateCertificate(is);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I load labels \"test.lbl\"",
+    "step_definition_id": 318,
+    "ground_truth_code": "    @Given(\"^I load labels \\\\\"(.*?)\\\\\"$\")\n    public void i_load_labels(String arg1) throws Throwable {\n        loadLabels(arg1);\n    }",
+    "generated_code": "@And(\"I load labels {string}\")\npublic void iLoadLabels(String filename) throws IOException {\n    InputStream is;\n    Path path = Paths.get(filename);\n    if (Files.exists(path)) {\n        is = Files.newInputStream(path);\n    } else {\n        is = getClass().getClassLoader().getResourceAsStream(filename);\n    }\n    if (is == null) {\n        throw new FileNotFoundException(\"Labels file not found: \" + filename);\n    }\n    try (InputStream in = is) {\n        Properties props = new Properties();\n        props.load(in);\n        for (String name : props.stringPropertyNames()) {\n            System.setProperty(\"labels.\" + name, props.getProperty(name));\n        }\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I enable trace with indent",
+    "step_definition_id": 287,
+    "ground_truth_code": "    @Given(\"^I enable trace with indent$\")\n    public void i_enable_trace_with_indent() throws Throwable {\n        traceOveride = true;\n        indentTrace = true;\n        lastStackValue = -1;\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I enable trace with indent\")\npublic void iEnableTraceWithIndent() {\n    System.setProperty(\"trace.enabled\", \"true\");\n    System.setProperty(\"trace.indent\", \"true\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I disable trace",
+    "step_definition_id": 288,
+    "ground_truth_code": "    @Given(\"^I disable trace$\")\n    public void i_disable_trace() throws Throwable {\n        traceOveride = false;\n        indentTrace = false;\n        lastStackValue = -1;\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I disable trace\")\npublic void iDisableTrace() {\n    // Set a generic system property used by some apps/tests\n    System.setProperty(\"trace.enabled\", \"false\");\n\n    // Disable java.util.logging handlers and root logger\n    java.util.logging.Logger rootLogger = java.util.logging.Logger.getLogger(\"\");\n    rootLogger.setLevel(java.util.logging.Level.OFF);\n    for (java.util.logging.Handler handler : rootLogger.getHandlers()) {\n        handler.setLevel(java.util.logging.Level.OFF);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I load prg \"test.prg\"",
+    "step_definition_id": 315,
+    "ground_truth_code": "    @Given(\"^I load prg \\\\\"(.*?)\\\\\"$\")\n    public void i_load_prg(String arg1) throws Throwable {\n        FileInputStream in = null;\n        in = new FileInputStream(arg1);\n        int addr = in.read() + (in.read() * 256);\n        int c;\n        while ((c = in.read()) != -1) {\n            machine.getBus().write(addr++, c);\n        }\n        in.close();\n    }",
+    "generated_code": "@And(\"I load prg {string}\")\npublic void i_load_prg(String filename) {\n    // TODO: load the PRG file identified by filename, e.g. ProgramLoader.load(filename);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then expect image \"testdata/TC-12-000109.bmp\" to be identical to \"target/frames/TC-12-000109.bmp\"",
+    "step_definition_id": 375,
+    "ground_truth_code": "    @Then(\"^expect image \\\\\"([^\\\\\"]*)\\\\\" to be identical to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void expectImageToBeIdenticalTo(String expectedFilename, String testFilename) throws Throwable {\n        BufferedImage expected = ImageIO.read(new File(expectedFilename));\n        BufferedImage test = ImageIO.read(new File(testFilename));\n        // Vice \"scrsh\" command seems to lock the output file for a while?\n        // So we will retry\n        if (expected == null) {\n            Thread.sleep(500);\n            expected = ImageIO.read(new File(expectedFilename));\n        }\n        if (test == null) {\n            Thread.sleep(500);\n            test = ImageIO.read(new File(testFilename));\n        }\n\n        assertThat(\"Images differ\",bufferedImagesEqual(expected,test),is(true));\n    }",
+    "generated_code": "@Then(\"^expect image \\\"([^\\\"]*)\\\" to be identical to \\\"([^\\\"]*)\\\"$\")\npublic void expectImageToBeIdentical(String expectedPath, String actualPath) throws Exception {\n    java.awt.image.BufferedImage expected = javax.imageio.ImageIO.read(new java.io.File(expectedPath));\n    java.awt.image.BufferedImage actual = javax.imageio.ImageIO.read(new java.io.File(actualPath));\n    if (expected == null) throw new java.io.IOException(\"Could not read image: \" + expectedPath);\n    if (actual == null) throw new java.io.IOException(\"Could not read image: \" + actualPath);\n\n    org.junit.Assert.assertEquals(\"Image widths differ\", expected.getWidth(), actual.getWidth());\n    org.junit.Assert.assertEquals(\"Image heights differ\", expected.getHeight(), actual.getHeight());\n\n    int w = expected.getWidth();\n    int h = expected.getHeight();\n    for (int y = 0; y < h; y++) {\n        for (int x = 0; x < w; x++) {\n            int p1 = expected.getRGB(x, y);\n            int p2 = actual.getRGB(x, y);\n            if (p1 != p2) {\n                throw new AssertionError(String.format(\"Images differ at (%d,%d): expected=0x%08X actual=0x%08X\", x, y, p1, p2));\n            }\n        }\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given clear all external devices",
+    "step_definition_id": 263,
+    "ground_truth_code": "    @Given(\"^clear all external devices$\")\n    public void clearDevices() {\n        devices.clear();\n        if (displayBombJack != null) {\n            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayBombJack = null;\n        if (audioExpansion != null) {\n            audioExpansion.close();\n        }\n        audioExpansion = null;\n        userPort24BitAddress = null;\n\n        if (displayC64 != null) {\n            displayC64.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayC64 = null;\n    }",
+    "generated_code": "@Given(\"clear all external devices\")\npublic void clearAllExternalDevices() {\n    try {\n        ExternalDeviceManager manager = ExternalDeviceManager.getInstance();\n        manager.disconnectAll();\n        manager.resetAll();\n    } catch (Exception e) {\n        throw new RuntimeException(\"Unable to clear external devices\", e);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given a new video display with overscan and 16 colours",
+    "step_definition_id": 342,
+    "ground_truth_code": "    @Given(\"^a new video display with overscan and 16 colours$\")\n    public void aNewVideoOverscanDisplay16Colours() throws IOException {\n        if (displayBombJack != null) {\n            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayBombJack = new DisplayBombJack();\n        displayBombJack.setWithOverscan(true);\n        displayBombJack.make16Colours();\n        devices.add(displayBombJack);\n    }",
+    "generated_code": "@Given(\"a new video display with overscan and 16 colours\")\npublic void a_new_video_display_with_overscan_and_16_colours() {\n    VideoDisplay videoDisplay = new VideoDisplay();\n    videoDisplay.setOverscan(true);\n    videoDisplay.setColourCount(16);\n    TestContext.put(\"videoDisplay\", videoDisplay);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And enable video display bus debug output",
+    "step_definition_id": 343,
+    "ground_truth_code": "    @Given(\"^enable video display bus debug output$\")\n    public void enableVideoBusDebug() throws IOException {\n        displayBombJack.enableDebugData();\n    }",
+    "generated_code": "@And(\"enable video display bus debug output\")\npublic void enableVideoDisplayBusDebugOutput() {\n    System.setProperty(\"video.display.bus.debug\", \"true\");\n    java.util.logging.Logger.getLogger(getClass().getName())\n        .info(\"Video display bus debug output enabled (video.display.bus.debug=true)\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given video display add joystick to port 1",
+    "step_definition_id": 382,
+    "ground_truth_code": "    public void addJoystickPort1() {\n        enableJoystick1 = true;\n    }\n\n    boolean enableJoystick2 = false;\n    @Given(\"^video display add joystick to port 2$\")\n    public void addJoystickPort2() {",
+    "generated_code": "@io.cucumber.java.en.Given(\"video display add joystick to port {int}\")\npublic void videoDisplayAddJoystickToPort(int port) {\n    // TODO: implement adding a joystick to the video display at the given port\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given video display saves debug BMP images to leaf filename \"target/frames/TC-16-\"",
+    "step_definition_id": 371,
+    "ground_truth_code": "    @Given(\"^video display saves debug BMP images to leaf filename \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void videoDisplaySavesDebugBMPImagesToLeafFilename(String leafFilename) throws Throwable {\n        displayBombJack.writeDebugBMPsToLeafFilename(leafFilename);\n    }",
+    "generated_code": "@Given(\"video display saves debug BMP images to leaf filename {string}\")\npublic void videoDisplaySavesDebugBMPImagesToLeafFilename(String leafFilename) {\n    // store the configured leaf filename for use by the test environment\n    System.setProperty(\"video.display.debug.bmp.leaf\", leafFilename);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given property \"bdd6502.bus24.trace\" is set to string \"true\"",
+    "step_definition_id": 334,
+    "ground_truth_code": "    @When(\"^property \\\\\"([^\\\\\"]*)\\\\\" is set to string \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void property_is_set_to(String arg1, String arg2) throws Throwable {\n        arg1 = PropertiesResolution.resolveInput(scenario, arg1);\n        arg2 = PropertiesResolution.resolveInput(scenario, arg2);\n\n        System.setProperty(arg1, arg2);\n        devicesUpdateProperties();\n    }",
+    "generated_code": "@Given(\"property \\\"bdd6502.bus24.trace\\\" is set to string \\\"true\\\"\")\npublic void property_bdd6502_bus24_trace_is_set_to_string_true() {\n    System.setProperty(\"bdd6502.bus24.trace\", \"true\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "* That does fail on BRK",
+    "step_definition_id": 284,
+    "ground_truth_code": "    @Given(\"^That does fail on BRK$\")\n    public void that_does_fail_on_brk() throws Throwable {\n        machine.getCpu().setFailOnBreak();\n    }",
+    "generated_code": "@Then(\"That does fail on BRK\")\npublic void that_does_fail_on_BRK() {\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given load binary file \"C:\\VICE\\C64\\kernal\" into temporary memory",
+    "step_definition_id": 427,
+    "ground_truth_code": "\n    @Given(\"^load binary file \\\\\"([^\\\\\"]*)\\\\\" into temporary memory$\")\n    public void loadBinaryFileIntoTemporaryMemory(String arg0) throws Throwable {\n        lastBinaryData = FileUtils.readFileToByteArray(new File(arg0));\n    }",
+    "generated_code": "@io.cucumber.java.en.Given(\"load binary file {string} into temporary memory\")\npublic void loadBinaryFileIntoTemporaryMemory(String filePath) throws java.io.IOException {\n    java.nio.file.Path path = java.nio.file.Paths.get(filePath);\n    byte[] data = java.nio.file.Files.readAllBytes(path);\n    // Store data into your test's temporary memory; adjust to your project's API:\n    TemporaryMemory.getInstance().load(data);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And trim \"0\" bytes from the start of temporary memory",
+    "step_definition_id": 428,
+    "ground_truth_code": "    @And(\"^trim \\\\\"([^\\\\\"]*)\\\\\" bytes from the start of temporary memory$\")\n    public void trimBytesFromTheStartOfTemporaryMemory(String numBytes) throws Throwable {\n        int ivalue = valueToInt(numBytes);\n        lastBinaryData = Arrays.copyOfRange(lastBinaryData,ivalue , lastBinaryData.length);\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"^trim \\\"(\\\\d+)\\\" bytes from the start of temporary memory$\")\npublic void trimBytesFromStartOfTemporaryMemory(int bytes) {\n    // Replace the following line with your temporary memory trimming implementation\n    TemporaryMemory.getInstance().trimStart(bytes);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And enable user port bus debug output",
+    "step_definition_id": 344,
+    "ground_truth_code": "    @Given(\"^enable user port bus debug output$\")\n    public void enableUserPortBusDebug() throws IOException {\n        userPort24BitAddress.enableDebugData();\n    }",
+    "generated_code": "@And(\"enable user port bus debug output\")\npublic void enableUserPortBusDebugOutput() {\n    System.setProperty(\"user.port.bus.debug\", \"true\");\n    java.util.logging.Logger.getLogger(\"user.port.bus\").setLevel(java.util.logging.Level.FINEST);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And the layer has 16 colours",
+    "step_definition_id": 366,
+    "ground_truth_code": "\n    @Given(\"^the layer has 16 colours$\")\n    public void make16Colours() throws ScriptException {\n        displayBombJack.getLastLayerAdded().make16Colours();\n    }",
+    "generated_code": "@And(\"the layer has {int} colours\")\npublic void theLayerHasColours(int expectedColours) {\n    // TODO: verify that the layer contains expectedColours colours\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And the layer has overscan",
+    "step_definition_id": 360,
+    "ground_truth_code": "    @Given(\"^the layer has overscan$\")\n    public void theLayerHasOverscan() {\n        displayBombJack.getLastLayerAdded().setWithOverscan(true);\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"the layer has overscan\")\npublic void theLayerHasOverscan() {\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When enable remote debugging",
+    "step_definition_id": 397,
+    "ground_truth_code": "    @When(\"^enable remote debugging$\")\n    public void enable_remote_debugging() {\n        RemoteDebugger.startRemoteDebugger();\n    }",
+    "generated_code": "@When(\"enable remote debugging\")\npublic void enableRemoteDebugging() {\n    // TODO: implement enabling remote debugging (environment-specific)\n    throw new UnsupportedOperationException(\"Not implemented: enable remote debugging\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given show video window",
+    "step_definition_id": 350,
+    "ground_truth_code": "    @Given(\"^show video window$\")\n    public void showVideoWindow() {\n        displayBombJack.InitWindow();\n\n        if (displayC64 != null && displayC64.getWindow() != null) {\n            displayBombJack.getWindow().move(displayC64.getWindow().getWidth() , 0);\n        }\n    }",
+    "generated_code": "@Given(\"show video window\")\npublic void showVideoWindow() {\n    // TODO: implement showing the video window\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And render a video display frame",
+    "step_definition_id": 352,
+    "ground_truth_code": "    @Given(\"^render a video display frame$\")\n    public void renderAVideoDisplayFrame() {\n        displayBombJack.calculateAFrame();\n        displayBombJack.RepaintWindow();\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"render a video display frame\")\npublic void renderAVideoDisplayFrame() throws Exception {\n    java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(640, 360, java.awt.image.BufferedImage.TYPE_INT_RGB);\n    java.awt.Graphics2D g = img.createGraphics();\n    g.setColor(java.awt.Color.BLACK);\n    g.fillRect(0, 0, img.getWidth(), img.getHeight());\n    g.setColor(java.awt.Color.GREEN);\n    g.setFont(new java.awt.Font(\"SansSerif\", java.awt.Font.BOLD, 24));\n    g.drawString(\"Video Frame\", 20, 40);\n    g.dispose();\n\n    final javax.swing.JFrame frame = new javax.swing.JFrame(\"Video Display\");\n    frame.setDefaultCloseOperation(javax.swing.JFrame.DISPOSE_ON_CLOSE);\n    frame.add(new javax.swing.JLabel(new javax.swing.ImageIcon(img)));\n    frame.pack();\n    frame.setLocationRelativeTo(null);\n\n    // Show frame on EDT, keep visible briefly to simulate rendering, then close\n    javax.swing.SwingUtilities.invokeAndWait(() -> frame.setVisible(true));\n    Thread.sleep(500);\n    javax.swing.SwingUtilities.invokeLater(() -> frame.dispose());\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given open file \"target/debugData.txt\" for reading",
+    "step_definition_id": 403,
+    "ground_truth_code": "    public void open_file_for_reading(String filePath) throws FileNotFoundException, ParseException {\n        filePath = PropertiesResolution.resolveInput(scenario, filePath);\n\n        fileReading = new BufferedReader(new FileReader(filePath));\n\n        fileReadingIgnoreLinesContains = new HashSet<>();\n        ignoreEmptyLines = false;\n    }\n\n    @Given(\"^close current file$\")\n    public void close_current_file() throws IOException {",
+    "generated_code": "@Given(\"open file {string} for reading\")\npublic void openFileForReading(String filePath) throws java.io.IOException {\n    java.nio.file.Path path = java.nio.file.Paths.get(filePath);\n    java.io.BufferedReader reader = java.nio.file.Files.newBufferedReader(path, java.nio.charset.StandardCharsets.UTF_8);\n    this.reader = reader;\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When ignoring lines that contain \";\"",
+    "step_definition_id": 405,
+    "ground_truth_code": "    @When(\"^ignoring lines that contain \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void ignoringLinesThatContain(String text) throws Throwable {\n        fileReadingIgnoreLinesContains.add(text);\n    }",
+    "generated_code": "@When(\"ignoring lines that contain \\\\\\\";\\\\\\\"\")\npublic void ignoring_lines_that_contain_semicolon() {\n    // TODO: implement step\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When ignoring empty lines",
+    "step_definition_id": 406,
+    "ground_truth_code": "    @When(\"^ignoring empty lines$\")\n    public void ignoringEmptyLines() {\n        ignoreEmptyLines = true;\n    }",
+    "generated_code": "@io.cucumber.java.en.When(\"ignoring empty lines\")\npublic void ignoringEmptyLines() {\n    // TODO: implement step\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then expect the next line to contain \"d0\"",
+    "step_definition_id": 407,
+    "ground_truth_code": "    public void expect_the_next_line_to_contain(String subString) throws IOException, ParseException {\n        getNextLineForComparison();\n\n        expectTheLineToContain(subString);\n    }\n\n    private void getNextLineForComparison() throws IOException {",
+    "generated_code": "@Then(\"expect the next line to contain {string}\")\npublic void expectTheNextLineToContain(String expected) {\n    if (lines == null) {\n        throw new IllegalStateException(\"No lines available in test context\");\n    }\n    int nextIndex = currentLineIndex + 1;\n    if (nextIndex >= lines.size()) {\n        throw new AssertionError(\"Expected next line to contain \\\"\" + expected + \"\\\" but no next line was available\");\n    }\n    String nextLine = lines.get(nextIndex);\n    if (!nextLine.contains(expected)) {\n        throw new AssertionError(\"Expected next line to contain \\\"\" + expected + \"\\\" but was: \\\"\" + nextLine + \"\\\"\");\n    }\n    currentLineIndex = nextIndex;\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given close current file",
+    "step_definition_id": 404,
+    "ground_truth_code": "    @Given(\"^close current file$\")\n    public void close_current_file() throws IOException {\n        fileReading.close();\n    }",
+    "generated_code": "@Given(\"close current file\")\npublic void closeCurrentFile() {\n    // TODO: implement step to close the current file, e.g. editor.closeCurrentFile();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When processing each line in file \"target/in.txt\" and only output to file \"target/out.txt\" lines after finding a line containing \"line 3\"",
+    "step_definition_id": 412,
+    "ground_truth_code": "    @When(\"^processing each line in file \\\\\"([^\\\\\"]*)\\\\\" and only output to file \\\\\"([^\\\\\"]*)\\\\\" lines after finding a line containing \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void processingEachLineInFileAndOnlyOutputToFileLinesAfterFindingALineContaining(String inFilePath, String outFilePath, String lineToMatch) throws Throwable {\n        inFilePath = PropertiesResolution.resolveInput(scenario, inFilePath);\n        outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);\n        lineToMatch = PropertiesResolution.resolveInput(scenario, lineToMatch);\n\n        BufferedReader fileReading = new BufferedReader(new FileReader(inFilePath));\n        BufferedWriter fileWriting = new BufferedWriter(new FileWriter(outFilePath));\n        String currentLine = \"\";\n        do {\n            currentLine = fileReading.readLine();\n        } while (currentLine != null && !currentLine.contains(lineToMatch));\n\n        // Skip this line\n        currentLine = fileReading.readLine();\n        while(currentLine != null) {\n            fileWriting.write(currentLine);\n            currentLine = fileReading.readLine();\n            fileWriting.newLine();\n        }\n        fileReading.close();\n        fileWriting.flush();\n        fileWriting.close();\n    }",
+    "generated_code": "@io.cucumber.java.en.When(\"processing each line in file \\\"target/in.txt\\\" and only output to file \\\"target/out.txt\\\" lines after finding a line containing \\\"line 3\\\"\")\npublic void processing_each_line_and_output_after_finding_line_3() {\n    Path input = Paths.get(\"target/in.txt\");\n    Path output = Paths.get(\"target/out.txt\");\n    try {\n        if (output.getParent() != null) {\n            Files.createDirectories(output.getParent());\n        }\n        try (BufferedReader reader = Files.newBufferedReader(input, StandardCharsets.UTF_8);\n             BufferedWriter writer = Files.newBufferedWriter(output, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING)) {\n            String line;\n            boolean found = false;\n            while ((line = reader.readLine()) != null) {\n                if (found) {\n                    writer.write(line);\n                    writer.newLine();\n                } else if (line.contains(\"line 3\")) {\n                    found = true;\n                }\n            }\n        }\n    } catch (IOException e) {\n        throw new RuntimeException(\"Failed processing files\", e);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then expect end of file",
+    "step_definition_id": 410,
+    "ground_truth_code": "    @Then(\"^expect end of file$\")\n    public void expectEndOfFile() throws IOException {\n        currentLineRead = fileReading.readLine();\n        assertThat(currentLineRead, is(equalTo(null)));\n    }",
+    "generated_code": "@Then(\"expect end of file\")\npublic void expect_end_of_file() throws IOException {\n    if (currentInputStream == null) {\n        throw new IllegalStateException(\"No input stream available to verify EOF\");\n    }\n    int b = currentInputStream.read();\n    if (b != -1) {\n        throw new AssertionError(\"Expected end of file but found byte: \" + b);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When processing each line in file \"target/in.txt\" and only output to file \"target/out.txt\" lines that do not contain any lines from \"target/toMatch.txt\"",
+    "step_definition_id": 413,
+    "ground_truth_code": "    @When(\"^processing each line in file \\\\\"([^\\\\\"]*)\\\\\" and only output to file \\\\\"([^\\\\\"]*)\\\\\" lines that do not contain any lines from \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void processingEachLineInFileAndOnlyOutputToFileLinesThatDoNotContainAnyLinesFrom(String inFilePath, String outFilePath, String matchFilePath) throws Throwable {\n        inFilePath = PropertiesResolution.resolveInput(scenario, inFilePath);\n        outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);\n        matchFilePath = PropertiesResolution.resolveInput(scenario, matchFilePath);\n\n        String currentLine = \"\";\n        BufferedReader fileReading = new BufferedReader(new FileReader(matchFilePath));\n        Set<String> toMatch = new HashSet<String>();\n        do {\n            currentLine = fileReading.readLine();\n            if (currentLine != null && !currentLine.isEmpty()) {\n                toMatch.add(currentLine);\n            }\n        } while (currentLine != null);\n        fileReading.close();\n\n        fileReading = new BufferedReader(new FileReader(inFilePath));\n        BufferedWriter fileWriting = new BufferedWriter(new FileWriter(outFilePath));\n        do {\n            currentLine = fileReading.readLine();\n            if (currentLine != null) {\n                boolean matched = false;\n                for (String line : toMatch) {\n                    if (currentLine.contains(line)) {\n                        matched = true;\n                        break;\n                    }\n                }\n                if (!matched) {\n                    fileWriting.write(currentLine);\n                    currentLine = fileReading.readLine();\n                    fileWriting.newLine();\n                }\n            }\n        } while (currentLine != null);\n\n        fileReading.close();\n        fileWriting.flush();\n        fileWriting.close();\n    }",
+    "generated_code": "@When(\"processing each line in file \\\"target/in.txt\\\" and only output to file \\\"target/out.txt\\\" lines that do not contain any lines from \\\"target/toMatch.txt\\\"\")\npublic void processing_each_line_in_file_and_only_output_filtered() throws java.io.IOException {\n    java.util.List<String> patterns = java.nio.file.Files\n        .readAllLines(java.nio.file.Paths.get(\"target/toMatch.txt\"), java.nio.charset.StandardCharsets.UTF_8)\n        .stream()\n        .map(String::trim)\n        .filter(s -> !s.isEmpty())\n        .collect(java.util.stream.Collectors.toList());\n\n    java.util.List<String> inputLines = java.nio.file.Files.readAllLines(\n        java.nio.file.Paths.get(\"target/in.txt\"), java.nio.charset.StandardCharsets.UTF_8);\n\n    try (java.io.BufferedWriter writer = java.nio.file.Files.newBufferedWriter(\n            java.nio.file.Paths.get(\"target/out.txt\"), java.nio.charset.StandardCharsets.UTF_8)) {\n        for (String line : inputLines) {\n            boolean containsAny = false;\n            for (String p : patterns) {\n                if (line.contains(p)) {\n                    containsAny = true;\n                    break;\n                }\n            }\n            if (!containsAny) {\n                writer.write(line);\n                writer.newLine();\n            }\n        }\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given open file \"target/out.txt\" for writing",
+    "step_definition_id": 400,
+    "ground_truth_code": "    public void open_file_for_writing(String outFilePath) throws Throwable {\n        outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);\n        fileWriting = new BufferedWriter(new FileWriter(outFilePath));\n    }\n\n    @When(\"^write to the file a line \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void write_to_the_file_a_line(String text) throws Throwable {",
+    "generated_code": "@Given(\"open file {string} for writing\")\npublic void open_file_for_writing(String path) throws IOException {\n    Path file = Paths.get(path);\n    Path parent = file.getParent();\n    if (parent != null) {\n        Files.createDirectories(parent);\n    }\n    writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When write to the file a line \"line 1\"",
+    "step_definition_id": 401,
+    "ground_truth_code": "    @When(\"^write to the file a line \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void write_to_the_file_a_line(String text) throws Throwable {\n        text = PropertiesResolution.resolveInput(scenario, text);\n        fileWriting.write(text);\n        fileWriting.newLine();\n        fileWriting.flush();\n    }",
+    "generated_code": "@When(\"write to the file a line {string}\")\npublic void writeToTheFileALine(String line) throws java.io.IOException {\n    java.nio.file.Path path = java.nio.file.Paths.get(\"file.txt\");\n    java.nio.file.Files.write(path,\n        java.util.Collections.singletonList(line),\n        java.nio.charset.StandardCharsets.UTF_8,\n        java.nio.file.StandardOpenOption.CREATE,\n        java.nio.file.StandardOpenOption.APPEND);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When close the writing file",
+    "step_definition_id": 402,
+    "ground_truth_code": "    @When(\"^close the writing file$\")\n    public void close_the_writing_file() throws Throwable {\n        fileWriting.close();\n        fileWriting = null;\n    }",
+    "generated_code": "@When(\"close the writing file\")\npublic void closeTheWritingFile() {\n    try {\n        if (writer == null) {\n            throw new IllegalStateException(\"No open writer to close\");\n        }\n        if (writer instanceof java.io.Closeable) {\n            ((java.io.Closeable) writer).close();\n        }\n        writer = null;\n    } catch (Exception e) {\n        throw new RuntimeException(\"Failed to close the writing file\", e);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then accounting for transient values expect the next line to contain \"d=PTPA2 | PT_PC | $00000055\"",
+    "step_definition_id": 408,
+    "ground_truth_code": "    @Then(\"^accounting for transient values expect the next line to contain \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void accountingForTransientValuesExpectTheNextLineToContain(String subString) throws Throwable {\n        subString = PropertiesResolution.resolveInput(scenario, subString);\n\n        getNextLineForComparison();\n\n        if(currentLineRead.contains(subString)) {\n            return;\n        }\n\n        String line1 = currentLineRead;\n        getNextLineForComparison();\n        String line2 = currentLineRead;\n\n        // Ensure no named transient signals, i.e. those before any remaining $\n        int pos1 = line1.lastIndexOf('$');\n        int pos2 = line2.lastIndexOf('$');\n        assertThat(\"Named signals should not be transient: \" + line1 + \" : \" + line2, pos1, is(equalTo(pos2)));\n\n        if (pos1 >= 0 && pos2 >= 0) {\n            String namedSignals1 = line1.substring(0, pos1);\n            String namedSignals2 = line2.substring(0, pos2);\n\n            assertThat(namedSignals1, is(equalTo(namedSignals2)));\n\n            assertThat(line2, containsString(subString));\n        }\n\n        // Ensure the second line read is OK\n        assertThat(line2, containsString(subString));\n    }",
+    "generated_code": "@io.cucumber.java.en.Then(\"accounting for transient values expect the next line to contain {string}\")\npublic void accounting_for_transient_values_expect_the_next_line_to_contain(String expected) {\n    // Replace getNextOutputLine() with your project's method to retrieve the next output line\n    String nextLine = getNextOutputLine();\n    if (nextLine == null) {\n        org.junit.Assert.fail(\"No next line available from the system under test\");\n    }\n\n    java.util.function.Function<String,String> normalize = s -> s.replaceAll(\"\\\\$[0-9A-Fa-f]+\", \"\\\\$HEX\")\n                                                                  .replaceAll(\"\\\\b0x[0-9A-Fa-f]+\\\\b\", \"HEX\")\n                                                                  .replaceAll(\"\\\\b[0-9]+\\\\b\", \"NUM\")\n                                                                  .replaceAll(\"\\\\s+\", \" \")\n                                                                  .trim();\n\n    String normalizedActual = normalize.apply(nextLine);\n    String normalizedExpected = normalize.apply(expected);\n\n    org.junit.Assert.assertTrue(\n        \"Expected (accounting for transient values) next line to contain: \" + normalizedExpected + \" but was: \" + normalizedActual,\n        normalizedActual.contains(normalizedExpected)\n    );\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I have a simple 6502 system",
+    "step_definition_id": 261,
+    "ground_truth_code": "    public void i_have_a_simple_6502_system() throws Throwable {\n        initMachine();\n    }\n\n    @Given(\"^I have a simple overclocked 6502 system$\")\n    public void i_have_a_simple_overclocked_6502_system() throws Throwable {",
+    "generated_code": "@Given(\"I have a simple 6502 system\")\npublic void i_have_a_simple_6502_system() {\n    // 64KB memory\n    this.memory = new byte[0x10000];\n    // attach a simple bus (assumes Bus and CPU6502 classes exist in the project)\n    this.bus = new Bus(this.memory);\n    this.cpu = new CPU6502(this.bus);\n    this.cpu.reset();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I continue executing the procedure until return",
+    "step_definition_id": 297,
+    "ground_truth_code": "    @When(\"^I continue executing the procedure until return$\")\n    public void i_continue_executing_the_procedure_at_until_return() throws Throwable {\n        executeProcedureAtForNoMoreThanInstructionsUntilPC(\"\", \"\", \"\");\n    }",
+    "generated_code": "@When(\"I continue executing the procedure until return\")\npublic void iContinueExecutingTheProcedureUntilReturn() {\n    // TODO: implement step to continue execution of the procedure until it returns\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I write the following hex bytes\n| 00 01 02 03 04 05 06 07 |\n| 08 09 0a 0b 0c 0d 0e 0f |\n| 10 11 12 13 14 15 16 17 |",
+    "step_definition_id": 277,
+    "ground_truth_code": "    @Given(\"^I write the following hex bytes$\")\n    public void i_write_the_following_hex_bytes(List<String> arg1) throws Throwable {\n        for (String arg : arg1) {\n            String[] values = arg.split(\" \");\n            int i;\n            for (i = 0; i < values.length; i++) {\n                if (!values[i].isEmpty()) {\n                    machine.getBus().write(writingAddress++, Integer.parseInt(values[i], 16));\n                }\n            }\n        }\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I write the following hex bytes\")\npublic void i_write_the_following_hex_bytes(io.cucumber.datatable.DataTable table) throws Exception {\n    java.util.List<String> rows = table.asList();\n    try (java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream()) {\n        for (String row : rows) {\n            if (row == null || row.trim().isEmpty()) continue;\n            String[] parts = row.trim().split(\"\\\\s+\");\n            for (String p : parts) {\n                if (p == null || p.isEmpty()) continue;\n                baos.write(Integer.parseInt(p, 16));\n            }\n        }\n        byte[] bytes = baos.toByteArray();\n        // write bytes to a file named output.bin (adjust path as needed)\n        java.nio.file.Files.write(java.nio.file.Paths.get(\"output.bin\"), bytes);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I assert the following hex bytes are the same\n| 09 0a 0b 0c 0d 0e |\n| 0f 10 11 12 13 14 |",
+    "step_definition_id": 278,
+    "ground_truth_code": "    @When(\"^I assert the following hex bytes are the same$\")\n    public void i_assert_the_following_hex_bytes_are_the_same(List<String> arg1) throws Throwable {\n        for (String arg : arg1) {\n            String[] values = arg.split(\" \");\n            int i;\n            for (i = 0; i < values.length; i++) {\n                if (!values[i].isEmpty()) {\n                    int readValue = machine.getBus().read(comparingAddress, false);\n                    int expectedValue = Integer.parseInt(values[i], 16);\n                    assertThat(\"Address is $\" + Integer.toHexString(comparingAddress), readValue, is(equalTo(expectedValue)));\n                    comparingAddress++;\n                }\n            }\n        }\n    }",
+    "generated_code": "@io.cucumber.java.en.Then(\"I assert the following hex bytes are the same\")\npublic void i_assert_the_following_hex_bytes_are_the_same(io.cucumber.datatable.DataTable table) {\n    java.util.List<String> lines = table.asList(String.class);\n    if (lines == null || lines.isEmpty()) {\n        return;\n    }\n    // parse first row as reference\n    String[] refParts = lines.get(0).trim().split(\"\\\\s+\");\n    byte[] reference = new byte[refParts.length];\n    for (int i = 0; i < refParts.length; i++) {\n        reference[i] = (byte) Integer.parseInt(refParts[i], 16);\n    }\n    // compare each subsequent row to the reference\n    for (int r = 1; r < lines.size(); r++) {\n        String[] parts = lines.get(r).trim().split(\"\\\\s+\");\n        byte[] rowBytes = new byte[parts.length];\n        for (int i = 0; i < parts.length; i++) {\n            rowBytes[i] = (byte) Integer.parseInt(parts[i], 16);\n        }\n        org.junit.Assert.assertArrayEquals(\"Row \" + (r + 1) + \" differs from reference\", reference, rowBytes);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I assert the following bytes are the same\n| $09 | $0a | $0b | lo(0x400c) | hi(0x0d12) |",
+    "step_definition_id": 280,
+    "ground_truth_code": "    @Given(\"^I assert the following bytes are the same$\")\n    public void i_assert_the_following_bytes_are_the_same(List<String> arg1) throws Throwable {\n        for (String arg : arg1) {\n            int readValue = machine.getBus().read(comparingAddress, false);\n            int expectedValue = valueToInt(arg);\n            assertThat(\"Address is $\" + Integer.toHexString(comparingAddress), readValue, is(equalTo(expectedValue)));\n            comparingAddress++;\n        }\n    }",
+    "generated_code": "@Then(\"I assert the following bytes are the same\")\npublic void i_assert_the_following_bytes_are_the_same(io.cucumber.datatable.DataTable table) {\n    java.util.List<String> cells = table.cells().get(0);\n    byte[] expected = new byte[cells.size()];\n    for (int i = 0; i < cells.size(); i++) {\n        String t = cells.get(i).trim();\n        int value;\n        if (t.startsWith(\"$\")) {\n            value = Integer.parseInt(t.substring(1), 16);\n        } else if (t.startsWith(\"lo(\") && t.endsWith(\")\")) {\n            String inner = t.substring(3, t.length() - 1);\n            value = Integer.decode(inner) & 0xFF;\n        } else if (t.startsWith(\"hi(\") && t.endsWith(\")\")) {\n            String inner = t.substring(3, t.length() - 1);\n            value = (Integer.decode(inner) >> 8) & 0xFF;\n        } else {\n            value = Integer.decode(t);\n        }\n        expected[i] = (byte) (value & 0xFF);\n    }\n    byte[] actual = getActualBytes(); // replace with your mechanism to obtain actual bytes\n    org.junit.Assert.assertArrayEquals(expected, actual);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given I reset the cycle count",
+    "step_definition_id": 325,
+    "ground_truth_code": "    @When(\"^I reset the cycle count$\")\n    public void iResetTheCycleCount() throws Throwable {\n        machine.getCpu().resetClockCycles();\n    }",
+    "generated_code": "@Given(\"I reset the cycle count\")\npublic void i_reset_the_cycle_count() {\n    // TODO: implement step to reset the cycle count, e.g.:\n    // CycleCountService.getInstance().reset();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given set the variable \"test.cycles\" equal to the cycle count",
+    "step_definition_id": 258,
+    "ground_truth_code": "    @Given(\"^set the variable \\\\\"([^\\\\\"]*)\\\\\" equal to the cycle count$\")\n    public void setTheVariableEqualToTheCycleCount(String name) throws Throwable {\n        name = PropertiesResolution.resolveInput(scenario, name);\n        System.setProperty(name , Integer.toString(machine.getCpu().getClockCycles()));\n    }",
+    "generated_code": "@Given(\"set the variable {string} equal to the cycle count\")\npublic void setTheVariableEqualToTheCycleCount(String variableName) {\n    String cycleCount = System.getProperty(\"cycle.count\");\n    if (cycleCount == null || cycleCount.isEmpty()) {\n        cycleCount = System.getenv(\"CYCLE_COUNT\");\n    }\n    if (cycleCount == null || cycleCount.isEmpty()) {\n        throw new IllegalStateException(\"Cycle count not found. Provide it via system property 'cycle.count' or environment variable 'CYCLE_COUNT'.\");\n    }\n    System.setProperty(variableName, cycleCount);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given a new video display",
+    "step_definition_id": 337,
+    "ground_truth_code": "    @Given(\"^a new video display$\")\n    public void aNewVideoDisplay() throws IOException {\n        if (displayBombJack != null) {\n            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayBombJack = new DisplayBombJack();\n        devices.add(displayBombJack);\n    }",
+    "generated_code": "@Given(\"a new video display\")\npublic void a_new_video_display() {\n    // TODO: initialize a new VideoDisplay and store it in the test/context for later steps\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given a new audio expansion",
+    "step_definition_id": 345,
+    "ground_truth_code": "    @Given(\"^a new audio expansion$\")\n    public void aNewAudioExpansion() throws IOException {\n        if (audioExpansion != null) {\n            audioExpansion.close();\n        }\n        audioExpansion = new AudioExpansion();\n        audioExpansion.start();\n        devices.add(audioExpansion);\n    }",
+    "generated_code": "@Given(\"a new audio expansion\")\npublic void aNewAudioExpansion() {\n    // TODO: create and register a new audio expansion for the scenario\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And audio refresh is independent",
+    "step_definition_id": 379,
+    "ground_truth_code": "    @Given(\"^audio refresh is independent$\")\n    public void audioRefreshIsIndependent() throws ScriptException {\n        audioExpansion.startThread();\n    }",
+    "generated_code": "@And(\"audio refresh is independent\")\npublic void audioRefreshIsIndependent() {\n    // TODO: Implement verification that audio refresh operates independently\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given video display does not save debug BMP images",
+    "step_definition_id": 372,
+    "ground_truth_code": "    @Given(\"^video display does not save debug BMP images$\")\n    public void videoDisplayDoesNotSaveDebugBMPImages() throws Throwable {\n        displayBombJack.writeDebugBMPsToLeafFilename(null);\n    }",
+    "generated_code": "@io.cucumber.java.en.Given(\"video display does not save debug BMP images\")\npublic void videoDisplayDoesNotSaveDebugBmpImages() {\n    // signal the system under test to disable saving debug BMP images\n    System.setProperty(\"video.display.saveDebugBmp\", \"false\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I enable uninitialised memory read protection with immediate fail",
+    "step_definition_id": 267,
+    "ground_truth_code": "    @When(\"^I enable uninitialised memory read protection with immediate fail$\")\n    public void i_enable_uninitialised_memory_read_protection_with_immediate_fail() throws Throwable {\n        enableuninitialisedReadProtection = true;\n        enableuninitialisedReadProtectionWithFail = true;\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I enable uninitialised memory read protection with immediate fail\")\npublic void iEnableUninitialisedMemoryReadProtectionWithImmediateFail() {\n    // TODO: implement enabling uninitialised memory read protection with immediate fail behavior\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given a user port to 24 bit bus is installed",
+    "step_definition_id": 357,
+    "ground_truth_code": "    @Given(\"^a user port to 24 bit bus is installed$\")\n    public void aUserportToBitBusIsInstalled() throws MemoryRangeException {\n        userPort24BitAddress = new UserPortTo24BitAddress(scenario);\n        userPort24BitAddress.addDevice(displayBombJack);\n        userPort24BitAddress.addDevice(audioExpansion);\n        machine.getBus().addDevice(userPort24BitAddress);\n        displayBombJack.setCallbackUserPort(userPort24BitAddress);\n    }",
+    "generated_code": "@io.cucumber.java.en.Given(\"a user port to 24 bit bus is installed\")\npublic void a_user_port_to_24_bit_bus_is_installed() {\n    // Simulate installation: mark in system properties for test context\n    System.setProperty(\"test.userPort.installed\", \"true\");\n    System.setProperty(\"test.userPort.busWidth\", \"24\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given write data from file \"target/exportedMusicSamples.bin\" to 24bit bus at '0x0000' and addressEx '0x04'",
+    "step_definition_id": 367,
+    "ground_truth_code": "    public void writeDataFromFileToBitBusAtXCAndAddressExX(String filename, String address, String addressEx) throws Throwable {\n        currentUserPortWriteAddress = valueToInt(address);\n        currentUserPortWriteAddressEx = valueToInt(addressEx);\n        int len = 0;\n        for (MemoryBus device : devices) {\n            len = device.writeDataFromFile(currentUserPortWriteAddress, currentUserPortWriteAddressEx, filename);\n        }",
+    "generated_code": "@Given(\"^write data from file \\\"([^\\\"]+)\\\" to 24bit bus at '([^']+)' and addressEx '([^']+)'$\")\npublic void writeDataFromFileTo24bitBus(String filePath, String addressHex, String addressExHex) throws Exception {\n    java.nio.file.Path path = java.nio.file.Paths.get(filePath);\n    byte[] data = java.nio.file.Files.readAllBytes(path);\n\n    int baseAddress = Integer.parseInt(addressHex.startsWith(\"0x\") ? addressHex.substring(2) : addressHex, 16);\n    int addressEx = Integer.parseInt(addressExHex.startsWith(\"0x\") ? addressExHex.substring(2) : addressExHex, 16);\n\n    int offset = 0;\n    int wordIndex = 0;\n    while (offset < data.length) {\n        int remaining = Math.min(3, data.length - offset);\n        byte[] word = new byte[3];\n        System.arraycopy(data, offset, word, 0, remaining);\n        // If the bus or hardware API in your project differs, replace the following call accordingly.\n        HardwareBus24.getInstance().write24(baseAddress + wordIndex, addressEx, word);\n        offset += remaining;\n        wordIndex++;\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given the display uses exact address matching",
+    "step_definition_id": 363,
+    "ground_truth_code": "    @Given(\"^the display uses exact address matching$\")\n    public void makeDisplayExactEBBSAddress() throws ScriptException {\n        displayBombJack.makeExactEBBSAddress();\n    }",
+    "generated_code": "@io.cucumber.java.en.Given(\"the display uses exact address matching\")\npublic void theDisplayUsesExactAddressMatching() {\n    // TODO: implement: configure the display to use exact address matching\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given the display has RGB background functionality",
+    "step_definition_id": 259,
+    "ground_truth_code": "    @Given(\"^the display has RGB background functionality$\")\n    public void theDisplayHasRGBBackground() {\n        displayBombJack.enableRGBBackgroundFunctionality();\n    }",
+    "generated_code": "@io.cucumber.java.en.Given(\"the display has RGB background functionality\")\npublic void theDisplayHasRGBBackgroundFunctionality() {\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And the audio expansion uses exact address matching",
+    "step_definition_id": 364,
+    "ground_truth_code": "    @Given(\"^the audio expansion uses exact address matching$\")\n    public void makeAudioExpansionExactEBBSAddress() throws ScriptException {\n        audioExpansion.makeExactEBBSAddress();\n    }",
+    "generated_code": "@And(\"the audio expansion uses exact address matching\")\npublic void theAudioExpansionUsesExactAddressMatching() {\n    // Implement step: configure the system under test to use exact address matching for audio expansion\n    // Example:\n    // audioExpansionService.setMatchingMode(MatchingMode.EXACT_ADDRESS);\n    // If using a shared test context:\n    // TestContext.getAudioExpansion().useExactAddressMatching();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And the layer uses exact address matching",
+    "step_definition_id": 362,
+    "ground_truth_code": "    @Given(\"^the layer uses exact address matching$\")\n    public void makeExactEBBSAddress() throws ScriptException {\n        displayBombJack.getLastLayerAdded().makeExactEBBSAddress();\n    }",
+    "generated_code": "@And(\"the layer uses exact address matching\")\npublic void theLayerUsesExactAddressMatching() {\n    // TODO: implement step - configure the current layer to use exact address matching\n    // Example:\n    // Layer currentLayer = TestContext.getCurrentLayer();\n    // currentLayer.setAddressMatchingMode(AddressMatchingMode.EXACT);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When rendering the video until window closed",
+    "step_definition_id": 369,
+    "ground_truth_code": "    @When(\"^rendering the video until window closed$\")\n    public void renderingTheVideoUntilWindowClosed() throws InterruptedException {\n        displayBombJack.writeDebugBMPsToLeafFilename(null);\n        renderAVideoDisplayFrame();\n        displayUntilWindowClosed();\n    }",
+    "generated_code": "@When(\"rendering the video until window closed\")\npublic void renderingTheVideoUntilWindowClosed() {\n    String originalWindow = driver.getWindowHandle();\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));\n\n    // Wait for the video window to appear\n    wait.until(d -> d.getWindowHandles().size() > 1);\n\n    String videoWindow = driver.getWindowHandles()\n                               .stream()\n                               .filter(h -> !h.equals(originalWindow))\n                               .findFirst()\n                               .orElseThrow(() -> new IllegalStateException(\"Video window not found\"));\n\n    // Switch to the video window\n    driver.switchTo().window(videoWindow);\n\n    // Wait until the video window is closed\n    wait.until(d -> !d.getWindowHandles().contains(videoWindow));\n\n    // Switch back to the original window if still present\n    if (driver.getWindowHandles().contains(originalWindow)) {\n        driver.switchTo().window(originalWindow);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given video display add joystick to port 2",
+    "step_definition_id": 383,
+    "ground_truth_code": "    public void addJoystickPort2() {\n        enableJoystick2 = true;\n    }\n\n    boolean enableJoystick2Space = false;\n    @Given(\"^video display add space as joystick port 2$\")\n    public void addSpaceJoystickPort2() {",
+    "generated_code": "@Given(\"video display add joystick to port 2\")\npublic void video_display_add_joystick_to_port_2() {\n    // TODO: implement adding a joystick to port 2 on the video display\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And the layer displays a debug window",
+    "step_definition_id": 361,
+    "ground_truth_code": "    @And(\"^the layer displays a debug window$\")\n    public void theLayerDisplaysADebugWindow() throws IOException {\n        displayBombJack.getLastLayerAdded().setDisplayDebugWindow(true);\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"the layer displays a debug window\")\npublic void theLayerDisplaysADebugWindow() {\n    // TODO: implement verification that the layer displays a debug window\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When display until window closed",
+    "step_definition_id": 370,
+    "ground_truth_code": "    @When(\"^display until window closed$\")\n    public void displayUntilWindowClosed() throws InterruptedException {\n        while (displayBombJack.isVisible()) {\n            displayBombJack.RepaintWindow();\n\n            if (audioExpansion != null) {\n                if (instructionsPerAudioRefresh > 0) {\n                    for (int i = 0; i < 100; i++) {\n                        audioExpansion.calculateSamples();\n                    }\n                }\n            }\n\n            Thread.sleep(1);\n        }\n    }",
+    "generated_code": "@When(\"display until window closed\")\npublic void displayUntilWindowClosed() {\n    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));\n    wait.until(ExpectedConditions.numberOfWindowsToBe(0));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given enable debug pixel picking",
+    "step_definition_id": 418,
+    "ground_truth_code": "    @And(\"^enable debug pixel picking$\")\n    public void enableDebugPixelPicking() {\n        if (displayBombJack != null) {\n            displayBombJack.setDebugDisplayPixels(true);\n        }\n    }",
+    "generated_code": "@Given(\"enable debug pixel picking\")\npublic void enableDebugPixelPicking() {\n    // Enable debug pixel picking for tests\n    System.setProperty(\"debug.pixelPicking\", \"true\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given a simple user port to 24 bit bus is installed",
+    "step_definition_id": 358,
+    "ground_truth_code": "    @Given(\"^a simple user port to 24 bit bus is installed$\")\n    public void aSimpleUserportToBitBusIsInstalled() throws MemoryRangeException {\n        aUserportToBitBusIsInstalled();\n        userPort24BitAddress.setSimpleMode(true);\n    }",
+    "generated_code": "@Given(\"a simple user port to 24 bit bus is installed\")\npublic void a_simple_user_port_to_24_bit_bus_is_installed() {\n    // TODO: implement step: install or verify simple user port to 24-bit bus\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And disable debug pixel picking",
+    "step_definition_id": 419,
+    "ground_truth_code": "    public void disableDebugPixelPicking() {\n        if (displayBombJack != null) {\n            displayBombJack.setDebugDisplayPixels(false);\n        }",
+    "generated_code": "@io.cucumber.java.en.And(\"disable debug pixel picking\")\npublic void disableDebugPixelPicking() {\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given a new video display with 16 colours",
+    "step_definition_id": 341,
+    "ground_truth_code": "    @Given(\"^a new video display with 16 colours$\")\n    public void aNewVideoDisplay16Colours() throws IOException {\n        if (displayBombJack != null) {\n            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));\n        }\n        displayBombJack = new DisplayBombJack();\n        displayBombJack.make16Colours();\n        devices.add(displayBombJack);\n    }",
+    "generated_code": "@io.cucumber.java.en.Given(\"a new video display with 16 colours\")\npublic void a_new_video_display_with_16_colours() {\n    videoDisplay = new VideoDisplay(16);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And enable APU mode",
+    "step_definition_id": 347,
+    "ground_truth_code": "    public void enableAPUMode() throws IOException {\n        apuData = new APUData();\n        devices.add(apuData);\n        userPort24BitAddress.setEnableAPU(displayBombJack , apuData);\n    }\n\n    @Given(\"^APU clock divider (\\\\\\\\d+)$\")\n    public void apu_clock_divider(int divider) throws Throwable {",
+    "generated_code": "@And(\"enable APU mode\")\npublic void enableAPUMode() {\n    System.setProperty(\"apu.mode.enabled\", \"true\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And the APU uses exact address matching",
+    "step_definition_id": 365,
+    "ground_truth_code": "    @Given(\"^the APU uses exact address matching$\")\n    public void makeAPUExactEBBSAddress() throws ScriptException {\n        apuData.makeExactEBBSAddress();\n    }",
+    "generated_code": "@And(\"the APU uses exact address matching\")\npublic void theAPUUsesExactAddressMatching() {\n    // TODO: implement step: configure or verify APU is set to exact address matching\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given render a video display until vsync",
+    "step_definition_id": 356,
+    "ground_truth_code": "    @Given(\"^render a video display until vsync$\")\n    public void renderAVideoDisplayUntilVSync() throws Exception {\n        displayBombJack.calculatePixelsUntilVSync();\n        displayBombJack.RepaintWindow();\n    }",
+    "generated_code": "@Given(\"render a video display until vsync\")\npublic void renderAVideoDisplayUntilVsync() {\n    // TODO: implement rendering logic that runs until the next VSync event\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given profile start",
+    "step_definition_id": 420,
+    "ground_truth_code": "    @Given(\"^profile start$\")\n    public void profileStart() {\n        profileEnable = true;\n    }",
+    "generated_code": "@io.cucumber.java.en.Given(\"profile start\")\npublic void profileStart() {\n    // TODO: implement step\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given profile clear",
+    "step_definition_id": 422,
+    "ground_truth_code": "    @Given(\"^profile clear$\")\n    public void profileClear() {\n        profileClear = true;\n    }",
+    "generated_code": "@Given(\"profile clear\")\npublic void profile_clear() {\n    // TODO: implement step to clear profile\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given profile stop",
+    "step_definition_id": 421,
+    "ground_truth_code": "    @Given(\"^profile stop$\")\n    public void profileStop() {\n        profileEnable = false;\n    }",
+    "generated_code": "@io.cucumber.java.en.Given(\"profile stop\")\npublic void profileStop() {\n    // stop profiling logic here\n    // e.g. Profiler.getInstance().stop();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given profile print",
+    "step_definition_id": 423,
+    "ground_truth_code": "    @Given(\"^profile print$\")\n    public void profilePrint() {\n        profileCreateDebug(null);\n        scenario.write(debugProfile);\n    }",
+    "generated_code": "@Given(\"profile print\")\npublic void profilePrint() {\n    System.out.println(\"Profile print\");\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given write data offset from file \"C:\\temp\\t.bmp\" to 24bit bus at '0x0000' and addressEx '0x03' offset '0x0008a' length '0x10000'",
+    "step_definition_id": 368,
+    "ground_truth_code": "    @Given(\"^write data offset from file \\\\\"([^\\\\\"]*)\\\\\" to 24bit bus at '(.*)' and addressEx '(.*)' offset '(.*)' length '(.*)'$\")\n    public void writeDataFromFileToBitBusAtXCAndAddressExXOffsetLength(String filename, String address, String addressEx, String offset, String length) throws Throwable {\n        currentUserPortWriteAddress = valueToInt(address);\n        currentUserPortWriteAddressEx = valueToInt(addressEx);\n        int len = 0;\n        for (MemoryBus device : devices) {\n            len = device.writeDataFromFile(currentUserPortWriteAddress, currentUserPortWriteAddressEx, filename , valueToInt(offset) , valueToInt(length));\n        }\n        currentUserPortWriteAddress += len;\n    }",
+    "generated_code": "@Given(\"^write data offset from file \\\"([^\\\"]*)\\\" to 24bit bus at '([^']*)' and addressEx '([^']*)' offset '([^']*)' length '([^']*)'$\")\npublic void writeDataOffsetFromFileTo24bitBus(String filePath, String busAddressHex, String addressExHex, String offsetHex, String lengthHex) throws Exception {\n    byte[] all = java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(filePath));\n\n    long fileOffset = offsetHex.startsWith(\"0x\") || offsetHex.startsWith(\"0X\")\n            ? Long.parseLong(offsetHex.substring(2), 16)\n            : Long.parseLong(offsetHex);\n    long lenLong = lengthHex.startsWith(\"0x\") || lengthHex.startsWith(\"0X\")\n            ? Long.parseLong(lengthHex.substring(2), 16)\n            : Long.parseLong(lengthHex);\n\n    if (fileOffset < 0 || fileOffset > all.length) {\n        throw new IllegalArgumentException(\"File offset out of range: \" + fileOffset);\n    }\n    int start = (int) fileOffset;\n    int length = (int) Math.min(lenLong, all.length - start);\n    byte[] data = java.util.Arrays.copyOfRange(all, start, start + length);\n\n    int busAddr = busAddressHex.startsWith(\"0x\") || busAddressHex.startsWith(\"0X\")\n            ? Integer.parseInt(busAddressHex.substring(2), 16)\n            : Integer.parseInt(busAddressHex);\n    int addressEx = addressExHex.startsWith(\"0x\") || addressExHex.startsWith(\"0X\")\n            ? Integer.parseInt(addressExHex.substring(2), 16)\n            : Integer.parseInt(addressExHex);\n\n    // TODO: implement actual write to 24-bit bus using busAddr, addressEx and data\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Given the display has palette layer expansion",
+    "step_definition_id": 260,
+    "ground_truth_code": "    @Given(\"^the display has palette layer expansion$\")\n    public void theDisplayHasPaletteLayerExpansion() {\n        displayBombJack.enablePaletteLayerExpansionFunctionality();\n    }",
+    "generated_code": "@Given(\"the display has palette layer expansion\")\npublic void theDisplayHasPaletteLayerExpansion() {\n    // Ensure the display's palette layer expansion is enabled for the test\n    Display display = TestContext.getInstance().getDisplay();\n    if (display == null) {\n        throw new IllegalStateException(\"Display instance not available in TestContext\");\n    }\n    display.setPaletteLayerExpanded(true);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I assert the uninitialised memory read flag is clear",
+    "step_definition_id": 271,
+    "ground_truth_code": "    @Then(\"^I assert the uninitialised memory read flag is clear$\")\n    public void i_assert_the_uninitialised_memory_read_flag_is_clear() throws Throwable {\n        assertThat(machine.getRam().isuninitialisedReadOccured(), is(equalTo(false)));\n    }",
+    "generated_code": "@io.cucumber.java.en.Then(\"I assert the uninitialised memory read flag is clear\")\npublic void i_assert_the_uninitialised_memory_read_flag_is_clear() {\n    if (cpu.isUninitialisedMemoryReadFlagSet()) {\n        throw new AssertionError(\"Expected uninitialised memory read flag to be clear but it was set\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I disable uninitialised memory read protection",
+    "step_definition_id": 268,
+    "ground_truth_code": "    @When(\"^I disable uninitialised memory read protection$\")\n    public void i_disable_uninitialised_memory_read_protection() throws Throwable {\n        enableuninitialisedReadProtection = false;\n    }",
+    "generated_code": "@io.cucumber.java.en.Then(\"I disable uninitialised memory read protection\")\npublic void i_disable_uninitialised_memory_read_protection() {\n    // TODO: implement disabling of uninitialised memory read protection\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then I assert the uninitialised memory read flag is set",
+    "step_definition_id": 270,
+    "ground_truth_code": "    @Then(\"^I assert the uninitialised memory read flag is set$\")\n    public void i_assert_the_uninitialised_memory_read_flag_is_set() throws Throwable {\n        assertThat(machine.getRam().isuninitialisedReadOccured(), is(equalTo(true)));\n    }",
+    "generated_code": "@Then(\"I assert the uninitialised memory read flag is set\")\npublic void i_assert_the_uninitialised_memory_read_flag_is_set() {\n    boolean flag = Emulator.getInstance().getCpu().isUninitialisedMemoryReadFlagSet();\n    org.junit.Assert.assertTrue(\"Expected uninitialised memory read flag to be set\", flag);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When I enable uninitialised memory read protection",
+    "step_definition_id": 266,
+    "ground_truth_code": "    @When(\"^I enable uninitialised memory read protection$\")\n    public void i_enable_uninitialised_memory_read_protection() throws Throwable {\n        enableuninitialisedReadProtection = true;\n    }",
+    "generated_code": "@When(\"I enable uninitialised memory read protection\")\npublic void i_enable_uninitialised_memory_read_protection() {\n    // TODO: implement enabling of uninitialised memory read protection\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I reset the uninitialised memory read flag",
+    "step_definition_id": 269,
+    "ground_truth_code": "    @When(\"^I reset the uninitialised memory read flag$\")\n    public void i_reset_uninitialised_memory_read_flag() throws Throwable {\n        machine.getRam().resetuninitialisedReadOccured();\n    }",
+    "generated_code": "@And(\"I reset the uninitialised memory read flag\")\npublic void iResetTheUninitialisedMemoryReadFlag() {\n    // Reset the uninitialised memory read flag in the shared test state\n    TestContext.getInstance().resetUninitialisedMemoryReadFlag();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then for memory from \"$500\" to \"$510\" expect a write to \"$500\" with value \"$a2\"",
+    "step_definition_id": 426,
+    "ground_truth_code": "    @Then(\"^for memory from \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" expect a write to \\\\\"([^\\\\\"]*)\\\\\" with value \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void forMemoryBetweenAndExpectAWriteToWithValue(String startAddress, String endAddress, String toAddress, String value) throws Throwable {\n        int start = valueToInt(startAddress);\n        int end = valueToInt(endAddress);\n        int to = valueToInt(toAddress);\n        int ivalue = valueToInt(value);\n\n        machine.getRam().addExpectWrite(start, end, to, ivalue);\n    }",
+    "generated_code": "@Then(\"^for memory from \\\"([^\\\"]*)\\\" to \\\"([^\\\"]*)\\\" expect a write to \\\"([^\\\"]*)\\\" with value \\\"([^\\\"]*)\\\"$\")\npublic void forMemoryFromToExpectAWrite(String from, String to, String address, String value) {\n    int start = Integer.parseInt(from.replace(\"$\", \"\"), 16);\n    int end = Integer.parseInt(to.replace(\"$\", \"\"), 16);\n    int expectedAddr = Integer.parseInt(address.replace(\"$\", \"\"), 16);\n    int expectedValue = Integer.parseInt(value.replace(\"$\", \"\"), 16);\n\n    boolean found = memoryWrites.stream()\n        .anyMatch(w -> w.getAddress() >= start && w.getAddress() <= end\n                    && w.getAddress() == expectedAddr\n                    && w.getValue() == expectedValue);\n\n    org.junit.Assert.assertTrue(\n        String.format(\"Expected write to %s with value %s within range %s-%s\", address, value, from, to),\n        found\n    );\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then for memory from \"$500\" to \"$510\" expect writes at \"$500\" with temporary memory",
+    "step_definition_id": 429,
+    "ground_truth_code": "    @Then(\"^for memory from \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" expect writes at \\\\\"([^\\\\\"]*)\\\\\" with temporary memory$\")\n    public void forMemoryFromToExpectWritesAtWithTemporaryMemory(String startAddress, String endAddress, String toAddress) throws Throwable {\n        int start = valueToInt(startAddress);\n        int end = valueToInt(endAddress);\n        int to = valueToInt(toAddress);\n\n        for (byte value : lastBinaryData) {\n            machine.getRam().addExpectWrite(start, end, to, value);\n            to++;\n        }\n\n\n    }",
+    "generated_code": "@Then(\"^for memory from \\\"\\\\$([0-9A-Fa-f]+)\\\" to \\\"\\\\$([0-9A-Fa-f]+)\\\" expect writes at \\\"\\\\$([0-9A-Fa-f]+)\\\" with temporary memory$\")\npublic void for_memory_from_to_expect_writes_at_with_temporary_memory(String startHex, String endHex, String writeHex) {\n    int startAddr = Integer.parseInt(startHex, 16);\n    int endAddr = Integer.parseInt(endHex, 16);\n    int writeAddr = Integer.parseInt(writeHex, 16);\n\n    // Replace MemoryAssertions.checkWritesAtWithTemporaryMemory(...) with your actual verification helper\n    boolean writesFound = MemoryAssertions.checkWritesAtWithTemporaryMemory(startAddr, endAddr, writeAddr);\n\n    org.junit.Assert.assertTrue(\n        String.format(\"Expected writes at $%s within memory range $%s-$%s (temporary memory)\",\n            Integer.toHexString(writeAddr).toUpperCase(),\n            Integer.toHexString(startAddr).toUpperCase(),\n            Integer.toHexString(endAddr).toUpperCase()),\n        writesFound\n    );\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I expect IODevice buffer to equal \"hello world\"",
+    "step_definition_id": 333,
+    "ground_truth_code": "    @Then(\"^I expect IODevice buffer to equal \\\\\"(.+)\\\\\"$\")\n    public void iExpectIODeviceBufferToEqual(String value) throws Throwable {\n        SortedSet<Device> devices = machine.getBus().getDevices();\n        assertThat(devices.isEmpty(), is(equalTo(false)));\n        Iterator<Device> it = devices.iterator();\n        boolean found = false;\n        while (it.hasNext()) {\n            Device d = it.next();\n            if (d.getName() == \"IOPrint\") {\n                found = true;\n                String buffer = d.toString();\n                assertThat(value, is(equalTo(buffer)));\n                break;\n            }\n        }\n        if (found == false) {\n            scenario.write(\"Unable to find IOPrint device\");\n            assertThat(0, is(not(1))); // force a fail\n        }\n\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"I expect IODevice buffer to equal {string}\")\npublic void i_expect_IODevice_buffer_to_equal(String expected) {\n    String actual = IODevice.getBuffer();\n    org.junit.Assert.assertEquals(expected, actual);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then assert that \"($c100 - $c080) <= 160\" is true",
+    "step_definition_id": 327,
+    "ground_truth_code": "    @Then(\"^assert that \\\\\"([^\\\\\"]*)\\\\\" is true$\")\n    public void assert_that_true(String arg1) throws Throwable {\n        assertThat(valueToInt(arg1), is(equalTo(1)));\n    }",
+    "generated_code": "@Then(\"assert that \\\\\\\"($c100 - $c080) <= 160\\\\\\\" is true\")\npublic void assert_that_c100_minus_c080_is_true() {\n    String key1 = \"c100\";\n    String key2 = \"c080\";\n\n    String s1 = System.getProperty(key1);\n    if (s1 == null) s1 = System.getenv(key1);\n    if (s1 == null) throw new IllegalStateException(\"Variable $\" + key1 + \" not found in system properties or environment variables\");\n\n    String s2 = System.getProperty(key2);\n    if (s2 == null) s2 = System.getenv(key2);\n    if (s2 == null) throw new IllegalStateException(\"Variable $\" + key2 + \" not found in system properties or environment variables\");\n\n    double v1 = Double.parseDouble(s1);\n    double v2 = Double.parseDouble(s2);\n    double diff = v1 - v2;\n\n    org.junit.Assert.assertTrue(\"Expected (\" + v1 + \" - \" + v2 + \") <= 160 but was \" + diff, diff <= 160);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then assert that \"($c100 - $c080) <= 60\" is false",
+    "step_definition_id": 328,
+    "ground_truth_code": "    @Then(\"^assert that \\\\\"([^\\\\\"]*)\\\\\" is false$\")\n    public void assert_that_false(String arg1) throws Throwable {\n        assertThat(valueToInt(arg1), is(equalTo(0)));\n    }",
+    "generated_code": "@Then(\"^assert that \\\"([^\\\"]+)\\\" is false$\")\npublic void assertThatExpressionIsFalse(String expression) throws Exception {\n    java.util.regex.Pattern varPattern = java.util.regex.Pattern.compile(\"\\\\$[A-Za-z0-9_]+\");\n    java.util.regex.Matcher m = varPattern.matcher(expression);\n    StringBuffer sb = new StringBuffer();\n    while (m.find()) {\n        String var = m.group();\n        String name = var.substring(1);\n        String val = System.getProperty(name);\n        if (val == null) val = System.getenv(name);\n        if (val == null) {\n            java.util.regex.Matcher digits = java.util.regex.Pattern.compile(\"(\\\\d+)\").matcher(name);\n            if (digits.find()) val = digits.group(1);\n        }\n        if (val == null) throw new IllegalArgumentException(\"Unable to resolve variable: \" + var);\n        String normalized;\n        try { normalized = Long.toString(Long.parseLong(val)); } catch (Exception e) { normalized = val; }\n        m.appendReplacement(sb, java.util.regex.Matcher.quoteReplacement(normalized));\n    }\n    m.appendTail(sb);\n    String jsExpr = sb.toString();\n    javax.script.ScriptEngine engine = new javax.script.ScriptEngineManager().getEngineByName(\"JavaScript\");\n    Object result = engine.eval(jsExpr);\n    boolean boolResult;\n    if (result instanceof Boolean) boolResult = (Boolean) result;\n    else if (result instanceof Number) boolResult = ((Number) result).doubleValue() != 0;\n    else boolResult = Boolean.parseBoolean(String.valueOf(result));\n    org.junit.Assert.assertFalse(\"Expected expression to be false but evaluated to true: \" + jsExpr, boolResult);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I write the following bytes\n| 49152 + 12 |\n| low(49152 + 12) |\n| hi(49152 + 12) |\n| 256 - 3 |",
+    "step_definition_id": 279,
+    "ground_truth_code": "    @Given(\"^I write the following bytes$\")\n    public void i_write_the_following_bytes(List<String> arg1) throws Throwable {\n        for (String arg : arg1) {\n            machine.getBus().write(writingAddress++, valueToInt(arg));\n        }\n    }",
+    "generated_code": "@io.cucumber.java.en.And(\"^I write the following bytes$\")\npublic void i_write_the_following_bytes(io.cucumber.datatable.DataTable table) throws java.io.IOException {\n    java.util.List<String> rows = table.asList(String.class);\n    byte[] bytes = new byte[rows.size()];\n\n    java.util.function.Function<String, Integer>[] eval = new java.util.function.Function[1];\n    eval[0] = expr -> {\n        String e = expr.trim();\n        String lower = e.toLowerCase();\n        if (lower.startsWith(\"low(\") && e.endsWith(\")\")) {\n            String inner = e.substring(e.indexOf('(') + 1, e.lastIndexOf(')'));\n            return eval[0].apply(inner) & 0xFF;\n        }\n        if (lower.startsWith(\"hi(\") && e.endsWith(\")\")) {\n            String inner = e.substring(e.indexOf('(') + 1, e.lastIndexOf(')'));\n            return (eval[0].apply(inner) >> 8) & 0xFF;\n        }\n        java.util.regex.Matcher m = java.util.regex.Pattern.compile(\"(-?\\\\d+)\\\\s*([+-])\\\\s*(-?\\\\d+)\").matcher(e);\n        if (m.matches()) {\n            int a = Integer.parseInt(m.group(1));\n            String op = m.group(2);\n            int b = Integer.parseInt(m.group(3));\n            return \"+\".equals(op) ? a + b : a - b;\n        }\n        return Integer.parseInt(e);\n    };\n\n    for (int i = 0; i < rows.size(); i++) {\n        int v = eval[0].apply(rows.get(i));\n        bytes[i] = (byte) (v & 0xFF);\n    }\n\n    System.out.write(bytes);\n    System.out.flush();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then property \"test.BDD6502.lastHexDump\" must contain string ignoring whitespace \"c000:ffffffffffffffff ff13ffffffffffff\"",
+    "step_definition_id": 336,
+    "ground_truth_code": "    @Then(\"^property \\\\\"([^\\\\\"]*)\\\\\" must contain string ignoring whitespace \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void property_must_contain_ignoring_whitespace(String arg1, String arg2) throws Throwable {\n        arg1 = PropertiesResolution.resolveInput(scenario, arg1);\n        arg2 = PropertiesResolution.resolveInput(scenario, arg2);\n\n        assertThat(System.getProperty(arg1).replaceAll(\"\\\\\\\\s+\", \"\"), containsString(arg2.replaceAll(\"\\\\\\\\s+\", \"\")));\n    }",
+    "generated_code": "@Then(\"property {string} must contain string ignoring whitespace {string}\")\npublic void property_must_contain_string_ignoring_whitespace(String propertyName, String expected) {\n    String actual = System.getProperty(propertyName);\n    if (actual == null) {\n        throw new AssertionError(\"System property '\" + propertyName + \"' not found\");\n    }\n    String normalizedActual = actual.replaceAll(\"\\\\s+\", \"\");\n    String normalizedExpected = expected.replaceAll(\"\\\\s+\", \"\");\n    if (!normalizedActual.contains(normalizedExpected)) {\n        throw new AssertionError(\"Property '\" + propertyName + \"' does not contain expected string ignoring whitespace. Expected fragment: '\"\n            + expected + \"' (normalized: '\" + normalizedExpected + \"'), actual: '\" + actual + \"' (normalized: '\" + normalizedActual + \"')\");\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And I enable trace",
+    "step_definition_id": 286,
+    "ground_truth_code": "    @Given(\"^I enable trace$\")\n    public void i_enable_trace() throws Throwable {\n        traceOveride = true;\n        indentTrace = false;\n        lastStackValue = -1;\n    }",
+    "generated_code": "@And(\"I enable trace\")\npublic void iEnableTrace() {\n    System.setProperty(\"trace.enabled\", \"true\");\n    java.util.logging.Logger root = java.util.logging.Logger.getLogger(\"\");\n    root.setLevel(java.util.logging.Level.FINEST);\n    for (java.util.logging.Handler h : root.getHandlers()) {\n        h.setLevel(java.util.logging.Level.FINEST);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And wait for debugger connection",
+    "step_definition_id": 398,
+    "ground_truth_code": "    @When(\"^wait for debugger connection$\")\n    public void wait_for_debugger_connection() throws InterruptedException {\n        System.out.println(\">> Waiting for debugger connection\");\n        while (RemoteDebugger.getRemoteDebugger().getNumConnections() <= 0) {\n            Thread.sleep(100);\n        }\n        System.out.println(\"<< Got debugger connection\");\n    }",
+    "generated_code": "@And(\"wait for debugger connection\")\npublic void waitForDebuggerConnection() throws Exception {\n    // If running on Android, wait until debugger is connected\n    try {\n        Class<?> debugClass = Class.forName(\"android.os.Debug\");\n        java.lang.reflect.Method isAttached = debugClass.getMethod(\"isDebuggerConnected\");\n        while (!Boolean.TRUE.equals(isAttached.invoke(null))) {\n            Thread.sleep(100);\n        }\n        return;\n    } catch (ClassNotFoundException ignored) {\n        // Not Android - continue\n    }\n\n    // Check for JDWP agent flags\n    String args = String.join(\" \", java.lang.management.ManagementFactory.getRuntimeMXBean().getInputArguments());\n    boolean hasJdwp = args.contains(\"jdwp\") || args.contains(\"-Xdebug\") || args.contains(\"-agentlib:jdwp\") || args.contains(\"-Xrunjdwp\");\n\n    java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(System.in));\n    if (hasJdwp) {\n        System.out.println(\"JDWP agent detected. Attach your debugger now and press ENTER to continue...\");\n        reader.readLine();\n        return;\n    }\n\n    // Fallback: prompt user to attach debugger manually\n    System.out.println(\"No debug agent detected. If you want to attach a debugger, do so now and press ENTER to continue...\");\n    reader.readLine();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And wait for debugger command",
+    "step_definition_id": 399,
+    "ground_truth_code": "    @And(\"^wait for debugger command$\")\n    public void waitForDebuggerCommand() throws InterruptedException {\n        System.out.println(\">> Waiting for debugger command\");\n        while (!RemoteDebugger.getRemoteDebugger().isReceivedCommand()) {\n            Thread.sleep(100);\n        }\n        System.out.println(\"<< Got debugger command\");\n    }",
+    "generated_code": "@And(\"wait for debugger command\")\npublic void waitForDebuggerCommand() throws Exception {\n    System.out.println(\"Waiting for debugger command. Type 'continue' (or 'c'/'resume') and press Enter to proceed...\");\n    BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));\n    String line;\n    while ((line = reader.readLine()) != null) {\n        line = line.trim();\n        if (line.equalsIgnoreCase(\"continue\") || line.equalsIgnoreCase(\"c\") || line.equalsIgnoreCase(\"resume\")) {\n            System.out.println(\"Continuing execution.\");\n            break;\n        } else if (!line.isEmpty()) {\n            System.out.println(\"Unrecognized command: '\" + line + \"'. Type 'continue' to proceed.\");\n        }\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "And skip line",
+    "step_definition_id": 409,
+    "ground_truth_code": "    @And(\"^skip line$\")\n    public void skipLine() throws IOException {\n        currentLineRead = fileReading.readLine();\n    }",
+    "generated_code": "@And(\"skip line\")\npublic void skipLine() {\n    throw new io.cucumber.java.PendingException();\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "Then expect the line to contain \"Added: \"",
+    "step_definition_id": 411,
+    "ground_truth_code": "    @Then(\"^expect the line to contain \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void expectTheLineToContain(String subString) throws ParseException {\n        subString = PropertiesResolution.resolveInput(scenario, subString);\n        assertThat(currentLineRead, containsString(subString));\n    }",
+    "generated_code": "@Then(\"expect the line to contain {string}\")\npublic void expectTheLineToContain(String expected) {\n    String line = lastLine;\n    org.junit.Assert.assertTrue(\"Expected line to contain: \\\"\" + expected + \"\\\" but was: \\\"\" + line + \"\\\"\", line != null && line.contains(expected));\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When save 6502 memory without two byte header from \"$400\" to \"$408\" to file \"target/mem1.bin\"",
+    "step_definition_id": 430,
+    "ground_truth_code": "    @When(\"^save 6502 memory without two byte header from \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" to file \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void save_memory_without_two_byte_header_from_until_to_file(String startAddress, String endAddress, String filename) throws Throwable {\n        int start = valueToInt(PropertiesResolution.resolveInput(scenario,startAddress));\n        int end = valueToInt(PropertiesResolution.resolveInput(scenario,endAddress));\n\n        FileOutputStream fileOutputStream = FileUtils.openOutputStream(new File(PropertiesResolution.resolveInput(scenario, filename)));\n        for (int address = start ; address < end ; address++) {\n            int value = machine.getRam().read(address , false);\n            fileOutputStream.write(value);\n        }\n        fileOutputStream.close();\n    }",
+    "generated_code": "@When(\"save 6502 memory without two byte header from {string} to {string} to file {string}\")\npublic void save6502MemoryWithoutTwoByteHeaderFromToToFile(String fromAddr, String toAddr, String filePath) throws IOException {\n    int start = Integer.parseInt(fromAddr.replace(\"$\", \"\"), 16);\n    int end = Integer.parseInt(toAddr.replace(\"$\", \"\"), 16);\n    byte[] memory = getMemory(); // assume a getMemory() method or field provides the full 6502 memory including 2-byte header\n    final int headerSize = 2;\n    int fromIndex = start + headerSize;\n    int toIndex = end + headerSize;\n    if (fromIndex < 0 || toIndex >= memory.length || fromIndex > toIndex) {\n        throw new IllegalArgumentException(\"Invalid memory range: \" + fromAddr + \" to \" + toAddr);\n    }\n    try (FileOutputStream fos = new FileOutputStream(filePath)) {\n        fos.write(memory, fromIndex, toIndex - fromIndex + 1);\n    }\n}",
+    "explanation": "Generated using plain prompt baseline."
+  },
+  {
+    "step": "When save 6502 memory with two byte header from \"$400\" to \"$408\" to file \"target/mem1.bin\"",
+    "step_definition_id": 431,
+    "ground_truth_code": "    @When(\"^save 6502 memory with two byte header from \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" to file \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void save_memory_with_two_byte_header_from_until_to_file(String startAddress, String endAddress, String filename) throws Throwable {\n        int start = valueToInt(PropertiesResolution.resolveInput(scenario,startAddress));\n        int end = valueToInt(PropertiesResolution.resolveInput(scenario,endAddress));\n\n        FileOutputStream fileOutputStream = FileUtils.openOutputStream(new File(PropertiesResolution.resolveInput(scenario, filename)));\n        fileOutputStream.write(start & 0xff);\n        fileOutputStream.write((start>>8) & 0xff);\n        for (int address = start ; address < end ; address++) {\n            int value = machine.getRam().read(address , false);\n            fileOutputStream.write(value);\n        }\n        fileOutputStream.close();\n    }",
+    "generated_code": "@When(\"^save 6502 memory with two byte header from \\\"(\\\\$[0-9A-Fa-f]+)\\\" to \\\"(\\\\$[0-9A-Fa-f]+)\\\" to file \\\"([^\\\"]+)\\\"$\")\npublic void save6502MemoryWithTwoByteHeader(String startHex, String endHex, String filePath) throws IOException {\n    int start = Integer.parseInt(startHex.replace(\"$\", \"\"), 16);\n    int end = Integer.parseInt(endHex.replace(\"$\", \"\"), 16);\n    if (end < start) {\n        throw new IllegalArgumentException(\"End address must be >= start address\");\n    }\n    int length = end - start + 1;\n\n    // 'memory' is expected to be a byte[] representing 6502 memory available in the step class context\n    byte[] output = new byte[2 + length];\n    output[0] = (byte) (start & 0xFF);        // low byte\n    output[1] = (byte) ((start >> 8) & 0xFF); // high byte\n\n    System.arraycopy(memory, start, output, 2, length);\n\n    Path path = Paths.get(filePath);\n    Path parent = path.getParent();\n    if (parent != null) {\n        Files.createDirectories(parent);\n    }\n    Files.write(path, output, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);\n}",
+    "explanation": "Generated using plain prompt baseline."
+  }
+]

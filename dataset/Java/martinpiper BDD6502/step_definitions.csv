@@ -1,0 +1,1587 @@
+"step_definition_id","original_keyword","keyword","annotation","glue_code","symbol","file_path","file_directory","file_name","file_extension","start_line","end_line"
+"248","Given","Given","    @Given(""^starting an automation process \\""([^\\""]*)\\"" with parameters \\""([^\\""]*)\\""$"")","    public void startingAnAutomationProcessWithParameters(String name, String parameters) throws Throwable {
+        // https://mmarquee.github.io/ui-automation/docs/developer.html
+        UIAutomation automation = UIAutomation.getInstance();
+        if (parameters.isEmpty()) {
+            // Empty parameters seems to generate an error internally?
+            application = new Application(new ElementBuilder().automation(automation).applicationPath(name));
+            application.launchOrAttach();
+        } else {
+            application = new Application(new ElementBuilder().automation(automation).applicationPath(name).applicationArguments(parameters));
+            application.launchOrAttach();
+        }","startingAnAutomationProcessWithParameters","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","51","63"
+"249","Given","Given","
+    @Given(""^starting an automation process \\""([^\\""]*)\\"" with parameters: (.*)$"")","    @Given(""^starting an automation process \\""([^\\""]*)\\"" with parameters: (.*)$"")
+    public void startingAnAutomationProcessWithParametersC(String arg0, String arg1) throws Throwable {
+        startingAnAutomationProcessWithParameters(arg0, arg1);
+    }","startingAnAutomationProcessWithParametersC","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","65","68"
+"250","When","When","
+    @When(""^automation wait for idle$"")","    @When(""^automation wait for idle$"")
+    public void automationWaitForIdle() {
+        application.waitForInputIdle();
+    }","automationWaitForIdle","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","70","73"
+"251","When","When","
+    @When(""^automation find window from pattern \\""([^\\""]*)\\""$"")","    @When(""^automation find window from pattern \\""([^\\""]*)\\""$"")
+    public void automationFindWindowFromPattern(String arg0) throws Throwable {
+        UIAutomation automation = UIAutomation.getInstance();
+        currentWindow = automation.getDesktopWindow(Pattern.compile(arg0));
+    }","automationFindWindowFromPattern","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","75","79"
+"252","When","When","
+    @When(""^automation focus window$"")","    @When(""^automation focus window$"")
+    public void automationFocusWindow() {
+        currentWindow.focus();
+    }","automationFocusWindow","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","81","84"
+"253","Then","Then","
+    @Then(""^automation wait for window close$"")","    @Then(""^automation wait for window close$"")
+    public void automationWaitForWindowClose() throws InterruptedException {
+
+        while (true) {
+            try {
+                if (!currentWindow.isEnabled()) break;
+            } catch (AutomationException e) {
+                System.out.println(""Window closed!"");
+                return;
+            }
+            Thread.sleep(1000);
+            System.out.println(""Waiting for window..."");
+        }
+    }","automationWaitForWindowClose","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","86","99"
+"254","When","When","    @When(""^automation expand main menu item \\""([^\\""]*)\\""$"")","    public void automationExpandMainMenuItem(String name) throws Throwable {
+        // Write code here that turns the phrase above into concrete actions
+        currentMenuItem = currentWindow.getMainMenu().getMenuItem(name);
+        currentMenuItem.expand();
+    }
+
+    @When(""^automation click current menu item \\""([^\\""]*)\\""$"")
+    public void automationClickCurrentMenuItem(String pattern) throws Throwable {","automationExpandMainMenuItem","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","102","107"
+"255","When","When","
+    @When(""^automation click current menu item \\""([^\\""]*)\\""$"")","    @When(""^automation click current menu item \\""([^\\""]*)\\""$"")
+    public void automationClickCurrentMenuItem(String pattern) throws Throwable {
+        List<MenuItem> items = currentMenuItem.getItems();
+        for (MenuItem item : items) {
+            System.out.println(item.getName());
+        }
+        currentMenuItem = currentMenuItem.getMenuItem(Pattern.compile(pattern));
+        currentMenuItem.click();
+    }","automationClickCurrentMenuItem","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","109","117"
+"256","Given","Given","
+    @Given(""^add C64 display window to C64 keyboard buffer hook$"")","    @Given(""^add C64 display window to C64 keyboard buffer hook$"")
+    public void addC64DisplayWindowToCKeyboardBufferHook() {
+        displayC64.enableKeyboardBufferHook();
+    }","addC64DisplayWindowToCKeyboardBufferHook","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","119","122"
+"257","Given","Given","    @Given(""^add C64 regular IRQ trigger of \\""(.*)\\"" cycles$"")","    public void addC64RegularIRQTriggerOfCyccles(String cycles) throws ParseException, ScriptException {
+        regularTimedIRQCyclesReset = valueToInt(PropertiesResolution.resolveInput(scenario, cycles));
+        regularTimedIRQCycles = regularTimedIRQCyclesReset;
+    }
+
+    @Given(""^set the variable \\""([^\\""]*)\\"" equal to the cycle count$"")
+    public void setTheVariableEqualToTheCycleCount(String name) throws Throwable {","addC64RegularIRQTriggerOfCyccles","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","126","130"
+"258","Given","Given","
+    @Given(""^set the variable \\""([^\\""]*)\\"" equal to the cycle count$"")","    @Given(""^set the variable \\""([^\\""]*)\\"" equal to the cycle count$"")
+    public void setTheVariableEqualToTheCycleCount(String name) throws Throwable {
+        name = PropertiesResolution.resolveInput(scenario, name);
+        System.setProperty(name , Integer.toString(machine.getCpu().getClockCycles()));
+    }","setTheVariableEqualToTheCycleCount","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","132","136"
+"259","Given","Given","
+    @Given(""^the display has RGB background functionality$"")","    @Given(""^the display has RGB background functionality$"")
+    public void theDisplayHasRGBBackground() {
+        displayBombJack.enableRGBBackgroundFunctionality();
+    }","theDisplayHasRGBBackground","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","138","141"
+"260","Given","Given","
+    @Given(""^the display has palette layer expansion$"")","    @Given(""^the display has palette layer expansion$"")
+    public void theDisplayHasPaletteLayerExpansion() {
+        displayBombJack.enablePaletteLayerExpansionFunctionality();
+    }","theDisplayHasPaletteLayerExpansion","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","143","146"
+"261","Given","Given","    @Given(""^I have a simple 6502 system$"")","    public void i_have_a_simple_6502_system() throws Throwable {
+        initMachine();
+    }
+
+    @Given(""^I have a simple overclocked 6502 system$"")
+    public void i_have_a_simple_overclocked_6502_system() throws Throwable {","i_have_a_simple_6502_system","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","345","349"
+"262","Given","Given","
+    @Given(""^I have a simple overclocked 6502 system$"")","    @Given(""^I have a simple overclocked 6502 system$"")
+    public void i_have_a_simple_overclocked_6502_system() throws Throwable {
+        initMachine();
+        machine.getCpu().setOverclock();
+        if (displayC64 != null) {
+            displayC64.setTheRAM(machine.getRam());
+        }
+    }","i_have_a_simple_overclocked_6502_system","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","351","358"
+"263","Given","Given","
+    @Given(""^clear all external devices$"")","    @Given(""^clear all external devices$"")
+    public void clearDevices() {
+        devices.clear();
+        if (displayBombJack != null) {
+            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));
+        }
+        displayBombJack = null;
+        if (audioExpansion != null) {
+            audioExpansion.close();
+        }
+        audioExpansion = null;
+        userPort24BitAddress = null;
+
+        if (displayC64 != null) {
+            displayC64.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));
+        }
+        displayC64 = null;
+    }","clearDevices","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","360","377"
+"264","Given","Given","
+    @Given(""^I am using C64 processor port options$"")","    @Given(""^I am using C64 processor port options$"")
+    public void i_am_using_C_processor_port_options() throws Throwable {
+        machine.getBus().setProcessorPort();
+    }","i_am_using_C_processor_port_options","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","400","403"
+"265","Given","Given","
+
+    @Given(""^I fill memory with (.+)$"")","
+    @Given(""^I fill memory with (.+)$"")
+    public void i_fill_memory_with(String arg1) throws Throwable {
+        Memory mem = machine.getRam();
+        mem.fill(valueToInt(arg1));
+    }","i_fill_memory_with","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","406","410"
+"266","When","When","
+    @When(""^I enable uninitialised memory read protection$"")","    @When(""^I enable uninitialised memory read protection$"")
+    public void i_enable_uninitialised_memory_read_protection() throws Throwable {
+        enableuninitialisedReadProtection = true;
+    }","i_enable_uninitialised_memory_read_protection","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","412","415"
+"267","When","When","
+    @When(""^I enable uninitialised memory read protection with immediate fail$"")","    @When(""^I enable uninitialised memory read protection with immediate fail$"")
+    public void i_enable_uninitialised_memory_read_protection_with_immediate_fail() throws Throwable {
+        enableuninitialisedReadProtection = true;
+        enableuninitialisedReadProtectionWithFail = true;
+    }","i_enable_uninitialised_memory_read_protection_with_immediate_fail","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","417","421"
+"268","When","When","
+    @When(""^I disable uninitialised memory read protection$"")","    @When(""^I disable uninitialised memory read protection$"")
+    public void i_disable_uninitialised_memory_read_protection() throws Throwable {
+        enableuninitialisedReadProtection = false;
+    }","i_disable_uninitialised_memory_read_protection","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","423","426"
+"269","When","When","
+    @When(""^I reset the uninitialised memory read flag$"")","    @When(""^I reset the uninitialised memory read flag$"")
+    public void i_reset_uninitialised_memory_read_flag() throws Throwable {
+        machine.getRam().resetuninitialisedReadOccured();
+    }","i_reset_uninitialised_memory_read_flag","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","428","431"
+"270","Then","Then","
+    @Then(""^I assert the uninitialised memory read flag is set$"")","    @Then(""^I assert the uninitialised memory read flag is set$"")
+    public void i_assert_the_uninitialised_memory_read_flag_is_set() throws Throwable {
+        assertThat(machine.getRam().isuninitialisedReadOccured(), is(equalTo(true)));
+    }","i_assert_the_uninitialised_memory_read_flag_is_set","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","433","436"
+"271","Then","Then","
+    @Then(""^I assert the uninitialised memory read flag is clear$"")","    @Then(""^I assert the uninitialised memory read flag is clear$"")
+    public void i_assert_the_uninitialised_memory_read_flag_is_clear() throws Throwable {
+        assertThat(machine.getRam().isuninitialisedReadOccured(), is(equalTo(false)));
+    }","i_assert_the_uninitialised_memory_read_flag_is_clear","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","438","441"
+"272","Given","Given","
+    @Given(""^assert on read memory from (.+) to (.+)$"")","    @Given(""^assert on read memory from (.+) to (.+)$"")
+    public void assertOnReadMemory(String arg1 , String arg2) throws Throwable {
+        int start = valueToInt(arg1);
+        int end = valueToInt(arg2);
+        machine.getRam().setAssertOnRead(start,end,true);
+    }","assertOnReadMemory","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","443","448"
+"273","Given","Given","
+    @Given(""^assert on write memory from (.+) to (.+)$"")","    @Given(""^assert on write memory from (.+) to (.+)$"")
+    public void assertOnWriteMemory(String arg1 , String arg2) throws Throwable {
+        int start = valueToInt(arg1);
+        int end = valueToInt(arg2);
+        machine.getRam().setAssertOnWrite(start,end,true);
+    }","assertOnWriteMemory","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","450","455"
+"274","Given","Given","
+    @Given(""^assert on exec memory from (.+) to (.+)$"")","    @Given(""^assert on exec memory from (.+) to (.+)$"")
+    public void assertOnExecMemory(String arg1 , String arg2) throws Throwable {
+        int start = valueToInt(arg1);
+        int end = valueToInt(arg2);
+        machine.getRam().setAssertOnExec(start,end,true);
+    }","assertOnExecMemory","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","457","462"
+"275","Given","Given","
+    @Given(""^I start writing memory at (.+)$"")","    @Given(""^I start writing memory at (.+)$"")
+    public void i_start_writing_memory_at(String arg1) throws Throwable {
+        writingAddress = valueToInt(arg1);
+    }","i_start_writing_memory_at","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","464","467"
+"276","When","When","
+    @When(""^I start comparing memory at (.+)$"")","    @When(""^I start comparing memory at (.+)$"")
+    public void i_start_comparing_memory_at(String arg1) throws Throwable {
+        comparingAddress = valueToInt(arg1);
+    }","i_start_comparing_memory_at","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","469","472"
+"277","Given","Given","
+    @Given(""^I write the following hex bytes$"")","    @Given(""^I write the following hex bytes$"")
+    public void i_write_the_following_hex_bytes(List<String> arg1) throws Throwable {
+        for (String arg : arg1) {
+            String[] values = arg.split("" "");
+            int i;
+            for (i = 0; i < values.length; i++) {
+                if (!values[i].isEmpty()) {
+                    machine.getBus().write(writingAddress++, Integer.parseInt(values[i], 16));
+                }
+            }
+        }
+    }","i_write_the_following_hex_bytes","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","474","485"
+"278","When","When","
+    @When(""^I assert the following hex bytes are the same$"")","    @When(""^I assert the following hex bytes are the same$"")
+    public void i_assert_the_following_hex_bytes_are_the_same(List<String> arg1) throws Throwable {
+        for (String arg : arg1) {
+            String[] values = arg.split("" "");
+            int i;
+            for (i = 0; i < values.length; i++) {
+                if (!values[i].isEmpty()) {
+                    int readValue = machine.getBus().read(comparingAddress, false);
+                    int expectedValue = Integer.parseInt(values[i], 16);
+                    assertThat(""Address is $"" + Integer.toHexString(comparingAddress), readValue, is(equalTo(expectedValue)));
+                    comparingAddress++;
+                }
+            }
+        }
+    }","i_assert_the_following_hex_bytes_are_the_same","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","487","501"
+"279","Given","Given","
+    @Given(""^I write the following bytes$"")","    @Given(""^I write the following bytes$"")
+    public void i_write_the_following_bytes(List<String> arg1) throws Throwable {
+        for (String arg : arg1) {
+            machine.getBus().write(writingAddress++, valueToInt(arg));
+        }
+    }","i_write_the_following_bytes","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","503","508"
+"280","Given","Given","
+    @Given(""^I assert the following bytes are the same$"")","    @Given(""^I assert the following bytes are the same$"")
+    public void i_assert_the_following_bytes_are_the_same(List<String> arg1) throws Throwable {
+        for (String arg : arg1) {
+            int readValue = machine.getBus().read(comparingAddress, false);
+            int expectedValue = valueToInt(arg);
+            assertThat(""Address is $"" + Integer.toHexString(comparingAddress), readValue, is(equalTo(expectedValue)));
+            comparingAddress++;
+        }
+    }","i_assert_the_following_bytes_are_the_same","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","510","518"
+"281","Given","Given","
+    @Given(""^I write memory at (.+) with (.+)$"")","    @Given(""^I write memory at (.+) with (.+)$"")
+    public void i_write_memory_at_with(String arg1, String arg2) throws Throwable {
+        machine.getBus().write(valueToInt(arg1), valueToInt(arg2));
+    }","i_write_memory_at_with","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","520","523"
+"282","Given","Given","
+    @Given(""^I push a (.+) byte to the stack$"")","    @Given(""^I push a (.+) byte to the stack$"")
+    public void i_push_byte_to_the_stack(String arg1) throws Throwable {
+        machine.getCpu().stackPush(valueToInt(arg1));
+    }","i_push_byte_to_the_stack","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","525","528"
+"283","Given","Given","
+    @Given(""^I setup a (.+) byte stack slide$"")","    @Given(""^I setup a (.+) byte stack slide$"")
+    public void i_setup_a_byte_stack_slide(String arg1) throws Throwable {
+        int i;
+        for (i = 0; i < valueToInt(arg1); i++) {
+            machine.getCpu().stackPush(0);
+        }
+    }","i_setup_a_byte_stack_slide","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","530","536"
+"284","Given","Given","
+    @Given(""^That does fail on BRK$"")","    @Given(""^That does fail on BRK$"")
+    public void that_does_fail_on_brk() throws Throwable {
+        machine.getCpu().setFailOnBreak();
+    }","that_does_fail_on_brk","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","538","541"
+"285","Given","Given","
+    @Given(""^That does exit on BRK$"")","    @Given(""^That does exit on BRK$"")
+    public void that_does_exit_on_brk() throws Throwable {
+        machine.getCpu().setExitOnBreak();
+    }","that_does_exit_on_brk","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","543","546"
+"286","Given","Given","
+    @Given(""^I enable trace$"")","    @Given(""^I enable trace$"")
+    public void i_enable_trace() throws Throwable {
+        traceOveride = true;
+        indentTrace = false;
+        lastStackValue = -1;
+    }","i_enable_trace","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","548","553"
+"287","Given","Given","
+    @Given(""^I enable trace with indent$"")","    @Given(""^I enable trace with indent$"")
+    public void i_enable_trace_with_indent() throws Throwable {
+        traceOveride = true;
+        indentTrace = true;
+        lastStackValue = -1;
+    }","i_enable_trace_with_indent","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","555","560"
+"288","Given","Given","
+    @Given(""^I disable trace$"")","    @Given(""^I disable trace$"")
+    public void i_disable_trace() throws Throwable {
+        traceOveride = false;
+        indentTrace = false;
+        lastStackValue = -1;
+    }","i_disable_trace","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","562","567"
+"289","Given","Given","
+    @Given(""^ignore address (.+) to (.+) for trace$"")","    @Given(""^ignore address (.+) to (.+) for trace$"")
+    public void ignoreAddressForTrace(String addressStart, String addressEnd) throws Throwable {
+        for (int address = valueToInt(addressStart) ; address < valueToInt(addressEnd) ; address++) {
+            ignoreTraceForAddress.add(address);
+        }
+    }","ignoreAddressForTrace","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","569","574"
+"290","When","When","
+    @When(""^I execute the procedure at (.+) for no more than (.+) instructions until PC = (.+)$"")","    @When(""^I execute the procedure at (.+) for no more than (.+) instructions until PC = (.+)$"")
+    public void i_execute_the_procedure_at_for_no_more_than_instructions_until_pc(String arg1, String arg2, String arg3) throws Throwable {
+        machine.getCpu().setStackPointer(0xff);
+        executeProcedureAtForNoMoreThanInstructionsUntilPC(arg1, arg2, arg3);
+    }","i_execute_the_procedure_at_for_no_more_than_instructions_until_pc","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1353","1357"
+"291","When","When","
+    @When(""^I execute the procedure at (.+) for no more than (.+) instructions$"")","    @When(""^I execute the procedure at (.+) for no more than (.+) instructions$"")
+    public void i_execute_the_procedure_at_for_no_more_than_instructions(String arg1, String arg2) throws Throwable {
+        machine.getCpu().setStackPointer(0xff);
+        executeProcedureAtForNoMoreThanInstructionsUntilPC(arg1, arg2, """");
+    }","i_execute_the_procedure_at_for_no_more_than_instructions","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1359","1363"
+"292","When","When","
+    @When(""^I continue executing the procedure for no more than (.+) instructions$"")","    @When(""^I continue executing the procedure for no more than (.+) instructions$"")
+    public void i_continue_executing_the_procedure_at_for_no_more_than_instructions(String arg1) throws Throwable {
+        executeProcedureAtForNoMoreThanInstructionsUntilPC("""", arg1, """");
+    }","i_continue_executing_the_procedure_at_for_no_more_than_instructions","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1365","1368"
+"293","When","When","
+    @When(""^I continue executing the procedure for no more than (.+) instructions until PC = (.+)$"")","    @When(""^I continue executing the procedure for no more than (.+) instructions until PC = (.+)$"")
+    public void i_continue_executing_the_procedure_at_for_no_more_than_instructions_until_pc(String arg1, String arg2) throws Throwable {
+        executeProcedureAtForNoMoreThanInstructionsUntilPC("""", arg1, arg2);
+    }","i_continue_executing_the_procedure_at_for_no_more_than_instructions_until_pc","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1370","1373"
+"294","When","When","
+    @When(""^I execute the procedure at (.+) until return$"")","    @When(""^I execute the procedure at (.+) until return$"")
+    public void i_execute_the_procedure_at(String arg1) throws Throwable {
+        machine.getCpu().setStackPointer(0xff);
+        executeProcedureAtForNoMoreThanInstructionsUntilPC(arg1, """", """");
+    }","i_execute_the_procedure_at","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1375","1379"
+"295","When","When","
+    @When(""^I execute the indirect procedure at (.+) until return$"")","    @When(""^I execute the indirect procedure at (.+) until return$"")
+    public void i_execute_the_indirect_procedure_at(String arg1) throws Throwable {
+        machine.getCpu().setStackPointer(0xff);
+        int addr = valueToInt(arg1);
+        int code = machine.getBus().read(addr) | (machine.getBus().read(addr + 1) << 8);
+        executeProcedureAtForNoMoreThanInstructionsUntilPC(Integer.toString(code), """", """");
+    }","i_execute_the_indirect_procedure_at","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1381","1387"
+"296","When","When","
+    @When(""^I execute the indirect procedure at (.+) until return or until PC = (.+)$"")","    @When(""^I execute the indirect procedure at (.+) until return or until PC = (.+)$"")
+    public void i_execute_the_indirect_procedure_at_until_pc(String arg1 , String arg2) throws Throwable {
+        machine.getCpu().setStackPointer(0xff);
+        int addr = valueToInt(arg1);
+        int code = machine.getBus().read(addr) | (machine.getBus().read(addr + 1) << 8);
+        executeProcedureAtForNoMoreThanInstructionsUntilPC(Integer.toString(code), """", arg2);
+    }","i_execute_the_indirect_procedure_at_until_pc","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1389","1395"
+"297","When","When","
+    @When(""^I continue executing the procedure until return$"")","    @When(""^I continue executing the procedure until return$"")
+    public void i_continue_executing_the_procedure_at_until_return() throws Throwable {
+        executeProcedureAtForNoMoreThanInstructionsUntilPC("""", """", """");
+    }","i_continue_executing_the_procedure_at_until_return","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1397","1400"
+"298","When","When","
+    @When(""^I continue executing the procedure until return or until PC = (.+)$"")","    @When(""^I continue executing the procedure until return or until PC = (.+)$"")
+    public void i_continue_executing_the_procedure_at_until_return_instructions_until_pc(String arg2) throws Throwable {
+        executeProcedureAtForNoMoreThanInstructionsUntilPC("""", """", arg2);
+    }","i_continue_executing_the_procedure_at_until_return_instructions_until_pc","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1402","1405"
+"299","When","When","
+    @When(""^Until (.+) = (.+) execute from (.+)$"")","    @When(""^Until (.+) = (.+) execute from (.+)$"")
+    public void until_equals_execute_from(String arg1, String arg2, String arg3) throws Throwable {
+        machine.getCpu().setStackPointer(0xff);
+        executeProcedureAtUntilMemEquals(arg3, arg1, arg2);
+    }","until_equals_execute_from","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1407","1411"
+"300","When","When","
+    @When(""^I continue executing until (.+) = (.+)$"")","    @When(""^I continue executing until (.+) = (.+)$"")
+    public void i_continue_executing_until(String arg1, String arg2) throws Throwable {
+        executeProcedureAtUntilMemEquals("""", arg1, arg2);
+    }","i_continue_executing_until","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1413","1416"
+"301","Then","Then","
+    @Then(""^I expect to see (.+) equal (.+)$"")","    @Then(""^I expect to see (.+) equal (.+)$"")
+    public void i_expect_to_see_equal(String arg1, String arg2) throws Throwable {
+        assertThat(machine.getBus().read(valueToInt(arg1), false), is(equalTo(valueToInt(arg2))));
+    }","i_expect_to_see_equal","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1418","1421"
+"302","Then","Then","
+    @Then(""^I expect to see (.+) less than (.+)$"")","    @Then(""^I expect to see (.+) less than (.+)$"")
+    public void i_expect_to_see_less_than(String arg1, String arg2) throws Throwable {
+        assertThat(machine.getBus().read(valueToInt(arg1), false), is(lessThan(valueToInt(arg2))));
+    }","i_expect_to_see_less_than","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1423","1426"
+"303","Then","Then","
+    @Then(""^I expect to see (.+) greater than (.+)$"")","    @Then(""^I expect to see (.+) greater than (.+)$"")
+    public void i_expect_to_see_greater_than(String arg1, String arg2) throws Throwable {
+        assertThat(machine.getBus().read(valueToInt(arg1), false), is(greaterThan(valueToInt(arg2))));
+    }","i_expect_to_see_greater_than","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1428","1431"
+"304","Then","Then","
+    @Then(""^I expect to see (.+) contain (.+)$"")","    @Then(""^I expect to see (.+) contain (.+)$"")
+    public void i_expect_to_see_contain(String arg1, String arg2) throws Throwable {
+        assertThat(machine.getBus().read(valueToInt(arg1), false) & valueToInt(arg2), is(equalTo(valueToInt(arg2))));
+    }","i_expect_to_see_contain","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1433","1436"
+"305","Then","Then","
+    @Then(""^I expect to see (.+) exclude (.+)$"")","    @Then(""^I expect to see (.+) exclude (.+)$"")
+    public void i_expect_to_see_exclude(String arg1, String arg2) throws Throwable {
+        assertThat(machine.getBus().read(valueToInt(arg1), false) & valueToInt(arg2), is(equalTo(0)));
+    }","i_expect_to_see_exclude","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1438","1441"
+"306","Then","Then","
+    @Then(""^I expect register (.+) equal (.+)$"")","    @Then(""^I expect register (.+) equal (.+)$"")
+    public void i_expect_register_equal(String arg1, String arg2) throws Throwable {
+        int regValue = 0;
+
+        regValue = getRegValue(arg1);
+        assertThat(regValue, is(equalTo(valueToInt(arg2))));
+    }","i_expect_register_equal","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1461","1467"
+"307","Then","Then","
+    @Then(""^I expect register (.+) to be less than (.+)$"")","    @Then(""^I expect register (.+) to be less than (.+)$"")
+    public void i_expect_register_to_be_less_than(String arg1, String arg2) throws Throwable {
+        int regValue = 0;
+
+        regValue = getRegValue(arg1);
+        assertThat(regValue, is(lessThan(valueToInt(arg2))));
+    }","i_expect_register_to_be_less_than","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1469","1475"
+"308","Then","Then","
+    @Then(""^I expect register (.+) to be greater than (.+)$"")","    @Then(""^I expect register (.+) to be greater than (.+)$"")
+    public void i_expect_register_to_be_greater_than(String arg1, String arg2) throws Throwable {
+        int regValue = 0;
+
+        regValue = getRegValue(arg1);
+        assertThat(regValue, is(greaterThan(valueToInt(arg2))));
+    }","i_expect_register_to_be_greater_than","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1477","1483"
+"309","Then","Then","
+    @Then(""^I expect register (.+) contain (.+)$"")","    @Then(""^I expect register (.+) contain (.+)$"")
+    public void i_expect_register_contain(String arg1, String arg2) throws Throwable {
+        int regValue = 0;
+
+        regValue = getRegValue(arg1);
+        assertThat(regValue & valueToInt(arg2), is(equalTo(valueToInt(arg2))));
+    }","i_expect_register_contain","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1485","1491"
+"310","Then","Then","
+    @Then(""^I expect register (.+) exclude (.+)$"")","    @Then(""^I expect register (.+) exclude (.+)$"")
+    public void i_expect_register_exclude(String arg1, String arg2) throws Throwable {
+        int regValue = 0;
+
+        regValue = getRegValue(arg1);
+        assertThat(regValue & valueToInt(arg2), is(equalTo(0)));
+    }","i_expect_register_exclude","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1493","1499"
+"311","When","When","
+    @When(""^I set register (.+) to (.+)$"")","    @When(""^I set register (.+) to (.+)$"")
+    public void i_set_register_to(String arg1, String arg2) throws Throwable {
+        if (arg1.equalsIgnoreCase(""a"")) {
+            machine.getCpu().setAccumulator(valueToInt(arg2));
+        } else if (arg1.equalsIgnoreCase(""x"")) {
+            machine.getCpu().setXRegister(valueToInt(arg2));
+        } else if (arg1.equalsIgnoreCase(""y"")) {
+            machine.getCpu().setYRegister(valueToInt(arg2));
+        } else if (arg1.equalsIgnoreCase(""st"")) {
+            machine.getCpu().setProcessorStatus(valueToInt(arg2));
+        } else {
+            throw new Exception(""Unknown register "" + arg1);
+        }
+    }","i_set_register_to","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1501","1514"
+"312","Given","Given","    @Given(""^I create file \\""(.*?)\\"" with$"")","    public void i_create_file_with(String arg1, String arg2) throws Throwable {
+        arg1 = PropertiesResolution.resolveInput(scenario , arg1);
+        arg2 = PropertiesResolution.resolveInput(scenario , arg2);
+        BufferedWriter out = new BufferedWriter(new FileWriter(arg1));
+        out.write(arg2);
+        out.close();
+    }
+
+    @Given(""^I run the command line: (.*)$"")
+    public void i_run_the_command_line(String arg1) throws Throwable {","i_create_file_with","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1516","1524"
+"313","Given","Given","
+    @Given(""^I run the command line: (.*)$"")","    @Given(""^I run the command line: (.*)$"")
+    public void i_run_the_command_line(String arg1) throws Throwable {
+        checkScenario();
+        String returnString = runProcessWithOutput(arg1 , true);
+        scenario.write(returnString);
+    }","i_run_the_command_line","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1526","1531"
+"314","Given","Given","
+    @Given(""^I run the command line ignoring return code: (.*)$"")","    @Given(""^I run the command line ignoring return code: (.*)$"")
+    public void i_run_the_command_line_ignore(String arg1) throws Throwable {
+        checkScenario();
+        String returnString = runProcessWithOutput(arg1 , false);
+        scenario.write(returnString);
+    }","i_run_the_command_line_ignore","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1533","1538"
+"315","Given","Given","
+    @Given(""^I load prg \\""(.*?)\\""$"")","    @Given(""^I load prg \\""(.*?)\\""$"")
+    public void i_load_prg(String arg1) throws Throwable {
+        FileInputStream in = null;
+        in = new FileInputStream(arg1);
+        int addr = in.read() + (in.read() * 256);
+        int c;
+        while ((c = in.read()) != -1) {
+            machine.getBus().write(addr++, c);
+        }
+        in.close();
+    }","i_load_prg","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1586","1596"
+"316","Given","Given","
+    @Given(""^I load crt \\""(.*?)\\""$"")","    @Given(""^I load crt \\""(.*?)\\""$"")
+    public void i_load_crt(String arg1) throws Throwable {
+        FileInputStream in = null;
+        in = new FileInputStream(arg1);
+        in.skip(0x14);
+        int version = (in.read() * 256) + in.read();
+        int type = (in.read() * 256) + in.read();
+        int exrom = in.read();
+        int game = in.read();
+        in.skip(0x06);  // Unused
+        in.skip(0x20);  // Name
+
+        machine.getBus().addCRTInfo(type , exrom , game);
+
+        int c;
+        while ((c = in.read()) != -1) {
+            in.skip(0x03);
+            in.skip(0x02);
+            int chipLength = (in.read() * 256) + in.read();
+            int chipType = (in.read() * 256) + in.read();
+            int chipBank = (in.read() * 256) + in.read();
+            int chipAddress = (in.read() * 256) + in.read();
+            int chipSize = (in.read() * 256) + in.read();
+            Device chip = new Device(chipAddress , chipAddress + chipSize - 1 , ""CRTChip "" + chipBank + "":$"" + Integer.toHexString(chipAddress)) {
+                int chipData[] = new int[chipSize];
+                @Override
+                public void write(int address, int data) throws MemoryAccessException {
+                    chipData[address] = data;
+                }
+
+                @Override
+                public int read(int address, boolean logRead) throws MemoryAccessException {
+                    return chipData[address];
+                }
+
+                @Override
+                public String toString() {
+                    return null;
+                }
+            };
+            int addr = 0;
+            while (addr < chipSize) {
+                chip.write(addr,in.read());
+                addr++;
+            }
+            machine.getBus().addCRTChip(chip,chipBank);
+        }
+        in.close();
+    }","i_load_crt","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1598","1646"
+"317","Given","Given","
+    @Given(""^I load bin \\""(.*?)\\"" at (.+)$"")","    @Given(""^I load bin \\""(.*?)\\"" at (.+)$"")
+    public void i_load_bin_at(String arg1, String arg2) throws Throwable {
+        FileInputStream in = null;
+        in = new FileInputStream(arg1);
+        int addr = valueToInt(arg2);
+        int c;
+        while ((c = in.read()) != -1) {
+            machine.getBus().write(addr++, c);
+        }
+        in.close();
+    }","i_load_bin_at","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1648","1658"
+"318","Given","Given","
+    @Given(""^I load labels \\""(.*?)\\""$"")","    @Given(""^I load labels \\""(.*?)\\""$"")
+    public void i_load_labels(String arg1) throws Throwable {
+        loadLabels(arg1);
+    }","i_load_labels","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1660","1663"
+"319","When","When","
+    @When(""^I hex dump memory between (.+) and (.+)$"")","    @When(""^I hex dump memory between (.+) and (.+)$"")
+    public void i_hex_dump_memory_between_$c_and_$c(String start, String end) throws Throwable {
+        start = PropertiesResolution.resolveInput(scenario, start);
+        end = PropertiesResolution.resolveInput(scenario, end);
+        checkScenario();
+        int addrStart = valueToInt(start);
+        int addrEnd = valueToInt(end);
+        int cr = 0;
+        String hexOutput = """";
+        String section = """";
+        while (addrStart < addrEnd) {
+            if (cr == 0) {
+                hexOutput += String.format(""%2s:"", Integer.toHexString(addrStart).replace(' ', '0'));
+            }
+
+            if (cr == 8) {
+                hexOutput += "" "";
+            }
+
+            int theByte = machine.getBus().read(addrStart, false);
+            String hex = String.format(""%2s"", Integer.toHexString(theByte)).replace(' ', '0');
+
+            if (CharUtils.isAsciiPrintable((char) theByte)) {
+                section += (char) theByte;
+            } else {
+                section += '.';
+            }
+
+            hexOutput += "" "" + hex;
+            cr += 1;
+            if (cr >= 16) {
+                hexOutput += "" : "" + section;
+                hexOutput += ""\\n"";
+                cr = 0;
+                section = """";
+            }
+
+            addrStart += 1;
+        }
+
+        if (!section.isEmpty()) {
+            hexOutput += "" : "" + section;
+        }
+
+        System.setProperty(""test.BDD6502.lastHexDump"", hexOutput);
+        scenario.write(hexOutput);
+//		System.out.print(hexOutput);
+    }","i_hex_dump_memory_between_$c_and_$c","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1702","1749"
+"320","Then","Then","
+    @Then(""^I expect memory (.+) to equal memory (.+)$"")","    @Then(""^I expect memory (.+) to equal memory (.+)$"")
+    public void i_expect_to_see_memory_equal_memory(String arg1, String arg2) throws Throwable {
+        assertThat(machine.getBus().read(valueToInt(arg1), false), is(equalTo(machine.getBus().read(valueToInt(arg2)))));
+    }","i_expect_to_see_memory_equal_memory","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1751","1754"
+"321","Then","Then","
+    @Then(""^I expect memory (.+) to contain memory (.+)$"")","    @Then(""^I expect memory (.+) to contain memory (.+)$"")
+    public void i_expect_to_see_memory_contain_memory(String arg1, String arg2) throws Throwable {
+        assertThat(machine.getBus().read(valueToInt(arg1), false) & machine.getBus().read(valueToInt(arg2), false), is(equalTo(machine.getBus().read(valueToInt(arg2), false))));
+    }","i_expect_to_see_memory_contain_memory","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1756","1759"
+"322","Then","Then","
+    @Then(""^I expect memory (.+) to exclude memory (.+)$"")","    @Then(""^I expect memory (.+) to exclude memory (.+)$"")
+    public void i_expect_to_see_memory_exclude_memory(String arg1, String arg2) throws Throwable {
+        assertThat(machine.getBus().read(valueToInt(arg1), false) & machine.getBus().read(valueToInt(arg2), false), is(equalTo(0)));
+    }","i_expect_to_see_memory_exclude_memory","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1761","1764"
+"323","Given","Given","
+    @Given(""^I set label (.+) equal to (.+)$"")","    @Given(""^I set label (.+) equal to (.+)$"")
+    public void iSetLabelFooEqualTo(String arg1, String arg2) throws Throwable {
+        int val = valueToInt(arg2);
+        String sval = Integer.toString(val);
+        labelMap.put(arg1, sval);
+        reverseLabelMap.put(new Integer(sval), arg1);
+    }","iSetLabelFooEqualTo","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1766","1772"
+"324","Then","Then","
+    @Then(""^Joystick (\\\\d+) is (NONE|U|D|L|R|UL|UR|DL|DR|FIRE|UFIRE|ULFIRE|URFIRE|DFIRE|DLFIRE|DRFIRE|LFIRE|RFIRE)$"")","    @Then(""^Joystick (\\\\d+) is (NONE|U|D|L|R|UL|UR|DL|DR|FIRE|UFIRE|ULFIRE|URFIRE|DFIRE|DLFIRE|DRFIRE|LFIRE|RFIRE)$"")
+    public void joystick_X_is_DIR(int arg1, String arg2) throws Throwable {
+        assertThat(arg1, is(lessThan(3)));
+        assertThat(arg1, is(greaterThan(0)));
+        int destMem = 0xDC00;
+        if (arg1 == 1) {
+            destMem = 0xDC01;
+        }
+        if (""NONE"".equals(arg2)) {
+            machine.getBus().write(destMem, 255);
+        } else if (""U"".equals(arg2)) {
+            machine.getBus().write(destMem, 254);
+        } else if (""D"".equals(arg2)) {
+            machine.getBus().write(destMem, 253);
+        } else if (""L"".equals(arg2)) {
+            machine.getBus().write(destMem, 251);
+        } else if (""R"".equals(arg2)) {
+            machine.getBus().write(destMem, 247);
+        } else if (""UL"".equals(arg2)) {
+            machine.getBus().write(destMem, 250);
+        } else if (""UR"".equals(arg2)) {
+            machine.getBus().write(destMem, 246);
+        } else if (""DL"".equals(arg2)) {
+            machine.getBus().write(destMem, 249);
+        } else if (""DR"".equals(arg2)) {
+            machine.getBus().write(destMem, 245);
+        }
+
+        if (""FIRE"".equals(arg2)) {
+            machine.getBus().write(destMem, 239);
+        } else if (""UFIRE"".equals(arg2)) {
+            machine.getBus().write(destMem, 238);
+        } else if (""DFIRE"".equals(arg2)) {
+            machine.getBus().write(destMem, 237);
+        } else if (""LFIRE"".equals(arg2)) {
+            machine.getBus().write(destMem, 235);
+        } else if (""RFIRE"".equals(arg2)) {
+            machine.getBus().write(destMem, 231);
+        } else if (""ULFIRE"".equals(arg2)) {
+            machine.getBus().write(destMem, 234);
+        } else if (""URFIRE"".equals(arg2)) {
+            machine.getBus().write(destMem, 230);
+        } else if (""DLFIRE"".equals(arg2)) {
+            machine.getBus().write(destMem, 233);
+        } else if (""DRFIRE"".equals(arg2)) {
+            machine.getBus().write(destMem, 229);
+        }
+    }","joystick_X_is_DIR","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1774","1821"
+"325","When","When","
+    @When(""^I reset the cycle count$"")","    @When(""^I reset the cycle count$"")
+    public void iResetTheCycleCount() throws Throwable {
+        machine.getCpu().resetClockCycles();
+    }","iResetTheCycleCount","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1823","1826"
+"326","Then","Then","
+    @Then(""^I expect the cycle count to be no more than (.+) cycles$"")","    @Then(""^I expect the cycle count to be no more than (.+) cycles$"")
+    public void iExpectTheCycleCountToBeNoMoreThanCycles(String arg0) throws Throwable {
+        int iarg0 = valueToInt(arg0);
+        scenario.write(String.format(""Checking cycles %d with %s delta %d percent %f%%\\n"", machine.getCpu().getClockCycles(), arg0, machine.getCpu().getClockCycles() - iarg0, 100.0f * machine.getCpu().getClockCycles() / iarg0));
+        assertThat(machine.getCpu().getClockCycles(), is(lessThanOrEqualTo(iarg0)));
+    }","iExpectTheCycleCountToBeNoMoreThanCycles","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1828","1833"
+"327","Then","Then","
+    @Then(""^assert that \\""([^\\""]*)\\"" is true$"")","    @Then(""^assert that \\""([^\\""]*)\\"" is true$"")
+    public void assert_that_true(String arg1) throws Throwable {
+        assertThat(valueToInt(arg1), is(equalTo(1)));
+    }","assert_that_true","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1835","1838"
+"328","Then","Then","
+    @Then(""^assert that \\""([^\\""]*)\\"" is false$"")","    @Then(""^assert that \\""([^\\""]*)\\"" is false$"")
+    public void assert_that_false(String arg1) throws Throwable {
+        assertThat(valueToInt(arg1), is(equalTo(0)));
+    }","assert_that_false","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1840","1843"
+"329","Given","Given","
+    @Given(""^I enable trace (byte|word) at (.+)$"")","    @Given(""^I enable trace (byte|word) at (.+)$"")
+    public void iEnableTraceByte_Word_atMem(String mode, String location) throws Throwable {
+        int address = valueToInt(location);
+        int currentValue = 0;
+        if (mode.equals(""byte"")) {
+            currentValue = machine.getRam().read(address, false);
+            traceMapByte.put(address, currentValue);
+            scenario.write(""initial value of trace "" + location + "" = "" + currentValue);
+        } else if (mode.equals(""word"")) {
+            currentValue = machine.getRam().read(address, false) + (256 * machine.getRam().read(address + 1, false));
+
+            traceMapWord.put(address, currentValue);
+            scenario.write(""initial value of trace "" + location + "" = "" + String.format(""$%04X"", currentValue));
+        }
+
+    }","iEnableTraceByte_Word_atMem","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1845","1860"
+"330","Given","Given","
+    @Given(""^I disable trace (byte|word) at (.+)$"")","    @Given(""^I disable trace (byte|word) at (.+)$"")
+    public void iDisableTraceByte_Word_atMem(String mode, String location) throws Throwable {
+        int address = valueToInt(location);
+        if (mode.equals(""byte"")) {
+            traceMapByte.remove(address);
+        } else if (mode.equals(""word"")) {
+            traceMapWord.remove(address);
+        }
+    }","iDisableTraceByte_Word_atMem","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1862","1870"
+"331","Then","Then","
+    @Then(""^I compare memory range (.+)-(.+) to (.+)$"")","    @Then(""^I compare memory range (.+)-(.+) to (.+)$"")
+    public void iCompareMemoryRangeTo(String start, String end, String other) throws Throwable {
+        int startAddr = valueToInt(start);
+        int endAddr = valueToInt(end);
+        int compareAddr = valueToInt(other);
+        Memory ram = machine.getRam();
+        for (int addr = startAddr; addr <= endAddr; addr++, compareAddr++) {
+            assertThat(ram.read(addr, false), is(equalTo(ram.read(compareAddr, false))));
+        }
+    }","iCompareMemoryRangeTo","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1872","1881"
+"332","Given","Given","
+    @Given(""^I install PrintIODevice at (.+)$"")","    @Given(""^I install PrintIODevice at (.+)$"")
+    public void iInstallPrintIODeviceAt(String location) throws Throwable {
+        int startAddr = valueToInt(location);
+        machine.getBus().addDevice(new PrintIODevice(startAddr, startAddr + 0xFF, ""IOPrint"", scenario));
+    }","iInstallPrintIODeviceAt","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1883","1887"
+"333","Then","Then","
+    @Then(""^I expect IODevice buffer to equal \\""(.+)\\""$"")","    @Then(""^I expect IODevice buffer to equal \\""(.+)\\""$"")
+    public void iExpectIODeviceBufferToEqual(String value) throws Throwable {
+        SortedSet<Device> devices = machine.getBus().getDevices();
+        assertThat(devices.isEmpty(), is(equalTo(false)));
+        Iterator<Device> it = devices.iterator();
+        boolean found = false;
+        while (it.hasNext()) {
+            Device d = it.next();
+            if (d.getName() == ""IOPrint"") {
+                found = true;
+                String buffer = d.toString();
+                assertThat(value, is(equalTo(buffer)));
+                break;
+            }
+        }
+        if (found == false) {
+            scenario.write(""Unable to find IOPrint device"");
+            assertThat(0, is(not(1))); // force a fail
+        }
+
+    }","iExpectIODeviceBufferToEqual","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1889","1909"
+"334","When","When","
+    @When(""^property \\""([^\\""]*)\\"" is set to string \\""([^\\""]*)\\""$"")","    @When(""^property \\""([^\\""]*)\\"" is set to string \\""([^\\""]*)\\""$"")
+    public void property_is_set_to(String arg1, String arg2) throws Throwable {
+        arg1 = PropertiesResolution.resolveInput(scenario, arg1);
+        arg2 = PropertiesResolution.resolveInput(scenario, arg2);
+
+        System.setProperty(arg1, arg2);
+        devicesUpdateProperties();
+    }","property_is_set_to","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1911","1918"
+"335","Then","Then","
+    @Then(""^property \\""([^\\""]*)\\"" must contain string \\""([^\\""]*)\\""$"")","    @Then(""^property \\""([^\\""]*)\\"" must contain string \\""([^\\""]*)\\""$"")
+    public void property_must_contain(String arg1, String arg2) throws Throwable {
+        arg1 = PropertiesResolution.resolveInput(scenario, arg1);
+        arg2 = PropertiesResolution.resolveInput(scenario, arg2);
+
+        assertThat(System.getProperty(arg1), containsString(arg2));
+    }","property_must_contain","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1926","1932"
+"336","Then","Then","
+    @Then(""^property \\""([^\\""]*)\\"" must contain string ignoring whitespace \\""([^\\""]*)\\""$"")","    @Then(""^property \\""([^\\""]*)\\"" must contain string ignoring whitespace \\""([^\\""]*)\\""$"")
+    public void property_must_contain_ignoring_whitespace(String arg1, String arg2) throws Throwable {
+        arg1 = PropertiesResolution.resolveInput(scenario, arg1);
+        arg2 = PropertiesResolution.resolveInput(scenario, arg2);
+
+        assertThat(System.getProperty(arg1).replaceAll(""\\\\s+"", """"), containsString(arg2.replaceAll(""\\\\s+"", """")));
+    }","property_must_contain_ignoring_whitespace","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1934","1940"
+"337","Given","Given","
+    @Given(""^a new video display$"")","    @Given(""^a new video display$"")
+    public void aNewVideoDisplay() throws IOException {
+        if (displayBombJack != null) {
+            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));
+        }
+        displayBombJack = new DisplayBombJack();
+        devices.add(displayBombJack);
+    }","aNewVideoDisplay","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1942","1949"
+"338","Given","Given","
+    @Given(""^set the video display to RGB colour (\\\\d+) (\\\\d+) (\\\\d+)$"")","    @Given(""^set the video display to RGB colour (\\\\d+) (\\\\d+) (\\\\d+)$"")
+    public void set_the_video_display_to_RGB_colour(int r, int g, int b) throws Throwable {
+        displayBombJack.setRGBColour(r,g,b);
+    }","set_the_video_display_to_RGB_colour","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1951","1954"
+"339","Given","Given","
+    @Given(""^set the video display with (\\\\d+) palette banks$"")","    @Given(""^set the video display with (\\\\d+) palette banks$"")
+    public void set_the_video_display_with_palette_banks(int numBanks) throws Throwable {
+        displayBombJack.setPaletteBanks(numBanks);
+    }","set_the_video_display_with_palette_banks","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1956","1959"
+"340","Given","Given","
+
+    @Given(""^a new C64 video display$"")","
+    @Given(""^a new C64 video display$"")
+    public void aNewC64VideoDisplay() throws IOException {
+        if (displayC64 != null) {
+            displayC64.getWindow().dispatchEvent(new WindowEvent(displayC64.getWindow(), WindowEvent.WINDOW_CLOSING));
+        }
+        displayC64 = new DisplayC64();
+    }","aNewC64VideoDisplay","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1962","1968"
+"341","Given","Given","
+    @Given(""^a new video display with 16 colours$"")","    @Given(""^a new video display with 16 colours$"")
+    public void aNewVideoDisplay16Colours() throws IOException {
+        if (displayBombJack != null) {
+            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));
+        }
+        displayBombJack = new DisplayBombJack();
+        displayBombJack.make16Colours();
+        devices.add(displayBombJack);
+    }","aNewVideoDisplay16Colours","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1970","1978"
+"342","Given","Given","
+    @Given(""^a new video display with overscan and 16 colours$"")","    @Given(""^a new video display with overscan and 16 colours$"")
+    public void aNewVideoOverscanDisplay16Colours() throws IOException {
+        if (displayBombJack != null) {
+            displayBombJack.getWindow().dispatchEvent(new WindowEvent(displayBombJack.getWindow(), WindowEvent.WINDOW_CLOSING));
+        }
+        displayBombJack = new DisplayBombJack();
+        displayBombJack.setWithOverscan(true);
+        displayBombJack.make16Colours();
+        devices.add(displayBombJack);
+    }","aNewVideoOverscanDisplay16Colours","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1980","1989"
+"343","Given","Given","
+    @Given(""^enable video display bus debug output$"")","    @Given(""^enable video display bus debug output$"")
+    public void enableVideoBusDebug() throws IOException {
+        displayBombJack.enableDebugData();
+    }","enableVideoBusDebug","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1991","1994"
+"344","Given","Given","
+    @Given(""^enable user port bus debug output$"")","    @Given(""^enable user port bus debug output$"")
+    public void enableUserPortBusDebug() throws IOException {
+        userPort24BitAddress.enableDebugData();
+    }","enableUserPortBusDebug","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","1996","1999"
+"345","Given","Given","
+    @Given(""^a new audio expansion$"")","    @Given(""^a new audio expansion$"")
+    public void aNewAudioExpansion() throws IOException {
+        if (audioExpansion != null) {
+            audioExpansion.close();
+        }
+        audioExpansion = new AudioExpansion();
+        audioExpansion.start();
+        devices.add(audioExpansion);
+    }","aNewAudioExpansion","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2001","2009"
+"346","Given","Given","    @Given(""^audio mix (.*)$"")","    public void audioMix(int mix) throws IOException {
+        audioExpansion.setMix(mix);
+    }
+
+        APUData apuData;
+    @Given(""^enable APU mode$"")
+    public void enableAPUMode() throws IOException {","audioMix","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2019","2022"
+"347","Given","Given","    @Given(""^enable APU mode$"")","    public void enableAPUMode() throws IOException {
+        apuData = new APUData();
+        devices.add(apuData);
+        userPort24BitAddress.setEnableAPU(displayBombJack , apuData);
+    }
+
+    @Given(""^APU clock divider (\\\\d+)$"")
+    public void apu_clock_divider(int divider) throws Throwable {","enableAPUMode","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2025","2030"
+"348","Given","Given","
+    @Given(""^APU clock divider (\\\\d+)$"")","    @Given(""^APU clock divider (\\\\d+)$"")
+    public void apu_clock_divider(int divider) throws Throwable {
+        userPort24BitAddress.setSetAPUClockDivider(divider);
+    }","apu_clock_divider","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2032","2035"
+"349","Given","Given","
+    @Given(""^APU memory clock divider (\\\\d+)$"")","    @Given(""^APU memory clock divider (\\\\d+)$"")
+    public void apu_memory_clock_divider(int divider) throws Throwable {
+        userPort24BitAddress.setSetAPUMemoryClockDivider(divider);
+    }","apu_memory_clock_divider","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2037","2040"
+"350","Given","Given","
+    @Given(""^show video window$"")","    @Given(""^show video window$"")
+    public void showVideoWindow() {
+        displayBombJack.InitWindow();
+
+        if (displayC64 != null && displayC64.getWindow() != null) {
+            displayBombJack.getWindow().move(displayC64.getWindow().getWidth() , 0);
+        }
+    }","showVideoWindow","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2042","2049"
+"351","Given","Given","
+    @Given(""^show C64 video window$"")","    @Given(""^show C64 video window$"")
+    public void showC64VideoWindow() {
+        displayC64.InitWindow();
+    }","showC64VideoWindow","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2051","2054"
+"352","Given","Given","
+    @Given(""^render a video display frame$"")","    @Given(""^render a video display frame$"")
+    public void renderAVideoDisplayFrame() {
+        displayBombJack.calculateAFrame();
+        displayBombJack.RepaintWindow();
+    }","renderAVideoDisplayFrame","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2056","2060"
+"353","Given","Given","
+    @Given(""^render a C64 video display frame$"")","    @Given(""^render a C64 video display frame$"")
+    public void renderAC64VideoDisplayFrame() {
+        displayC64.calculateAFrame();
+        displayC64.RepaintWindow();
+    }","renderAC64VideoDisplayFrame","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2062","2066"
+"354","Given","Given","
+    @Given(""^render (.*) video display frames$"")","    @Given(""^render (.*) video display frames$"")
+    public void renderVideoDisplayFrames(Integer numFrames) {
+        while (numFrames-- > 0) {
+            displayBombJack.calculateAFrame();
+            displayBombJack.RepaintWindow();
+        }
+    }","renderVideoDisplayFrames","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2068","2074"
+"355","Given","Given","
+    @Given(""^render a video display until H=(.*) and V=(.*)$"")","    @Given(""^render a video display until H=(.*) and V=(.*)$"")
+    public void renderAVideoDisplayUntilHV(String h, String v) throws Exception {
+        displayBombJack.calculatePixelsUntil(valueToInt(h),valueToInt(v));
+        displayBombJack.RepaintWindow();
+    }","renderAVideoDisplayUntilHV","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2076","2080"
+"356","Given","Given","
+    @Given(""^render a video display until vsync$"")","    @Given(""^render a video display until vsync$"")
+    public void renderAVideoDisplayUntilVSync() throws Exception {
+        displayBombJack.calculatePixelsUntilVSync();
+        displayBombJack.RepaintWindow();
+    }","renderAVideoDisplayUntilVSync","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2082","2086"
+"357","Given","Given","
+    @Given(""^a user port to 24 bit bus is installed$"")","    @Given(""^a user port to 24 bit bus is installed$"")
+    public void aUserportToBitBusIsInstalled() throws MemoryRangeException {
+        userPort24BitAddress = new UserPortTo24BitAddress(scenario);
+        userPort24BitAddress.addDevice(displayBombJack);
+        userPort24BitAddress.addDevice(audioExpansion);
+        machine.getBus().addDevice(userPort24BitAddress);
+        displayBombJack.setCallbackUserPort(userPort24BitAddress);
+    }","aUserportToBitBusIsInstalled","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2088","2095"
+"358","Given","Given","
+    @Given(""^a simple user port to 24 bit bus is installed$"")","    @Given(""^a simple user port to 24 bit bus is installed$"")
+    public void aSimpleUserportToBitBusIsInstalled() throws MemoryRangeException {
+        aUserportToBitBusIsInstalled();
+        userPort24BitAddress.setSimpleMode(true);
+    }","aSimpleUserportToBitBusIsInstalled","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2097","2101"
+"359","Given","Given","
+    @Given(""^a user port to 32 bit interface running at (.*)MHz and 24 bit bus is installed$"")","    @Given(""^a user port to 32 bit interface running at (.*)MHz and 24 bit bus is installed$"")
+    public void aUserportTo32BitInterfaceAnd24BitIsInstalled(String MHz) throws MemoryRangeException {
+        double clockMultiplier = Double.parseDouble(MHz) / kVideoClockMHz;
+        aUserportToBitBusIsInstalled();
+        userPort24BitAddress.setAdd32Bit1Mode(true);
+        userPort24BitAddress.setClockMultiplier(clockMultiplier);
+    }","aUserportTo32BitInterfaceAnd24BitIsInstalled","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2103","2109"
+"360","Given","Given","
+    @Given(""^the layer has overscan$"")","    @Given(""^the layer has overscan$"")
+    public void theLayerHasOverscan() {
+        displayBombJack.getLastLayerAdded().setWithOverscan(true);
+    }","theLayerHasOverscan","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2128","2131"
+"361","And","Given","
+    @And(""^the layer displays a debug window$"")","    @And(""^the layer displays a debug window$"")
+    public void theLayerDisplaysADebugWindow() throws IOException {
+        displayBombJack.getLastLayerAdded().setDisplayDebugWindow(true);
+    }","theLayerDisplaysADebugWindow","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2133","2136"
+"362","Given","Given","
+    @Given(""^the layer uses exact address matching$"")","    @Given(""^the layer uses exact address matching$"")
+    public void makeExactEBBSAddress() throws ScriptException {
+        displayBombJack.getLastLayerAdded().makeExactEBBSAddress();
+    }","makeExactEBBSAddress","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2224","2227"
+"363","Given","Given","
+    @Given(""^the display uses exact address matching$"")","    @Given(""^the display uses exact address matching$"")
+    public void makeDisplayExactEBBSAddress() throws ScriptException {
+        displayBombJack.makeExactEBBSAddress();
+    }","makeDisplayExactEBBSAddress","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2229","2232"
+"364","Given","Given","
+    @Given(""^the audio expansion uses exact address matching$"")","    @Given(""^the audio expansion uses exact address matching$"")
+    public void makeAudioExpansionExactEBBSAddress() throws ScriptException {
+        audioExpansion.makeExactEBBSAddress();
+    }","makeAudioExpansionExactEBBSAddress","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2234","2237"
+"365","Given","Given","
+    @Given(""^the APU uses exact address matching$"")","    @Given(""^the APU uses exact address matching$"")
+    public void makeAPUExactEBBSAddress() throws ScriptException {
+        apuData.makeExactEBBSAddress();
+    }","makeAPUExactEBBSAddress","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2239","2242"
+"366","Given","Given","
+
+    @Given(""^the layer has 16 colours$"")","
+    @Given(""^the layer has 16 colours$"")
+    public void make16Colours() throws ScriptException {
+        displayBombJack.getLastLayerAdded().make16Colours();
+    }","make16Colours","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2245","2248"
+"367","Given","Given","    @Given(""^write data from file \\""([^\\""]*)\\"" to 24bit bus at '(.*)' and addressEx '(.*)'$"")","    public void writeDataFromFileToBitBusAtXCAndAddressExX(String filename, String address, String addressEx) throws Throwable {
+        currentUserPortWriteAddress = valueToInt(address);
+        currentUserPortWriteAddressEx = valueToInt(addressEx);
+        int len = 0;
+        for (MemoryBus device : devices) {
+            len = device.writeDataFromFile(currentUserPortWriteAddress, currentUserPortWriteAddressEx, filename);
+        }","writeDataFromFileToBitBusAtXCAndAddressExX","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2252","2261"
+"368","Given","Given","
+    @Given(""^write data offset from file \\""([^\\""]*)\\"" to 24bit bus at '(.*)' and addressEx '(.*)' offset '(.*)' length '(.*)'$"")","    @Given(""^write data offset from file \\""([^\\""]*)\\"" to 24bit bus at '(.*)' and addressEx '(.*)' offset '(.*)' length '(.*)'$"")
+    public void writeDataFromFileToBitBusAtXCAndAddressExXOffsetLength(String filename, String address, String addressEx, String offset, String length) throws Throwable {
+        currentUserPortWriteAddress = valueToInt(address);
+        currentUserPortWriteAddressEx = valueToInt(addressEx);
+        int len = 0;
+        for (MemoryBus device : devices) {
+            len = device.writeDataFromFile(currentUserPortWriteAddress, currentUserPortWriteAddressEx, filename , valueToInt(offset) , valueToInt(length));
+        }
+        currentUserPortWriteAddress += len;
+    }","writeDataFromFileToBitBusAtXCAndAddressExXOffsetLength","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2263","2272"
+"369","When","When","
+    @When(""^rendering the video until window closed$"")","    @When(""^rendering the video until window closed$"")
+    public void renderingTheVideoUntilWindowClosed() throws InterruptedException {
+        displayBombJack.writeDebugBMPsToLeafFilename(null);
+        renderAVideoDisplayFrame();
+        displayUntilWindowClosed();
+    }","renderingTheVideoUntilWindowClosed","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2311","2316"
+"370","When","When","
+    @When(""^display until window closed$"")","    @When(""^display until window closed$"")
+    public void displayUntilWindowClosed() throws InterruptedException {
+        while (displayBombJack.isVisible()) {
+            displayBombJack.RepaintWindow();
+
+            if (audioExpansion != null) {
+                if (instructionsPerAudioRefresh > 0) {
+                    for (int i = 0; i < 100; i++) {
+                        audioExpansion.calculateSamples();
+                    }
+                }
+            }
+
+            Thread.sleep(1);
+        }
+    }","displayUntilWindowClosed","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2318","2333"
+"371","Given","Given","
+    @Given(""^video display saves debug BMP images to leaf filename \\""([^\\""]*)\\""$"")","    @Given(""^video display saves debug BMP images to leaf filename \\""([^\\""]*)\\""$"")
+    public void videoDisplaySavesDebugBMPImagesToLeafFilename(String leafFilename) throws Throwable {
+        displayBombJack.writeDebugBMPsToLeafFilename(leafFilename);
+    }","videoDisplaySavesDebugBMPImagesToLeafFilename","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2335","2338"
+"372","Given","Given","
+    @Given(""^video display does not save debug BMP images$"")","    @Given(""^video display does not save debug BMP images$"")
+    public void videoDisplayDoesNotSaveDebugBMPImages() throws Throwable {
+        displayBombJack.writeDebugBMPsToLeafFilename(null);
+    }","videoDisplayDoesNotSaveDebugBMPImages","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2340","2343"
+"373","Given","Given","
+    @Given(""^C64 video display saves debug BMP images to leaf filename \\""([^\\""]*)\\""$"")","    @Given(""^C64 video display saves debug BMP images to leaf filename \\""([^\\""]*)\\""$"")
+    public void C64videoDisplaySavesDebugBMPImagesToLeafFilename(String leafFilename) throws Throwable {
+        displayC64.writeDebugBMPsToLeafFilename(leafFilename);
+    }","C64videoDisplaySavesDebugBMPImagesToLeafFilename","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2345","2348"
+"374","Given","Given","
+    @Given(""^C64 video display does not save debug BMP images$"")","    @Given(""^C64 video display does not save debug BMP images$"")
+    public void C64videoDisplayDoesNotSaveDebugBMPImages() throws Throwable {
+        displayC64.writeDebugBMPsToLeafFilename(null);
+    }","C64videoDisplayDoesNotSaveDebugBMPImages","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2350","2353"
+"375","Then","Then","
+    @Then(""^expect image \\""([^\\""]*)\\"" to be identical to \\""([^\\""]*)\\""$"")","    @Then(""^expect image \\""([^\\""]*)\\"" to be identical to \\""([^\\""]*)\\""$"")
+    public void expectImageToBeIdenticalTo(String expectedFilename, String testFilename) throws Throwable {
+        BufferedImage expected = ImageIO.read(new File(expectedFilename));
+        BufferedImage test = ImageIO.read(new File(testFilename));
+        // Vice ""scrsh"" command seems to lock the output file for a while?
+        // So we will retry
+        if (expected == null) {
+            Thread.sleep(500);
+            expected = ImageIO.read(new File(expectedFilename));
+        }
+        if (test == null) {
+            Thread.sleep(500);
+            test = ImageIO.read(new File(testFilename));
+        }
+
+        assertThat(""Images differ"",bufferedImagesEqual(expected,test),is(true));
+    }","expectImageToBeIdenticalTo","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2369","2385"
+"376","Given","Given","
+    @Given(""^video display processes (.*) pixels per instruction$"")","    @Given(""^video display processes (.*) pixels per instruction$"")
+    public void videoDisplayProcessesPixelsPerInstruction(String numPixels) throws ScriptException {
+        pixelsPerInstruction = valueToInt(numPixels);
+    }","videoDisplayProcessesPixelsPerInstruction","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2387","2390"
+"377","Given","Given","
+    @Given(""^video display refresh window every (.*) instructions$"")","    @Given(""^video display refresh window every (.*) instructions$"")
+    public void videoDisplayRefreshWindowEveryInstructions(String refreshEvery) throws ScriptException {
+        instructionsPerDisplayRefresh = valueToInt(refreshEvery);
+    }","videoDisplayRefreshWindowEveryInstructions","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2392","2395"
+"378","Given","Given","
+    @Given(""^audio refresh window every (.*) instructions$"")","    @Given(""^audio refresh window every (.*) instructions$"")
+    public void audioRefreshWindowEveryInstructions(String refreshEvery) throws ScriptException {
+        instructionsPerAudioRefresh = valueToInt(refreshEvery);
+    }","audioRefreshWindowEveryInstructions","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2397","2400"
+"379","Given","Given","
+    @Given(""^audio refresh is independent$"")","    @Given(""^audio refresh is independent$"")
+    public void audioRefreshIsIndependent() throws ScriptException {
+        audioExpansion.startThread();
+    }","audioRefreshIsIndependent","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2402","2405"
+"380","Given","Given","    @Given(""^limit video display to (.*) fps$"")","    public void limitVideoDisplayToFps(double arg0) {
+        displaySyncFrame = displayBombJack.getFrameNumberForSync();
+        lastFramesCount = displaySyncFrame;
+        startTime = System.currentTimeMillis();
+        displayLimitFPS = arg0;
+    }
+
+    @Given(""^unlimit video display fps$"")
+    public void unlimitVideoDisplayToFps() {","limitVideoDisplayToFps","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2413","2419"
+"381","Given","Given","
+    @Given(""^unlimit video display fps$"")","    @Given(""^unlimit video display fps$"")
+    public void unlimitVideoDisplayToFps() {
+        displayLimitFPS = 0;
+    }","unlimitVideoDisplayToFps","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2421","2424"
+"382","Given","Given","    @Given(""^video display add joystick to port 1$"")","    public void addJoystickPort1() {
+        enableJoystick1 = true;
+    }
+
+    boolean enableJoystick2 = false;
+    @Given(""^video display add joystick to port 2$"")
+    public void addJoystickPort2() {","addJoystickPort1","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2427","2430"
+"383","Given","Given","    @Given(""^video display add joystick to port 2$"")","    public void addJoystickPort2() {
+        enableJoystick2 = true;
+    }
+
+    boolean enableJoystick2Space = false;
+    @Given(""^video display add space as joystick port 2$"")
+    public void addSpaceJoystickPort2() {","addJoystickPort2","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2433","2436"
+"384","Given","Given","    @Given(""^video display add space as joystick port 2$"")","    public void addSpaceJoystickPort2() {
+        enableJoystick2Space = true;
+    }
+
+    boolean enableCIA1RasterTimer = false;
+    int cia1RasterOffsetX = 0;
+    int cia1RasterOffsetY = 0;
+    @Given(""^video display add CIA1 timers with raster offset (\\\\d+) , (\\\\d+)$"")
+    public void video_display_add_CIA_timers_with_raster_offset(int offsetX, int offsetY) throws Throwable {","addSpaceJoystickPort2","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2439","2442"
+"385","Given","Given","    @Given(""^video display add CIA1 timers with raster offset (\\\\d+) , (\\\\d+)$"")","    public void video_display_add_CIA_timers_with_raster_offset(int offsetX, int offsetY) throws Throwable {
+        enableCIA1RasterTimer = true;
+        cia1RasterOffsetX = offsetX;
+        cia1RasterOffsetY = cia1RasterOffsetY;
+    }
+
+    Socket remoteMonitor;
+    @Given(""^connect to remote monitor at TCP \\""([^\\""]*)\\"" port \\""([^\\""]*)\\""$"")
+    public void connect_to_remote_monitor_at_TCP_port(String host, Integer port) throws Throwable {","video_display_add_CIA_timers_with_raster_offset","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2447","2452"
+"386","Given","Given","    @Given(""^connect to remote monitor at TCP \\""([^\\""]*)\\"" port \\""([^\\""]*)\\""$"")","    public void connect_to_remote_monitor_at_TCP_port(String host, Integer port) throws Throwable {
+        remoteMonitor = new Socket(host, port);
+    }
+
+    int remoteMonitorTimeout = -1;
+    @Given (""^set monitor reply timeout and continue to \\""([^\\""]*)\\"" seconds$"")
+    public void setMonitorTimeoutToSeconds(String seconds) throws Throwable {","connect_to_remote_monitor_at_TCP_port","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2455","2458"
+"387","Given","Given","    @Given (""^set monitor reply timeout and continue to \\""([^\\""]*)\\"" seconds$"")","    public void setMonitorTimeoutToSeconds(String seconds) throws Throwable {
+        int iSeconds = Integer.parseInt(PropertiesResolution.resolveInput(scenario,seconds));
+        remoteMonitorTimeout = iSeconds;
+    }
+
+    int remoteMonitorLifetimeTimeout = -1;
+    Instant startLifetimeTimeout = null;
+    @Given (""^set monitor lifetime timeout and error to \\""([^\\""]*)\\"" seconds$"")
+    public void setMonitorLifetimeTimeoutToSeconds(String seconds) throws Throwable {","setMonitorTimeoutToSeconds","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2461","2465"
+"388","Given","Given","    @Given (""^set monitor lifetime timeout and error to \\""([^\\""]*)\\"" seconds$"")","    public void setMonitorLifetimeTimeoutToSeconds(String seconds) throws Throwable {
+        int iSeconds = Integer.parseInt(PropertiesResolution.resolveInput(scenario,seconds));
+        remoteMonitorLifetimeTimeout = iSeconds;
+        startLifetimeTimeout = Instant.now();
+    }
+
+    public void sendMonitorCommand(String command) throws IOException, InterruptedException, ParseException {","setMonitorLifetimeTimeoutToSeconds","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2469","2474"
+"389","When","When","
+    @When(""^send remote monitor command \\""([^\\""]*)\\""$"")","    @When(""^send remote monitor command \\""([^\\""]*)\\""$"")
+    public void send_remote_monitor_command(String command) throws Throwable {
+        sendMonitorCommand(command);
+        waitMonitorReply();
+        getMonitorReply();
+    }","send_remote_monitor_command","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2553","2558"
+"390","When","When","
+    @When(""^send remote monitor command without parsing \\""(.*)\\""$"")","    @When(""^send remote monitor command without parsing \\""(.*)\\""$"")
+    public void send_remote_monitor_command_without_parsing(String command) throws Throwable {
+        sendMonitorCommand(command);
+        waitMonitorReply();
+        getMonitorReply();
+    }","send_remote_monitor_command_without_parsing","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2560","2565"
+"391","When","When","
+    @When(""^send remote monitor command \\""([^\\""]*)\\"" \\""([^\\""]*)\\""$"")","    @When(""^send remote monitor command \\""([^\\""]*)\\"" \\""([^\\""]*)\\""$"")
+    public void send_remote_monitor_command2(String command, String param) throws Throwable {
+        command += "" $"";
+        command += Integer.toHexString(valueToInt(param));
+        sendMonitorCommand(command);
+        waitMonitorReply();
+        getMonitorReply();
+    }","send_remote_monitor_command2","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2567","2574"
+"392","When","When","
+    @When(""^remote monitor wait for hit$"")","    @When(""^remote monitor wait for hit$"")
+    public void remote_monitor_wait_for_hit() throws Throwable {
+        sendMonitorCommand(""x"");
+        waitMonitorReply();
+        getMonitorReply();
+        // Then send a command to get a reply and sync the remote monitor
+        sendMonitorCommand(""r"");
+        waitMonitorReply();
+        getMonitorReply();
+    }","remote_monitor_wait_for_hit","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2576","2585"
+"393","When","When","
+    @When(""^remote monitor wait for (.*) hits$"")","    @When(""^remote monitor wait for (.*) hits$"")
+    public void remote_monitor_wait_for_hit(Integer numHits) throws Throwable {
+        while (numHits-- > 0) {
+            remote_monitor_wait_for_hit();
+        }
+    }","remote_monitor_wait_for_hit","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2587","2592"
+"394","When","When","
+    @When(""^remote monitor continue without waiting$"")","    @When(""^remote monitor continue without waiting$"")
+    public void remote_monitor_continue_without_waiting() throws Throwable {
+        sendMonitorCommand(""x"");
+        getMonitorReply();
+    }","remote_monitor_continue_without_waiting","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2594","2598"
+"395","When","When","
+    @When(""^disconnect remote monitor$"")","    @When(""^disconnect remote monitor$"")
+    public void disconnect_remote_monitor() throws Throwable {
+        remoteMonitor.close();
+        remoteMonitor = null;
+    }","disconnect_remote_monitor","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2600","2604"
+"396","Given","Given","
+    @Given(""^wait for (\\\\d+) milliseconds$"")","    @Given(""^wait for (\\\\d+) milliseconds$"")
+    public void waitForMilliseconds(int milliseconds) throws InterruptedException {
+        Thread.sleep(milliseconds);
+    }","waitForMilliseconds","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2606","2609"
+"397","When","When","
+    @When(""^enable remote debugging$"")","    @When(""^enable remote debugging$"")
+    public void enable_remote_debugging() {
+        RemoteDebugger.startRemoteDebugger();
+    }","enable_remote_debugging","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2611","2614"
+"398","When","When","
+    @When(""^wait for debugger connection$"")","    @When(""^wait for debugger connection$"")
+    public void wait_for_debugger_connection() throws InterruptedException {
+        System.out.println("">> Waiting for debugger connection"");
+        while (RemoteDebugger.getRemoteDebugger().getNumConnections() <= 0) {
+            Thread.sleep(100);
+        }
+        System.out.println(""<< Got debugger connection"");
+    }","wait_for_debugger_connection","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2616","2623"
+"399","And","When","
+    @And(""^wait for debugger command$"")","    @And(""^wait for debugger command$"")
+    public void waitForDebuggerCommand() throws InterruptedException {
+        System.out.println("">> Waiting for debugger command"");
+        while (!RemoteDebugger.getRemoteDebugger().isReceivedCommand()) {
+            Thread.sleep(100);
+        }
+        System.out.println(""<< Got debugger command"");
+    }","waitForDebuggerCommand","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2625","2632"
+"400","Given","Given","    @Given(""^open file \\""([^\\""]*)\\"" for writing$"")","    public void open_file_for_writing(String outFilePath) throws Throwable {
+        outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);
+        fileWriting = new BufferedWriter(new FileWriter(outFilePath));
+    }
+
+    @When(""^write to the file a line \\""([^\\""]*)\\""$"")
+    public void write_to_the_file_a_line(String text) throws Throwable {","open_file_for_writing","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2635","2639"
+"401","When","When","
+    @When(""^write to the file a line \\""([^\\""]*)\\""$"")","    @When(""^write to the file a line \\""([^\\""]*)\\""$"")
+    public void write_to_the_file_a_line(String text) throws Throwable {
+        text = PropertiesResolution.resolveInput(scenario, text);
+        fileWriting.write(text);
+        fileWriting.newLine();
+        fileWriting.flush();
+    }","write_to_the_file_a_line","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2641","2647"
+"402","When","When","
+    @When(""^close the writing file$"")","    @When(""^close the writing file$"")
+    public void close_the_writing_file() throws Throwable {
+        fileWriting.close();
+        fileWriting = null;
+    }","close_the_writing_file","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2649","2653"
+"403","Given","Given","    @Given(""^open file \\""([^\\""]*)\\"" for reading$"")","    public void open_file_for_reading(String filePath) throws FileNotFoundException, ParseException {
+        filePath = PropertiesResolution.resolveInput(scenario, filePath);
+
+        fileReading = new BufferedReader(new FileReader(filePath));
+
+        fileReadingIgnoreLinesContains = new HashSet<>();
+        ignoreEmptyLines = false;
+    }
+
+    @Given(""^close current file$"")
+    public void close_current_file() throws IOException {","open_file_for_reading","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2658","2666"
+"404","Given","Given","
+    @Given(""^close current file$"")","    @Given(""^close current file$"")
+    public void close_current_file() throws IOException {
+        fileReading.close();
+    }","close_current_file","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2668","2671"
+"405","When","When","
+    @When(""^ignoring lines that contain \\""([^\\""]*)\\""$"")","    @When(""^ignoring lines that contain \\""([^\\""]*)\\""$"")
+    public void ignoringLinesThatContain(String text) throws Throwable {
+        fileReadingIgnoreLinesContains.add(text);
+    }","ignoringLinesThatContain","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2673","2676"
+"406","When","When","
+    @When(""^ignoring empty lines$"")","    @When(""^ignoring empty lines$"")
+    public void ignoringEmptyLines() {
+        ignoreEmptyLines = true;
+    }","ignoringEmptyLines","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2678","2681"
+"407","Then","Then","    @Then(""^expect the next line to contain \\""([^\\""]*)\\""$"")","    public void expect_the_next_line_to_contain(String subString) throws IOException, ParseException {
+        getNextLineForComparison();
+
+        expectTheLineToContain(subString);
+    }
+
+    private void getNextLineForComparison() throws IOException {","expect_the_next_line_to_contain","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2684","2689"
+"408","Then","Then","
+    @Then(""^accounting for transient values expect the next line to contain \\""([^\\""]*)\\""$"")","    @Then(""^accounting for transient values expect the next line to contain \\""([^\\""]*)\\""$"")
+    public void accountingForTransientValuesExpectTheNextLineToContain(String subString) throws Throwable {
+        subString = PropertiesResolution.resolveInput(scenario, subString);
+
+        getNextLineForComparison();
+
+        if(currentLineRead.contains(subString)) {
+            return;
+        }
+
+        String line1 = currentLineRead;
+        getNextLineForComparison();
+        String line2 = currentLineRead;
+
+        // Ensure no named transient signals, i.e. those before any remaining $
+        int pos1 = line1.lastIndexOf('$');
+        int pos2 = line2.lastIndexOf('$');
+        assertThat(""Named signals should not be transient: "" + line1 + "" : "" + line2, pos1, is(equalTo(pos2)));
+
+        if (pos1 >= 0 && pos2 >= 0) {
+            String namedSignals1 = line1.substring(0, pos1);
+            String namedSignals2 = line2.substring(0, pos2);
+
+            assertThat(namedSignals1, is(equalTo(namedSignals2)));
+
+            assertThat(line2, containsString(subString));
+        }
+
+        // Ensure the second line read is OK
+        assertThat(line2, containsString(subString));
+    }","accountingForTransientValuesExpectTheNextLineToContain","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2715","2745"
+"409","And","Then","
+    @And(""^skip line$"")","    @And(""^skip line$"")
+    public void skipLine() throws IOException {
+        currentLineRead = fileReading.readLine();
+    }","skipLine","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2747","2750"
+"410","Then","Then","
+    @Then(""^expect end of file$"")","    @Then(""^expect end of file$"")
+    public void expectEndOfFile() throws IOException {
+        currentLineRead = fileReading.readLine();
+        assertThat(currentLineRead, is(equalTo(null)));
+    }","expectEndOfFile","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2752","2756"
+"411","Then","Then","
+    @Then(""^expect the line to contain \\""([^\\""]*)\\""$"")","    @Then(""^expect the line to contain \\""([^\\""]*)\\""$"")
+    public void expectTheLineToContain(String subString) throws ParseException {
+        subString = PropertiesResolution.resolveInput(scenario, subString);
+        assertThat(currentLineRead, containsString(subString));
+    }","expectTheLineToContain","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2758","2762"
+"412","When","When","
+    @When(""^processing each line in file \\""([^\\""]*)\\"" and only output to file \\""([^\\""]*)\\"" lines after finding a line containing \\""([^\\""]*)\\""$"")","    @When(""^processing each line in file \\""([^\\""]*)\\"" and only output to file \\""([^\\""]*)\\"" lines after finding a line containing \\""([^\\""]*)\\""$"")
+    public void processingEachLineInFileAndOnlyOutputToFileLinesAfterFindingALineContaining(String inFilePath, String outFilePath, String lineToMatch) throws Throwable {
+        inFilePath = PropertiesResolution.resolveInput(scenario, inFilePath);
+        outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);
+        lineToMatch = PropertiesResolution.resolveInput(scenario, lineToMatch);
+
+        BufferedReader fileReading = new BufferedReader(new FileReader(inFilePath));
+        BufferedWriter fileWriting = new BufferedWriter(new FileWriter(outFilePath));
+        String currentLine = """";
+        do {
+            currentLine = fileReading.readLine();
+        } while (currentLine != null && !currentLine.contains(lineToMatch));
+
+        // Skip this line
+        currentLine = fileReading.readLine();
+        while(currentLine != null) {
+            fileWriting.write(currentLine);
+            currentLine = fileReading.readLine();
+            fileWriting.newLine();
+        }
+        fileReading.close();
+        fileWriting.flush();
+        fileWriting.close();
+    }","processingEachLineInFileAndOnlyOutputToFileLinesAfterFindingALineContaining","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2764","2787"
+"413","When","When","
+    @When(""^processing each line in file \\""([^\\""]*)\\"" and only output to file \\""([^\\""]*)\\"" lines that do not contain any lines from \\""([^\\""]*)\\""$"")","    @When(""^processing each line in file \\""([^\\""]*)\\"" and only output to file \\""([^\\""]*)\\"" lines that do not contain any lines from \\""([^\\""]*)\\""$"")
+    public void processingEachLineInFileAndOnlyOutputToFileLinesThatDoNotContainAnyLinesFrom(String inFilePath, String outFilePath, String matchFilePath) throws Throwable {
+        inFilePath = PropertiesResolution.resolveInput(scenario, inFilePath);
+        outFilePath = PropertiesResolution.resolveInput(scenario, outFilePath);
+        matchFilePath = PropertiesResolution.resolveInput(scenario, matchFilePath);
+
+        String currentLine = """";
+        BufferedReader fileReading = new BufferedReader(new FileReader(matchFilePath));
+        Set<String> toMatch = new HashSet<String>();
+        do {
+            currentLine = fileReading.readLine();
+            if (currentLine != null && !currentLine.isEmpty()) {
+                toMatch.add(currentLine);
+            }
+        } while (currentLine != null);
+        fileReading.close();
+
+        fileReading = new BufferedReader(new FileReader(inFilePath));
+        BufferedWriter fileWriting = new BufferedWriter(new FileWriter(outFilePath));
+        do {
+            currentLine = fileReading.readLine();
+            if (currentLine != null) {
+                boolean matched = false;
+                for (String line : toMatch) {
+                    if (currentLine.contains(line)) {
+                        matched = true;
+                        break;
+                    }
+                }
+                if (!matched) {
+                    fileWriting.write(currentLine);
+                    currentLine = fileReading.readLine();
+                    fileWriting.newLine();
+                }
+            }
+        } while (currentLine != null);
+
+        fileReading.close();
+        fileWriting.flush();
+        fileWriting.close();
+    }","processingEachLineInFileAndOnlyOutputToFileLinesThatDoNotContainAnyLinesFrom","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2789","2829"
+"414","Given","Given","
+    @Given(""^a ROM from file \\""([^\\""]*)\\"" at (.*)$"")","    @Given(""^a ROM from file \\""([^\\""]*)\\"" at (.*)$"")
+    public void a_ROM_from_file_at_$a(String filename, String address) throws Throwable {
+        File file = new File(filename);
+        int iaddr = valueToInt(address);
+        int flen = (int) file.length();
+        Memory memory = Memory.makeROM(iaddr , iaddr + flen - 1 , file);
+
+        machine.getCpu().getBus().addDevice(memory);
+    }","a_ROM_from_file_at_$a","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2831","2839"
+"415","Given","Given","
+    @Given(""^a CHARGEN ROM from file \\""([^\\""]*)\\""$"")","    @Given(""^a CHARGEN ROM from file \\""([^\\""]*)\\""$"")
+    public void a_CHARGEN_ROM_from_file(String filename) throws Throwable {
+        File file = new File(filename);
+        int flen = (int) file.length();
+        Memory memory = Memory.makeROM(0 , flen - 1 , file);
+
+        if (displayC64 != null) {
+            displayC64.setTheCHARGEN(memory);
+        }
+        // Not going to add this to the device memory map
+    }","a_CHARGEN_ROM_from_file","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2841","2851"
+"416","Given","Given","
+    @Given(""^add C64 hardware$"")","    @Given(""^add C64 hardware$"")
+    public void addC64Hardware() throws MemoryRangeException {
+        C64VICII deviceVIC = new C64VICII(scenario);
+        if (displayC64 != null) {
+            displayC64.setTheVICII(deviceVIC);
+        }
+        machine.getCpu().getBus().addDevice(deviceVIC , 1);
+
+        machine.getCpu().getBus().addDevice(new C64SID(scenario) , 1);
+
+        Device device = new C64ColourRAM(scenario);
+        if (displayC64 != null) {
+            displayC64.setTheColourRAM(device);
+        }
+        machine.getCpu().getBus().addDevice(device , 1);
+
+        device = new C64IO(scenario);
+        if (displayC64 != null) {
+            displayC64.setTheIO(device);
+        }
+        machine.getCpu().getBus().addDevice(device , 1);
+    }","addC64Hardware","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2853","2874"
+"417","Given","Given","
+    @Given(""^randomly initialise all memory using seed (.*)$"")","    @Given(""^randomly initialise all memory using seed (.*)$"")
+    public void randomlyInitialiseAllMemoryUsingSeed(String seedValue) throws ScriptException {
+        int seed = valueToInt(seedValue);
+
+        Random rand = new Random(seed);
+
+        for (MemoryBus device : devices) {
+            device.randomiseData(rand);
+        }
+
+        if (displayBombJack != null) {
+            displayBombJack.randomiseData(rand);
+        }
+        if (audioExpansion != null) {
+            audioExpansion.randomiseData(rand);
+        }
+        if (userPort24BitAddress != null) {
+            userPort24BitAddress.randomiseData(rand);
+        }
+    }","randomlyInitialiseAllMemoryUsingSeed","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2876","2895"
+"418","And","Given","
+    @And(""^enable debug pixel picking$"")","    @And(""^enable debug pixel picking$"")
+    public void enableDebugPixelPicking() {
+        if (displayBombJack != null) {
+            displayBombJack.setDebugDisplayPixels(true);
+        }
+    }","enableDebugPixelPicking","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2897","2902"
+"419","And","Given","    @And(""^disable debug pixel picking$"")","    public void disableDebugPixelPicking() {
+        if (displayBombJack != null) {
+            displayBombJack.setDebugDisplayPixels(false);
+        }","disableDebugPixelPicking","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2903","2908"
+"420","Given","Given","
+    @Given(""^profile start$"")","    @Given(""^profile start$"")
+    public void profileStart() {
+        profileEnable = true;
+    }","profileStart","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2913","2916"
+"421","Given","Given","
+    @Given(""^profile stop$"")","    @Given(""^profile stop$"")
+    public void profileStop() {
+        profileEnable = false;
+    }","profileStop","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2918","2921"
+"422","Given","Given","
+    @Given(""^profile clear$"")","    @Given(""^profile clear$"")
+    public void profileClear() {
+        profileClear = true;
+    }","profileClear","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2923","2926"
+"423","Given","Given","
+    @Given(""^profile print$"")","    @Given(""^profile print$"")
+    public void profilePrint() {
+        profileCreateDebug(null);
+        scenario.write(debugProfile);
+    }","profilePrint","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2928","2932"
+"424","Given","Given","
+    @Given(""^force C64 displayed bank to (\\\\d+)$"")","    @Given(""^force C64 displayed bank to (\\\\d+)$"")
+    public void force_C64_displayed_bank_to(int bank) throws Throwable {
+        displayC64.setForceBank(bank);
+    }","force_C64_displayed_bank_to","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2934","2937"
+"425","Given","Given","
+    @Given(""^avoid CPU wait during VBlank for address \\""([^\\""]*)\\""$"")","    @Given(""^avoid CPU wait during VBlank for address \\""([^\\""]*)\\""$"")
+    public void avoid_CPU_wait_during_VBlank_for_address(String arg1) throws Throwable {
+        int potential = valueToInt(arg1);
+        if (potential >= 0) {
+            if (pauseUntilNewVBlank == null) {
+                pauseUntilNewVBlank = new HashSet<>();
+            }
+            pauseUntilNewVBlank.add(potential);
+        }
+    }","avoid_CPU_wait_during_VBlank_for_address","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2939","2948"
+"426","Then","Then","
+    @Then(""^for memory from \\""([^\\""]*)\\"" to \\""([^\\""]*)\\"" expect a write to \\""([^\\""]*)\\"" with value \\""([^\\""]*)\\""$"")","    @Then(""^for memory from \\""([^\\""]*)\\"" to \\""([^\\""]*)\\"" expect a write to \\""([^\\""]*)\\"" with value \\""([^\\""]*)\\""$"")
+    public void forMemoryBetweenAndExpectAWriteToWithValue(String startAddress, String endAddress, String toAddress, String value) throws Throwable {
+        int start = valueToInt(startAddress);
+        int end = valueToInt(endAddress);
+        int to = valueToInt(toAddress);
+        int ivalue = valueToInt(value);
+
+        machine.getRam().addExpectWrite(start, end, to, ivalue);
+    }","forMemoryBetweenAndExpectAWriteToWithValue","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2950","2958"
+"427","Given","Given","
+
+    @Given(""^load binary file \\""([^\\""]*)\\"" into temporary memory$"")","
+    @Given(""^load binary file \\""([^\\""]*)\\"" into temporary memory$"")
+    public void loadBinaryFileIntoTemporaryMemory(String arg0) throws Throwable {
+        lastBinaryData = FileUtils.readFileToByteArray(new File(arg0));
+    }","loadBinaryFileIntoTemporaryMemory","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2963","2966"
+"428","And","Given","
+    @And(""^trim \\""([^\\""]*)\\"" bytes from the start of temporary memory$"")","    @And(""^trim \\""([^\\""]*)\\"" bytes from the start of temporary memory$"")
+    public void trimBytesFromTheStartOfTemporaryMemory(String numBytes) throws Throwable {
+        int ivalue = valueToInt(numBytes);
+        lastBinaryData = Arrays.copyOfRange(lastBinaryData,ivalue , lastBinaryData.length);
+    }","trimBytesFromTheStartOfTemporaryMemory","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2968","2972"
+"429","Then","Then","
+    @Then(""^for memory from \\""([^\\""]*)\\"" to \\""([^\\""]*)\\"" expect writes at \\""([^\\""]*)\\"" with temporary memory$"")","    @Then(""^for memory from \\""([^\\""]*)\\"" to \\""([^\\""]*)\\"" expect writes at \\""([^\\""]*)\\"" with temporary memory$"")
+    public void forMemoryFromToExpectWritesAtWithTemporaryMemory(String startAddress, String endAddress, String toAddress) throws Throwable {
+        int start = valueToInt(startAddress);
+        int end = valueToInt(endAddress);
+        int to = valueToInt(toAddress);
+
+        for (byte value : lastBinaryData) {
+            machine.getRam().addExpectWrite(start, end, to, value);
+            to++;
+        }
+
+
+    }","forMemoryFromToExpectWritesAtWithTemporaryMemory","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2974","2986"
+"430","When","When","
+    @When(""^save 6502 memory without two byte header from \\""([^\\""]*)\\"" to \\""([^\\""]*)\\"" to file \\""([^\\""]*)\\""$"")","    @When(""^save 6502 memory without two byte header from \\""([^\\""]*)\\"" to \\""([^\\""]*)\\"" to file \\""([^\\""]*)\\""$"")
+    public void save_memory_without_two_byte_header_from_until_to_file(String startAddress, String endAddress, String filename) throws Throwable {
+        int start = valueToInt(PropertiesResolution.resolveInput(scenario,startAddress));
+        int end = valueToInt(PropertiesResolution.resolveInput(scenario,endAddress));
+
+        FileOutputStream fileOutputStream = FileUtils.openOutputStream(new File(PropertiesResolution.resolveInput(scenario, filename)));
+        for (int address = start ; address < end ; address++) {
+            int value = machine.getRam().read(address , false);
+            fileOutputStream.write(value);
+        }
+        fileOutputStream.close();
+    }","save_memory_without_two_byte_header_from_until_to_file","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","2988","2999"
+"431","When","When","
+    @When(""^save 6502 memory with two byte header from \\""([^\\""]*)\\"" to \\""([^\\""]*)\\"" to file \\""([^\\""]*)\\""$"")","    @When(""^save 6502 memory with two byte header from \\""([^\\""]*)\\"" to \\""([^\\""]*)\\"" to file \\""([^\\""]*)\\""$"")
+    public void save_memory_with_two_byte_header_from_until_to_file(String startAddress, String endAddress, String filename) throws Throwable {
+        int start = valueToInt(PropertiesResolution.resolveInput(scenario,startAddress));
+        int end = valueToInt(PropertiesResolution.resolveInput(scenario,endAddress));
+
+        FileOutputStream fileOutputStream = FileUtils.openOutputStream(new File(PropertiesResolution.resolveInput(scenario, filename)));
+        fileOutputStream.write(start & 0xff);
+        fileOutputStream.write((start>>8) & 0xff);
+        for (int address = start ; address < end ; address++) {
+            int value = machine.getRam().read(address , false);
+            fileOutputStream.write(value);
+        }
+        fileOutputStream.close();
+    }","save_memory_with_two_byte_header_from_until_to_file","src/main/java/TestGlue/Glue.java","src/main/java/TestGlue","Glue.java",".java","3001","3014"

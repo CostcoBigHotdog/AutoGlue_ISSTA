@@ -1,0 +1,625 @@
+[
+  {
+    "step": "Given I open \"Html5 Page\"",
+    "step_definition_id": 435,
+    "ground_truth_code": "    public void iMOpenSite() {\n        openUrl(getDomain());\n    }\n\n    @Given(\"^I open \\\\\"([^\\\\\"]*)\\\\\"(?: page|)$\")\n    public void iOpen(String pageName) {",
+    "generated_code": "@Given(\"^(?:I |)open \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void openPage(String name) {\n    open(name);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When click on \"Red Button\"",
+    "step_definition_id": 439,
+    "ground_truth_code": "    @When(\"^(?:I |)click on \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void click(String name) {\n        getUI(name, IClickable.class).click();\n    }",
+    "generated_code": "@When(\"^click on \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void clickOn(String name) {\n    getUI(name, Clickable.class).click();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And accept alert",
+    "step_definition_id": 505,
+    "ground_truth_code": "    public void accept() {\n        acceptAlert();\n    }\n\n    @When(\"^(?:I |)dismiss alert\")\n    public void dismiss() {",
+    "generated_code": "@And(\"^accept alert$\")\npublic void acceptAlert() {\n    try {\n        getDriver().switchTo().alert().accept();\n    } catch (Exception ignored) {\n    }\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the Alert text equals to \"Red button\"",
+    "step_definition_id": 507,
+    "ground_truth_code": "    public void alertTextEquals(String alertText) {\n        validateAndAcceptAlert(is(alertText));\n    }\n\n    @Then(\"^the Alert text contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void alertTextContains(String alertText) {",
+    "generated_code": "@Then(\"^the Alert text equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void alertTextEqualsTo(String alertText) {\n    isAssert(\"Alert\").text(equalTo(alertText));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And dismiss alert",
+    "step_definition_id": 506,
+    "ground_truth_code": "    @When(\"^(?:I |)dismiss alert\")\n    public void dismiss() {\n        dismissAlert();\n    }",
+    "generated_code": "@And(\"^dismiss alert$\")\npublic void dismissAlert() {\n    try {\n        WebDriver driver = WebDriverRunner.getWebDriver();\n        driver.switchTo().alert().dismiss();\n    } catch (NoAlertPresentException ignored) {\n    }\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the Alert text contains \"Red b\"",
+    "step_definition_id": 508,
+    "ground_truth_code": "    @Then(\"^the Alert text contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void alertTextContains(String alertText) {\n        validateAndAcceptAlert(containsString(alertText));\n    }",
+    "generated_code": "    @Then(\"^the Alert text contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void alertTextContains(String value) {\n        alert().has().text(containsString(value));\n    }",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the Alert text matches to \"\\w{3} \\w{6}\"",
+    "step_definition_id": 509,
+    "ground_truth_code": "    @Then(\"^the Alert text matches to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void alertTextMatches(String alertText) {\n        validateAndAcceptAlert(matchesPattern(alertText));\n    }",
+    "generated_code": "@Then(\"^the Alert text matches to \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void alertTextMatchRegex(String regex) {\n    label(\"Alert\").has().text(matchesPattern(regex));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When click with JS on \"Red Button\"",
+    "step_definition_id": 444,
+    "ground_truth_code": "    @When(\"^(?:I |)click with JS on \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void jsClick(String name) {\n        getUI(name, HasClick.class).click(JS);\n    }",
+    "generated_code": "@When(\"^(?:I |)click with JS on \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void clickWithJsOn(String name) {\n    jsClick(name);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Red Button\" text equals to \"Big Red Button-Input\"",
+    "step_definition_id": 461,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextEquals(String name, String value) {\n        getUI(name, HasLabel.class).label().has().text(equalTo(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void textEquals(String name, String expected) {\n    String actual = getUI(name, HasText.class).getText();\n    org.junit.Assert.assertEquals(expected, actual);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Your Name\" text matches to \"\\w{6} \\d{4}\"",
+    "step_definition_id": 463,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text matches to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextMatchRegex(String name, String regex) {\n        label(name).has().text(matchesPattern(regex));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" label text matches to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void labelTextMatches(String name, String regex) {\n    getUI(name, HasLabel.class).label().has().text(matchesPattern(regex));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When check \"Accept Conditions\"",
+    "step_definition_id": 441,
+    "ground_truth_code": "    @When(\"^(?:I |)check \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void check(String name) {\n        getUI(name, HasCheck.class).check();\n    }",
+    "generated_code": "@When(\"^check \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void check(String name) {\n    iCheckCheckBox(name);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Accept Conditions\" is selected",
+    "step_definition_id": 464,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" is selected$\")\n    public void isSelected(String name) {\n        selectedAssert(name).selected();\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" is selected$\")\npublic void theIsSelected(String name) {\n    selectAssert(name).selected();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When uncheck \"Accept Conditions\"",
+    "step_definition_id": 442,
+    "ground_truth_code": "    @When(\"^(?:I |)uncheck \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void uncheck(String name) {\n        getUI(name, HasCheck.class).uncheck();\n    }",
+    "generated_code": "@When(\"^(?:I |)uncheck \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void uncheck(String name) {\n    getUI(name, Checkbox.class).uncheck();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Accept Conditions\" is deselected",
+    "step_definition_id": 465,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" is deselected$\")\n    public void isDeselected(String name) {\n        selectedAssert(name).deselected();\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" is deselected$\")\npublic void isDeselected(String name) {\n    getUI(name, HasSelected.class).is().deselected();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When clear \"Your Name\"",
+    "step_definition_id": 443,
+    "ground_truth_code": "    @When(\"^(?:I |)clear \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void clear(String name) {\n        input(name).clear();\n    }",
+    "generated_code": "@When(\"^clear \\\"([^\\\"]*)\\\"$\")\npublic void clear(String name) {\n    input(name).clear();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When send keys \"simple text\" to \"Your Name\"",
+    "step_definition_id": 440,
+    "ground_truth_code": "    @When(\"^(?:I |)send keys \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void sendKeys(String value, String name) {\n        input(name).sendKeys(value);\n    }",
+    "generated_code": "@When(\"^send keys \\\\\\\"([^\\\\\\\"]*)\\\\\\\" to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void sendKeysTo(String value, String name) {\n    input(name).sendKeys(value);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Your Name\" css \"font-size\" equals to \"14px\"",
+    "step_definition_id": 475,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" css \\\\\"([^\\\\\"]*)\\\\\" equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void cssEquals(String name, String attrName, String cssValue) {\n        isAssert(name).css(attrName, cssValue);\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" css \\\\\"([^\\\\\"]*)\\\\\" equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void cssPropertyEquals(String name, String property, String value) {\n    element(name).has().css(property, equalTo(value));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When input \"Input text\" in \"Your Name\"",
+    "step_definition_id": 445,
+    "ground_truth_code": "    @When(\"^(?:I |)input \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void inputText(String value, String name) {\n        input(name).input(value);\n    }",
+    "generated_code": "@When(\"^(?:I |)input \\\\\\\"([^\\\\\\\"]*)\\\\\\\" in \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void inputIn(String value, String name) {\n    input(name).sendKeys(value);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Your Name\" placeholder equals to \"Input name\"",
+    "step_definition_id": 466,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" placeholder equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void placeholderEquals(String name, String placeholder) {\n        isAssert(name).attr(\"placeholder\", placeholder);\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" placeholder equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void placeholderEquals(String name, String value) {\n    getUI(name, HasPlaceholder.class).placeholder().has().text(equalTo(value));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Red Button\" attribute \"value\" contains \"Red\"",
+    "step_definition_id": 473,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" attribute \\\\\"([^\\\\\"]*)\\\\\" contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void attributeContains(String name, String attrName, String attrValue) {\n        isAssert(name).attr(attrName, containsString(attrValue));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" attribute \\\\\\\"([^\\\\\\\"]*)\\\\\\\" contains \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void attributeContains(String name, String attribute, String value) {\n    element(name).is().attribute(attribute, containsString(value));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Your Name\" is enabled",
+    "step_definition_id": 495,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" is enabled$\")\n    public void isEnabled(String name) {\n        uiAssert(name).enabled();\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" is enabled$\")\npublic void theIsEnabled(String name) {\n    getUI(name, HasEnabled.class).has().enabled();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Disabled Button\" is disabled",
+    "step_definition_id": 496,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" is disabled$\")\n    public void isDisabled(String name) {\n        uiAssert(name).disabled();\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" is disabled$\")\npublic void isDisabled(String name) {\n    getUI(name, UIElement.class).is().disabled();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Logout\" is hidden",
+    "step_definition_id": 498,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" is hidden$\")\n    public void isHidden(String name) {\n        uiAssert(name).hidden();\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" is hidden$\")\npublic void isHidden(String name) {\n    uiAssert(name).hidden();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Logout\" does not appear",
+    "step_definition_id": 500,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" does not appear$\")\n    public void isNotAppear(String name) {\n        uiAssert(name).notAppear();\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" does not appear$\")\npublic void doesNotAppear(String name) {\n    uiAssert(name).isNotDisplayed();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Your Name\" is displayed",
+    "step_definition_id": 497,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" is displayed$\")\n    public void isDisplayed(String name) {\n        uiAssert(name).displayed();\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" is displayed$\")\npublic void isDisplayed(String name) {\n    getUI(name, IsDisplayed.class).is().displayed();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When set text \"Input text\" in \"Your Name\"",
+    "step_definition_id": 448,
+    "ground_truth_code": "    @When(\"^(?:I |)set text \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void setText(String value, String name) {\n        input(name).setText(value);\n    }",
+    "generated_code": "@When(\"^set text \\\\\\\"([^\\\\\\\"]*)\\\\\\\" in \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void setTextIn(String text, String name) {\n    getUI(name, HasText.class).setText(text);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When select \"Pirate\" field from \"Dress Code\"",
+    "step_definition_id": 446,
+    "ground_truth_code": "    @When(\"^(?:I |)select \\\\\"([^\\\\\"]*)\\\\\" field from \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void select(String value, String name) {\n        getUI(name, ISelector.class).select(value);\n    }",
+    "generated_code": "@When(\"^select \\\\\"([^\\\\\"]*)\\\\\" field from \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void selectFieldFrom(String option, String fieldName) {\n    uiAction(fieldName).select(option);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Given I open \"Html5 Page\" page",
+    "step_definition_id": 436,
+    "ground_truth_code": "    @Given(\"^I open \\\\\"([^\\\\\"]*)\\\\\"(?: page|)$\")\n    public void iOpen(String pageName) {\n        if (pageName.startsWith(\"http\")) {\n            WebPage.openUrl(pageName);\n            return;\n        }\n        getPage(pageName).shouldBeOpened();\n    }",
+    "generated_code": "@Given(\"^I open \\\"([^\\\"]*)\\\"(?: page|)$\")\npublic void iOpen(String pageName) {\n    openUrl(getDomain());\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Red Button\" text contains \"Red Button\"",
+    "step_definition_id": 462,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" label text contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void labelTextContains(String name, String value) {\n        label(name).has().text(containsString(value));\n    }",
+    "generated_code": "@And(\"^the \\\"([^\\\"]*)\\\" text contains \\\"([^\\\"]*)\\\"$\")\npublic void theTextContains(String name, String text) {\n    String actual = element(name).getText();\n    if (!actual.contains(text)) {\n        throw new AssertionError(String.format(\"The \\\"%s\\\" text expected to contain \\\"%s\\\" but was \\\"%s\\\"\", name, text, actual));\n    }\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Red Button\" attribute \"type\" equals to \"button\"",
+    "step_definition_id": 472,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" attribute \\\\\"([^\\\\\"]*)\\\\\" equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void attributeEquals(String name, String attrName, String attrValue) {\n        isAssert(name).attr(attrName, attrValue);\n    }",
+    "generated_code": "@And(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" attribute \\\\\\\"([^\\\\\\\"]*)\\\\\\\" equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void attributeEquals(String name, String attribute, String value) {\n    isAssert(name).attr(attribute, equalTo(value));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Given I should be logged in",
+    "step_definition_id": 432,
+    "ground_truth_code": "    @Given(\"^I should be logged in$\")\n    public void iShouldBeLogin() {\n        String url = WebPage.getUrl();\n        if (!url.contains(\"https://jdi-testing.github.io/jdi-light/\")\n                || url.contains(\"issue\")) {\n            homePage.open();\n        }\n        if (userName.isHidden()) {\n            if (loginForm.isHidden()) {\n                userIcon.click();\n            }\n            loginForm.submit(DEFAULT_USER);\n        }\n    }",
+    "generated_code": "@Given(\"^I should be logged in$\")\npublic void iShouldBeLoggedIn() {\n    loginIfNeeded();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Weather\" checklist value is \"Hot option\"",
+    "step_definition_id": 492,
+    "ground_truth_code": "    @Then(\"the \\\\\"([^\\\\\"]*)\\\\\" checklist value is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public static void checkListTextIs(String name, String text) {\n        checklist(name).has().text(text);\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" checklist value is \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void theChecklistValueIs(String name, String value) {\n    checklist(name).valueIs(value);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then in \"Weather\" checklist \"Cold\" is checked",
+    "step_definition_id": 489,
+    "ground_truth_code": "    @Then(\"^in \\\\\"([^\\\\\"]*)\\\\\" checklist \\\\\"([^\\\\\"]*)\\\\\" is checked$\")\n    public static void isCheckBoxChecked(String name, String value) {\n        checklist(name).is().selected(containsString(value));\n    }",
+    "generated_code": "@Then(\"^in \\\\\\\"([^\\\\\\\"]*)\\\\\\\" checklist \\\\\\\"([^\\\\\\\"]*)\\\\\\\" is checked$\")\npublic void inChecklistIsChecked(String checklistName, String itemName) {\n    CheckList checklist = getChecklist(checklistName);\n    checklist.shouldBeVisible();\n    checklist.getItem(itemName).shouldBeChecked();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then in the \"Weather\" checklist checked elements are:\n| Rainy day |\n| Sunny |",
+    "step_definition_id": 491,
+    "ground_truth_code": "    @Then(\"in the \\\\\"([^\\\\\"]*)\\\\\" checklist checked elements are:$\")\n    public static void isCheckBoxesChecked(String name, DataTable values) {\n        checklist(name).is().checked(values.values());\n    }",
+    "generated_code": "@Then(\"^in the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" checklist checked elements are:$\")\npublic void checklistCheckedElementsAre(String name, List<String> values) {\n    getUI(name, HasChecklist.class).checked().has().elements(equalTo(values));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When I select \"Weather\" disabled option \"Disabled\"",
+    "step_definition_id": 434,
+    "ground_truth_code": "    public void iSelectDisabled(String name, String option) {\n        try {\n            iCheckCheckBox(name, option);\n            fail(\"Select disabled should throw exception\");\n        } catch (Exception ignore) {}",
+    "generated_code": "@When(\"^I select \\\\\\\"([^\\\\\\\"]*)\\\\\\\" disabled option \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void iSelectDisabledOption(String elementName, String option) {\n    selectDisabledOption(elementName, option);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Weather\" selected value is \"Hot option\"",
+    "step_definition_id": 550,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" selected value is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void theSelectedValueIs(String name, String value) {\n        selectAssert(name).selected(value);\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" selected value is \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void selectedValueIs(String name, String value) {\n    selectAssert(name).selectedValue(equalTo(value));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Weather\" values has item \"Sunny\"",
+    "step_definition_id": 551,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" values has item \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void theValuesHasItem(String name, String value) {\n        selectAssert(name).values(hasItem(value));\n    }",
+    "generated_code": "@And(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" values has item \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void valuesHasItem(String name, String item) {\n    getUI(name, HasValues.class).values().has().item(equalTo(item));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Weather\" has disabled item \"Disabled\"",
+    "step_definition_id": 552,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" has disabled item \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void theHasDisabledItem(String name, String value) {\n        selectAssert(name).disabled(hasItem(value));\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" has disabled item \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void hasDisabledItem(String name, String item) {\n    isAssert(name).hasDisabledItem(item);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Weather\" has enabled items:\n| Cold |\n| Sunny |",
+    "step_definition_id": 554,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" has enabled items:$\")\n    public void theHasEnabledItems(String name, DataTable values) {\n        selectAssert(name).enabled(hasItems(values.values().toArray(new String[0])));\n    }",
+    "generated_code": "@And(\"^the \\\\\"([^\\\\\"]*)\\\\\" has enabled items:$\")\npublic void hasEnabledItems(String name, List<String> items) {\n    getUI(name, HasItems.class).items().has().enabledItems(items.toArray(new String[0]));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Color Picker\" was set to \"#ffd7a6\" color",
+    "step_definition_id": 514,
+    "ground_truth_code": "    @Given(\"^the \\\\\"([^\\\\\"]*)\\\\\" was set to \\\\\"([^\\\\\"]*)\\\\\" color$\")\n    @When(\"^I set \\\\\"([^\\\\\"]*)\\\\\" to \\\\\"([^\\\\\"]*)\\\\\" color$\")\n    public void preSetColor(String name, String color) {\n        colorPicker(name).setColor(color);\n    }",
+    "generated_code": "@And(\"^the \\\\\"([^\\\\\"]*)\\\\\" was set to \\\\\"([^\\\\\"]*)\\\\\" color$\")\npublic void wasSetToColor(String name, String color) {\n    uiAssert(name).value(color);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Color Picker\" has color \"#ffd7a6\"",
+    "step_definition_id": 516,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" has color \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void hasColor(String name, String color) {\n        colorPicker(name).has().color(color);\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" has color \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void theHasColor(String elementName, String color) {\n    String actualColor = getPage(elementName).getColor();\n    assertEquals(color.toLowerCase(), actualColor.toLowerCase());\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When I set \"Color Picker\" to \"#ffd7a6\" color",
+    "step_definition_id": 515,
+    "ground_truth_code": "    public void preSetColor(String name, String color) {\n        colorPicker(name).setColor(color);\n    }\n\n    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" has color \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void hasColor(String name, String color) {",
+    "generated_code": "@When(\"^I set \\\\\\\"([^\\\\\\\"]*)\\\\\\\" to \\\\\\\"([^\\\\\\\"]*)\\\\\\\" color$\")\npublic void iSetColor(String name, String color) {\n    getUI(name, HasColor.class).setColor(color);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Ice Cream\" placeholder contains \"cream\"",
+    "step_definition_id": 467,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" placeholder contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void placeholderContains(String name, String placeholder) {\n        isAssert(name).attr(\"placeholder\", containsString(placeholder));\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" placeholder contains \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void placeholderContains(String name, String text) {\n    field(name).has().placeholderContains(text);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Ice Cream\" placeholder matches to \"(.*)cream\"",
+    "step_definition_id": 468,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" placeholder matches to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void placeholderMatchRegex(String name, String regex) {\n        isAssert(name).attr(\"placeholder\", matchesPattern(regex));\n    }",
+    "generated_code": "@And(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" placeholder matches to \\\\\\\"(.*)cream\\\\\\\"$\")\npublic void thePlaceholderMatchesTo(String name, String pattern) {\n    placeholder(name).matchesTo(pattern);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Birth Date\" min equals to \"1970-01-01\"",
+    "step_definition_id": 510,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" min equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void attributeMinEquals(String name, String date) {\n        dateTimeSelector(name).is().min(date);\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" min equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void minEquals(String name, String min) {\n    isAssert(name).attr(\"min\", equalTo(min));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Birth Date\" max equals to \"2030-12-31\"",
+    "step_definition_id": 511,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" max equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void attributeMaxEquals(String name, String date) {\n        dateTimeSelector(name).is().max(date);\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" max equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void maxEquals(String name, String value) {\n    getUI(name, HasMax.class).max().has().value(equalTo(value));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Pirate\" in \"Dress Code\" is selected",
+    "step_definition_id": 517,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\" is selected$\")\n    public void theInIsSelected(String textValue, String name) {\n        dropdown(name).is().selected(textValue);\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" in \\\\\\\"([^\\\\\\\"]*)\\\\\\\" is selected$\")\npublic void theOptionInIsSelected(String option, String group) {\n    assertThat(isSelected(option, group), is(true));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When I upload file \"/src/test/resources/steps_list\" by \"Avatar\" file input element",
+    "step_definition_id": 533,
+    "ground_truth_code": "    @When(\"^I upload file \\\\\"([^\\\\\"]*)\\\\\" by \\\\\"([^\\\\\"]*)\\\\\" file input element$\")\n    public void iUploadFileByFileInputElement(String pathToFile, String name) {\n        fileInput(name).uploadFile(mergePath(COMMON.projectPath, pathToFile));\n    }",
+    "generated_code": "@When(\"^I upload file \\\\\"([^\\\\\"]*)\\\\\" by \\\\\"([^\\\\\"]*)\\\\\" file input element$\")\npublic void iUploadFileByFileInputElement(String filePath, String inputName) {\n    uploadFile(filePath, inputName);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When I try to upload file \"/src/test/resources/steps_list\" by \"Disabled File Input\" file input element",
+    "step_definition_id": 433,
+    "ground_truth_code": "    @When(\"^I try to upload file \\\\\"([^\\\\\"]*)\\\\\" by \\\\\"([^\\\\\"]*)\\\\\" file input element$\")\n    public void iTryToUploadFileByFileInputElement(String pathToFile, String elementName) {\n        FileInput fileInput = getUI(elementName, FileInput.class);\n        try {\n            fileInput.uploadFile(mergePath(COMMON.projectPath, pathToFile));\n            fail(\"Can't upload file in disabled FileInput\");\n        } catch (Exception ex) {\n            assertTrue(ex.getLocalizedMessage().contains(\"FileInput 'Disabled File Input' is disabled. Can't upload file\"));\n        }\n    }",
+    "generated_code": "@When(\"^(?:I |)try to upload file \\\\\\\"([^\\\\\\\"]*)\\\\\\\" by \\\\\\\"([^\\\\\\\"]*)\\\\\\\" file input element$\")\npublic void tryUploadFile(String path, String name) {\n    getUI(name, IFileInput.class).tryUpload(path);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the form \"Contact Form\" data equals to \"Roman Contacts\"",
+    "step_definition_id": 526,
+    "ground_truth_code": "    @Then(\"^the form \\\\\"([^\\\\\"]*)\\\\\" data equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void dataEquals(String name, String jsonName) {\n        getForm(name).check(getMapFromJson(jsonName, \"json.test.data\"));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" form data equals to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void formDataEquals(String name, String value) {\n    getUI(name, HasForm.class).form().has().data(equalTo(value));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the form \"Contact Form\" data equals to:\n| firstName | Roman |\n| lastName | Iovlev |\n| position | ChiefQA |\n| passportNumber | 654321 |\n| passportSeria | 1234 |\n| description | JDI - awesome UI automation tool |\n| acceptConditions | true |\n| gender | Female |\n| religion | Other |",
+    "step_definition_id": 525,
+    "ground_truth_code": "    @Then(\"^the form \\\\\"([^\\\\\"]*)\\\\\" data equals to:$\")\n    public void dataEquals(String name, DataTable data) {\n        getForm(name).check(getMapFromTable(data));\n    }",
+    "generated_code": "@Then(\"^the form \\\\\\\"([^\\\\\\\"]*)\\\\\\\" data equals to:$\")\npublic void formDataEquals(String name, DataTable table) {\n    Map<String, String> data = table.asMap(String.class, String.class);\n    getUI(name, Form.class).has().values(equalTo(data));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When fill form \"Contact Form\" with data:\n| firstName | Roman |\n| lastName | Iovlev |\n| position | ChiefQA |\n| passportNumber | 654321 |\n| passportSeria | 1234 |\n| description | JDI - awesome UI automation tool |\n| acceptConditions | true |\n| gender | Female |\n| religion | Other |",
+    "step_definition_id": 519,
+    "ground_truth_code": "    @When(\"^(?:I |)fill form \\\\\"([^\\\\\"]*)\\\\\" with data:$\")\n    public void fillForm(String name, DataTable data) {\n        getForm(name).fill(getMapFromTable(data));\n    }",
+    "generated_code": "@When(\"^fill form \\\\\\\"([^\\\\\\\"]*)\\\\\\\" with data:$\")\npublic void fillFormWithData(String formName, io.cucumber.datatable.DataTable table) {\n    Map<String, String> data = table.asMap(String.class, String.class);\n    form(formName).fill(data);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And refresh webpage",
+    "step_definition_id": 438,
+    "ground_truth_code": "    public void refreshWebpage() {\n        WebPage.refresh();\n    }\n\n    @When(\"^(?:I |)click on \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void click(String name) {",
+    "generated_code": "@And(\"^refresh webpage$\")\npublic void refreshWebpage() {\n    getDriver().navigate().refresh();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Github Link\" reference equals to \"https://github.com/jdi-testing\"",
+    "step_definition_id": 527,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" reference equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void refEquals(String name, String expectedText) {\n        link(name).is().ref(equalTo(expectedText));\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" reference equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void referenceEquals(String name, String value) {\n    reference(name).has().href(equalTo(value));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Github Link\" reference contains \"github\"",
+    "step_definition_id": 528,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" reference contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void refContains(String name, String expectedText) {\n        link(name).is().ref(containsString(expectedText));\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" reference contains \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void referenceContains(String name, String text) {\n    String href = getUI(name, IClickable.class).getAttribute(\"href\");\n    org.junit.Assert.assertTrue(href != null && href.contains(text));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Github Link\" alt text equals to \"Github JDI Link\"",
+    "step_definition_id": 530,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" alt text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void altEquals(String name, String expectedText) {\n        link(name).is().alt(equalTo(expectedText));\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" alt text equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void theAltTextEqualsTo(String name, String expectedAlt) {\n    org.junit.Assert.assertEquals(expectedAlt, element(name).getAttribute(\"alt\"));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Github Link\" alt text match to \"Git.* JE*DI Link\"",
+    "step_definition_id": 532,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" alt text match to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void altMatchRegex(String name, String regex) {\n        link(name).is().alt(matchesPattern(regex));\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" alt text match to \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void altTextMatchTo(String name, String regex) {\n    isAssert(name).altMatchTo(regex);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Github Link\" alt text contains \"JDI\"",
+    "step_definition_id": 531,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" alt text contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void altContains(String name, String expectedText) {\n        link(name).is().alt(containsString(expectedText));\n    }",
+    "generated_code": "    @Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" alt text contains \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\n    public void altTextContains(String name, String text) {\n        element(name).has().attr(\"alt\", containsString(text));\n    }",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the current page url is \"https://github.com/jdi-testing\"",
+    "step_definition_id": 503,
+    "ground_truth_code": "    @Then(\"^the current page url is \\\\\"(.*?)\\\\\"$\")\n    public void urlIs(String expectedUrl) {\n        assertThat(expectedUrl, is(getUrl()));\n    }",
+    "generated_code": "@Then(\"^the current page url is \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void currentPageUrlIs(String url) {\n    assertThat(WebDriverRunner.getWebDriver().getCurrentUrl(), equalTo(url));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Metals & Colors\" in \"Left Menu\" menu is selected",
+    "step_definition_id": 536,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" in \\\\\"([^\\\\\"]*)\\\\\" menu is selected$\")\n    public void isSelected(String value, String name) {\n        menu(name).is().selected(value);\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" in \\\\\\\"([^\\\\\\\"]*)\\\\\\\" menu is selected$\")\npublic void menuItemIsSelected(String itemName, String menuName) {\n    isAssert(menuName).menu(itemName).isSelected();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Multi Dropdown\" contains items:\n| Disabled | Wood | Steam | Electro | Metalic |",
+    "step_definition_id": 555,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" contains items:$\")\n    public void theContainsItems(String name, DataTable values) {\n        selectAssert(name).values(containsInAnyOrder(values.values().toArray(new String[0])));\n    }",
+    "generated_code": "@Then(\"^the \\\"([^\\\"]*)\\\" contains items:$\")\npublic void dropdownContainsItems(String name, List<String> items) {\n    List<String> actual = getUI(name, MultiDropdown.class).values();\n    assertThat(actual, containsInAnyOrder(items.toArray(new String[0])));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Multi Dropdown\" has no enabled item \"Disabled\"",
+    "step_definition_id": 553,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" has no enabled item \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void theHasNotEnabledItem(String name, String value) {\n        selectAssert(name).enabled(not(hasItem(value)));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" has no enabled item \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void hasNoEnabledItem(String name, String item) {\n    dropdown(name).has().no().enabledItem(item);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Multi Dropdown\" selected values:\n| Electro | Metalic |",
+    "step_definition_id": 547,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" selected values:$\")\n    public void theSelectedValues(String name, DataTable values) {\n        multiDropDown(name).is().checked(values.values());\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" selected values:$\")\npublic void theSelectedValues(String name, io.cucumber.datatable.DataTable table) {\n    java.util.List<String> expected = table.asList();\n    java.util.List<String> actual = select(name).getSelectedValues();\n    org.junit.Assert.assertEquals(expected, actual);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Multi Dropdown\" css \"font-family\" contains \"Source Sans Pro\"",
+    "step_definition_id": 476,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" css \\\\\"([^\\\\\"]*)\\\\\" contains \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void cssContains(String name, String css, String cssValue) {\n        isAssert(name).css(css, containsString(cssValue));\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" css \\\\\"([^\\\\\"]*)\\\\\" contains \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void elementCssContains(String name, String cssProperty, String value) {\n    element(name).has().css(cssProperty, containsString(value));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Multi Dropdown\" css \"font-family\" matches to \"(.*)sans-serif\"",
+    "step_definition_id": 494,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" css \\\\\"([^\\\\\"]*)\\\\\" matches to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void cssMatchRegex(String name, String css, String regex) {\n        isAssert(name).css(css, matchesPattern(regex));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" css \\\\\\\"([^\\\\\\\"]*)\\\\\\\" matches to \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void theCssMatchesTo(String name, String property, String pattern) {\n    elementAssert(name).css(property, matches(pattern));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Height\" number selector min is \"0.3\"",
+    "step_definition_id": 539,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector min is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void getMin(String name, String value) {\n        numberSelector(name).has().min(is(Double.valueOf((value))));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" number selector min is \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void numberSelectorMinIs(String name, String value) {\n    getUI(name, HasNumber.class).number().has().min(equalTo(Double.valueOf(value)));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Height\" number selector max is \"2.5\"",
+    "step_definition_id": 540,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector max is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void getMax(String name, String value) {\n        numberSelector(name).has().max(is(Double.valueOf((value))));\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector max is \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void numberSelectorMaxIs(String name, String max) {\n    getUI(name, INumberSelector.class).has().max(Double.parseDouble(max));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Height\" number selector step is \"0.2\"",
+    "step_definition_id": 541,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector step is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void getStep(String name, String value) {\n        numberSelector(name).has().step(is(Double.valueOf((value))));\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector step is \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void numberSelectorStepIs(String name, String value) {\n    getUI(name, NumberSelector.class).has().value(equalTo(Double.valueOf(value)));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Height\" number selector value is greater or equal to \"0.3\"",
+    "step_definition_id": 542,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector value is greater or equal to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void numberIsGreaterOrEqual(String name, String value) {\n        numberSelector(name).is().number(greaterThanOrEqualTo(Double.valueOf(value)));\n    }",
+    "generated_code": "@And(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector value is greater or equal to \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void numberSelectorValueGreaterOrEqual(String name, String value) {\n    getUI(name, HasNumber.class).number().has().value(greaterThanOrEqualTo(Double.valueOf(value)));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Height\" number selector value less or equal to \"2.5\"",
+    "step_definition_id": 543,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector value less or equal to \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void numberLessThanOrEqual(String name, String value) {\n        numberSelector(name).is().number(lessThanOrEqualTo(Double.valueOf(value)));\n    }",
+    "generated_code": "@And(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector value less or equal to \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void numberSelectorValueLessOrEqual(String name, String value) {\n    getUI(name, HasValue.class).value().has().value(lessThanOrEqualTo(Double.valueOf(value)));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Height\" number selector value is greater than \"0.0\"",
+    "step_definition_id": 544,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector value is greater than \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void numberIsGreaterThan(String name, String value) {\n        numberSelector(name).is().number(greaterThan(Double.valueOf(value)));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" number selector value is greater than \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void numberSelectorValueGreaterThan(String name, String value) {\n    getUI(name, INumber.class).has().value(greaterThan(Double.parseDouble(value)));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Height\" number selector value less than \"3.0\"",
+    "step_definition_id": 545,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" number selector value less than \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void numberLessThan(String name, String value) {\n        numberSelector(name).is().number(lessThan(Double.valueOf(value)));\n    }",
+    "generated_code": "@And(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" number selector value less than \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void numberSelectorValueLessThan(String name, String value) {\n    Object val = number(name).getValue();\n    double actual = Double.parseDouble(String.valueOf(val));\n    double expected = Double.parseDouble(value);\n    org.junit.Assert.assertTrue(\"Expected number selector \\\"\" + name + \"\\\" value < \" + expected + \" but was \" + actual, actual < expected);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Html5 Page.Colors\" consists of next values:\n| Red | Green | Blue | Yellow |",
+    "step_definition_id": 557,
+    "ground_truth_code": "    public void theConsistOfNextValues(String name, DataTable values) {\n        radioButtons(name).has().values(values.values());\n    }\n\n    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" contains \\\\\"([^\\\\\"]*)\\\\\" radio button$\")\n    public void theContainsRadioButton(String name, String value) {",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" consists of next values:$\")\npublic void componentConsistsOfNextValues(String name, DataTable table) {\n    List<String> expected = table.row(0);\n    getUI(name, HasItems.class).items().has().text(contains(expected.toArray()));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Html5 Page.Colors\" contains \"Yellow\" radio button",
+    "step_definition_id": 558,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" contains \\\\\"([^\\\\\"]*)\\\\\" radio button$\")\n    public void theContainsRadioButton(String name, String value) {\n        radioButtons(name).is().values(hasItem(value));\n    }",
+    "generated_code": "@And(\"^the \\\\\"([^\\\\\"]*)\\\\\" contains \\\\\"([^\\\\\"]*)\\\\\" radio button$\")\npublic void containsRadioButton(String name, String option) {\n    getUI(name, HasRadioButtons.class).has().option(equalTo(option));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Html5 Page.Colors\" contains \"Yellow\" disabled radio button",
+    "step_definition_id": 559,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" contains \\\\\"([^\\\\\"]*)\\\\\" disabled radio button$\")\n    public void theContainsDisabledRadioButton(String name, String value) {\n        radioButtons(name).is().disabled(hasItem(value));\n    }",
+    "generated_code": "@And(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" contains \\\\\\\"([^\\\\\\\"]*)\\\\\\\" disabled radio button$\")\npublic void containsDisabledRadioButton(String name, String label) {\n    getUI(name, RadioGroup.class).radio(label).is().disabled();\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Html5 Page.Colors\" does not contain \"Yellow\" enabled radio button",
+    "step_definition_id": 560,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" does not contain \\\\\"([^\\\\\"]*)\\\\\" enabled radio button$\")\n    public void theDoesNotContainEnabledRadioButton(String name, String value) {\n        radioButtons(name).is().enabled(not(hasItem(value)));\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" does not contain \\\\\"([^\\\\\"]*)\\\\\" enabled radio button$\")\npublic void doesNotContainEnabledRadioButton(String name, String value) {\n    section(name).is().not().containEnabledRadioButton(value);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "And the \"Html5 Page.Colors\" contains next enabled values:\n| Green | Blue |",
+    "step_definition_id": 561,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" contains next enabled values:$\")\n    public void theContainsNextValues(String name, DataTable values) {\n        for (String string : values.values()) {\n            radioButtons(name).is().enabled(hasItem(string));\n        }\n    }",
+    "generated_code": "@And(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" contains next enabled values:$\")\npublic void containsNextEnabledValues(String name, io.cucumber.datatable.DataTable table) {\n    java.util.List<String> values = table.asLists(String.class).get(0);\n    getUI(name, HasList.class).list().has().values(org.hamcrest.Matchers.containsInAnyOrder(values.toArray(new String[0])));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "When input in the \"Text Area\" lines\n| test 111 11 1 |\n| test2 |\n| test 3 |",
+    "step_definition_id": 600,
+    "ground_truth_code": "    @When(\"^(?:I |)input in the \\\\\"([^\\\\\"]*)\\\\\" lines$\")\n    public void inputIn(String name, List<String> lines) {\n        textArea(name).setLines(lines.toArray(new String[0]));\n    }",
+    "generated_code": "@When(\"^(?:I |)input in the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" lines$\")\npublic void inputLines(String name, List<String> lines) {\n    String text = String.join(System.lineSeparator(), lines);\n    getUI(name, IEditable.class).input(text);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the lines in the \"Text Area\" are equal\n| test 111 11 1 |\n| test2 |\n| test 3 |",
+    "step_definition_id": 603,
+    "ground_truth_code": "    @Then(\"^the lines in the \\\\\"([^\\\\\"]*)\\\\\" are equal$\")\n    public void linesInTextAreaAreEqual(String name, DataTable providedLines) {\n        List<String> fixedLines = providedLines.values().stream().map(s -> {\n            if (s == null) {\n                return \"\";\n            } else {\n                return s;\n            }\n        }).collect(Collectors.toList());\n        textArea(name).has().lines(fixedLines);\n    }",
+    "generated_code": "@Then(\"^the lines in the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" are equal$\")\npublic void linesInAreEqual(String name, List<String> expected) {\n    getUI(name, HasTextArea.class).textArea().has().lines(equalTo(expected));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Text Area\" rows count equals \"3\"",
+    "step_definition_id": 601,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" rows count equals \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void rowsCountEquals(String name, int rows) {\n        textArea(name).is().rowsCount(is(rows));\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" rows count equals \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void rowsCountEquals(String name, String count) {\n    isAssert(name).rowsCount(Integer.parseInt(count));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Text Area\" columns count equals \"33\"",
+    "step_definition_id": 602,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" columns count equals \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void colsCountEquals(String name, int cols) {\n        textArea(name).is().colsCount(is(cols));\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" columns count equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void columnsCountEquals(String name, String value) {\n    getUI(name, HasColumns.class).columns().has().value(equalTo(Integer.parseInt(value)));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Text Area\" minimal length equals \"10\"",
+    "step_definition_id": 604,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" minimal length equals \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void minLengthEquals(String name, int minLength) {\n        textArea(name).is().minlength(is(minLength));\n    }",
+    "generated_code": "@Then(\"^the \\\\\\\"([^\\\\\\\"]*)\\\\\\\" minimal length equals \\\\\\\"([^\\\\\\\"]*)\\\\\\\"$\")\npublic void minimalLengthEquals(String name, String value) {\n    getUI(name, HasValidation.class).validation().has().minLength(equalTo(Integer.valueOf(value)));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the \"Text Area\" maximal length equals \"200\"",
+    "step_definition_id": 605,
+    "ground_truth_code": "    @Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" maximal length equals \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void maxLengthEquals(String name, int maxLength) {\n        textArea(name).is().maxlength(is(maxLength));\n    }",
+    "generated_code": "@Then(\"^the \\\\\"([^\\\\\"]*)\\\\\" maximal length equals to \\\\\"([^\\\\\"]*)\\\\\"$\")\npublic void maximalLengthEquals(String name, String value) {\n    getUI(name, HasMaxLength.class).maxLength().has().value(equalTo(Integer.parseInt(value)));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the current page title is \"Superpage\"",
+    "step_definition_id": 504,
+    "ground_truth_code": "    @Then(\"^the current page title is \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void titleIs(String expectedUrl) {\n        assertThat(expectedUrl, is(getTitle()));\n    }",
+    "generated_code": "@Then(\"^the current page title is \\\"([^\\\\\\\"]*)\\\"$\")\npublic void theCurrentPageTitleIs(String expectedTitle) {\n    assertEquals(expectedTitle, Selenide.title());\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the bottom of the page is reached",
+    "step_definition_id": 595,
+    "ground_truth_code": "    public void bottomOfPageReached() {\n        boolean execResult = isBottomOfThePage();\n        assertThat(execResult, is(true));\n    }\n\n    @Then(\"^the top of the page is reached$\")\n    public void topOfPageReached() {",
+    "generated_code": "@Then(\"^the bottom of the page is reached$\")\npublic void theBottomOfThePageIsReached() {\n    Object result = ((org.openqa.selenium.JavascriptExecutor) getDriver()).executeScript(\n        \"return (window.innerHeight + window.pageYOffset) >= (document.documentElement.scrollHeight || document.body.scrollHeight);\"\n    );\n    org.junit.Assert.assertTrue(\"Bottom of the page was not reached\", Boolean.TRUE.equals(result));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the top of the page is reached",
+    "step_definition_id": 596,
+    "ground_truth_code": "    @Then(\"^the top of the page is reached$\")\n    public void topOfPageReached() {\n        boolean execResult = isTopOfThePage();\n        assertThat(execResult, is(true));\n    }",
+    "generated_code": "@Then(\"^the top of the page is reached$\")\npublic void theTopOfThePageIsReached() {\n    Number scroll = (Number) com.codeborne.selenide.Selenide.executeJavaScript(\n        \"return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;\");\n    org.junit.Assert.assertEquals(0, scroll.intValue());\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the page scrolled by \"10\" px down",
+    "step_definition_id": 597,
+    "ground_truth_code": "    @Then(\"^the page scrolled by \\\\\"([0-9]+)\\\\\" px down$\")\n    public void pageScrolledDown(int y) {\n        int execResult = getInt(jsExecute(\"return window.scrollY;\"));\n        assertThat(execResult, greaterThan(SCROLLY + y-2));\n        assertThat(execResult, lessThan(SCROLLY + y+1));\n    }",
+    "generated_code": "@Then(\"^the page scrolled by \\\\\\\"([^\\\\\\\"]*)\\\\\\\" px down$\")\npublic void pageScrolledByPxDown(String px) {\n    int pixels = Integer.parseInt(px);\n    com.codeborne.selenide.Selenide.executeJavaScript(\"window.scrollBy(0, arguments[0]);\", pixels);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Then the page scrolled by \"5\" px right",
+    "step_definition_id": 598,
+    "ground_truth_code": "    @Then(\"^the page scrolled by \\\\\"([0-9]+)\\\\\" px right$\")\n    public void pageScrolledRight(int x) {\n        int execResult = getInt(jsExecute(\"return Math.ceil(window.scrollX);\"));\n        assertThat(execResult, greaterThan(SCROLLX + x-2));\n        assertThat(execResult, lessThan(SCROLLX + x+1));\n    }",
+    "generated_code": "@Then(\"^the page scrolled by \\\\\"([^\\\\\"]*)\\\\\" px right$\")\npublic void pageScrolledBy(int px) {\n    Number scrollX = (Number) executeJavaScript(\"return Math.round(window.pageXOffset || window.scrollX || 0);\");\n    assertThat(scrollX.intValue(), is(px));\n}",
+    "explanation": "Generated using random few-shot baseline."
+  },
+  {
+    "step": "Given Page with url \"https://jdi-testing.github.io/jdi-light/html5.html\" openned",
+    "step_definition_id": 457,
+    "ground_truth_code": "    @Given(\"Page with url \\\\\"([^\\\\\"]*)\\\\\" openned$\")\n    @When(\"^(?:I |)open url \\\\\"([^\\\\\"]*)\\\\\"$\")\n    public void iOpenUrl(String url) {\n        openUrl(url);\n    }",
+    "generated_code": "@Given(\"^Page with url \\\\\\\"([^\\\\\\\"]*)\\\\\\\" openned$\")\npublic void pageWithUrlOpenned(String url) {\n    openUrl(url);\n}",
+    "explanation": "Generated using random few-shot baseline."
+  }
+]

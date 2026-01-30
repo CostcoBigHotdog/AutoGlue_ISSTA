@@ -1,0 +1,52 @@
+feature,scenario,step,original_keyword,keyword,template,simple_template,regex_to_link_to_step,step_definition_id
+Adding a new book to the library,Adding a new book,Given an empty library,Given,Given,,,,62
+Adding a new book to the library,Adding a new book,"When a librarian adds a book with ""<isbn>"", ""<title>"", ""<author>"", <edition>, ""<year>"", and ""<description>""",When,When,,,,75
+Adding a new book to the library,Adding a new book,Then the booklist contains a book with all the properties from the last inserted book,Then,Then,,,,56
+Adding a new book to the library,Adding a new book,And for every book the booklist contains a cover,And,Then,,,,61
+Adding a new book to the library,"Different books must have different properties (ISBN, title, author, edition)","Given a library, containing only one book with isbn ""<isbn>""",Given,Given,,,,-1
+Adding a new book to the library,"Different books must have different properties (ISBN, title, author, edition)","When a librarian tries to add a similar book with different ""<title>"", ""<author>"" and <edition>",When,When,,,,76
+Adding a new book to the library,"Different books must have different properties (ISBN, title, author, edition)","Then the new book ""CAN NOT"" be added",Then,Then,,,,69
+Adding a new book to the library,"Multiple copies of the same book must share common properties (ISBN, title, author, edition)","Given a library, containing only one book with isbn ""0552131075""",Given,Given,,,,-1
+Adding a new book to the library,"Multiple copies of the same book must share common properties (ISBN, title, author, edition)","When a librarian tries to add a similar book with same title, author and edition",When,When,,,,77
+Adding a new book to the library,"Multiple copies of the same book must share common properties (ISBN, title, author, edition)","Then the new book ""CAN"" be added",Then,Then,,,,69
+Adding a new book to the library,"Multiple copies of the same book must share common properties (ISBN, title, author, edition)",And for every book the booklist contains a cover,And,Then,,,,61
+Adding a new book to the library,Whitespace is trimmed on book creation,Given an empty library,Given,Given,,,,62
+Adding a new book to the library,Whitespace is trimmed on book creation,"When a librarian adds a book with "" 9783827317247  "", ""Komponentenmodelle    "", ""Andreas Thiel   "", 1, ""2000      "", and ""Komponentenmodelle FTW      """,When,When,,,,-1
+Adding a new book to the library,Whitespace is trimmed on book creation,"Then the booklist contains a book with ""9783827317247"", ""Komponentenmodelle"", ""Andreas Thiel"", 1, ""2000"", and ""Komponentenmodelle FTW""",Then,Then,,,,-1
+Show borrowed books from a single user,Show borrowed books,"Given a library, containing books with isbns ""<isbns> <more_isbns>""",Given,Given,,,,-1
+Show borrowed books from a single user,Show borrowed books,"And ""<borrower>"" has borrowed books ""<isbns>"" on <borrowDate>",And,Given,,,,65
+Show borrowed books from a single user,Show borrowed books,"And ""<borrower>"" has borrowed books ""<more_isbns>"" on <anotherBorrowDate>",And,Given,,,,65
+Show borrowed books from a single user,Show borrowed books,"When ""<borrower>"" requests list of borrowed books",When,When,,,,80
+Show borrowed books from a single user,Show borrowed books,"Then the list shows the books ""<isbns>"" with due date <dueDate>",Then,Then,,,,81
+Show borrowed books from a single user,Show borrowed books,"And the list shows the books ""<more_isbns>"" with due date <anotherDueDate>",And,Then,,,,81
+Show borrowed books from a single user,Show borrowed books,And the list is sorted by dueDate in ascending order,And,Then,,,,82
+Using a book's details page,Details page is available,"Given a library, containing only one book with isbn ""0552131075""",Given,Given,,,,-1
+Using a book's details page,Details page is available,And I browse the list of all books,And,Given,,,,54
+Using a book's details page,Details page is available,"When I navigate to the detail page of the book with the isbn ""0552131075""",When,When,,,,70
+Using a book's details page,Details page is available,Then I can see all book details for that book,Then,Then,,,,72
+Testing for basic validation when adding new books,Providing invalid input data for new books,Given an empty library,Given,Given,,,,62
+Testing for basic validation when adding new books,Providing invalid input data for new books,"When a librarian adds a book with ""<isbn>"", ""<title>"", ""<author>"", <edition>, and ""<year>""",When,When,,,,74
+Testing for basic validation when adding new books,Providing invalid input data for new books,"Then the page contains error message for field ""<field>""",Then,Then,,,,78
+Testing for basic validation when adding new books,Providing invalid input data for new books,And The library contains no books,And,Then,,,,58
+Borrowing borrowed and available books,Borrowed books cannot be borrowed again,"Given a library, containing only one book with isbn ""<isbn>""",Given,Given,,,,-1
+Borrowing borrowed and available books,Borrowed books cannot be borrowed again,"When ""<user>"" borrows the book ""<isbn>""",When,When,,,,73
+Borrowing borrowed and available books,Borrowed books cannot be borrowed again,"Then the booklist lists ""<user>"" as borrower for the book with isbn ""<isbn>""",Then,Then,,,,59
+Borrowing borrowed and available books,Borrowed books cannot be borrowed again,"And there's an error ""<message>"", when ""<user>"" tries to borrow the book with isbn ""<isbn>"" again",And,Then,,,,-1
+Borrowing borrowed and available books,Borrow ignores whitespaces,"Given a library, containing only one book with isbn ""0552131075""",Given,Given,,,,-1
+Borrowing borrowed and available books,Borrow ignores whitespaces,"When ""   test@me.com      "" borrows the book ""      0552131075""",When,When,,,,73
+Borrowing borrowed and available books,Borrow ignores whitespaces,"Then the booklist lists ""test@me.com"" as borrower for the book with isbn ""0552131075""",Then,Then,,,,59
+Remove a copy of a book from the library,Remove a book,"Given a library, containing books with isbn ""123456789X <user1_isbns>""",Given,Given,,,,-1
+Remove a copy of a book from the library,Remove a book,"And ""user1@discworld.dw"" has borrowed books ""<user1_isbns>""",And,Given,,,,65
+Remove a copy of a book from the library,Remove a book,"When a librarian removes book ""<removed_isbns>""",When,When,,,,-1
+Remove a copy of a book from the library,Remove a book,"Then the library contains <number_of_books> books with ""123456789X""",Then,Then,,,,-1
+Remove a copy of a book from the library,Remove a book,"And the library still contains all borrowed books ""<user1_isbns>""",And,Then,,,,68
+Returning - giving back - borrowed books,Returning all books at once,"Given a library, containing books with isbns ""<isbns1> <isbns2>""",Given,Given,,,,-1
+Returning - giving back - borrowed books,Returning all books at once,"And ""<borrower1>"" has borrowed books ""<isbns1>""",And,Given,,,,65
+Returning - giving back - borrowed books,Returning all books at once,"And ""<borrower2>"" has borrowed books ""<isbns2>""",And,Given,,,,65
+Returning - giving back - borrowed books,Returning all books at once,"When ""<borrower1>"" returns all books",When,When,,,,-1
+Returning - giving back - borrowed books,Returning all books at once,"Then books ""<isbns1>"" are ""not borrowed anymore"" by ""<borrower1>""",Then,Then,,,,-1
+Returning - giving back - borrowed books,Returning all books at once,"But books ""<isbns2>"" are ""still borrowed"" by ""<borrower2>""",But,Then,,,,-1
+Returning - giving back - borrowed books,Returning books ignores whitespaces,"Given a library, containing books with isbns ""1234567962""",Given,Given,,,,-1
+Returning - giving back - borrowed books,Returning books ignores whitespaces,"And ""test@me.com"" has borrowed book ""1234567962""",And,Given,,,,-1
+Returning - giving back - borrowed books,Returning books ignores whitespaces,"When ""      test@me.com       "" returns the book",When,When,,,,-1
+Returning - giving back - borrowed books,Returning books ignores whitespaces,"Then book ""1234567962"" is ""not borrowed anymore"" by ""test@me.com""",Then,Then,,,,-1

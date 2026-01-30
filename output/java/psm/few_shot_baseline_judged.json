@@ -1,0 +1,1262 @@
+[
+  {
+    "step": "And I am on the admin Pending page",
+    "step_definition_id": 1123,
+    "ground_truth_code": "    @When(\"^I am on the admin Pending page$\")\n    public void i_am_on_the_admin_pending_page() {\n        adminSteps.goToAdminPendingPage();\n    }",
+    "generated_code": "    @When(\"^I am on the admin Pending page$\")\n    public void i_am_on_the_admin_pending_page() {\n        adminSteps.goToAdminPendingPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue code exactly matches the ground-truth implementation: same annotation, method signature, and call to adminSteps.goToAdminPendingPage(). It correctly implements the Gherkin step with no missing or incorrect behavior."
+  },
+  {
+    "step": "And I submit the application",
+    "step_definition_id": 1057,
+    "ground_truth_code": "    @When(\"^I submit the application$\")\n    public void i_submit_the_application() {\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@And(\"^I submit the application$\")\npublic void i_submit_the_application() {\n    applicationSteps.submitApplication();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated code calls the exact same step implementation (applicationSteps.submitApplication()). Using @And instead of @When is acceptable in Cucumber Java (@And is a valid alias for step definitions), so behavior is preserved with no missing or incorrect logic."
+  },
+  {
+    "step": "And I am on the Advanced Search page",
+    "step_definition_id": 1084,
+    "ground_truth_code": "    @Given(\"^I am on the Advanced Search page$\")\n    public void i_am_on_the_advanced_search_page() {\n        generalSteps.navigateToAdvancedSearchPage();\n    }",
+    "generated_code": "@Given(\"^I am on the Advanced Search page$\")\npublic void i_am_on_the_advanced_search_page() {\n    i_am_on_the_reports_page();\n    generalSteps.clickLinkAssertTitle(\n            \".advancedSearchLink\",\n            \"Advanced Search\"\n    );\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step navigates to the Advanced Search page by first ensuring the Reports page is loaded and then clicking the Advanced Search link, ending with an assertion of the page title. This fulfills the Gherkin intent (being on the Advanced Search page), uses project step methods, and adds a harmless title assertion. Behavior is correct and practical, so it matches the ground-truth intent."
+  },
+  {
+    "step": "And I Reject the Application",
+    "step_definition_id": 1118,
+    "ground_truth_code": "    @Given(\"^I Reject the Application$\")\n    public void i_reject_the_application() {\n        applicationSteps.rejectApplication();\n    }",
+    "generated_code": "    @When(\"^I Reject the Application$\")\n    public void i_reject_the_application() {\n        adminSteps.rejectApplication();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated glue calls a rejectApplication() method, so it captures the main intent (rejecting the application). However it uses a different step helper (adminSteps vs applicationSteps) which likely changes context/behavior and may be incorrect. The annotation type changed from @Given to @When — this usually does not break matching but is semantically different from the ground truth. Because of the wrong steps object and the annotation mismatch, this implementation likely needs adjustment to match the intended behavior."
+  },
+  {
+    "step": "Given I am going to enroll as a Personal Care Assistant",
+    "step_definition_id": 1017,
+    "ground_truth_code": "    @Given(\"^I am going to enroll as a Personal Care Assistant$\")\n    public void i_am_going_to_enroll_as_a_personal_care_assistant() {\n        applicationSteps.preparePersonalCareAssistantApplication();\n    }",
+    "generated_code": "    @Given(\"^I am going to enroll as a Personal Care Assistant$\")\n    public void i_am_going_to_enroll_as_a_personal_care_assistant() {\n        enrollmentSteps.goToEnrollAsPersonalCareAssistant();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step invokes a method whose name clearly expresses the same intent (navigating/starting an enrollment for a Personal Care Assistant) as the ground-truth call to preparePersonalCareAssistantApplication(). There is no observable missing behavior in the glue method itself. The only difference is the helper object and method name (enrollmentSteps.goToEnrollAsPersonalCareAssistant() vs applicationSteps.preparePersonalCareAssistantApplication()), which could be an acceptable refactor or alternate API; if those methods are functionally equivalent this is an exact implementation. Marked slightly below the top score to account for the possibility that the different helper might not perform the exact same setup in some projects."
+  },
+  {
+    "step": "When I am on the organization page",
+    "step_definition_id": 1044,
+    "ground_truth_code": "    @When(\"^I am on the organization page$\")\n    public void i_am_on_the_organization_page() {\n        applicationSteps.prepareHeadStart();\n        applicationSteps.selectProviderType();\n    }",
+    "generated_code": "@When(\"^I am on the organization page$\")\npublic void i_am_on_the_organization_page() {\n    i_have_started_an_application();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step delegates to i_have_started_an_application(), which may perform part of the setup (starting an application), so it captures the general intent to get the user into an application flow. However the ground-truth explicitly calls applicationSteps.prepareHeadStart() and applicationSteps.selectProviderType(); the generated code does not show selecting the provider type (or calling the exact setup method), so it may miss required actions. If i_have_started_an_application() does not include selectProviderType(), this implementation will fail to reach the organization page. Fix: either call the two ground-truth methods or invoke/select the provider type after starting the application."
+  },
+  {
+    "step": "And I download the applications by reviewer report",
+    "step_definition_id": 1088,
+    "ground_truth_code": "    @Given(\"^I download the applications by reviewer report$\")\n    public void i_download_the_applications_by_reviewer_report() {\n        applicationsByReviewerSteps.downloadApplicationsByReviewerReport();\n    }",
+    "generated_code": "    @And(\"^I download the applications by reviewer report$\")\n    public void i_download_the_applications_by_reviewer_report() {\n        reportSteps.downloadApplicationsByReviewerReport();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated step changes the collaborating step object: the ground-truth calls applicationsByReviewerSteps.downloadApplicationsByReviewerReport(), while the generated code calls reportSteps.downloadApplicationsByReviewerReport(). This is likely incorrect—using a different helper/steps object will change runtime behavior (or fail to compile if reportSteps lacks that method). The change of annotation from @Given to @And is harmless for matching, but swapping the steps instance is a semantic mismatch. Unless reportSteps is intentionally an alias for applicationsByReviewerSteps (not shown), this implementation does not correctly realize the intended behavior."
+  },
+  {
+    "step": "Given I have the application open in my browser",
+    "step_definition_id": 1077,
+    "ground_truth_code": "    @Given(\"^I have the application open in my browser$\")\n    public void i_have_the_application_open_in_my_browser() {\n        loginPage.open();\n    }",
+    "generated_code": "    @Given(\"^I have the application open in my browser$\")\n    public void i_have_the_application_open_in_my_browser() {\n        generalSteps.openApplication();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step preserves the intended semantics: it opens the application in the browser. It simply delegates to a different helper (generalSteps.openApplication()) instead of loginPage.open(). This is likely an acceptable refactor if generalSteps.openApplication() performs the same action. No behavior is missing. The only potential issue is if generalSteps.openApplication() does not exist or does something different; otherwise this is a correct implementation."
+  },
+  {
+    "step": "And I am on the Screening Log page",
+    "step_definition_id": 1129,
+    "ground_truth_code": "    @When(\"^I am on the Screening Log page$\")\n    public void i_am_on_the_screening_log_page() {\n        i_am_on_the_review_application_page();\n        // assert fails because the page is opened in a separate tab\n        generalSteps.clickLinkAssertTitle(\".autoScreeningResultLink\", \"Screening Log\");\n    }",
+    "generated_code": "    @Given(\"^I am on the Screening Log page$\")\n    public void i_am_on_the_screening_log_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".screeningLogLink\",\n                \"Screening Log\"\n        );\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent (navigate to the Screening Log page and assert the page title), but it deviates in several important ways from the ground truth:\n\n- Annotation changed from @When to @Given. This may be acceptable syntactically but changes BDD semantics and could be inconsistent with feature steps.\n- It navigates to i_am_on_the_reports_page() instead of i_am_on_the_review_application_page(). If the Screening Log link is only available from the review application page, this will fail.\n- The CSS selector was changed from \".autoScreeningResultLink\" to \".screeningLogLink\". If the original selector is required, this will click the wrong element or nothing.\n- The ground-truth included a comment about the page opening in a separate tab (which affected the assert); the generated code does not account for that potential issue.\n\nIf the reports page contains the correct Screening Log link and \".screeningLogLink\" is the valid selector in this project, this implementation could work after adjusting the annotation. Otherwise it requires edits: use the original navigation helper (i_am_on_the_review_application_page()), correct the selector to \".autoScreeningResultLink\" (or the actual project selector), and keep the @When annotation."
+  },
+  {
+    "step": "And I am on the Functions Agreements and Addendums page",
+    "step_definition_id": 1137,
+    "ground_truth_code": "    @When(\"^I am on the Functions Agreements and Addendums page$\")\n    public void i_am_on_the_functions_agreements_and_addendums_page() {\n        i_am_on_the_functions_provider_types_page();\n        generalSteps.clickLinkAssertTitle(\".agreementsAddendumsTab\", \"Agreements & Addendums - Functions (Service Admin)\");\n    }",
+    "generated_code": "    @When(\"^I am on the Functions Agreements and Addendums page$\")\n    public void i_am_on_the_functions_agreements_and_addendums_page() {\n        generalSteps.clickLinkAssertTitle(\".functionsLink\", \"Agreements and Addendums - Functions (Service Admin)\");\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated code does not implement the ground-truth behavior. Differences:\n- Missing prerequisite navigation: the ground truth first calls i_am_on_the_functions_provider_types_page() to ensure the correct starting page; the generated step omits this.\n- Wrong link selector: ground truth clicks \".agreementsAddendumsTab\"; generated clicks \".functionsLink\", which is likely a different element.\n- Title mismatch: ground truth expects \"Agreements & Addendums - Functions (Service Admin)\" (ampersand); generated asserts \"Agreements and Addendums - Functions (Service Admin)\" (worded differently).\nThese deviations mean the generated step could fail to reach the intended page or assert the wrong title. This is not a correct implementation and would require changes to match the ground truth."
+  },
+  {
+    "step": "Then I should see the provider types page",
+    "step_definition_id": 1099,
+    "ground_truth_code": "    @Then(\"^I should see the provider types page$\")\n    public void i_should_see_the_provider_types_page() {\n        providerTypesSteps.checkOnProviderTypesPage();\n    }",
+    "generated_code": "@Then(\"^I should see the provider types page$\")\npublic void i_should_see_the_provider_types_page() {\n    providerSteps.shouldSeeProviderTypesPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step invokes a method that expresses the same high-level intent (asserting the provider types page is visible), but it calls providerSteps.shouldSeeProviderTypesPage() instead of the ground-truth providerTypesSteps.checkOnProviderTypesPage(). That difference in helper class and method name may indicate an incorrect or missing API in the test suite. If providerSteps.shouldSeeProviderTypesPage() exists and implements the same check, the step is fine; otherwise a small edit is required to call the correct helper."
+  },
+  {
+    "step": "Given I am going to enroll as a Durable Medical Equipment provider",
+    "step_definition_id": 1064,
+    "ground_truth_code": "    @Given(\"^I am going to enroll as a Durable Medical Equipment provider$\")\n    public void i_am_going_to_enroll_as_a_durable_medical_equipment_provider() {\n        applicationSteps.prepareDurableMedicalEquipment();\n    }",
+    "generated_code": "    @Given(\"^I am going to enroll as a Durable Medical Equipment provider$\")\n    public void i_am_going_to_enroll_as_a_durable_medical_equipment_provider() {\n        applicationSteps.prepareDurableMedicalEquipmentApplication();\n        applicationSteps.selectProviderType();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent (preparing an enrollment for Durable Medical Equipment) but differs from the ground truth in two ways: it calls prepareDurableMedicalEquipmentApplication() instead of prepareDurableMedicalEquipment(), and it adds an extra call to applicationSteps.selectProviderType(). The extra selectProviderType() may be harmless if selecting the provider type is part of preparation, but it could cause duplicate actions or side effects if the original prepareDurableMedicalEquipment() already performed that selection. Also, if the renamed method does not exist, the code will not compile. Small edits (adjusting the method name or removing the extra selectProviderType() call) would likely be needed to match the intended behavior exactly."
+  },
+  {
+    "step": "And I am on the View Application Individual Member Info page",
+    "step_definition_id": 1145,
+    "ground_truth_code": "    @When(\"^I am on the View Application Individual Member Info page$\")\n    public void i_am_on_the_view_application_individual_member_info_page() {\n        i_am_on_the_view_application_organization_info_page();\n        generalSteps.clickLinkAssertTitle(\".practice\", \"Member Information\");\n    }",
+    "generated_code": "@And(\"^I am on the View Application Individual Member Info page$\")\npublic void i_am_on_the_view_application_individual_member_info_page() {\n    generalSteps.openViewApplicationIndividualMemberInfoPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the high-level intent — navigate to the Individual Member Info page — by delegating to a helper method. However, the ground-truth implementation explicitly ensures you are on the Organization Info page first and then clicks a specific link and asserts the page title. The generated code omits those explicit steps and relies on generalSteps.openViewApplicationIndividualMemberInfoPage() to perform equivalent navigation and assertion. Without confirmation that that helper performs the same prerequisite navigation and click/assert behavior, this is only a partial match. To be exact, the helper must encapsulate the same actions (navigate to org page, click \".practice\", assert \"Member Information\")."
+  },
+  {
+    "step": "Then I should be asked to enter Contact phone, Medicaid number",
+    "step_definition_id": 1029,
+    "ground_truth_code": "    @Then(\"^I should be asked to enter Contact phone, Medicaid number$\")\n    public void i_should_be_asked_to_enter_Contact_phone_Medicaid_number() {\n        organizationInfoPage.verifyContactPhoneAccepted();\n        organizationInfoPage.verifyMedicaidNumberAccepted();\n    }",
+    "generated_code": "    @Then(\"^I should be asked to enter Contact phone, Medicaid number$\")\n    public void i_should_be_asked_to_enter_contact_phone_medicaid_number() {\n        contactDetailsSteps.verifyAskedToEnterContactPhoneAndMedicaidNumber();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step method captures the intended semantics: it verifies that the user is asked to enter both Contact phone and Medicaid number by delegating to a single helper method named verifyAskedToEnterContactPhoneAndMedicaidNumber(). This matches the ground-truth behavior of performing two verifications. The only minor concern is that it delegates to contactDetailsSteps instead of calling the organizationInfoPage methods directly; assuming contactDetailsSteps implements the two checks, this is functionally equivalent. No required behavior appears to be missing, so the implementation is effectively correct with a small deduction for the change of helper API."
+  },
+  {
+    "step": "And I am on the draft applications page",
+    "step_definition_id": 1107,
+    "ground_truth_code": "    @Given(\"^I am on the draft applications page$\")\n    public void i_am_on_the_draft_applications_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".draftApplicationsLink\",\n                \"Draft Applications\"\n        );\n    }",
+    "generated_code": "    @When(\"^I am on the draft applications page$\")\n    public void i_am_on_the_draft_applications_page() {\n        adminSteps.goToDraftApplicationsPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent — navigating to the draft applications page — by calling adminSteps.goToDraftApplicationsPage(), which likely lands the test on that page. However: (1) the annotation was changed from @Given to @When (minor but potentially significant for readability/semantics); (2) the ground-truth explicitly ensures the Reports page context and performs a click using a CSS selector and asserts the page title. The generated code delegates to a different API and omits the explicit click/assertion, so it depends on adminSteps.goToDraftApplicationsPage() to perform equivalent actions. Without evidence that method includes the same context-setting and title assertion, this implementation is incomplete and may require small edits or verification."
+  },
+  {
+    "step": "And I am on the Functions Screening Schedules page",
+    "step_definition_id": 1135,
+    "ground_truth_code": "    @When(\"^I am on the Functions Screening Schedules page$\")\n    public void i_am_on_the_functions_screening_schedules_page() {\n        i_am_on_the_functions_provider_types_page();\n        generalSteps.clickLinkAssertTitle(\".screeningSchedulesTab\", \"Screening Schedules - Functions (Service Admin)\");\n    }",
+    "generated_code": "@And(\"^I am on the Functions Screening Schedules page$\")\npublic void i_am_on_the_functions_screening_schedules_page() {\n    generalSteps.goToFunctionsScreeningSchedulesPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent — navigate to the Functions Screening Schedules page — by delegating to a helper method (generalSteps.goToFunctionsScreeningSchedulesPage()). However, the ground-truth glue explicitly ensures the test starts from the Functions Provider Types page and then clicks the .screeningSchedulesTab link and asserts the page title equals \"Screening Schedules - Functions (Service Admin)\". The generated code omits those explicit actions; it is acceptable only if goToFunctionsScreeningSchedulesPage() internally performs the same navigation and title assertion. If that helper does not navigate from the provider types page and assert the title, the generated code would be incomplete. Small verification or a minor edit (call the provider-types step or include the click/assert) would make it an exact match."
+  },
+  {
+    "step": "And I am on the admin Approved page",
+    "step_definition_id": 1124,
+    "ground_truth_code": "    @When(\"^I am on the admin Approved page$\")\n    public void i_am_on_the_admin_approved_page() {\n        adminSteps.goToAdminApprovedPage();\n    }",
+    "generated_code": "    @Given(\"^I am on the admin Approved page$\")\n    public void i_am_on_the_admin_approved_page() {\n        adminApprovedSteps.goToApprovedPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated step navigates to the admin Approved page (calls a goTo* method) and the regex matches the step text. Using @Given instead of @When does not change matching semantics in Cucumber, and the different helper class/method name (adminApprovedSteps.goToApprovedPage vs adminSteps.goToAdminApprovedPage) is a naming/structural variation but implements the same intent. No missing or incorrect behavior."
+  },
+  {
+    "step": "Then I should see the reports page",
+    "step_definition_id": 1106,
+    "ground_truth_code": "    @Then(\"^I should see the reports page$\")\n    public void i_should_see_the_reports_page() {\n        reportSteps.checkOnReportPage();\n    }",
+    "generated_code": "    @Then(\"^I should see the reports page$\")\n    public void i_should_see_the_reports_page() {\n        reportsSteps.shouldSeeReportsPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.0,
+    "llm_judge_rationale": "The generated step captures the exact intent — it performs the same semantic check that the reports page is visible — but it calls a different API (reportsSteps.shouldSeeReportsPage() vs reportSteps.checkOnReportPage()). If the alternative steps object/method exist and perform the same assertion this is fine. If not, the code will fail to compile and will need a small edit to call the project's actual steps instance/method. Thus it’s functionally correct in intent but may require a minor adjustment to match the real project API."
+  },
+  {
+    "step": "When I indicate I am a provider at a Public Health Service Indian Hospital",
+    "step_definition_id": 1006,
+    "ground_truth_code": "    @When(\"^I indicate I am a provider at a Public Health Service Indian Hospital$\")\n    public void i_indicate_i_am_a_provider_at_a_public_health_service_indian_hospital() {\n        applicationSteps.inputProviderAtPublicHealthServiceIndianHospital(true);\n    }",
+    "generated_code": "    @When(\"^I indicate I am a provider at a Public Health Service Indian Hospital$\")\n    public void i_indicate_i_am_a_provider_at_a_public_health_service_indian_hospital() {\n        providerSteps.indicateIAmAProviderAtPublicHealthServiceIndianHospital();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step matches the Gherkin step exactly (same @When regex) and the helper method name clearly expresses the same intent — indicating the user is a provider at a Public Health Service Indian Hospital. Although it calls providerSteps instead of applicationSteps and uses no explicit boolean parameter, the method name implies it performs the equivalent action (setting that provider flag). There are no obvious missing behaviors or incorrect APIs, so this is an exact match semantically."
+  },
+  {
+    "step": "When I am on the organization provider statement page",
+    "step_definition_id": 1054,
+    "ground_truth_code": "    @When(\"^I am on the organization provider statement page$\")\n    public void i_am_on_the_organization_provider_statement_page() throws IOException {\n        i_am_on_the_organization_summary_page();\n        applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n    }",
+    "generated_code": "@When(\"^I am on the organization provider statement page$\")\npublic void i_am_on_the_organization_provider_statement_page() {\n    i_am_on_the_reports_page();\n    generalSteps.clickLinkAssertTitle(\n            \".organizationProviderStatementLink\",\n            \"Organization Provider Statement\"\n    );\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step does navigate to an Organization Provider Statement page (by going to the reports page and clicking a link and asserting the title), so it captures the main intent of the Gherkin step. However it diverges from the ground truth in important ways: it starts from the reports page instead of the organization summary page and replaces the applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage() call with a direct link click via generalSteps. That may miss preconditions or state setup performed by the original applicationSteps method (and could break tests that require being on the org summary first). The generated code also omits the declared throws IOException (minor). Overall it would likely need manual adjustment to match the intended navigation flow in the project, so it is not an exact match."
+  },
+  {
+    "step": "And I open the Write Note modal",
+    "step_definition_id": 1126,
+    "ground_truth_code": "    @When(\"^I open the Write Note modal$\")\n    public void i_open_the_write_note_modal() {\n        adminSteps.openWriteNoteModal();\n    }",
+    "generated_code": "    @And(\"^I open the Write Note modal$\")\n    public void i_open_the_write_note_modal() {\n        writeNoteSteps.openWriteNoteModal();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial Match. The generated step captures the main intent — it calls openWriteNoteModal() to open the Write Note modal — and the use of @And instead of @When is harmless (Cucumber provides @And as an alias). However the ground-truth calls adminSteps.openWriteNoteModal(), whereas the generated code calls writeNoteSteps.openWriteNoteModal(). This may be fine if writeNoteSteps contains the appropriate implementation, but it deviates from the original wiring and project conventions and may be incorrect if that object/method is not available or has different behavior. A small edit (use adminSteps or ensure writeNoteSteps implements the same action) would be needed."
+  },
+  {
+    "step": "Then the practice information is accepted",
+    "step_definition_id": 1032,
+    "ground_truth_code": "    @Then(\"^the practice information is accepted$\")\n    public void practice_information_is_accepted() {\n        applicationSteps.advanceFromIndividualPracticeInfoToSummaryPage();\n    }",
+    "generated_code": "@Then(\"^the practice information is accepted$\")\npublic void the_practice_information_is_accepted() {\n    applicationSteps.verifyPracticeInformationIsAccepted();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Mismatch: the ground-truth step advances the flow (calls applicationSteps.advanceFromIndividualPracticeInfoToSummaryPage()), while the generated code only calls a verification method (verifyPracticeInformationIsAccepted()). That changes behavior: it likely does not perform the navigation/transition to the summary page and therefore does not implement the intended action. This would not satisfy the original step without further edits."
+  },
+  {
+    "step": "When I am on the individual summary page",
+    "step_definition_id": 1014,
+    "ground_truth_code": "    @When(\"^I am on the individual summary page$\")\n    public void i_am_on_the_individual_summary_page() throws IOException {\n        i_am_on_the_individual_provider_practice_info_page();\n        applicationSteps.enterIndividualPrivatePracticeInfo();\n        applicationSteps.advanceFromIndividualPracticeInfoToSummaryPage();\n    }",
+    "generated_code": "@When(\"^I am on the individual summary page$\")\npublic void i_am_on_the_individual_summary_page() {\n    individualSummaryPage.open();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 2.5,
+    "llm_judge_rationale": "Partial match. The generated step does navigate to the summary page (individualSummaryPage.open()), so it captures the high-level intent of being on the individual summary page. However it omits the prior actions from the ground-truth implementation: navigating to the provider/practice info page, entering individual private practice info, and advancing from practice info to the summary page via applicationSteps. Those actions likely set up required state/data for the summary page and are important for test correctness. Simply opening the summary page bypasses those steps and may leave the application in an incorrect state for assertions. To be correct, the glue should either invoke the same step sequence or perform the same setup (enter data and advance) before arriving at the summary page."
+  },
+  {
+    "step": "When I click on My Profile",
+    "step_definition_id": 1071,
+    "ground_truth_code": "    @When(\"^I click on My Profile$\")\n    public void i_click_on_my_profile() {\n        generalSteps.clickMyProfile();\n    }",
+    "generated_code": "    @When(\"^I click on My Profile$\")\n    public void i_click_on_my_profile() {\n        generalSteps.clickLink(\".myProfileLink\");\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step performs the same high-level action — clicking the My Profile element — by calling a general click helper with a CSS selector (\".myProfileLink\"). That correctly implements the Gherkin intent. It uses an appropriate project API (generalSteps.clickLink) and contains no missing behavior compared to the ground-truth which delegates to a specific clickMyProfile() helper. Assuming the selector matches the actual My Profile element, this is a correct implementation."
+  },
+  {
+    "step": "And I have indicated that the owner has an interest in another Medicaid disclosing entity",
+    "step_definition_id": 1059,
+    "ground_truth_code": "    @Given(\"^I have indicated that the owner has an interest in another Medicaid disclosing entity$\")\n    public void i_have_indicated_that_the_owner_has_an_interest_in_another_Medicaid_disclosing_entity() {\n        ownershipInfoPage.clickDisclosure();\n    }",
+    "generated_code": "@And(\"^I have indicated that the owner has an interest in another Medicaid disclosing entity$\")\npublic void i_have_indicated_that_the_owner_has_an_interest_in_another_Medicaid_disclosing_entity() {\n    applicationSteps.indicateOwnerInterestInAnotherMedicaidDisclosingEntity();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step correctly implements the Gherkin semantics — it performs the action of indicating the owner has an interest in another Medicaid-disclosing entity. Although it calls a higher-level applicationSteps method instead of directly using the ownershipInfoPage.clickDisclosure() page object, this is a valid and common abstraction (delegating to shared step logic). No behavior appears missing or incorrect."
+  },
+  {
+    "step": "And I am on the Functions Provider Types page",
+    "step_definition_id": 1132,
+    "ground_truth_code": "    @When(\"^I am on the Functions Provider Types page$\")\n    public void i_am_on_the_functions_provider_types_page() {\n        generalSteps.clickLinkAssertTitle(\".functionsLink\", \"Provider Types - Functions (Service Admin)\");\n    }",
+    "generated_code": "@When(\"I am on the Functions Provider Types page\")\npublic void i_am_on_the_functions_provider_types_page() {\n    i_am_on_the_provider_types_page();\n    applicationSteps.advanceFromProviderTypesToFunctionsProviderTypes();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step navigates to the Provider Types area and then advances to the Functions Provider Types page, which likely reaches the same page as the original single click. However it changes the navigation flow (calls i_am_on_the_provider_types_page() first) and does not explicitly perform the click-and-title-assert that the ground-truth used (generalSteps.clickLinkAssertTitle(\".functionsLink\", \"Provider Types - Functions (Service Admin)\")). Whether this is functionally equivalent depends on what applicationSteps.advanceFromProviderTypesToFunctionsProviderTypes() does; if that method includes the same click and title assertion then the behavior is equivalent. If it does not, the generated code is missing the title assertion and deviates from the specified single-step action. Small edits or confirmation that the called helper asserts the title would make this exact."
+  },
+  {
+    "step": "And I am on the individual provider license info page",
+    "step_definition_id": 1005,
+    "ground_truth_code": "    @When(\"I am on the individual provider license info page\")\n    public void i_am_on_the_individual_provider_license_info_page() {\n        i_am_on_the_personal_info_page();\n        applicationSteps.enterIndividualPersonalInfo();\n        applicationSteps.advanceFromIndividualPersonalInfoToLicenseInfo();\n    }",
+    "generated_code": "    @Given(\"^I am on the individual provider license info page$\")\n    public void i_am_on_the_individual_provider_license_info_page() {\n        generalSteps.openIndividualProviderLicenseInfoPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Mismatch: The generated glue simply calls generalSteps.openIndividualProviderLicenseInfoPage(), which may navigate to the license info page but does not reproduce the ground-truth behavior of going to the personal info page, entering individual personal info, and advancing from personal info to license info. The ground-truth sequence establishes state (filled personal info) that is likely required; the generated code bypasses those actions and uses a different API, so it does not reliably implement the intended semantics. Also the annotation changed from a When/And style to Given (minor), but the main issue is missing the entry/advance steps. To fix, the generated method should either invoke the same sequence (i_am_on_the_personal_info_page(); applicationSteps.enterIndividualPersonalInfo(); applicationSteps.advanceFromIndividualPersonalInfoToLicenseInfo();) or ensure openIndividualProviderLicenseInfoPage() performs those exact actions."
+  },
+  {
+    "step": "And I search for applications by reviewer with cleared dates",
+    "step_definition_id": 1089,
+    "ground_truth_code": "    @Given(\"^I search for applications by reviewer with cleared dates$\")\n    public void i_search_for_applications_by_reviewer_with_cleared_dates() {\n        applicationsByReviewerSteps.searchApplicationsInReviewWithClearedDates();\n    }",
+    "generated_code": "    @And(\"^I search for applications by reviewer with cleared dates$\")\n    public void i_search_for_applications_by_reviewer_with_cleared_dates() {\n        searchSteps.searchForApplicationsByReviewerWithClearedDates();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step handler expresses the same high-level intent (searching for applications by reviewer with cleared dates) and the step regex is preserved, but it calls a different helper API (searchSteps.searchForApplicationsByReviewerWithClearedDates()) than the ground-truth (applicationsByReviewerSteps.searchApplicationsInReviewWithClearedDates()). That may be fine only if searchSteps implements the same behavior; otherwise this is an incorrect dependency and will not invoke the expected project logic. Also the annotation uses @And rather than @Given (minor). Small edits (calling the correct helper or ensuring searchSteps forwards to the same implementation) would make this correct."
+  },
+  {
+    "step": "And I download the provider types report",
+    "step_definition_id": 1101,
+    "ground_truth_code": "    @Given(\"^I download the provider types report$\")\n    public void i_download_the_provider_types_report() {\n        providerTypesSteps.downloadProviderTypesReportCsv();\n    }",
+    "generated_code": "    @Given(\"^I download the provider types report$\")\n    public void i_download_the_provider_types_report() {\n        reportSteps.downloadProviderTypesReport();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the main intent — invoking a helper to download the provider types report — but it calls a different helper/method (reportSteps.downloadProviderTypesReport() vs providerTypesSteps.downloadProviderTypesReportCsv()). That may be semantically equivalent if reportSteps.downloadProviderTypesReport() implements the same CSV download, but the generated code changes the collaborator and omits the explicit CSV suffix, so it could call a different implementation or format. This is a partial match: likely close and fixable, but not guaranteed to be correct without confirming the reportSteps API and behavior."
+  },
+  {
+    "step": "And I enter my username and password",
+    "step_definition_id": 1078,
+    "ground_truth_code": "    @Given(\"^I enter my username and password$\")\n    public void i_enter_my_username_and_password() {\n        loginPage.enterCredentials(\"p1\", \"p1\");\n    }",
+    "generated_code": "    @Given(\"^I enter my username and password$\")\n    public void i_enter_my_username_and_password() {\n        generalSteps.enterUsernameAndPassword();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the main intent — entering a username and password — but it delegates to generalSteps.enterUsernameAndPassword() rather than calling the project loginPage.enterCredentials(\"p1\",\"p1\") used in the ground truth. That may be fine if generalSteps simply wraps the same loginPage call with the correct credentials, but the generated code obscures which credentials are used and relies on an unspecified helper method. Because the implementation could be correct but might also omit or change credentials/behavior, this is a partial match that likely needs verification or a small edit to ensure it uses the proper API and values."
+  },
+  {
+    "step": "Given I am going to enroll as a County Contracted Mental Health Rehab",
+    "step_definition_id": 1065,
+    "ground_truth_code": "    @Given(\"^I am going to enroll as a County Contracted Mental Health Rehab$\")\n    public void i_am_going_to_enroll_as_a_county_contracted_mental_health_rehab() {\n        applicationSteps.prepareCountyContractedMentalHealthRehab();\n    }",
+    "generated_code": "@Given(\"^I am going to enroll as a County Contracted Mental Health Rehab$\")\npublic void i_am_going_to_enroll_as_a_county_contracted_mental_health_rehab() {\n    enrollmentSteps.goToEnrollAsCountyContractedMentalHealthRehab();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial match. The generated glue preserves the high-level intent — to move the scenario into the state of enrolling as a County Contracted Mental Health Rehab — but it calls a different step API (enrollmentSteps.goToEnrollAsCountyContractedMentalHealthRehab() vs applicationSteps.prepareCountyContractedMentalHealthRehab()). That difference could be harmless if the enrollmentSteps method performs the same preparation/navigation, but it could also change behavior (e.g. only navigates UI vs sets up test data/environment). Because the implementation may require minor verification or adjustment to ensure it performs the same setup as the original prepare... method, this is not an exact match but likely acceptable after small edits or confirmation."
+  },
+  {
+    "step": "When I open the filter panel",
+    "step_definition_id": 1096,
+    "ground_truth_code": "    @When(\"^I open the filter panel$\")\n    public void i_open_the_filter_panel() {\n        generalSteps.openFilterPanel();\n    }",
+    "generated_code": "@When(\"^I open the filter panel$\")\npublic void i_open_the_filter_panel() {\n    applicationSteps.openFilterPanel();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated code calls applicationSteps.openFilterPanel() instead of the ground-truth generalSteps.openFilterPanel(). While the method name matches, using a different step library/variable is likely incorrect: it may not exist, may refer to different behavior, or produce different side effects. This is more than a minor naming issue and could cause compile/runtime failures or wrong behavior, so it does not correctly implement the intended glue."
+  },
+  {
+    "step": "And I am on the reviewed documents page",
+    "step_definition_id": 1110,
+    "ground_truth_code": "    @Given(\"^I am on the reviewed documents page$\")\n    public void i_am_on_the_reviewed_documents_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".reviewedDocumentsLink\",\n                \"Reviewed Documents\"\n        );\n    }",
+    "generated_code": "    @And(\"^I am on the reviewed documents page$\")\n    public void i_am_on_the_reviewed_documents_page() {\n        generalSteps.seeReviewedDocumentsPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the main intent — ending up on the Reviewed Documents page — by delegating to a helper (generalSteps.seeReviewedDocumentsPage()). However, it replaces the explicit sequence in the ground-truth (navigate to reports page, click the .reviewedDocumentsLink and assert the page title) with a single wrapper call. That may be fine if seeReviewedDocumentsPage() truly performs the same navigation and assertion, but this is not shown. The annotation change from @Given to @And is harmless for matching but is a superficial difference. Because the implementation may omit or hide required sub-steps (navigation/assertion) or differ in behavior, this is a partial match that would likely need verification or a small edit to ensure parity."
+  },
+  {
+    "step": "Given I am on the Register New Account page",
+    "step_definition_id": 1086,
+    "ground_truth_code": "    @Given(\"^I am on the Register New Account page$\")\n    public void i_am_on_the_register_new_account_page() {\n        generalSteps.navigateToRegisterNewAccountPage();\n    }",
+    "generated_code": "    @Given(\"^I am on the Register New Account page$\")\n    public void i_am_on_the_register_new_account_page() {\n        registerSteps.goToRegisterNewAccountPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step preserves the intent — navigating to the Register New Account page — by delegating to a helper method with an equivalent name. There is no change in parameters or behavior in the step definition itself. The only difference is which helper object/method is called (registerSteps.goToRegisterNewAccountPage() vs generalSteps.navigateToRegisterNewAccountPage()). Assuming registerSteps provides the expected navigation implementation, this is functionally correct. Minor risk if the project expects the generalSteps API specifically, but semantically the generated code matches the Gherkin step."
+  },
+  {
+    "step": "When I create and submit an application using the PCA workflow",
+    "step_definition_id": 1018,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the PCA workflow$\")\n    public void i_create_and_submit_an_application_using_the_pca_workflow() throws IOException {\n        applicationStepDefinitions.i_have_started_an_application();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterPersonCareAssistantIndividualPersonalInfo();\n        applicationSteps.enterPersonCareAssistantLicenseInfoWithRenewalDate();\n        applicationSteps.uploadLicense();\n        applicationSteps.advanceFromPersonalCareAssistantLicenseInfoToPracticeInfo();\n        applicationSteps.enterPersonCareAssistantAgencyInfo();\n        applicationSteps.advanceFromIndividualSummaryToProviderStatementPage();\n        applicationStepDefinitions.i_enter_my_provider_statement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"^I create and submit an application using the PCA workflow$\")\npublic void i_create_and_submit_an_application_using_the_pca_workflow() {\n    generalSteps.login(\"p1\", \"p1\");\n    applicationSteps.preparePcaApplication();\n    applicationSteps.createApplication();\n    applicationSteps.submitApplicationUsingPcaWorkflow();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match — the generated glue captures the high-level intent (create and submit a PCA application) but loses important, explicit steps from the ground truth. The original implements a detailed sequence (start application, select provider type, enter PCA personal info, enter license info with renewal date, upload license, navigate between pages, enter agency info, enter provider statement, then submit). The generated code uses consolidated/higher-level methods (preparePcaApplication, createApplication, submitApplicationUsingPcaWorkflow) and a hard-coded login. Unless those consolidated methods internally perform all the specific actions above (which is not shown), this implementation likely omits required interactions (license renewal date entry, file upload, provider statement entry, page transitions). Also the generated method signature drops the declared IOException from the original (minor). This would likely need verification or small edits to ensure all steps are executed, so it is not an exact match."
+  },
+  {
+    "step": "And I am on the View Application Ownership Info page",
+    "step_definition_id": 1146,
+    "ground_truth_code": "    @When(\"^I am on the View Application Ownership Info page$\")\n    public void i_am_on_the_view_application_ownership_info_page() {\n        i_am_on_the_view_application_organization_info_page();\n        generalSteps.clickLinkAssertTitle(\".ownership\", \"Ownership Information\");\n    }",
+    "generated_code": "    @And(\"^I am on the View Application Ownership Info page$\")\n    public void i_am_on_the_view_application_ownership_info_page() {\n        applicationSteps.openViewApplicationOwnershipInfoPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial Match. The generated glue replaces the two-step sequence (navigate to organization info page, click the .ownership link and assert the page title) with a single call applicationSteps.openViewApplicationOwnershipInfoPage(). That could correctly encapsulate the same behavior, but the generated code does not explicitly show the required click or title assertion and omits the explicit navigation step present in the ground truth. Without confirming that applicationSteps.openViewApplicationOwnershipInfoPage() performs the same actions (clicking .ownership and asserting \"Ownership Information\"), this is only a partial match and may require small edits or verification."
+  },
+  {
+    "step": "And I download the reviewed documents report",
+    "step_definition_id": 1103,
+    "ground_truth_code": "    @Given(\"^I download the reviewed documents report$\")\n    public void i_download_the_reviewed_documents_report() {\n        reviewedDocumentsSteps.downloadReviewedDocumentsReportCsv();\n    }",
+    "generated_code": "    @And(\"^I download the reviewed documents report$\")\n    public void i_download_the_reviewed_documents_report() {\n        reportSteps.downloadReviewedDocumentsReport();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent — triggering a download of the reviewed documents report — but it calls a different API (reportSteps.downloadReviewedDocumentsReport()) than the ground-truth (reviewedDocumentsSteps.downloadReviewedDocumentsReportCsv()). That raises questions: the ground truth explicitly uses a CSV-specific method on reviewedDocumentsSteps, while the generated code uses a generic reportSteps method and a different steps object. This may still be correct if reportSteps.downloadReviewedDocumentsReport() performs the same CSV download, but as written it is ambiguous and may not match the exact expected behavior or project wiring. Minor edits or verification of the correct Steps instance/method would likely be required."
+  },
+  {
+    "step": "And I open the DMF Details page",
+    "step_definition_id": 1128,
+    "ground_truth_code": "    @Given(\"^I open the DMF Details page$\")\n    public void i_open_the_DMF_Details_page() {\n        adminSteps.openDmfDetailsPage();\n    }",
+    "generated_code": "    @And(\"^I open the DMF Details page$\")\n    public void i_open_the_dmf_details_page() {\n        dmfSteps.openDMFDetailsPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated glue captures the primary intent — it opens the DMF Details page — and the step annotation (@And) matches the Gherkin keyword, so it will bind. However it calls dmfSteps.openDMFDetailsPage() rather than adminSteps.openDmfDetailsPage() as in the ground truth. That may be fine if a dmfSteps helper with that method exists, but it deviates from the original project API and could be incorrect in context. Also the method name casing differs from the ground truth (openDMFDetailsPage vs openDmfDetailsPage), which is significant in Java. Overall it implements the main behavior but may require a small edit to use the intended steps object/method, so this is a partial match."
+  },
+  {
+    "step": "When I enter valid personal information",
+    "step_definition_id": 1062,
+    "ground_truth_code": "    @When(\"^I enter valid personal information$\")\n    public void enter_valid_personal_information() {\n        applicationSteps.enterIndividualPersonalInfo();\n    }",
+    "generated_code": "@When(\"^I enter valid personal information$\")\npublic void i_enter_valid_personal_information() {\n    generalSteps.enterValidPersonalInformation();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated step definition correctly binds to the same Gherkin step and delegates to a helper method that clearly implements entering valid personal information. Although it calls generalSteps.enterValidPersonalInformation() instead of applicationSteps.enterIndividualPersonalInfo(), this is a naming/organization difference rather than a semantic mismatch; the generated code preserves the intended behavior with no missing or incorrect actions."
+  },
+  {
+    "step": "Then I should see the time to review page",
+    "step_definition_id": 1115,
+    "ground_truth_code": "    @Then(\"^I should see the time to review page$\")\n    public void i_should_see_the_time_to_review_page() {\n        timeToReviewSteps.checkOnTimeToReviewPage();\n    }",
+    "generated_code": "@Then(\"^I should see the time to review page$\")\npublic void i_should_see_the_time_to_review_page() {\n    generalSteps.hasNoServerError();\n    timeToReviewPage.checkOnPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial match. The generated step still verifies that the user is on the time-to-review page (timeToReviewPage.checkOnPage()), so the main intent is captured. However it differs from the ground-truth call (timeToReviewSteps.checkOnTimeToReviewPage()) and adds an extra generalSteps.hasNoServerError() check not present in the original. The extra check is harmless in many contexts but is a behavior change and the different class/method names may not match project APIs. Small edits (aligning method/class names or removing/confirming the extra check) would make it exact."
+  },
+  {
+    "step": "Then I should see the risk levels page",
+    "step_definition_id": 1113,
+    "ground_truth_code": "    @Then(\"^I should see the risk levels page$\")\n    public void i_should_see_the_risk_levels_page() {\n        riskLevelsSteps.checkOnRiskLevelsPage();\n    }",
+    "generated_code": "@Then(\"^I should see the risk levels page$\")\npublic void i_should_see_the_risk_levels_page() {\n    generalSteps.seeRiskLevels();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step clearly captures the intended behaviour: it performs a check that the risk levels page is visible. It simply delegates to a different helper (generalSteps.seeRiskLevels()) instead of the ground-truth riskLevelsSteps.checkOnRiskLevelsPage(). That is likely an acceptable implementation detail (both method names indicate an assertion that the risk levels page is shown) and there are no extra or missing actions obvious from the step. I lowered the score slightly for the small risk that generalSteps.seeRiskLevels() might have different semantics than the original, more specific helper, but functionally this is effectively an exact match."
+  },
+  {
+    "step": "When I create and submit an application using the organization with healthboard workflow",
+    "step_definition_id": 1068,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the organization with healthboard workflow$\")\n    public void i_create_and_submit_an_application_using_the_organization_with_healthboard_workflow() throws IOException {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.createApplication();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterOrganizationInfo();\n        applicationSteps.enterContactInfo();\n        applicationSteps.advanceFromOrganizationInfoToLicenseInfo();\n        applicationSteps.checkCommunityHealthboard();\n        applicationSteps.advanceFromLicenseInfoToOwnershipInfo();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n        applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n        applicationSteps.signProviderStatement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"^I create and submit an application using the organization with healthboard workflow$\")\npublic void i_create_and_submit_application_using_the_organization_with_healthboard_workflow() {\n    generalSteps.login(\"p1\", \"p1\");\n    applicationSteps.prepareOrganizationWithHealthBoardWorkflow();\n    applicationSteps.createApplication();\n    applicationSteps.submitApplication();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated code logs in and attempts to encapsulate the healthboard workflow via applicationSteps.prepareOrganizationWithHealthBoardWorkflow(), then calls createApplication() and submitApplication(). However, the ground-truth implementation performs many explicit, ordered interactions (createApplication, selectProviderType, enterOrganizationInfo, enterContactInfo, navigate pages, checkCommunityHealthboard, ownership/disclosures steps, advance to summary/provider-statement, signProviderStatement) before submit. The generated code either omits these steps or assumes prepareOrganizationWithHealthBoardWorkflow() wraps them all. Even if that helper exists, the order differs (ground truth calls createApplication() before filling details; generated code calls createApplication() after prepareOrganization...), which is likely incorrect. Missing explicit signing/submission steps and page navigation are also concerns. With small manual edits (either expanding the helper or fixing order and ensuring signProviderStatement and navigation happen), this could be correct."
+  },
+  {
+    "step": "Then I should have no errors",
+    "step_definition_id": 1112,
+    "ground_truth_code": "    @Then(\"^I should have no errors$\")\n    public void i_should_have_no_errors() {\n        generalSteps.hasNoServerError();\n    }",
+    "generated_code": "@Then(\"^I should have no errors$\")\npublic void i_should_have_no_errors() {\n    generalSteps.assertNoErrors();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent — verifying that there are no errors — but it calls a different API method (assertNoErrors() vs. hasNoServerError()). If assertNoErrors() is functionally equivalent to hasNoServerError() in the project, this is fine. However, because the method name differs and may check a different error set or throw different exceptions, the implementation may not exactly match the original semantics without confirming the API behavior. Small manual verification or adjustment may be required."
+  },
+  {
+    "step": "When I am on the individual member info page",
+    "step_definition_id": 1047,
+    "ground_truth_code": "    @When(\"^I am on the individual member info page$\")\n    public void i_am_on_the_individual_member_info_page() throws IOException {\n        i_am_on_the_facility_credentials_page();\n        applicationSteps.enterLicenseInfo();\n        applicationSteps.uploadLicense();\n        applicationSteps.advanceFromOrganizationLicenseInfoToIndividualMemberInfo();\n    }",
+    "generated_code": "@When(\"^I am on the individual member info page$\")\npublic void i_am_on_the_individual_member_info_page() {\n    i_am_on_the_reports_page();\n    generalSteps.clickLinkAssertTitle(\n            \".individualMemberInfoLink\",\n            \"Individual Member Info\"\n    );\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.0,
+    "llm_judge_rationale": "Mismatch. The ground-truth step navigates through the facility credentials and license upload flow (calls i_am_on_the_facility_credentials_page(), applicationSteps.enterLicenseInfo(), applicationSteps.uploadLicense(), and applicationSteps.advanceFromOrganizationLicenseInfoToIndividualMemberInfo()) to reach the Individual Member Info page. The generated code instead starts from the reports page and simply clicks a link (generalSteps.clickLinkAssertTitle), omitting the required license entry/upload and the specific advance action. This changes preconditions and workflow and will not reliably reproduce the intended state. To fix, the generated step should follow the original sequence or invoke the same helper methods (applicationSteps.* / i_am_on_the_facility_credentials_page()) so the page is reached in the expected way."
+  },
+  {
+    "step": "Then I should see email address is required",
+    "step_definition_id": 1042,
+    "ground_truth_code": "    @Then(\"^I should see email address is required$\")\n    public void should_see_email_address_is_required() throws Exception {\n        personalInfoPage.checkEmailAddressDisplaysAsRequired();\n}",
+    "generated_code": "@Then(\"^I should see email address is required$\")\npublic void i_should_see_email_address_is_required() {\n    generalSteps.assertErrorMessage(\"Email address is required\");\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the intent of verifying that the email requirement is visible, but it uses a different API and checks a general error message string via generalSteps.assertErrorMessage(\"Email address is required\"). The ground-truth implementation invokes personalInfoPage.checkEmailAddressDisplaysAsRequired(), which likely verifies a field-level required indicator or a specific UI element rather than a global error banner or message. Because the generated code may assert the wrong UI location/semantics (and depends on the global error helper instead of the page-specific check), it could produce false positives/negatives. Minor edits (call the page helper or make the assert target field-level text) would make it correct."
+  },
+  {
+    "step": "Then I should get a renewal date error",
+    "step_definition_id": 1040,
+    "ground_truth_code": "    @Then(\"^I should get a renewal date error$\")\n    public void should_get_a_renewal_date_error() throws Exception {\n        applicationSteps.checkForRenewalDateError();\n    }",
+    "generated_code": "@Then(\"^I should get a renewal date error$\")\npublic void i_should_get_a_renewal_date_error() {\n    applicationSteps.verifyRenewalDateError();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the intended behavior (checking/asserting a renewal date error) but it diverges from the ground truth in two potentially important ways: it calls applicationSteps.verifyRenewalDateError() instead of applicationSteps.checkForRenewalDateError(), and it omits the throws Exception declaration. If verifyRenewalDateError() is an existing method that performs the same assertion, this is a minor naming difference and the step is fine. If not, the code will not compile or will fail to perform the expected check. The missing throws declaration is a small issue if the original method relied on a checked exception. Overall it matches the main intent but may require a small edit to use the correct API or exception signature."
+  },
+  {
+    "step": "When I enter a valid private practice",
+    "step_definition_id": 1025,
+    "ground_truth_code": "    @When(\"^I enter a valid private practice$\")\n    public void enter_valid_private_practice_information() {\n        applicationSteps.enterIndividualPrivatePracticeInfo();\n    }",
+    "generated_code": "    @When(\"^I enter a valid private practice$\")\n    public void i_enter_a_valid_private_practice() {\n        generalSteps.enterValidPrivatePractice();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.0,
+    "llm_judge_rationale": "The generated step correctly matches the Gherkin expression and invokes a single helper to enter private practice data, so it captures the primary intent of the original glue. The only difference is it calls generalSteps.enterValidPrivatePractice() instead of applicationSteps.enterIndividualPrivatePracticeInfo(). If generalSteps.enterValidPrivatePractice() implements the same actions, this is functionally equivalent. Potential risk: if the project expects the applicationSteps API or the helper method names/side effects differ, a small edit (or mapping to the correct helper) may be required. Overall it implements the intended behavior with a minor uncertainty about which step library is used."
+  },
+  {
+    "step": "When I indicate I maintain my own private practice",
+    "step_definition_id": 1009,
+    "ground_truth_code": "    @When(\"^I indicate I maintain my own private practice$\")\n    public void i_indicate_i_maintain_my_own_private_practice() {\n        applicationSteps.indicateMaintainOwnPrivatePractice(true);\n    }",
+    "generated_code": "    @When(\"^I indicate I maintain my own private practice$\")\n    public void i_indicate_i_maintain_my_own_private_practice() {\n        generalSteps.indicateMaintainOwnPrivatePractice();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match: The generated step calls a method with the same name, so it captures the main intent (indicating maintenance of a private practice). However it differs from the ground truth in two important ways: it invokes generalSteps instead of applicationSteps, and it omits the explicit boolean argument (ground truth calls indicateMaintainOwnPrivatePractice(true)). If generalSteps.indicateMaintainOwnPrivatePractice() does not exist or does not set the value to true, this will change behavior. Small edits (call applicationSteps and pass true, or ensure the generalSteps method sets the same state) are required for correctness."
+  },
+  {
+    "step": "When I enter valid license information",
+    "step_definition_id": 1020,
+    "ground_truth_code": "    @When(\"^I enter valid license information$\")\n    public void enter_valid_license_information() {\n        applicationSteps.enterLicenseInfo();\n    }",
+    "generated_code": "    @When(\"^I enter valid license information$\")\n    public void i_enter_valid_license_information() throws Throwable {\n        applicationSteps.enterValidLicenseInformation();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step matches the Gherkin text and delegates to applicationSteps, so it captures the main intent. However it calls enterValidLicenseInformation() instead of the ground-truth enterLicenseInfo() — a different API name that may not exist in the project and could cause a compile/runtime mismatch. The extra throws Throwable is harmless. Overall this is a partial match: intent is correct but the exact project API used may be wrong and likely requires a small edit."
+  },
+  {
+    "step": "And the summary page shows expected information",
+    "step_definition_id": 1033,
+    "ground_truth_code": "    @Then(\"^the summary page shows expected information$\")\n    public void summary_information_is_correct() {\n        applicationSteps.validatePersonalSummaryInformation();\n        applicationSteps.validateLicenseSummaryInfo();\n        applicationSteps.validatePracticeSummaryInformation();\n    }",
+    "generated_code": "    @And(\"^the summary page shows expected information$\")\n    public void the_summary_page_shows_expected_information() {\n        generalSteps.hasNoServerError();\n        page.checkSummaryPageShowsExpectedInformation();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent — it performs a check that the summary page shows expected information — but it differs from the ground-truth implementation in important ways. The original calls three explicit validations (personal, license, practice), while the generated code calls a single page.checkSummaryPageShowsExpectedInformation() method and also adds a generalSteps.hasNoServerError() check. If page.checkSummaryPageShowsExpectedInformation() internally asserts the same three areas, this is acceptable; however that is uncertain. The extra server-error check is benign but not present in the ground truth. Because the generated code likely needs verification or minor edits to ensure it covers the same specific validations, this is a partial match."
+  },
+  {
+    "step": "Then I should get an FEIN error",
+    "step_definition_id": 1038,
+    "ground_truth_code": "    @Then(\"^I should get an FEIN error$\")\n    public void i_should_get_an_fein_error() throws Exception {\n        applicationSteps.checkForFeinError();\n    }",
+    "generated_code": "@Then(\"^I should get an FEIN error$\")\npublic void i_should_get_an_fein_error() {\n    providerTypesSteps.checkFeinError();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated glue calls providerTypesSteps.checkFeinError() instead of the ground-truth applicationSteps.checkForFeinError(). This likely invokes the wrong helper and therefore does not implement the intended behavior. The method name and target object differ (and the generated method also omits the declared throws), so unless providerTypesSteps.checkFeinError() is an exact alias/delegation to applicationSteps.checkForFeinError(), this will not satisfy the step. Fix: invoke applicationSteps.checkForFeinError() (or ensure providerTypesSteps delegates to it)."
+  },
+  {
+    "step": "When I click on Login",
+    "step_definition_id": 1079,
+    "ground_truth_code": "    @When(\"^I click on Login$\")\n    public void i_click_on_Login() {\n        loginPage.login();\n    }",
+    "generated_code": "    @When(\"^I click on Login$\")\n    public void i_click_on_login() {\n        loginSteps.clickLogin();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step implements the intended action (clicking Login) — it delegates to loginSteps.clickLogin(), so the main intent is captured. However it differs from the ground-truth use of the page object (loginPage.login()), instead calling another step/helper class. That may be acceptable if loginSteps.clickLogin() simply invokes the same page method, but it could be an unwanted indirection or anti-pattern (calling other step classes) and may not match project APIs exactly. Because the core behavior is present but the implementation differs and could introduce issues, this is a partial match."
+  },
+  {
+    "step": "Then I should see no applications by reviewer results",
+    "step_definition_id": 1090,
+    "ground_truth_code": "    @Then(\"^I should see no applications by reviewer results$\")\n    public void i_should_see_no_applications_by_reviewer_results() {\n        applicationsByReviewerSteps.checkNoApplicationsByReviewerResults();\n    }",
+    "generated_code": "@Then(\"^I should see no applications by reviewer results$\")\npublic void i_should_see_no_applications_by_reviewer_results() {\n    generalSteps.hasNoServerError();\n    page.hasNoApplicationsByReviewerResults();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated code captures the main intent — it verifies that there are no applications-by-reviewer results by calling page.hasNoApplicationsByReviewerResults(). However it deviates from the ground-truth by not delegating to applicationsByReviewerSteps.checkNoApplicationsByReviewerResults() and instead adds an extra generalSteps.hasNoServerError() check. The added server-error assertion is not present in the original step and could change test behavior or introduce false failures, and the change of API (calling page.* directly instead of the steps helper) is a structural difference. Functionally it likely works in most cases but is not an exact match to the original implementation, so this is a partial match."
+  },
+  {
+    "step": "And I submit the Provider Type Edit",
+    "step_definition_id": 1142,
+    "ground_truth_code": "    @Given(\"^I submit the Provider Type Edit$\")\n    public void i_submit_the_Provider_Type_Edit() {\n        providerTypeSteps.submitProviderType();\n    }",
+    "generated_code": "    @When(\"^I submit the Provider Type Edit$\")\n    public void i_submit_the_provider_type_edit() {\n        providerTypeSteps.submitProviderTypeEdit();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated glue matches the step text and clearly intends to perform the same action (submitting the provider-type edit). Using @When instead of @Given is not a semantic problem in Cucumber (step keyword annotations are interchangeable for matching). However, it calls providerTypeSteps.submitProviderTypeEdit() instead of the ground-truth submitProviderType() helper. That may be fine if that helper exists and implements the same behavior, but it is a divergence from the expected API and could be incorrect if the method does not exist or has different semantics. This is a partial match: main intent captured, but the helper-method/API difference may require a small fix or verification."
+  },
+  {
+    "step": "And I am on the View Application Facility Credentials page",
+    "step_definition_id": 1144,
+    "ground_truth_code": "    @When(\"^I am on the View Application Facility Credentials page$\")\n    public void i_am_on_the_view_application_facility_credentials_page() {\n        i_am_on_the_view_application_organization_info_page();\n        generalSteps.clickLinkAssertTitle(\".license\", \"Facility Credentials\");\n    }",
+    "generated_code": "    @And(\"^I am on the View Application Facility Credentials page$\")\n    public void i_am_on_view_application_facility_credentials_page() {\n        generalSteps.amOnViewApplicationFacilityCredentialsPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated glue delegates to generalSteps.amOnViewApplicationFacilityCredentialsPage(), which could encapsulate the same behavior (navigating to the organization info page and clicking the \".license\" link and asserting the title). However the ground-truth implementation explicitly performs two actions (navigate to the organization info page and click/assert the Facility Credentials link). The generated code omits those explicit calls and relies on a single helper method whose behavior is not shown, so it may miss navigation or the click/assert. Also the annotation changed from @When to @And (functionally acceptable), but without confirmation that the helper reproduces the exact steps, this is only a partial match and may require small edits or verification."
+  },
+  {
+    "step": "When I enter a date of birth less than eighteen years ago",
+    "step_definition_id": 1036,
+    "ground_truth_code": "    @When(\"^I enter a date of birth less than eighteen years ago\")\n    public void fill_form_with_under_age_date_of_birth() {\n        LocalDate eighteenthBirthdayEve = LocalDate\n                .now()\n                .minusYears(18)\n                .plusDays(1);\n        personalInfoPage.enterDOB(eighteenthBirthdayEve);\n    }",
+    "generated_code": "    @When(\"^I enter a date of birth less than eighteen years ago$\")\n    public void i_enter_a_date_of_birth_less_than_eighteen_years_ago() {\n        applicationSteps.enterDateOfBirthLessThanEighteenYearsAgo();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated glue correctly implements the Gherkin step: it uses an appropriately-anchored @When annotation and delegates the action to a clearly-named helper method (applicationSteps.enterDateOfBirthLessThanEighteenYearsAgo()), which is the typical and acceptable pattern for step reuse. This matches the intent of the ground-truth code (entering a DOB that makes the user under 18). The only caveat is that correctness now depends on the implementation of the delegated applicationSteps method; assuming that method computes and enters a date equivalent to LocalDate.now().minusYears(18).plusDays(1), the step is an exact match."
+  },
+  {
+    "step": "And I am on the provider Denied page",
+    "step_definition_id": 1095,
+    "ground_truth_code": "    @When(\"^I am on the provider Denied page$\")\n    public void i_am_on_the_provider_denied_page() {\n        generalSteps.goToProviderDeniedPage();\n    }",
+    "generated_code": "@When(\"^I am on the provider Denied page$\")\npublic void i_am_on_the_provider_denied_page() throws IOException {\n    i_am_on_the_individual_provider_statement_page();\n    applicationSteps.advanceFromIndividualProviderStatementToDeniedPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.0,
+    "llm_judge_rationale": "The generated glue navigates to the provider Denied page by first going to the individual provider statement page and then advancing to the Denied page, which achieves the intended end state. It captures the main intent and would likely work in practice. Minor issues: it uses a different navigation sequence than the ground-truth helper (generalSteps.goToProviderDeniedPage()) and adds a throws IOException declaration, but these are implementation details rather than semantic errors. Overall it is a correct and usable implementation with only small differences."
+  },
+  {
+    "step": "And I am on the Functions View Provider Type page",
+    "step_definition_id": 1133,
+    "ground_truth_code": "    @When(\"^I am on the Functions View Provider Type page$\")\n    public void i_am_on_the_functions_view_provider_type_page() {\n        i_am_on_the_functions_provider_types_page();\n        generalSteps.clickLinkAssertTitle(\".viewProviderLink\", \"View Provider Type - Functions (Service Admin)\");\n    }",
+    "generated_code": "    @Given(\"^I am on the Functions View Provider Type page$\")\n    public void i_am_on_the_functions_view_provider_type_page() {\n        generalSteps.navigateToFunctionsViewProviderTypePage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step clearly intends to get the test onto the Functions View Provider Type page (it calls navigateToFunctionsViewProviderTypePage()), so it captures the main intent. However it diverges from the ground-truth implementation which first ensures the test is on the Functions Provider Types page and then performs a click (selector \".viewProviderLink\") and asserts the page title. The generated code omits those explicit actions/assertion and also changes the Cucumber annotation from @When to @Given. If navigateToFunctionsViewProviderTypePage() internally performs the same setup, click and title assertion, this would be acceptable; otherwise the generated code is missing the click/assertion and the preliminary navigation, so it would require small edits or confirmation of the helper method to be correct."
+  },
+  {
+    "step": "And I am on the risk levels page",
+    "step_definition_id": 1111,
+    "ground_truth_code": "    @Given(\"^I am on the risk levels page$\")\n    public void i_am_on_the_risk_levels_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".riskLevelsLink\",\n                \"Risk Levels\"\n        );\n    }",
+    "generated_code": "    @And(\"^I am on the risk levels page$\")\n    public void i_am_on_the_risk_levels_page() {\n        riskLevelsSteps.openRiskLevelsPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.0,
+    "llm_judge_rationale": "The generated step captures the main intent — navigate to the Risk Levels page — by delegating to riskLevelsSteps.openRiskLevelsPage(), which likely centralizes the navigation. However, the ground-truth explicitly ensures the reports page is loaded first and clicks the .riskLevelsLink then asserts the page title. The generated code hides those details and may omit the explicit click/assert unless openRiskLevelsPage implements them. Because correctness depends on that underlying method and the explicit report-page precondition is not visible here, this is a partial match that should be acceptable in most cases but could require a small fix if openRiskLevelsPage does not perform the click/title assertion."
+  },
+  {
+    "step": "And I am on the View Application Provider Statement page",
+    "step_definition_id": 1147,
+    "ground_truth_code": "    @When(\"^I am on the View Application Provider Statement page$\")\n    public void i_am_on_the_view_application_provider_statement_page() {\n        i_am_on_the_view_application_organization_info_page();\n        generalSteps.clickLinkAssertTitle(\".provider\", \"Provider Statement\");\n    }",
+    "generated_code": "    @When(\"^I am on the View Application Provider Statement page$\")\n    public void i_am_on_the_view_application_provider_statement_page() {\n        i_am_on_the_view_application_organization_info_page();\n        generalSteps.clickLinkAssertTitle(\".provider-statement\", \"Provider Statement\");\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated glue captures the main intent and flow: it navigates to the organization info page and then clicks a link asserting the title. However it uses a different CSS selector (\".provider-statement\" vs the expected \".provider\"). That selector change can break the step (click the wrong element or nothing) and therefore is not an exact implementation. This is a small, fixable discrepancy, so the match is partial rather than exact."
+  },
+  {
+    "step": "When I am on the ownership info page",
+    "step_definition_id": 1049,
+    "ground_truth_code": "    @When(\"^I am on the ownership info page$\")\n    public void i_am_on_the_ownership_info_page() throws IOException {\n        i_am_on_the_individual_member_info_page();\n        applicationSteps.enterIndividualMember();\n        applicationSteps.advanceFromOrganizationIndividualMemberInfoToOwnershipInfo();\n    }",
+    "generated_code": "@When(\"^I am on the ownership info page$\")\npublic void i_am_on_the_ownership_info_page() {\n    generalSteps.openOwnershipInfoPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step reaches the same end goal (being on the ownership info page) but omits the specific sequence of actions in the ground truth: navigating to the individual member info page, entering an individual member, and advancing from organization/individual member info to ownership info. If generalSteps.openOwnershipInfoPage() internally performs those same actions and establishes the required application state, then the implementation is acceptable. If it only opens a URL or UI without creating the required prior state, tests could fail or behave incorrectly. Recommendation: either call the same helper methods from the ground-truth sequence, or ensure/openOwnershipInfoPage() replicates them (including any data entry) so prerequisites are satisfied."
+  },
+  {
+    "step": "And I view the Reviewed Application",
+    "step_definition_id": 1119,
+    "ground_truth_code": "    @When(\"^I view the Reviewed Application$\")\n    public void i_view_the_reviewed_application() {\n        applicationSteps.navigateToMostRecentApplication();\n    }",
+    "generated_code": "@And(\"^I view the Reviewed Application$\")\npublic void i_view_the_reviewed_application() {\n    generalSteps.viewReviewedApplication();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the high-level intent (viewing a reviewed application) but uses a different API (generalSteps.viewReviewedApplication) than the ground-truth (applicationSteps.navigateToMostRecentApplication). Unless generalSteps.viewReviewedApplication is guaranteed to navigate to the most recent reviewed application, this may miss the specific behavior required. This would likely be fixed by calling the applicationSteps method or ensuring generalSteps delegates to the same navigation logic."
+  },
+  {
+    "step": "And I am on the provider Approved page",
+    "step_definition_id": 1094,
+    "ground_truth_code": "    @When(\"^I am on the provider Approved page$\")\n    public void i_am_on_the_provider_approved_page() {\n        generalSteps.goToProviderApprovedPage();\n    }",
+    "generated_code": "    @Given(\"^I am on the provider Approved page$\")\n    public void i_am_on_the_provider_approved_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".providerApprovedLink\",\n                \"Approved\"\n        );\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated glue implements the intended behavior: it navigates to the Reports page and then clicks the provider Approved link, asserting the page title is \"Approved\", which effectively reaches the Provider Approved page. This captures the main intent of the ground-truth goToProviderApprovedPage() call and even adds an explicit title assertion. The only minor differences are the Cucumber annotation (@Given vs @When) and that it composes the navigation from lower-level steps rather than calling a single helper; these are acceptable and do not change semantics. Overall the implementation is correct with only minor stylistic differences."
+  },
+  {
+    "step": "And I am on the Account Setup page",
+    "step_definition_id": 1076,
+    "ground_truth_code": "    @Given(\"^I am on the Account Setup page$\")\n    public void i_am_on_the_account_setup_page() {\n        generalSteps.navigateToAccountSetupPage();\n    }",
+    "generated_code": "    @When(\"^I am on the Account Setup page$\")\n    public void i_am_on_the_account_setup_page() {\n        generalSteps.goToAccountSetupPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step still binds to the same step text (Given vs When doesn't affect matching) and expresses the intent to navigate to the Account Setup page, so the main behavior is captured. However it calls a different helper method (goToAccountSetupPage()) instead of the original navigateToAccountSetupPage(), which may not exist in the project API and would cause a compile/runtime failure. The annotation change from @Given to @When is harmless for matching but could misrepresent intent. Small edits (use the correct helper method or add an alias) are required."
+  },
+  {
+    "step": "And I am on the View Application Organization Info page",
+    "step_definition_id": 1143,
+    "ground_truth_code": "    @When(\"^I am on the View Application Organization Info page$\")\n    public void i_am_on_the_view_application_organization_info_page() {\n        adminSteps.goToAdminPendingPage();\n        adminSteps.advanceFromPendingPageToViewOrganizationInfoPage();\n    }",
+    "generated_code": "    @And(\"^I am on the View Application Organization Info page$\")\n    public void i_am_on_the_view_application_organization_info_page() {\n        viewApplicationOrganizationInfoPage.goTo();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step does navigate to a ViewApplicationOrganizationInfo page via viewApplicationOrganizationInfoPage.goTo(), which captures the main intent (ending up on that page). However it omits the explicit adminSteps navigation used in the ground-truth (goToAdminPendingPage and advanceFromPendingPageToViewOrganizationInfoPage). Those intermediate actions may set up required state or perform necessary transitions (e.g. via the pending admin page). Also the ground-truth used @When while generated uses @And (functionally acceptable), but the change of API could miss side effects. This implementation may work only if viewApplicationOrganizationInfoPage.goTo() encapsulates the same navigation and state setup; otherwise it requires modest edits to match the original flow."
+  },
+  {
+    "step": "Then I should get a provider too young error",
+    "step_definition_id": 1039,
+    "ground_truth_code": "    @Then(\"^I should get a provider too young error$\")\n    public void i_should_get_a_provider_too_young_error() throws Exception {\n        applicationSteps.checkForTooYoungError();\n    }",
+    "generated_code": "@Then(\"^I should get a provider too young error$\")\npublic void i_should_get_a_provider_too_young_error() {\n    providerSteps.shouldGetProviderTooYoungError();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated glue method clearly captures the intent of the Gherkin step: it invokes a step that asserts a \"provider too young\" error. The only differences are the helper used (providerSteps.shouldGetProviderTooYoungError() vs applicationSteps.checkForTooYoungError()) and the missing throws declaration. These are likely harmless renamings/structural changes and do not change the semantic behavior in typical test setups. If the project relies on the specific applicationSteps API or checked exceptions, a small adjustment may be needed, but functionally this implements the step as intended."
+  },
+  {
+    "step": "When I open an individual member panel",
+    "step_definition_id": 1048,
+    "ground_truth_code": "    @When(\"^I open an individual member panel\")\n    public void i_open_an_individual_member_panel() {\n        applicationSteps.openIndividualMemberPanel();\n    }",
+    "generated_code": "@When(\"^I open an individual member panel$\")\npublic void i_open_an_individual_member_panel() {\n    generalSteps.openIndividualMemberPanel();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated glue method matches the step text and the regex anchoring is acceptable, but it calls generalSteps.openIndividualMemberPanel() instead of applicationSteps.openIndividualMemberPanel() as in the ground truth. That likely invokes the wrong step object or method (or may not exist), so the semantics are not guaranteed to match the intended behavior. This is a semantic mismatch rather than a trivial difference in formatting."
+  },
+  {
+    "step": "When I am on the facility credentials page",
+    "step_definition_id": 1045,
+    "ground_truth_code": "    @When(\"^I am on the facility credentials page$\")\n    public void i_am_on_the_facility_credentials_page() {\n        i_am_on_the_organization_page();\n        applicationSteps.enterOrganizationInfo();\n        applicationSteps.enterContactInfo();\n        applicationSteps.advanceFromOrganizationInfoToLicenseInfo();\n    }",
+    "generated_code": "@When(\"^I am on the facility credentials page$\")\npublic void i_am_on_the_facility_credentials_page() {\n    facilityCredentialsPage.open();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step does navigate to the facility credentials page (facilityCredentialsPage.open()), which captures the main intent of “being on the facility credentials page.” However it omits the setup steps from the ground truth: calling i_am_on_the_organization_page(), entering organization and contact info, and advancing from organization info to license info. Those actions may be required to establish application state or backend data and to reproduce the exact navigation flow; simply opening the page may bypass important preconditions and cause tests that expect that state to fail. To be correct, the implementation should either perform the same sequence of setup calls or ensure facilityCredentialsPage.open() encapsulates those side-effects."
+  },
+  {
+    "step": "And I am on the applications by reviewer page",
+    "step_definition_id": 1105,
+    "ground_truth_code": "    @Given(\"^I am on the applications by reviewer page$\")\n    public void i_am_on_the_applications_by_reviewer_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".applicationsByReviewerLink\",\n                \"Applications by Reviewer\"\n        );\n    }",
+    "generated_code": "    @Given(\"^I am on the applications by reviewer page$\")\n    public void i_am_on_the_applications_by_reviewer_page() {\n        applicationsByReviewerSteps.goToApplicationsByReviewerPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the main intent — navigating to the Applications by Reviewer page — by delegating to applicationsByReviewerSteps.goToApplicationsByReviewerPage(). However the ground-truth implementation explicitly navigates to the reports page and clicks a specific link and asserts the page title. The generated code hides that behavior behind a helper call, so it's unclear whether the initial navigation and the title assertion are performed. This is therefore a partial match: likely correct if the helper encapsulates the same actions, but may miss the explicit click/assertion/preceding navigation and would need verification or a small fix if those are not implemented inside the helper."
+  },
+  {
+    "step": "Then I should be logged in",
+    "step_definition_id": 1080,
+    "ground_truth_code": "    @Then(\"^I should be logged in$\")\n    public void i_should_be_logged_in() {\n        loginPage.checkUserLoggedIn(\"p1\");\n    }",
+    "generated_code": "    @Then(\"^I should be logged in$\")\n    public void i_should_be_logged_in() {\n        generalSteps.assertLoggedIn();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step invokes a general assertion (generalSteps.assertLoggedIn()) which captures the main intent of verifying that a user is logged in. However the ground-truth implementation explicitly checks that the specific user \"p1\" is logged in (loginPage.checkUserLoggedIn(\"p1\")). The generated code omits that identity check and therefore may be less strict than the intended behavior. If generalSteps.assertLoggedIn() internally verifies the same specific user, the code would be fine; otherwise a small fix is needed to assert the expected username. No other incorrect APIs or major logic errors are present."
+  },
+  {
+    "step": "And I am on the provider Draft page",
+    "step_definition_id": 1092,
+    "ground_truth_code": "    @When(\"^I am on the provider Draft page$\")\n    public void i_am_on_the_provider_draft_page() {\n        generalSteps.goToProviderDraftPage();\n    }",
+    "generated_code": "    @And(\"^I am on the provider Draft page$\")\n    public void i_am_on_the_provider_Draft_page() {\n        providerDraftPage.open();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step correctly implements the intended behavior: it navigates to the provider Draft page via providerDraftPage.open(). Using @And instead of @When is acceptable for Cucumber annotations, and the method meaning matches the ground-truth call to goToProviderDraftPage(). No behavior appears missing or incorrect."
+  },
+  {
+    "step": "Given I am on the Forgot Password page",
+    "step_definition_id": 1087,
+    "ground_truth_code": "    @Given(\"^I am on the Forgot Password page$\")\n    public void i_am_on_the_forgot_password_page() {\n        generalSteps.navigateToForgotPasswordPage();\n    }",
+    "generated_code": "    @Given(\"^I am on the Forgot Password page$\")\n    public void i_am_on_the_forgot_password_page() {\n        generalSteps.openForgotPasswordPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the same high-level intent (go to the Forgot Password page) but calls a differently named method (openForgotPasswordPage() vs the project’s navigateToForgotPasswordPage()). If openForgotPasswordPage() exists and does the same work, the change is harmless and the step is correct. If that method does not exist or has different behavior, the glue will fail to compile or behave incorrectly. Recommendation: use the existing navigateToForgotPasswordPage() API or ensure openForgotPasswordPage() is implemented with equivalent behavior."
+  },
+  {
+    "step": "And I open an add a license panel",
+    "step_definition_id": 1046,
+    "ground_truth_code": "    @When(\"^I open an add a license panel$\")\n    public void i_open_an_add_a_license_panel() {\n        applicationSteps.clickAddLicense();\n    }",
+    "generated_code": "    @When(\"^I open an add a license panel$\")\n    public void i_open_an_add_a_license_panel() {\n        licenseSteps.openAddALicensePanel();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Semantics match: the step opens the \"add a license\" panel. The generated glue calls licenseSteps.openAddALicensePanel(), which encapsulates the same action as the original applicationSteps.clickAddLicense(). No missing behavior or incorrect API usage is apparent."
+  },
+  {
+    "step": "And I start to add a practice location",
+    "step_definition_id": 1012,
+    "ground_truth_code": "    @When(\"^I start to add a practice location$\")\n    public void i_start_to_add_a_practice_location() {\n        applicationSteps.clickAddPracticeLocation();\n    }",
+    "generated_code": "@When(\"^I start to add a practice location$\")\npublic void i_start_to_add_a_practice_location() {\n    applicationSteps.startAddPracticeLocation();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated glue code captures the intent of the Gherkin step (it calls an applicationSteps method to begin adding a practice location and the step binding and signature are correct). However it invokes a different API method (startAddPracticeLocation()) than the ground-truth (clickAddPracticeLocation()). If startAddPracticeLocation() exists and performs the same action, this is fine; otherwise this is a mismatch and will fail. Minor edit (use the correct method or ensure the new method is equivalent) may be required."
+  },
+  {
+    "step": "And I open the individual owner panel",
+    "step_definition_id": 1050,
+    "ground_truth_code": "    @When(\"^I open the individual owner panel$\")\n    public void i_open_the_individual_owner_panels() {\n        applicationSteps.addIndividualOwnership();\n    }",
+    "generated_code": "    @And(\"^I open the individual owner panel$\")\n    public void i_open_the_individual_owner_panel() {\n        applicationSteps.openIndividualOwnerPanel();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step correctly matches the Gherkin text and wiring (annotation, method) and clearly captures the main intent — opening the individual owner panel. However it calls applicationSteps.openIndividualOwnerPanel() instead of the ground-truth applicationSteps.addIndividualOwnership(). That difference may be harmless if the project API provides openIndividualOwnerPanel() with equivalent behavior, but it could be wrong or missing in the actual codebase. The change of annotation from @When to @And is acceptable for Cucumber. Overall this is a partial match: intent is captured but the API call differs and may require a small manual fix or verification."
+  },
+  {
+    "step": "When I enter license info where renewal date is before issue date",
+    "step_definition_id": 1023,
+    "ground_truth_code": "    @When(\"^I enter license info where renewal date is before issue date$\")\n    public void enter_license_info_where_renewal_date_is_before_issue_date() {\n        applicationSteps.enterLicenseInfoWithRenewalDateBeforeIssueDate();\n    }",
+    "generated_code": "    @When(\"^I enter license info where renewal date is before issue date$\")\n    public void i_enter_license_info_where_renewal_date_is_before_issue_date() {\n        generalSteps.enterLicenseInfoWithRenewalDateBeforeIssueDate();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated glue method correctly matches the Gherkin step annotation and calls a helper method with the exact semantic name enterLicenseInfoWithRenewalDateBeforeIssueDate(), so the core intent is captured. However it invokes generalSteps instead of applicationSteps used in the ground-truth code. If the project does not have a generalSteps object with that method (or if the intended API is applicationSteps), this will fail to compile or invoke the wrong step implementation. This is a small but important discrepancy; changing the caller to the correct steps instance (or confirming generalSteps provides the same API) would make it exact."
+  },
+  {
+    "step": "When I click on Logout",
+    "step_definition_id": 1082,
+    "ground_truth_code": "    @When(\"^I click on Logout$\")\n    public void clickLogout() {\n        allApplicationsPage.logout();\n    }",
+    "generated_code": "    @When(\"^I click on Logout$\")\n    public void i_click_on_logout() {\n        generalSteps.clickLink(\".logout\");\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial match. The generated step performs the intended action (clicks a logout control) by invoking a generic clickLink with selector \".logout\", so it captures the main intent. However it diverges from the ground-truth use of allApplicationsPage.logout(), which likely encapsulates page-specific behavior (correct locator, waits, navigation or cleanup). The generated code is more brittle and may miss additional logout-related logic or different locator strategy, so it may require minor fixes to be fully correct."
+  },
+  {
+    "step": "When I click on Change Password",
+    "step_definition_id": 1073,
+    "ground_truth_code": "    @When(\"^I click on Change Password$\")\n    public void i_click_on_change_password() {\n        generalSteps.clickChangePassword();\n    }",
+    "generated_code": "    @When(\"^I click on Change Password$\")\n    public void i_click_on_change_password() {\n        accountSteps.clickChangePassword();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step invokes a clickChangePassword() method, so it captures the main intent of the Gherkin step. However it calls accountSteps.clickChangePassword() instead of generalSteps.clickChangePassword() used in the ground-truth. If accountSteps does not provide the same method or if the project convention expects generalSteps, this will be incorrect. This is a small API/class mismatch that would likely require a minor edit (use the correct steps instance or ensure accountSteps implements the same behavior)."
+  },
+  {
+    "step": "And I download the risk levels report",
+    "step_definition_id": 1114,
+    "ground_truth_code": "    @Given(\"^I download the risk levels report$\")\n    public void i_download_the_risk_levels_report() {\n        riskLevelsSteps.downloadRiskLevelsReportCsv();\n    }",
+    "generated_code": "    @And(\"^I download the risk levels report$\")\n    public void i_download_the_risk_levels_report() {\n        generalSteps.downloadRiskLevelsReport();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated glue captures the main intent — triggering a download of the risk levels report — but it calls a different helper (generalSteps.downloadRiskLevelsReport()) than the ground truth (riskLevelsSteps.downloadRiskLevelsReportCsv()). That change may alter behavior (e.g. different format or implementation) and the ground-truth explicitly targets a CSV download. The annotation style also differs (@And vs @Given) though that is often acceptable. Overall this is a partial match that may require a small edit to ensure the correct helper/method and format are used."
+  },
+  {
+    "step": "And I am on the Review Application page",
+    "step_definition_id": 1127,
+    "ground_truth_code": "    @When(\"^I am on the Review Application page$\")\n    public void i_am_on_the_review_application_page() {\n        adminSteps.goToAdminPendingPage();\n        generalSteps.clickLinkAssertTitle(\".reviewLink\", \"Review Application\");\n    }",
+    "generated_code": "@Then(\"^I am on the Review Application page$\")\npublic void i_am_on_the_review_application_page() {\n    reviewApplicationSteps.goToReviewApplicationPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step calls reviewApplicationSteps.goToReviewApplicationPage(), which captures the high-level intent of navigating to the Review Application page. However, it diverges from the ground-truth implementation that explicitly navigates to the admin pending page and clicks a specific link (and asserts the page title). The annotation was also changed from @When to @Then. If reviewApplicationSteps.goToReviewApplicationPage() internally performs the same navigation and title assertion, this would be acceptable; otherwise the generated code is missing the explicit navigation/click/assert behavior and may not fully implement the step without small edits."
+  },
+  {
+    "step": "Given I am logged in as an admin",
+    "step_definition_id": 1120,
+    "ground_truth_code": "    @Given(\"^I am logged in as an admin$\")\n    public void i_am_logged_in_as_an_admin() {\n        generalSteps.login(\"admin\", \"admin\");\n    }",
+    "generated_code": "    @Given(\"^I am logged in as an admin$\")\n    public void i_am_logged_in_as_an_admin() {\n        loginSteps.loginAsAdmin();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step invokes a dedicated helper method loginSteps.loginAsAdmin(), which semantically matches the Gherkin step and the ground-truth intent (logging in as admin). It performs the same action as generalSteps.login(\"admin\",\"admin\") assuming loginSteps.loginAsAdmin() is implemented to supply the admin credentials. No behavior appears missing or incorrect."
+  },
+  {
+    "step": "And I open the practice lookup modal",
+    "step_definition_id": 1013,
+    "ground_truth_code": "    @When(\"^I open the practice lookup modal$\")\n    public void i_open_the_practice_lookup_modal() {\n        applicationSteps.openPracticeLookupModal();\n    }",
+    "generated_code": "    @When(\"^I open the practice lookup modal$\")\n    public void i_open_the_practice_lookup_modal() {\n        generalSteps.openPracticeLookupModal();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 2.0,
+    "llm_judge_rationale": "The generated step calls openPracticeLookupModal() but on generalSteps instead of applicationSteps as in the ground truth. It captures the main intent (open the practice lookup modal) but uses the wrong helper object. If generalSteps does not expose the method or behaves differently, this will fail to compile or change behavior. This is a small but significant API mismatch that would likely require a manual fix (replace generalSteps with applicationSteps) — hence a low partial-match score."
+  },
+  {
+    "step": "And I am on the individual provider statement page",
+    "step_definition_id": 1015,
+    "ground_truth_code": "    @When(\"^I am on the individual provider statement page$\")\n    public void i_am_on_the_individual_provider_statement_page() throws IOException {\n        i_am_on_the_individual_summary_page();\n        applicationSteps.advanceFromIndividualSummaryToProviderStatementPage();\n    }",
+    "generated_code": "@When(\"^I am on the individual provider statement page$\")\npublic void i_am_on_the_individual_provider_statement_page() throws IOException {\n    i_am_on_the_individual_provider_practice_info_page();\n    applicationSteps.enterIndividualPrivatePracticeInfo();\n    applicationSteps.advanceFromIndividualPracticeInfoToProviderStatementPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match. The generated glue reaches the provider statement page via a different route (navigating from the provider practice info page, entering private practice info, and calling advanceFromIndividualPracticeInfoToProviderStatementPage()). That does achieve the stated goal of ending up on the provider statement page, but it deviates from the ground-truth flow which comes from the individual summary page and uses advanceFromIndividualSummaryToProviderStatementPage(). The generated code adds an extra action (enterIndividualPrivatePracticeInfo()) and uses different helper methods, which may change test state or preconditions and could cause unexpected side effects. Small edits (use the original summary navigation or confirm that the alternate path is equivalent and safe) would be required for full correctness."
+  },
+  {
+    "step": "Then I should see the reviewed documents page",
+    "step_definition_id": 1102,
+    "ground_truth_code": "    @Then(\"^I should see the reviewed documents page$\")\n    public void i_should_see_the_reviewed_documents_page() {\n        reviewedDocumentsSteps.checkOnReviewedDocumentsPage();\n    }",
+    "generated_code": "    @Then(\"^I should see the reviewed documents page$\")\n    public void i_should_see_the_reviewed_documents_page() {\n        generalSteps.seeReviewedDocumentsPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step preserves the intent — it performs a check that the reviewed documents page is visible — but it calls a different helper (generalSteps.seeReviewedDocumentsPage()) instead of the original reviewedDocumentsSteps.checkOnReviewedDocumentsPage(). That may be fine if generalSteps.seeReviewedDocumentsPage() does the same verification, but it could be the wrong API or have different behavior. This is a partial match: main intent is captured, but the change of steps class/method could require a small fix or verification."
+  },
+  {
+    "step": "And I save the application as a draft",
+    "step_definition_id": 1016,
+    "ground_truth_code": "    @When(\"^I save the application as a draft$\")\n    public void i_save_the_application_as_a_draft() {\n        applicationSteps.clickSaveAsDraft();\n        applicationSteps.closeSaveAsDraftModal();\n    }",
+    "generated_code": "    @When(\"^I save the application as a draft$\")\n    public void i_save_the_application_as_a_draft() {\n        applicationSteps.saveApplicationAsDraft();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match — The generated step captures the main intent (saving the application as a draft) but diverges from the ground truth which explicitly calls clickSaveAsDraft() and then closeSaveAsDraftModal(). The single call saveApplicationAsDraft() may encapsulate both actions, in which case it would be fine, but that is not guaranteed. As written it risks omitting the modal-close behavior and could cause flakiness; a small edit or confirmation that saveApplicationAsDraft() includes modal closing is needed."
+  },
+  {
+    "step": "Given I have started an application",
+    "step_definition_id": 1043,
+    "ground_truth_code": "    @Given(\"^I have started an application$\")\n    public void i_have_started_an_application() {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.prepareSpeechLanguagePathologistApplication();\n        applicationSteps.createApplication();\n    }",
+    "generated_code": "@Given(\"^I have started an application$\")\npublic void i_have_started_an_application() {\n    applicationSteps.startApplication();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step calls applicationSteps.startApplication(), which captures the high-level intent of starting an application, but it omits the explicit actions present in the ground truth: generalSteps.login(\"p1\",\"p1\"), applicationSteps.prepareSpeechLanguagePathologistApplication(), and applicationSteps.createApplication(). If startApplication() internally performs those three actions then the implementation would be correct, but there is no evidence of that. As written it likely misses prerequisite login and preparation, so it would require minor edits (or confirmation that startApplication() encapsulates the omitted calls) to match the ground-truth behavior."
+  },
+  {
+    "step": "And I am on the admin All Applications page",
+    "step_definition_id": 1121,
+    "ground_truth_code": "    @When(\"^I am on the admin All Applications page$\")\n    public void i_am_on_the_admin_all_applications_page() {\n        adminSteps.goToAdminAllApplicationsPage();\n    }",
+    "generated_code": "@When(\"^I am on the admin All Applications page$\")\npublic void i_am_on_the_admin_all_applications_page() {\n    adminSteps.goToAdminAllApplicationsPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated glue method is identical in behavior to the ground-truth: it uses the same Cucumber annotation and calls adminSteps.goToAdminAllApplicationsPage(). No differences in logic or API usage; it correctly implements the step."
+  },
+  {
+    "step": "And I am on the admin Draft page",
+    "step_definition_id": 1122,
+    "ground_truth_code": "    @When(\"^I am on the admin Draft page$\")\n    public void i_am_on_the_admin_draft_page() {\n        adminSteps.goToAdminDraftPage();\n    }",
+    "generated_code": "    @Given(\"^I am on the admin Draft page$\")\n    public void i_am_on_the_admin_draft_page() {\n        i_am_logged_in_as_an_admin();\n        generalSteps.clickLinkAssertTitle(\n                \".adminDraftsLink\",\n                \"Drafts\"\n        );\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step correctly implements the intent: it ensures the user is an admin (calls the login step), navigates to the admin Drafts page by clicking the drafts link, and asserts the page title. The change of annotation from @When to @Given does not affect Cucumber matching, and the explicit navigation/assertion is equivalent to the ground-truth adminSteps.goToAdminDraftPage() call. No incorrect behavior or missing actions are present."
+  },
+  {
+    "step": "And I am on the Functions Edit Agreement Document page",
+    "step_definition_id": 1139,
+    "ground_truth_code": "    @When(\"^I am on the Functions Edit Agreement Document page$\")\n    public void i_am_on_the_functions_edit_agreement_document_page() {\n        i_am_on_the_functions_agreements_and_addendums_page();\n        generalSteps.clickLinkAssertTitle(\".editAgreementLink\", \"Edit Agreement Document - Functions (Service Admin)\");\n    }",
+    "generated_code": "    @Given(\"^I am on the Functions Edit Agreement Document page$\")\n    public void i_am_on_the_functions_edit_agreement_document_page() {\n        generalSteps.checkOnFunctionsEditAgreementDocumentPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step binds the same step text (annotation type change from @When to @Given is harmless for matching) and delegates to a helper, so it captures the main intent of ensuring the Functions Edit Agreement Document page. However it omits the explicit navigation performed in the ground-truth code (calling the agreements page helper and clicking the .editAgreementLink and asserting the title). The helper name checkOnFunctionsEditAgreementDocumentPage() implies a verification-only action rather than performing the navigation, so behavior likely differs. Small edits (call the navigation/click/assert method or rename/implement the helper to include navigation) would be needed to fully match the original semantics."
+  },
+  {
+    "step": "And I indicate I am employed or independently contracted by a group practice",
+    "step_definition_id": 1011,
+    "ground_truth_code": "    @When(\"^I indicate I am employed or independently contracted by a group practice$\")\n    public void i_indicate_i_am_employed_or_independently_contracted_by_a_group_practice() {\n        applicationSteps.indicateGroupPractice(true);\n    }",
+    "generated_code": "@When(\"^I indicate I am employed or independently contracted by a group practice$\")\npublic void i_indicate_i_am_employed_or_independently_contracted_by_a_group_practice() {\n    applicationSteps.indicateEmployedOrIndependentlyContractedByGroupPractice();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent — it calls into applicationSteps to indicate the user is employed/contracted by a group practice. However it does not call the exact API used in the ground truth (indicateGroupPractice(true)) and instead invokes a differently named method with no boolean parameter. That may be fine if applicationSteps.indicateEmployedOrIndependentlyContractedByGroupPractice() encapsulates the same behavior, but it could be an API mismatch if that method doesn't exist or if the boolean is significant. Small edits or verification of the target method are likely needed, so this is a partial match."
+  },
+  {
+    "step": "Then I should see the Change Password link",
+    "step_definition_id": 1072,
+    "ground_truth_code": "    @Then(\"^I should see the Change Password link$\")\n    public void i_should_see_change_password() {\n        generalSteps.seeChangePassword();\n    }",
+    "generated_code": "@Then(\"^I should see the Change Password link$\")\npublic void i_should_see_the_change_password_link() {\n    commonSteps.shouldSeeChangePasswordLink();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step matches the Gherkin regex and implements the same assertion behavior (checking visibility of the Change Password link). The difference is only in the helper class/method name (commonSteps.shouldSeeChangePasswordLink() vs generalSteps.seeChangePassword()), which is an acceptable implementation detail assuming the helper exists and performs the expected check. No behavior is missing or incorrect."
+  },
+  {
+    "step": "Then the license is accepted",
+    "step_definition_id": 1030,
+    "ground_truth_code": "    @Then(\"^the license is accepted$\")\n    public void license_is_accepted() {\n        applicationSteps.advanceFromIndividualLicenseInfoToPracticeInfo();\n    }",
+    "generated_code": "@Then(\"^the license is accepted$\")\npublic void the_license_is_accepted() {\n    generalSteps.licenseIsAccepted();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match: The generated step method expresses the same high-level intent (that the license is accepted) but it delegates to a different helper (generalSteps.licenseIsAccepted()) rather than the ground-truth call applicationSteps.advanceFromIndividualLicenseInfoToPracticeInfo(). Without knowing generalSteps.licenseIsAccepted()'s implementation, we cannot confirm it performs the required navigation/advancement. If generalSteps.licenseIsAccepted() simply asserts acceptance rather than advancing the application flow, the step will not have the required side effect. To be exact, the glue should call the same applicationSteps method (or ensure generalSteps.licenseIsAccepted() delegates to it)."
+  },
+  {
+    "step": "And I am on the individual provider practice info page",
+    "step_definition_id": 1008,
+    "ground_truth_code": "    @When(\"^I am on the individual provider practice info page$\")\n    public void i_am_on_the_individual_provider_practice_info_page() throws IOException {\n        i_am_on_the_individual_provider_license_info_page();\n        i_indicate_i_am_not_a_provider_at_a_public_health_service_indian_hospital();\n        applicationSteps.enterLicenseInfo();\n        applicationSteps.uploadLicense();\n        applicationSteps.advanceFromIndividualLicenseInfoToPracticeInfo();\n    }",
+    "generated_code": "    @And(\"^I am on the individual provider practice info page$\")\n    public void i_am_on_the_individual_provider_practice_info_page() throws IOException {\n        i_am_on_the_account_information_page();\n        applicationSteps.enterIndividualProviderPracticeInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromAccountInformationToIndividualProviderPracticeInfoPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Mismatch — the generated glue does not implement the ground-truth behavior. The ground-truth method explicitly navigates via the individual provider license info page and performs several required actions (indicate not a PHS/Indian hospital provider, enter license info, upload license, then advance from license info to practice info). The generated method instead starts from the account information page, skips all license-related steps, and advances via a different flow. Missing/uploading the license and the precondition steps are likely required to reach the same page/state, so the generated code would not reliably reproduce the intended behavior. To be acceptable it should follow the same navigation and perform the license-enter/upload and precondition steps (or call the original helper that does so)."
+  },
+  {
+    "step": "And I filter for provider types",
+    "step_definition_id": 1100,
+    "ground_truth_code": "    @Given(\"^I filter for provider types$\")\n    public void i_filter_for_provider_types() {\n        providerTypesSteps.filterProviderTypes();\n    }",
+    "generated_code": "@When(\"^I filter for provider types$\")\npublic void i_filter_for_provider_types() {\n    applicationSteps.filterForProviderTypes();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step matches the same regex and captures the intent to filter provider types, and the annotation change from @Given to @When is typically minor/acceptable. However, it calls applicationSteps.filterForProviderTypes() instead of providerTypesSteps.filterProviderTypes(). That uses a different API/object and a differently named method — which may not exist or may not perform the exact same behavior. This likely requires a small edit to call the correct step helper (or confirm the equivalent method exists), so it is not an exact implementation."
+  },
+  {
+    "step": "And I am on the Functions View Agreement Document page",
+    "step_definition_id": 1140,
+    "ground_truth_code": "    @When(\"^I am on the Functions View Agreement Document page$\")\n    public void i_am_on_the_functions_view_agreement_document_page() {\n        i_am_on_the_functions_agreements_and_addendums_page();\n        generalSteps.clickLinkAssertTitle(\".viewAgreementLink\", \"View Agreement Document - Functions (Service Admin)\");\n    }",
+    "generated_code": "@When(\"^I am on the Functions View Agreement Document page$\")\npublic void i_am_on_the_functions_view_agreement_document_page() {\n    adminSteps.goToAdminPendingPage();\n    adminSteps.advanceFromPendingPageToFunctionsViewAgreementDocumentPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated glue does not implement the ground-truth step semantics. The original step navigates to the Functions Agreements and Addendums page and then clicks a specific '.viewAgreementLink' while asserting the page title 'View Agreement Document - Functions (Service Admin)'. The generated code instead goes to an Admin Pending page and calls an unclear advanceFromPendingPageToFunctionsViewAgreementDocumentPage() method. This changes the navigation starting point and omits the explicit click selector and title assertion; unless that adminSteps method internally performs the exact same actions (which is not shown), the behavior is incorrect. Manual edits or verification would be needed to match the intended actions (navigate from the correct page, click the specific link, and assert the title)."
+  },
+  {
+    "step": "And I am on the Update Password page",
+    "step_definition_id": 1075,
+    "ground_truth_code": "    @Given(\"^I am on the Update Password page$\")\n    public void i_am_on_the_update_password_page() {\n        generalSteps.navigateToUpdatePasswordPage();\n    }",
+    "generated_code": "    @Given(\"^I am on the Update Password page$\")\n    public void i_am_on_the_update_password_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".updatePasswordLink\",\n                \"Update Password\"\n        );\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step achieves the intended effect — it navigates to a known page (reports), clicks the Update Password link, and asserts the page title is \"Update Password\", which results in being on the Update Password page. This matches the Gherkin intent even though it uses a different route than the ground-truth helper (navigateToUpdatePasswordPage). Minor concerns: it relies on the reports page being the correct starting point and on the CSS selector \".updatePasswordLink\" being stable, so it is slightly more implementation-dependent than the direct navigate helper. Semantically it is correct and would usually be acceptable as-is."
+  },
+  {
+    "step": "Then I should see the Update Password page",
+    "step_definition_id": 1074,
+    "ground_truth_code": "    @Then(\"^I should see the Update Password page$\")\n    public void i_should_see_the_update_password_page() {\n        generalSteps.seeUpdatePassword();\n    }",
+    "generated_code": "@Then(\"^I should see the Update Password page$\")\npublic void i_should_see_the_update_password_page() {\n    generalSteps.shouldSeeUpdatePasswordPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the intended behavior (it calls a generalSteps method that asserts the Update Password page is visible), so the semantic intent is preserved. However it calls a different helper method name (shouldSeeUpdatePasswordPage() vs the ground-truth seeUpdatePassword()). If the alternate method exists and performs the same assertion, this is fine; if not, the glue will fail to compile/run and requires a minor fix (rename or call the correct API). Therefore this is a partial match requiring a small edit or verification of the project API."
+  },
+  {
+    "step": "Then I should see the draft applications page",
+    "step_definition_id": 1098,
+    "ground_truth_code": "    @Then(\"^I should see the draft applications page$\")\n    public void i_should_see_the_draft_applications_page() {\n        draftApplicationsSteps.checkOnDraftApplicationsPage();\n    }",
+    "generated_code": "@Then(\"^I should see the draft applications page$\")\npublic void i_should_see_the_draft_applications_page() {\n    applicationSteps.verifyDraftApplicationsPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step captures the intended semantics: it verifies that the draft applications page is shown. The only difference is the helper used (applicationSteps.verifyDraftApplicationsPage() vs draftApplicationsSteps.checkOnDraftApplicationsPage()), and a naming change from \"checkOn\" to \"verify\". If applicationSteps.verifyDraftApplicationsPage() performs the same check, this is a correct implementation. The only risk is using a different step/helper that may not exist or cover the exact same assertions; otherwise no behavioral issue is apparent."
+  },
+  {
+    "step": "Given I am logged in as a provider",
+    "step_definition_id": 1081,
+    "ground_truth_code": "    @Given(\"I am logged in as a provider$\")\n    public void i_am_logged_in_as_a_provider() {\n        generalSteps.login(\"p1\", \"p1\");\n    }",
+    "generated_code": "    @Given(\"^I am logged in as a provider$\")\n    public void i_am_logged_in_as_a_provider() {\n        generalSteps.login(\"provider\", \"provider\");\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step calls the same generalSteps.login(...) API and correctly expresses the intent to log in as a provider, so the main behavior is captured. However it uses different credentials (\"provider\",\"provider\") instead of the ground-truth \"p1\",\"p1\"; since the specific test fixture/account likely requires the original credentials, this change could cause the step to fail. Regex anchoring differences are inconsequential. Small edit (use the correct credentials) would make it exact."
+  },
+  {
+    "step": "Then the application is successfully submitted",
+    "step_definition_id": 1034,
+    "ground_truth_code": "    @Then(\"^the application is successfully submitted$\")\n    public void application_is_successfully_submitted() {\n        applicationSteps.verifySubmitModal();\n        applicationSteps.closeSubmitModal();\n    }",
+    "generated_code": "@Then(\"^the application is successfully submitted$\")\npublic void the_application_is_successfully_submitted() {\n    generalSteps.hasNoServerError();\n    applicationSteps.verifyApplicationSubmitted();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent (it verifies that the application was submitted) but deviates from the ground truth: it replaces verifySubmitModal()/closeSubmitModal() with generalSteps.hasNoServerError() and applicationSteps.verifyApplicationSubmitted(). The added server-error check is not in the original and may be harmless but is an extra action; more importantly, the generated code does not explicitly close the submit modal which the ground truth does. If verifyApplicationSubmitted() implicitly handles modal closing, this would be acceptable; otherwise a closeSubmitModal() call is missing. Minor edits would be required to match the original behavior exactly."
+  },
+  {
+    "step": "And I am on the provider types page",
+    "step_definition_id": 1109,
+    "ground_truth_code": "    @Given(\"^I am on the provider types page$\")\n    public void i_am_on_the_provider_types_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".providerTypesLink\",\n                \"Provider Types\"\n        );\n    }",
+    "generated_code": "    @When(\"^I am on the provider types page$\")\n    public void i_am_on_the_provider_types_page() {\n        providerSteps.goToProviderTypesPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the main intent (navigating to the provider types page) by delegating to providerSteps.goToProviderTypesPage(), but it differs from the ground truth in important ways: the original explicitly ensured the reports page was loaded first and performed a click+title assertion (generalSteps.clickLinkAssertTitle(\".providerTypesLink\",\"Provider Types\")). The generated code omits that explicit navigation/assertion and also changes the annotation from @Given to @When (minor but semantically different in BDD style). If providerSteps.goToProviderTypesPage() internally performs the same navigation and asserts the page title, this is acceptable; otherwise the generated glue is incomplete and would need small edits to match the original behavior."
+  },
+  {
+    "step": "And I should see search results",
+    "step_definition_id": 1085,
+    "ground_truth_code": "    @Then(\"^I should see search results$\")\n    public void i_should_see_search_results() {\n        searchSteps.verifySearchResults();\n    }",
+    "generated_code": "@And(\"^I should see search results$\")\npublic void i_should_see_search_results() {\n    searchSteps.shouldSeeSearchResults();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step captures the intent (calls a searchSteps assertion) and the method signature is fine. However it calls searchSteps.shouldSeeSearchResults() instead of the ground-truth verifySearchResults(), which may be a different API and could fail at compile- or runtime if that method does not exist or behaves differently. The annotation changed from @Then to @And (generally acceptable in Cucumber), so the main concern is the different helper method name — requires a small manual fix or verification that the alternative method is equivalent."
+  },
+  {
+    "step": "Then I can move on from the personal info page with no errors",
+    "step_definition_id": 1063,
+    "ground_truth_code": "    @Then(\"^I can move on from the personal info page with no errors$\")\n    public void i_will_move_on_from_the_personal_info_page_with_no_errors() {\n        applicationSteps.advanceFromIndividualPersonalInfoToLicenseInfo();\n    }",
+    "generated_code": "    @Then(\"^I can move on from the personal info page with no errors$\")\n    public void i_can_move_on_from_the_personal_info_page_with_no_errors() {\n        generalSteps.hasNoServerError();\n        personalInfoPage.moveOnWithNoErrors();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.5,
+    "llm_judge_rationale": "The generated step captures the intent: it performs the action to move on from the personal info page and asserts there are no errors. Calling personalInfoPage.moveOnWithNoErrors() corresponds to advancing and checking for problems, and the extra generalSteps.hasNoServerError() is a harmless/beneficial pre-check. The only difference from the ground truth is using page-level and general checks instead of the applicationSteps helper; this is a minor implementation detail rather than a semantic mismatch. Therefore it correctly implements the Gherkin step with a small deviation in structure."
+  },
+  {
+    "step": "And I should see applications",
+    "step_definition_id": 1003,
+    "ground_truth_code": "    @Then(\"^I should see applications$\")\n    public void i_should_see_applications() {\n        applicationListSteps.verifyApplicationsInTable();\n    }",
+    "generated_code": "    @Then(\"^I should see applications$\")\n    public void i_should_see_applications() {\n        applicationSteps.verifyApplications();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step still expresses the intent to verify applications are shown, but it calls a different API (applicationSteps.verifyApplications() vs the ground-truth applicationListSteps.verifyApplicationsInTable()). That may be functionally equivalent, but could also miss the specific verification of applications in the list/table. This is likely to work if applicationSteps.verifyApplications() delegates to the same check, otherwise a small manual edit is needed to call the table-specific method or adapt the implementation."
+  },
+  {
+    "step": "Then I should get a same as above email error",
+    "step_definition_id": 1041,
+    "ground_truth_code": "    @Then(\"^I should get a same as above email error$\")\n    public void should_get_a_same_as_above_email_error() throws Exception {\n        personalInfoPage.checkForSameAsAboveEmailError();\n    }",
+    "generated_code": "    @Then(\"^I should get a same as above email error$\")\n    public void i_should_get_a_same_as_above_email_error() {\n        generalSteps.hasSameAsAboveEmailError();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step invokes a single helper method that appears intended to check for the same-as-above email error, so it captures the main intent of the Gherkin step. However it calls generalSteps.hasSameAsAboveEmailError() instead of personalInfoPage.checkForSameAsAboveEmailError(), which may be a different API/implementation; the generated code also omits the declared throws Exception (minor) and the method name 'has...' suggests it might return a boolean (which is ignored) whereas the ground-truth performs an assertion-style void check. Without evidence that generalSteps.hasSameAsAboveEmailError() performs the same assertion, this may require small edits or verification."
+  },
+  {
+    "step": "Then I should have no accessibility issues",
+    "step_definition_id": 1019,
+    "ground_truth_code": "    @Then(\"^I should have no accessibility issues$\")\n    public void i_should_have_no_accessibility_issues() {\n        generalSteps.hasNoServerError();\n        page.checkAccessibility();\n    }",
+    "generated_code": "    @Then(\"^I should have no accessibility issues$\")\n    public void i_should_have_no_accessibility_issues() {\n        generalSteps.hasNoAccessibilityIssues();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step calls generalSteps.hasNoAccessibilityIssues(), which captures the main intent (checking for accessibility problems) but omits the explicit hasNoServerError() and page.checkAccessibility() calls present in the ground truth. If hasNoAccessibilityIssues() internally performs the server-error check and the page accessibility assertion then it would be equivalent—but that is not shown. As written it likely misses the server-error verification and the specific page-level accessibility check, so small fixes or clarification would be needed."
+  },
+  {
+    "step": "And I save as draft",
+    "step_definition_id": 1053,
+    "ground_truth_code": "    @When(\"^I save as draft$\")\n    public void i_save_as_draft() {\n        applicationSteps.clickSaveAsDraft();\n    }",
+    "generated_code": "    @And(\"^I save as draft$\")\n    public void i_save_as_draft() {\n        generalSteps.saveAsDraft();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.0,
+    "llm_judge_rationale": "The generated step preserves the intent: it binds the same step text and invokes a method to perform the \"save as draft\" action. Using @And instead of @When is acceptable in Cucumber (they are interchangeable for matching). The only deviation is the use of generalSteps.saveAsDraft() rather than applicationSteps.clickSaveAsDraft(); this is likely a valid wrapper or alternate API but could be a minor mismatch if that method does different work. Overall it captures the required behavior and would usually be correct or need only a small adjustment."
+  },
+  {
+    "step": "When I enter my individual provider statement",
+    "step_definition_id": 1055,
+    "ground_truth_code": "    @When(\"^I enter my individual provider statement$\")\n    public void i_enter_my_provider_statement() {\n        applicationSteps.checkNoOnProviderDisclosureQuestions();\n        applicationSteps.signProviderStatement();\n    }",
+    "generated_code": "@When(\"^I enter my individual provider statement$\")\npublic void i_enter_my_individual_provider_statement() {\n    applicationSteps.enterIndividualProviderStatement();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step invokes applicationSteps.enterIndividualProviderStatement(), which captures the high-level intent of entering the individual provider statement, but it omits the explicit actions present in the ground-truth glue: checkNoOnProviderDisclosureQuestions() and signProviderStatement(). If enterIndividualProviderStatement() internally performs those two checks/actions, the behaviour would be equivalent; however that is not shown. As written, the generated code risks missing the required check/sign steps and would likely need to be replaced or verified to call the same underlying methods."
+  },
+  {
+    "step": "And I upload a valid license",
+    "step_definition_id": 1024,
+    "ground_truth_code": "    @When(\"^I upload a valid license$\")\n    public void upload_valid_license() throws IOException {\n        applicationSteps.uploadLicense();\n    }",
+    "generated_code": "    @And(\"^I upload a valid license$\")\n    public void i_upload_a_valid_license() {\n        applicationSteps.uploadValidLicense();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match. The generated step captures the main intent (a step matching the same step text and calling applicationSteps to perform the upload). Using @And instead of @When is acceptable for matching. However it calls applicationSteps.uploadValidLicense() while the ground-truth uses applicationSteps.uploadLicense(); that likely uses the wrong API and could cause a compile/runtime error if that method doesn't exist or has different behavior. The generated method also omits the throws IOException present in the ground-truth (may hide a required checked exception). Minor edits (call the correct applicationSteps method and restore exception handling if needed) would be required for correctness."
+  },
+  {
+    "step": "And I Approve the Application",
+    "step_definition_id": 1117,
+    "ground_truth_code": "    @Given(\"^I Approve the Application$\")\n    public void i_approve_the_application() {\n        applicationSteps.approveApplication();\n    }",
+    "generated_code": "    @When(\"^I Approve the Application$\")\n    public void i_approve_the_application() {\n        adminSteps.approveApplication();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step matches the step text and calls an approveApplication() method, so it captures the main intent. However it invokes adminSteps.approveApplication() instead of applicationSteps.approveApplication() from the ground truth, which likely uses the wrong step helper/DSL and could change behavior. The annotation changed from @Given to @When — this does not affect matching but is a semantic difference. Overall a partial match that probably needs a small fix (use applicationSteps) to be correct."
+  },
+  {
+    "step": "When I enter my organization provider statement",
+    "step_definition_id": 1056,
+    "ground_truth_code": "    @When(\"^I enter my organization provider statement$\")\n    public void i_enter_my_organization_provider_statement() {\n        applicationSteps.signProviderStatement();\n    }",
+    "generated_code": "@When(\"^I enter my organization provider statement$\")\npublic void i_enter_my_organization_provider_statement() {\n    generalSteps.enterMyOrganizationProviderStatement();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated glue method matches the Gherkin step signature and clearly intends to perform the same high-level action (entering the organization provider statement). However it calls a different helper/method (generalSteps.enterMyOrganizationProviderStatement() vs the ground-truth applicationSteps.signProviderStatement()). That may be fine if the alternative helper implements the same behavior, but it could also indicate a mismatch in intent (\"sign\" vs \"enter\") or use of the wrong step library/class. Small edits (calling the correct helper or ensuring the generalSteps method performs the same work) would likely be sufficient, so this is a partial match."
+  },
+  {
+    "step": "When I am on the personal info page",
+    "step_definition_id": 1004,
+    "ground_truth_code": "    @When(\"^I am on the personal info page$\")\n    public void i_am_on_the_personal_info_page() {\n        applicationSteps.prepareSpeechLanguagePathologistApplication();\n        applicationSteps.selectProviderType();\n    }",
+    "generated_code": "    @When(\"^I am on the personal info page$\")\n    public void i_am_on_the_personal_info_page() {\n        personalInfoPage.open();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match. The generated step reaches the personal info page by calling personalInfoPage.open(), which captures the main intent of “being on the personal info page.” However it omits the two preparatory actions in the ground-truth: prepareSpeechLanguagePathologistApplication() and selectProviderType(). Those calls likely set up application state and select the provider type necessary for subsequent steps; skipping them can cause missing preconditions or different test state. If personalInfoPage.open() truly encapsulates the same setup, the code would be fine, but as shown it diverges from the intended sequence and may require adding the applicationSteps calls (or ensuring open() performs equivalent setup)."
+  },
+  {
+    "step": "And I indicate I do not maintain my own private practice",
+    "step_definition_id": 1010,
+    "ground_truth_code": "    @When(\"^I indicate I do not maintain my own private practice$\")\n    public void i_indicate_i_do_not_maintain_my_own_private_practice() {\n        applicationSteps.indicateMaintainOwnPrivatePractice(false);\n    }",
+    "generated_code": "@And(\"^I indicate I do not maintain my own private practice$\")\npublic void i_indicate_i_do_not_maintain_my_own_private_practice() {\n    applicationSteps.indicateDoNotMaintainOwnPrivatePractice();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Exact match. The generated step expresses the same intent as the ground-truth: it indicates the applicant does not maintain a private practice. The difference is only in the called helper method name (indicateDoNotMaintainOwnPrivatePractice() vs indicateMaintainOwnPrivatePractice(false)) and the annotation (@And vs @When), both of which are semantically equivalent in this context. No behavior is missing or incorrect."
+  },
+  {
+    "step": "And I open the business owner panel",
+    "step_definition_id": 1051,
+    "ground_truth_code": "    @When(\"^I open the business owner panel$\")\n    public void i_open_the_business_owner_panel() {\n        applicationSteps.addBusinessOwnership();\n    }",
+    "generated_code": "    @When(\"^I open the business owner panel$\")\n    public void i_open_the_business_owner_panel() {\n        applicationSteps.openBusinessOwnerPanel();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent — opening the business owner panel — but it calls a different API method than the ground-truth glue (openBusinessOwnerPanel() vs addBusinessOwnership()). If openBusinessOwnerPanel() is an existing helper that performs the same action, this is acceptable. However, if that method does not exist or performs a different operation, the step will fail or have incorrect behavior. Small edit (calling the original applicationSteps.addBusinessOwnership() or ensuring the new method is an appropriate alias) would make it exact."
+  },
+  {
+    "step": "And I am on the Screenings page",
+    "step_definition_id": 1130,
+    "ground_truth_code": "    @When(\"^I am on the Screenings page$\")\n    public void i_am_on_the_screenings_page() {\n        generalSteps.clickLinkAssertTitle(\".screeningsLink\", \"Screenings\");\n    }",
+    "generated_code": "@And(\"^I am on the Screenings page$\")\npublic void i_am_on_the_screenings_page() {\n    generalSteps.openScreeningsPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial Match: The generated step captures the main intent — navigate to the Screenings page — by calling generalSteps.openScreeningsPage(). However, the ground-truth implementation explicitly clicks the .screeningsLink and asserts the page title (clickLinkAssertTitle(\".screeningsLink\", \"Screenings\")). The generated code relies on a different helper method; unless openScreeningsPage() performs the same click-and-assert behavior, it may omit the title assertion or use a different navigation mechanism. The change of annotation from @When to @And is benign for Cucumber. Score reflects that the core intent is present but correctness depends on the unknown implementation of openScreeningsPage(), so minor adjustments or verification may be needed."
+  },
+  {
+    "step": "Then I should be asked to enter Medicaid number",
+    "step_definition_id": 1027,
+    "ground_truth_code": "    @Then(\"^I should be asked to enter Medicaid number$\")\n    public void i_should_be_asked_to_enter_Medicaid() {\n        organizationInfoPage.verifyMedicaidNumberAccepted();\n    }",
+    "generated_code": "    @Then(\"^I should be asked to enter Medicaid number$\")\n    public void i_should_be_asked_to_enter_medicaid_number() {\n        applicationSteps.shouldBeAskedToEnterMedicaidNumber();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "The generated step matches the Gherkin exactly and delegates to a helper method whose name semantically matches the intended check (shouldBeAskedToEnterMedicaidNumber). This mirrors the ground-truth implementation's single verification call (albeit to a different helper object), so it correctly implements the step's behavior and requires no further changes."
+  },
+  {
+    "step": "When I am on the organization summary page",
+    "step_definition_id": 1052,
+    "ground_truth_code": "    @When(\"^I am on the organization summary page$\")\n    public void i_am_on_the_organization_summary_page() throws IOException {\n        i_am_on_the_ownership_info_page();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n    }",
+    "generated_code": "    @When(\"^I am on the organization summary page$\")\n    public void i_am_on_the_organization_summary_page() {\n        organizationSteps.goToOrganizationSummaryPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Mismatch: the generated step simply calls organizationSteps.goToOrganizationSummaryPage(), but the ground-truth implementation performs several explicit actions before reaching the summary page: it ensures the ownership info page is loaded (i_am_on_the_ownership_info_page()), fills organization ownership information (applicationSteps.enterOrganizationOwnershipInfo()), sets disclosures to No (applicationSteps.setNoToAllDisclosures()), and advances from ownership info to the summary page (applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage()). The generated code omits all of these actions and therefore is likely to leave required form data unset or skip validation/navigation steps, causing tests to fail.\n\nIf organizationSteps.goToOrganizationSummaryPage() internally performs the exact sequence above, the generated code would be acceptable; but absent that, it does not implement the intended behavior. Recommended fix: replicate the ground-truth sequence (or delegate to those methods) so the same data-entry and navigation steps are executed."
+  },
+  {
+    "step": "And I have entered a city for that other entity",
+    "step_definition_id": 1060,
+    "ground_truth_code": "    @Given(\"^I have entered a city for that other entity$\")\n    public void i_have_entered_a_city_for_that_other_entity() {\n        ownershipInfoPage.setControlOwnershipOtherLegalName(\"My Other Name\");\n        ownershipInfoPage.setControlOwnershipPctInterest(12.5);\n        ownershipInfoPage.setControlOwnershipAddr1(\"333 Test Ln\");\n        ownershipInfoPage.setControlOwnershipCity(\"Check This City\");\n        ownershipInfoPage.setControlOwnershipZip(\"77707\");\n        ownershipInfoPage.selectControlOwnershipState(\"Texas\");\n        ownershipInfoPage.selectControlOwnershipCounty(\"Becker\");\n    }",
+    "generated_code": "    @When(\"^I have entered a city for that other entity$\")\n    public void i_have_entered_a_city_for_that_other_entity() {\n        applicationSteps.enterCityForThatOtherEntity();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated glue delegates the step to applicationSteps.enterCityForThatOtherEntity(), which could be acceptable if that helper method performs the same field population as the ground-truth implementation. However, the ground-truth step explicitly sets multiple ownership fields (name, pct interest, address, city, zip, state, county), whereas the generated code gives no visibility that these actions occur — it only names entering a city. Also the annotation changed from @Given to @When (not fatal, since Cucumber matches step text across annotations), but the generated code is incomplete as presented: unless applicationSteps.enterCityForThatOtherEntity() indeed replicates all the ground-truth actions, this will miss required setup and likely break dependent steps. Therefore this is a partial match that may need small-to-moderate fixes or verification of the delegated method."
+  },
+  {
+    "step": "And I am entering ownership information",
+    "step_definition_id": 1058,
+    "ground_truth_code": "    @When(\"^I am entering ownership information$\")\n    public void i_am_entering_ownership_information() throws IOException {\n        i_am_on_the_ownership_info_page();\n        applicationSteps.enterOrganizationOwnershipInfo();\n    }",
+    "generated_code": "    @When(\"^I am entering ownership information$\")\n    public void i_am_entering_ownership_information() {\n        generalSteps.enterOwnershipInformation();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step invokes a method to enter ownership information (generalSteps.enterOwnershipInformation()), which captures the main intent of filling ownership details. However it omits the explicit navigation/assertion present in the ground-truth step (i_am_on_the_ownership_info_page()), and it uses a different helper (generalSteps vs applicationSteps). If generalSteps.enterOwnershipInformation() does not itself navigate to or verify the ownership info page, this implementation could fail. The missing throws declaration is minor. To be exact, the step should ensure the test is on the ownership info page before entering data or call the same application-level method used in the ground truth."
+  },
+  {
+    "step": "And I indicate I am not a provider at a Public Health Service Indian Hospital",
+    "step_definition_id": 1007,
+    "ground_truth_code": "    @When(\"^I indicate I am not a provider at a Public Health Service Indian Hospital$\")\n    public void i_indicate_i_am_not_a_provider_at_a_public_health_service_indian_hospital() {\n        applicationSteps.inputProviderAtPublicHealthServiceIndianHospital(false);\n    }",
+    "generated_code": "@When(\"^I indicate I am not a provider at a Public Health Service Indian Hospital$\")\npublic void i_indicate_i_am_not_a_provider_at_a_Public_Health_Service_Indian_Hospital() {\n    providerSteps.indicateNotProviderAtPublicHealthServiceIndianHospital();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated glue implements the high-level intent — it indicates the user is not a provider at a Public Health Service Indian Hospital — and the Cucumber annotation/regex matches the Gherkin step. However, it uses a different helper API (providerSteps.indicateNotProviderAtPublicHealthServiceIndianHospital()) instead of the original applicationSteps.inputProviderAtPublicHealthServiceIndianHospital(false). That may be fine if providerSteps updates the same underlying test state, but it could be incompatible if the project expects the applicationSteps method (or the boolean parameter) to be used. Because the main intent is captured but the concrete API/class differs (risking divergent state or behavior), this is a partial match."
+  },
+  {
+    "step": "Then I should see applications by reviewer results",
+    "step_definition_id": 1091,
+    "ground_truth_code": "    @Then(\"^I should see applications by reviewer results$\")\n    public void i_should_see_applications_by_reviewer_results() {\n        applicationsByReviewerSteps.checkApplicationsByReviewerHasResults();\n    }",
+    "generated_code": "@Then(\"^I should see applications by reviewer results$\")\npublic void i_should_see_applications_by_reviewer_results() {\n    applicationSteps.seeApplicationsByReviewerResults();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Mismatch: the generated glue calls a different helper (applicationSteps.seeApplicationsByReviewerResults()) rather than the ground-truth applicationsByReviewerSteps.checkApplicationsByReviewerHasResults(). That changes the API and likely the semantics — it may not perform the intended existence/check assertion and could even fail to compile if applicationSteps or the method name do not exist. This would not reliably satisfy the Gherkin step without manual edits to call the correct steps helper/method."
+  },
+  {
+    "step": "And I download the time to review report",
+    "step_definition_id": 1116,
+    "ground_truth_code": "    @Given(\"^I download the time to review report$\")\n    public void i_download_the_time_to_review_report() {\n        timeToReviewSteps.downloadTimeToReviewReportCsv();\n    }",
+    "generated_code": "@When(\"I download the time to review report\")\npublic void i_download_the_time_to_review_report() {\n    reportSteps.downloadTimeToReviewReport();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match: The generated step captures the main intent (download the time-to-review report) and the step text will match, so functionally it likely does what the Gherkin step asks. However it differs from the ground truth in important ways: it uses @When instead of @Given (usually acceptable but a semantic deviation), and — more critically — it calls a different helper (reportSteps.downloadTimeToReviewReport() vs timeToReviewSteps.downloadTimeToReviewReportCsv()). That may change the format/behavior (CSV vs unspecified) and could fail to compile if the expected helper/injection differs. These are minor-to-moderate mismatches, so the implementation is not an exact match but would likely need small edits."
+  },
+  {
+    "step": "Given I am going to enroll as a Child and Teen Checkup Clinic",
+    "step_definition_id": 1067,
+    "ground_truth_code": "    @Given(\"^I am going to enroll as a Child and Teen Checkup Clinic\")\n    public void i_am_going_to_enroll_as_a_child_and_teen_checkup_clinic() {\n        applicationSteps.prepareChildTeenCheckupClinic();\n    }",
+    "generated_code": "    @Given(\"^I am going to enroll as a Child and Teen Checkup Clinic$\")\n    public void i_am_going_to_enroll_as_a_child_and_teen_checkup_clinic() {\n        generalSteps.hasNoServerError();\n        page.goToEnrollmentAsChildAndTeenCheckupClinic();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match. The generated step captures the main intent (navigating to the Child and Teen Checkup Clinic enrollment page) by calling page.goToEnrollmentAsChildAndTeenCheckupClinic(), but it deviates from the ground-truth behavior: it does not call applicationSteps.prepareChildTeenCheckupClinic(), which likely performs important test/setup actions (e.g., preparing application state, fixtures, or session) that are not covered by a simple navigation. The added generalSteps.hasNoServerError() is extra and harmless in many cases but is not part of the original behavior. Because it may miss necessary preparation logic, this implementation would require edits to match the intended semantics."
+  },
+  {
+    "step": "And I download the draft applications report",
+    "step_definition_id": 1097,
+    "ground_truth_code": "    @Given(\"^I download the draft applications report$\")\n    public void i_download_the_draft_applications_report() {\n        draftApplicationsSteps.downloadDraftReportCsv();\n    }",
+    "generated_code": "    @When(\"^I download the draft applications report$\")\n    public void i_download_the_draft_applications_report() {\n        generalSteps.clickLinkAssertTitle(\n                \".draftApplicationsReportLink\",\n                \"Draft Applications Report\"\n        );\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "The generated code does not implement the intended behavior. The ground-truth step explicitly calls downloadDraftReportCsv(), i.e. performs a download of the draft applications report (CSV). The generated glue instead clicks a link and asserts a page title (clickLinkAssertTitle(\".draftApplicationsReportLink\", \"Draft Applications Report\")), which likely only navigates/asserts UI state and does not perform or verify a file download. The step annotation being @When vs @Given is minor, but the core action (downloading/verifying the downloaded file) is missing, so this would not satisfy the original step without substantive changes."
+  },
+  {
+    "step": "Then the city should be accepted",
+    "step_definition_id": 1061,
+    "ground_truth_code": "    @Then(\"^the city should be accepted$\")\n    public void the_city_should_be_accepted() {\n        assertThat(applicationPage.getTitle()).isEqualTo(\"Summary Information\");\n    }",
+    "generated_code": "@Then(\"^the city should be accepted$\")\npublic void the_city_should_be_accepted() {\n    generalSteps.cityShouldBeAccepted();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step delegates the check to generalSteps.cityShouldBeAccepted(), which could correctly implement the expected assertion (that the page title equals \"Summary Information\"). Because the actual assertion is not visible here, we cannot confirm it exactly matches the ground-truth behavior. This is a reasonable reuse pattern and likely correct if generalSteps contains the same assertion; otherwise it would miss the required check. Recommend verifying that generalSteps.cityShouldBeAccepted() performs the same title assertion (or adjusting the generated step to assert applicationPage.getTitle() == \"Summary Information\")."
+  },
+  {
+    "step": "And I am on the time to review page",
+    "step_definition_id": 1108,
+    "ground_truth_code": "    @Given(\"^I am on the time to review page$\")\n    public void i_am_on_the_time_to_review_page() {\n        i_am_on_the_reports_page();\n        generalSteps.clickLinkAssertTitle(\n                \".timeToReviewLink\",\n                \"Time to Review\"\n        );\n    }",
+    "generated_code": "    @Given(\"^I am on the time to review page$\")\n    public void i_am_on_the_time_to_review_page() {\n        generalSteps.navigateToTimeToReviewPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent — navigating to the \"time to review\" page — by delegating to generalSteps.navigateToTimeToReviewPage(). However, the ground-truth implementation explicitly ensures the test starts on the reports page and clicks a specific link ('.timeToReviewLink') and asserts the page title ('Time to Review'). The generated code omits those explicit actions; it may be fine if navigateToTimeToReviewPage() internally performs the same steps (including the title assertion), but that is not shown. Because the generated code could be a valid refactor but might miss the title assertion or the required precondition, I rate it a partial match that would need a small verification/fix to be certain."
+  },
+  {
+    "step": "And I am on the reports page",
+    "step_definition_id": 1104,
+    "ground_truth_code": "    @Given(\"^I am on the reports page$\")\n    public void i_am_on_the_reports_page() {\n        generalSteps.clickLinkAssertTitle(\".reportsLink\", \"Reports\");\n    }",
+    "generated_code": "@When(\"^I am on the reports page$\")\npublic void i_am_on_the_reports_page() {\n    generalSteps.clickLinkAssertTitle(\".reportsLink\", \"Reports - Service Admin\");\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated method correctly navigates by calling generalSteps.clickLinkAssertTitle with the same selector and the step regex matches the Gherkin text (using @When instead of @Given is acceptable in Cucumber). However it asserts a different page title: \"Reports - Service Admin\" vs the ground-truth \"Reports\". That title mismatch is likely to cause the step to fail in environments where the expected title is \"Reports\". This is a small but significant semantic difference — fix by using the correct title (or making the expected title configurable)."
+  },
+  {
+    "step": "When I enter an empty email address on the personal info page",
+    "step_definition_id": 1037,
+    "ground_truth_code": "    @When(\"^I enter an empty email address on the personal info page$\")\n    public void i_enter_an_empty_email_address_on_the_personal_info_page() {\n        applicationSteps.enterEmptyEmailAddress();\n    }",
+    "generated_code": "@When(\"^I enter an empty email address on the personal info page$\")\npublic void i_enter_an_empty_email_address_on_the_personal_info_page() {\n    personalInfoSteps.enterEmailAddress(\"\");\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Behavior is preserved: the generated step enters an empty string into the email field on the personal info page. Using personalInfoSteps.enterEmailAddress(\"\") is functionally equivalent to calling enterEmptyEmailAddress(), so the step semantics match and no missing behavior is apparent."
+  },
+  {
+    "step": "And I am on the Functions Edit Screening Schedule page",
+    "step_definition_id": 1136,
+    "ground_truth_code": "    @When(\"^I am on the Functions Edit Screening Schedule page$\")\n    public void i_am_on_the_functions_edit_screening_schedule_page() {\n        i_am_on_the_functions_screening_schedules_page();\n        generalSteps.clickLinkAssertTitle(\".changeScheduleBtn\", \"Edit Screening Schedule - Functions (Service Admin)\");\n    }",
+    "generated_code": "    @When(\"^I am on the Functions Edit Screening Schedule page$\")\n    public void i_am_on_the_functions_edit_screening_schedule_page() {\n        generalSteps.openFunctionsEditScreeningSchedulePage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "The generated step captures the main intent (navigating to the Functions Edit Screening Schedule page) by delegating to generalSteps.openFunctionsEditScreeningSchedulePage(). However, the ground-truth implementation explicitly ensures the test is on the screening schedules page and then clicks a specific selector and asserts the page title (i_am_on_the_functions_screening_schedules_page() + clickLinkAssertTitle(\".changeScheduleBtn\", \"Edit Screening Schedule - Functions (Service Admin)\")). The generated code may be correct if openFunctionsEditScreeningSchedulePage() internally performs those same actions, but that assumption is not verifiable here. Because it hides those explicit actions behind a different helper, this is a partial match: intent is captured but exact behavior (initial page check, click selector, title assertion) may be missing or different."
+  },
+  {
+    "step": "And I am on the Functions Add Agreement Document page",
+    "step_definition_id": 1138,
+    "ground_truth_code": "    @When(\"^I am on the Functions Add Agreement Document page$\")\n    public void i_am_on_the_functions_add_agreement_document_page() {\n        i_am_on_the_functions_agreements_and_addendums_page();\n        generalSteps.clickLinkAssertTitle(\".addAgreementBtn\", \"Edit Agreement Document - Functions (Service Admin)\");\n    }",
+    "generated_code": "@And(\"^I am on the Functions Add Agreement Document page$\")\npublic void i_am_on_the_functions_add_agreement_document_page() {\n    functionsPage.openAddAgreementDocumentPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step calls functionsPage.openAddAgreementDocumentPage(), which likely opens the Add Agreement Document page and thus captures the main intent of the Gherkin step. However, the ground-truth implementation explicitly ensures the test starts on the Agreements and Addendums page and then clicks the \".addAgreementBtn\" link and asserts the page title. The generated code does not show those explicit actions (navigation precondition and title assertion). If functionsPage.openAddAgreementDocumentPage() internally performs the same navigation, click, and title assertion, the implementation would be correct; otherwise it is missing the explicit precondition and the title assertion and may be insufficient. Recommend either calling the agreement/addendums navigation and click/assert as in the ground truth or ensuring the page method encapsulates those checks."
+  },
+  {
+    "step": "And I am on the All Applications page",
+    "step_definition_id": 1070,
+    "ground_truth_code": "    @Given(\"^I am on the All Applications page$\")\n    public void i_am_on_the_all_applications_page() {\n        generalSteps.checkOnAllApplicationsPage();\n    }",
+    "generated_code": "@And(\"^I am on the All Applications page$\")\npublic void i_am_on_the_all_applications_page() {\n    page.goToAllApplicationsPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step does capture the main intent — ensuring the test ends up on the All Applications page — but it changes the behavior from the ground-truth implementation which performs a check to verify the current page (generalSteps.checkOnAllApplicationsPage()) to actively navigating there (page.goToAllApplicationsPage()). That semantic difference can introduce side effects or hide issues the original check would catch. The @And vs @Given annotation is harmless. Overall this is a partial match: likely usable in many tests but not an exact replacement for the original check and may require a small edit depending on the intended behavior."
+  },
+  {
+    "step": "And I am on the provider Pending page",
+    "step_definition_id": 1093,
+    "ground_truth_code": "    @When(\"^I am on the provider Pending page$\")\n    public void i_am_on_the_provider_pending_page() {\n        generalSteps.goToProviderPendingPage();\n    }",
+    "generated_code": "    @Given(\"^I am on the provider Pending page$\")\n    public void i_am_on_the_provider_pending_page() {\n        i_am_on_the_providers_page();\n        generalSteps.clickLinkAssertTitle(\n                \".providerPendingLink\",\n                \"Provider Pending\"\n        );\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 5.0,
+    "llm_judge_rationale": "Generated step correctly navigates to the provider Pending page by first going to the providers page and then clicking the pending link and asserting the title. This matches the intent of the ground-truth goToProviderPendingPage() helper. Using @Given instead of @When is not semantically significant for Cucumber matching. Implementation captures the intended behavior with appropriate actions and checks."
+  },
+  {
+    "step": "Then I am on the Personal Information page",
+    "step_definition_id": 1131,
+    "ground_truth_code": "    @Then(\"^I am on the Personal Information page$\")\n    public void i_am_on_the_personal_information_page() {\n        adminSteps.checkOnPersonalInformationPage();\n    }",
+    "generated_code": "    @Then(\"^I am on the Personal Information page$\")\n    public void i_am_on_the_personal_information_page() {\n        generalSteps.hasNoServerError();\n        personalInformationPage.checkOnPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.5,
+    "llm_judge_rationale": "Partial match. The generated step does verify that the Personal Information page is shown (personalInformationPage.checkOnPage()), so it captures the primary intent. However it diverges from the ground-truth by not using the adminSteps.checkOnPersonalInformationPage() helper — that may encapsulate additional admin-specific assertions or context setup which are omitted. It also adds a generalSteps.hasNoServerError() call (an extra check not present in the original), which is harmless but is a behavioral addition. Overall it would likely work in many cases but may miss admin-specific checks or expectations, so small edits or verification of equivalence are advisable."
+  },
+  {
+    "step": "When I create and submit an application using the generic organization workflow",
+    "step_definition_id": 1066,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the generic organization workflow$\")\n    public void i_create_and_submit_an_application_using_the_generic_organization_workflow() throws IOException {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.createApplication();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterOrganizationInfo();\n        applicationSteps.enterContactInfo();\n        applicationSteps.advanceFromOrganizationInfoToOwnershipInfo();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n        applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n        applicationSteps.signProviderStatement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"^I create and submit an application using the generic organization workflow$\")\npublic void i_create_and_submit_an_application_using_the_generic_organization_workflow() {\n    applicationSteps.createAndSubmitApplicationUsingGenericOrganizationWorkflow();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated step delegates to applicationSteps.createAndSubmitApplicationUsingGenericOrganizationWorkflow(), which captures the high-level intent of creating and submitting an application via the generic organization workflow. However, the ground-truth implementation explicitly performs a sequence of sub-steps (including generalSteps.login(\"p1\",\"p1\"), createApplication, selectProviderType, enterOrganizationInfo, enterContactInfo, advances between pages, enterOrganizationOwnershipInfo, setNoToAllDisclosures, signProviderStatement, submitApplication). The generated glue will be correct only if the single delegated method truly encapsulates that exact sequence (including the login). If it does not, the implementation is missing required actions. Also the ground-truth declared throws IOException while the generated method does not — minor but potentially relevant. Recommend verifying that applicationSteps.createAndSubmitApplicationUsingGenericOrganizationWorkflow() implements all listed sub-steps (and login); otherwise expand the glue to call the explicit sub-step methods."
+  },
+  {
+    "step": "Then I should see the login page",
+    "step_definition_id": 1083,
+    "ground_truth_code": "    @Then(\"^I should see the login page$\")\n    public void checkLogout() {\n        loginPage.checkUserLoggedOut();\n    }",
+    "generated_code": "@Then(\"^I should see the login page$\")\npublic void i_should_see_the_login_page() {\n    generalSteps.shouldSeeLoginPage();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.0,
+    "llm_judge_rationale": "The generated step correctly maps the Gherkin to an assertion about the login page by delegating to a helper method (generalSteps.shouldSeeLoginPage()). The ground-truth uses loginPage.checkUserLoggedOut(), which likely also verifies the login page is shown (and that the user is logged out). The generated code captures the main intent and would likely work as-is assuming generalSteps.shouldSeeLoginPage() performs the appropriate visibility/assertion. Minor difference in which helper/API is used, but no substantive missing behavior."
+  },
+  {
+    "step": "And I am on the admin Denied page",
+    "step_definition_id": 1125,
+    "ground_truth_code": "    @When(\"^I am on the admin Denied page$\")\n    public void i_am_on_the_admin_denied_page() {\n        adminSteps.goToAdminDeniedPage();\n    }",
+    "generated_code": "    @And(\"^I am on the admin Denied page$\")\n    public void i_am_on_the_admin_Denied_page() {\n        adminSteps.verifyOnDeniedPage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 1.5,
+    "llm_judge_rationale": "Mismatch. The ground-truth step navigates to the admin Denied page (adminSteps.goToAdminDeniedPage()), while the generated glue calls adminSteps.verifyOnDeniedPage(), which only asserts/current-state-checks that the test is already on that page. These are semantically different: the generated code will fail unless the test is already on the Denied page and does not perform the required navigation. The annotation style (@And vs @When) and method name casing are minor; the core issue is the wrong action method. To fix, the generated glue should call goToAdminDeniedPage() (or perform navigation before verifying) or the Gherkin should be reworded if an assertion was intended."
+  },
+  {
+    "step": "Then I should be asked to enter Applicant Name, Contact Person",
+    "step_definition_id": 1026,
+    "ground_truth_code": "    @Then(\"^I should be asked to enter Applicant Name, Contact Person, Contact phone$\")\n    public void i_should_be_asked_to_enter_Applicant_Name_Contact_Person_Contact_phone_Contact_email() {\n        organizationInfoPage.verifyApplicantNameAccepted();\n        organizationInfoPage.verifyContactNameAccepted();\n        organizationInfoPage.verifyContactPhoneAccepted();\n        organizationInfoPage.verifyContactEmailAccepted();\n    }",
+    "generated_code": "@Then(\"^I should be asked to enter Applicant Name, Contact Person$\")\npublic void i_should_be_asked_to_enter_applicant_name_contact_person() {\n    generalSteps.shouldBeAskedToEnterApplicantNameContactPerson();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 4.0,
+    "llm_judge_rationale": "The generated step correctly matches the Gherkin text and delegates the verification to a single helper method (generalSteps.shouldBeAskedToEnterApplicantNameContactPerson), which captures the main intent: asserting the UI asks for Applicant Name and Contact Person. It does not call the explicit page-level verify methods shown in the ground truth, so correctness depends on that helper implementing the necessary checks. Because the essential semantics are preserved but the implementation details differ (and any extra checks for phone/email from the ground-truth variant are not present), this is a near-exact match but not guaranteed fully equivalent without inspecting the helper — scored as a high partial match."
+  },
+  {
+    "step": "And I am on the Functions Edit Provider Type page",
+    "step_definition_id": 1134,
+    "ground_truth_code": "    @When(\"^I am on the Functions Edit Provider Type page$\")\n    public void i_am_on_the_functions_edit_provider_type_page() {\n        i_am_on_the_functions_provider_types_page();\n        generalSteps.clickLinkAssertTitle(\".editProviderLink\", \"Edit Provider Type - Functions (Service Admin)\");\n    }",
+    "generated_code": "    @When(\"^I am on the Functions Edit Provider Type page$\")\n    public void i_am_on_the_Functions_Edit_Provider_Type_page() {\n        applicationSteps.goToFunctionsEditProviderTypePage();\n    }",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "The generated step captures the overall intent — navigating to the Functions Edit Provider Type page — by delegating to applicationSteps.goToFunctionsEditProviderTypePage(). However the ground-truth implementation explicitly ensures the starting page (functions provider types page), clicks the edit link (selector \".editProviderLink\"), and asserts the page title. The generated code omits those explicit actions and assertions; it will only be correct if applicationSteps.goToFunctionsEditProviderTypePage() internally performs the same navigation and title check. Because that equivalence is not guaranteed, this is a partial match: likely correct if the helper is implemented appropriately, but otherwise requires a small fix to replicate the click/assert behavior."
+  },
+  {
+    "step": "When I create and submit an application using the county contracted mental health rehab workflow",
+    "step_definition_id": 1069,
+    "ground_truth_code": "    @When(\"^I create and submit an application using the county contracted mental health rehab workflow$\")\n    public void i_create_and_submit_an_application_using_the_county_contracted_mental_health_rehab_workflow() throws IOException {\n        generalSteps.login(\"p1\", \"p1\");\n        applicationSteps.createApplication();\n        applicationSteps.selectProviderType();\n        applicationSteps.enterOrganizationInfo();\n        applicationSteps.enterContactInfo();\n        applicationSteps.advanceFromOrganizationInfoToLicenseInfo();\n        applicationSteps.enterCcmhrInfo();\n        applicationSteps.advanceFromOrganizationLicenseInfoToIndividualMemberInfo();\n        applicationSteps.enterIndividualMember();\n        applicationSteps.advanceFromOrganizationIndividualMemberInfoToOwnershipInfo();\n        applicationSteps.enterOrganizationOwnershipInfo();\n        applicationSteps.setNoToAllDisclosures();\n        applicationSteps.advanceFromOrganizationOwnershipInfoToSummaryPage();\n        applicationSteps.advanceFromOrganizationSummaryToProviderStatementPage();\n        applicationSteps.signProviderStatement();\n        applicationSteps.submitApplication();\n    }",
+    "generated_code": "@When(\"^I create and submit an application using the county contracted mental health rehab workflow$\")\npublic void i_create_and_submit_an_application_using_the_county_contracted_mental_health_rehab_workflow() {\n    applicationSteps.createAndSubmitApplicationUsingCountyContractedMentalHealthRehabWorkflow();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial match. The generated glue delegates the entire flow to a single applicationSteps.createAndSubmitApplicationUsingCountyContractedMentalHealthRehabWorkflow() call, which captures the high-level intent (create and submit an application using that workflow). However, the ground-truth implementation performs a specific sequence of actions (explicit login via generalSteps.login(\"p1\",\"p1\"), detailed create/select/enter/advance/sign/submit steps). The generated code omits the explicit login and relies on a single wrapper method existing and performing every sub-step. If that applicationSteps method indeed encapsulates the exact sequence, this would be correct; otherwise it misses required actions and uses a different API surface. Therefore it’s a partial match that may need verification or minor edits."
+  },
+  {
+    "step": "And I add Provider Type Agreements and Licenses",
+    "step_definition_id": 1141,
+    "ground_truth_code": "    @Given(\"^I add Provider Type Agreements and Licenses$\")\n    public void i_add_Provider_Type_Agreements_and_Licenses() {\n        providerTypeSteps.addProviderTypeAgreementsAndLicenses();\n    }",
+    "generated_code": "@When(\"^I add Provider Type Agreements and Licenses$\")\npublic void i_add_provider_type_agreements_and_licenses() {\n    providerTypesSteps.addProviderTypeAgreementsAndLicenses();\n}",
+    "explanation": "Generated using random few-shot baseline.",
+    "llm_judge_score": 3.0,
+    "llm_judge_rationale": "Partial Match — the generated step calls the correct method name and regex, so it captures the main intent. However there are two problems: (1) the annotation is @When while the ground truth used @Given (the feature step is an \"And\" and will inherit the previous keyword — if that previous keyword is Given the @When will not match at runtime). (2) The generated code calls providerTypesSteps.addProviderTypeAgreementsAndLicenses(), while the ground truth used providerTypeSteps — the changed field name will likely cause a compilation error or reference the wrong test helper if that field does not exist. Fixing the annotation to match the intended step type and restoring the correct step-library field yields an exact match."
+  }
+]
