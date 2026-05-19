@@ -1,12 +1,5 @@
-import subprocess
-import json
-import time
-import os
 import logging
-from xmlrpc import client
-
 from utils.LSP_client import LSPClient
-from langchain_core.tools import tool
 
 
 def get_document_symbol(lsp_client: LSPClient, file_path: str):

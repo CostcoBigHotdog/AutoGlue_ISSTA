@@ -81,7 +81,7 @@ class LSPClient:
             raise
 
 
-    def wait_for_response(self, target_id=None, target_method=None, log_all=False):
+    def wait_for_response(self, target_id=None, target_method=None, log_all=True):
         """
         循环读取 LSP 消息直到匹配目标。
         - target_id: 期待匹配的 message id
@@ -114,7 +114,7 @@ class LSPClient:
         logging.info(f"[SEND] {msg}")
 
 
-    def initialize(self, root_path, log_all=False):
+    def initialize(self, root_path, log_all=True):
         root_uri = f"file://{root_path}"
         msg_id = 1
 

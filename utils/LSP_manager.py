@@ -31,9 +31,9 @@ class LSPManager:
         if self._client is None:
             logging.info(f"Starting JDTLS for {self._workspace}")
             self._client = LSPClient(
-                jdtls_path="/home/xinyu/projects/third_paper/app/jdtls",
-                config_path="/home/xinyu/projects/third_paper/app/jdtls/config_linux",
-                data_path="/home/xinyu/projects/third_paper/.jdtls",
+                jdtls_path="app/jdtls",
+                config_path="app/jdtls/config_linux",
+                data_path=".jdtls",
             )
             self._client.start_server()
             self._client.initialize(self._workspace, log_all=True)
