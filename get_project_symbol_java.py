@@ -209,6 +209,7 @@ def process_all_projects():
 
     for proj in projects:
         repo_name = proj["repository_name"]
+        project_name = proj.get("project_name", repo_name.replace("/", " "))
 
         if TARGET_REPOS and repo_name not in TARGET_REPOS:
             continue
@@ -227,7 +228,7 @@ def process_all_projects():
             )
             continue
 
-        result_dir = DATASET_ROOT / repo_name.replace("/", " ")
+        result_dir = DATASET_ROOT / project_name
         result_dir.mkdir(parents=True, exist_ok=True)
         csv_path = result_dir / CSV_NAME
 

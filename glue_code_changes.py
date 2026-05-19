@@ -73,6 +73,7 @@ total_repos = len(analysis_data)
 
 for repo_idx, item in enumerate(analysis_data, start=1):
     repo_name = item["repository_name"]
+    project_name = item.get("project_name", repo_name.replace("/", " "))
     repo_url = item["repository_url"]
     commit_sha = item["lastest_commit_on_default_branch"]["sha"]
 
@@ -100,7 +101,7 @@ for repo_idx, item in enumerate(analysis_data, start=1):
     # -------------------------------
     # load step_definitions.json
     # -------------------------------
-    dataset_repo_dir = DATASET_ROOT / repo_name.replace("/", " ")
+    dataset_repo_dir = DATASET_ROOT / project_name
     step_def_path = dataset_repo_dir / "step_definitions.json"
 
     if not step_def_path.exists():
