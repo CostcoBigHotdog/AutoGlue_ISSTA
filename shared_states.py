@@ -13,30 +13,29 @@ load_dotenv()
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
 embeddings = OpenAIEmbeddings(
-    model="openai/text-embedding-3-small",     # embedding model
+    model="openai/text-embedding-3-small",
     api_key=OPENROUTER_API_KEY,
     base_url="https://openrouter.ai/api/v1",
 )
 
+
 @dataclass
 class ProjectInfo:
-    # project path
+
     project_name: str
     project_root: str
     meta_data_path: str
     project_symbol_path: str
 
-    # vector stores
     steps_vectorstore: Any
     glue_code_vectorstore: Any
 
 
-# The current target step ground truth information
 @dataclass
 class BDDRuntimeContext:
-    # ground truth info
+
     feature: str
-    scenario: str   
+    scenario: str
     step: str
 
     symbol: str
@@ -46,11 +45,12 @@ class BDDRuntimeContext:
     code: str
     step_definition_id: int | None
 
-    # project info
     project_info: ProjectInfo
 
 
-def build_project_context(project_name: str, project_root: str, meta_data_path: str, embeddings) -> ProjectInfo:
+def build_project_context(
+    project_name: str, project_root: str, meta_data_path: str, embeddings
+) -> ProjectInfo:
     steps_vector_db_dir = meta_data_path + "/steps_vector_db"
     glue_code_vector_db_dir = meta_data_path + "/glue_code_vector_db"
 
@@ -74,4 +74,3 @@ def build_project_context(project_name: str, project_root: str, meta_data_path: 
         steps_vectorstore=steps_vectorstore,
         glue_code_vectorstore=glue_code_vectorstore,
     )
-

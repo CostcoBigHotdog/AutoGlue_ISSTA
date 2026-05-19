@@ -12,7 +12,6 @@ from langchain_openai import ChatOpenAI
 from langgraph.graph import StateGraph, MessagesState, START, END
 
 
-# 环境和日志
 load_dotenv()
 
 LOG_PATH = "logs/run_llm_as_judge.log"
@@ -28,7 +27,8 @@ logger = logging.getLogger(__name__)
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 MODEL_NAME = os.getenv("MODEL_NAME")
 
-ROOT_DIR = "output/java"
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT_DIR = os.path.join(REPO_ROOT, "output", "java")
 TARGET_JSON_NAME = "multi_agent.json"
 
 
@@ -42,7 +42,6 @@ llm = ChatOpenAI(
 )
 
 
-# structured output
 class JudgeResponse(BaseModel):
     correctness: float = Field(..., description="Correctness score from 1.0 to 5.0")
     rationale: str = Field(..., description="Explanation for the score")
@@ -55,13 +54,11 @@ class LLMJudgeState(MessagesState):
 judge_llm = llm.with_structured_output(JudgeResponse)
 
 
-# LangGraph node
 async def judge_node(state: LLMJudgeState):
     result = await judge_llm.ainvoke(state["messages"])
     return {"structured_response": result}
 
 
-# 构建 LangGraph
 graph = StateGraph(LLMJudgeState)
 graph.add_node("judge_node", judge_node)
 graph.add_edge(START, "judge_node")
@@ -69,7 +66,6 @@ graph.add_edge("judge_node", END)
 graph = graph.compile()
 
 
-# prompt
 SYSTEM_PROMPT = """
 You are an expert Java developer with extensive experience in Behavior-Driven Development (BDD)
 and Cucumber-style glue code.
@@ -115,7 +111,6 @@ Generated Glue Code:
 """.strip()
 
 
-# 带 semaphore 的单条 judge
 async def judge_one_item(
     item: Dict[str, Any],
     semaphore: asyncio.Semaphore,
@@ -143,7 +138,6 @@ async def judge_one_item(
         }
 
 
-# project 级别评估，item 并行
 async def judge_one_project(project_dir: str, json_name: str):
     json_path = os.path.join(project_dir, json_name)
     if not os.path.exists(json_path):
@@ -157,8 +151,7 @@ async def judge_one_project(project_dir: str, json_name: str):
     semaphore = asyncio.Semaphore(MAX_CONCURRENT_JUDGES)
 
     tasks = [
-        judge_one_item(item, semaphore, idx, len(data))
-        for idx, item in enumerate(data)
+        judge_one_item(item, semaphore, idx, len(data)) for idx, item in enumerate(data)
     ]
 
     results: List[Dict[str, Any]] = []
@@ -176,7 +169,6 @@ async def judge_one_project(project_dir: str, json_name: str):
     logger.info(f"Saved judged results to {out_path}")
 
 
-# 数据集级别 runner，project 顺序
 async def run_all_projects():
     project_names = sorted(os.listdir(ROOT_DIR))
 

@@ -13,7 +13,6 @@ class LSPClient:
         self.java_file = java_file
         self.proc = None
 
-
     def start_server(self):
         jdtls_cmd = [
             "java",
@@ -24,9 +23,15 @@ class LSPClient:
             "-Dsyntaxserver=true",
             "-noverify",
             "-Xmx1G",
-            "-jar", os.path.join(self.jdtls_path, "plugins/org.eclipse.equinox.launcher_1.7.0.v20250519-0528.jar"),
-            "-configuration", self.config_path,
-            "-data", self.data_path
+            "-jar",
+            os.path.join(
+                self.jdtls_path,
+                "plugins/org.eclipse.equinox.launcher_1.7.0.v20250519-0528.jar",
+            ),
+            "-configuration",
+            self.config_path,
+            "-data",
+            self.data_path,
         ]
 
         self.proc = subprocess.Popen(
@@ -35,7 +40,7 @@ class LSPClient:
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=False,
-            bufsize=0
+            bufsize=0,
         )
         logging.info("JDTLS started...")
         time.sleep(3)
@@ -48,7 +53,6 @@ class LSPClient:
                 continue
             buf += chunk
         return buf
-
 
     def read_message(self):
         header = b""
@@ -80,7 +84,6 @@ class LSPClient:
             logging.error("... truncated ...")
             raise
 
-
     def wait_for_response(self, target_id=None, target_method=None, log_all=True):
         """
         循环读取 LSP 消息直到匹配目标。
@@ -95,45 +98,45 @@ class LSPClient:
             if log_all:
                 logging.debug(msg)
 
-            # 匹配响应 ID
             if target_id is not None and msg.get("id") == target_id:
                 logging.info(f"[RECV] {msg}")
                 return msg
 
-            # 匹配指定方法（如 server 发的通知）
             if target_method is not None and msg.get("method") == target_method:
                 logging.info(f"[RECV] {msg}")
                 return msg
 
-
     def send_message(self, msg):
         msg_bytes = json.dumps(msg).encode("utf-8")
-        content = f"Content-Length: {len(msg_bytes)}\r\n\r\n".encode("utf-8") + msg_bytes
+        content = (
+            f"Content-Length: {len(msg_bytes)}\r\n\r\n".encode("utf-8") + msg_bytes
+        )
         self.proc.stdin.write(content)
         self.proc.stdin.flush()
         logging.info(f"[SEND] {msg}")
-
 
     def initialize(self, root_path, log_all=True):
         root_uri = f"file://{root_path}"
         msg_id = 1
 
-        self.send_message({
-            "jsonrpc": "2.0",
-            "id": msg_id,
-            "method": "initialize",
-            "params": {
-                "processId": None,
-                "rootUri": root_uri,
-                "capabilities": {
-                    "textDocument": {
-                        "documentSymbol": {
-                            "hierarchicalDocumentSymbolSupport": True
+        self.send_message(
+            {
+                "jsonrpc": "2.0",
+                "id": msg_id,
+                "method": "initialize",
+                "params": {
+                    "processId": None,
+                    "rootUri": root_uri,
+                    "capabilities": {
+                        "textDocument": {
+                            "documentSymbol": {
+                                "hierarchicalDocumentSymbolSupport": True
+                            }
                         }
-                    }
-                }
+                    },
+                },
             }
-        })
+        )
 
         self.wait_for_response(target_id=msg_id)
         logging.info("[RECV] initialize result")
@@ -152,25 +155,17 @@ class LSPClient:
 
             if msg.get("method") == "language/status":
                 p = msg.get("params", {})
-                if p.get("type") == "ServiceReady" or p.get('message') == "LightWeightServiceReady":
+                if (
+                    p.get("type") == "ServiceReady"
+                    or p.get("message") == "LightWeightServiceReady"
+                ):
                     logging.info("ServiceReady received.")
                     break
-            # elif msg.get("method") == "window/logMessage":
-            #     text = msg.get("params", {}).get("message", "")
-            #     if "Workspace initialized" in text or "initialization job finished" in text:
-            #         logging.info("Workspace initialized.")
-            #         break
-
 
     def shutdown(self):
         shutdown_id = 999
-        self.send_message({
-            "jsonrpc": "2.0",
-            "id": shutdown_id,
-            "method": "shutdown"
-        })
+        self.send_message({"jsonrpc": "2.0", "id": shutdown_id, "method": "shutdown"})
 
-        # 等待响应
         self.wait_for_response(target_id=shutdown_id)
         logging.info("[RECV] shutdown ack")
 

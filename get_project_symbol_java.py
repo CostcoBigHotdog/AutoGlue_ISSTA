@@ -1,7 +1,3 @@
-# ============================================================
-# Batch project symbol collection with workspace filtering
-# ============================================================
-
 import os
 import json
 import logging
@@ -16,33 +12,22 @@ from utils.project_symbol_searcher import extract_code_from_range
 from shared_states import ProjectInfo
 
 
-# ============================================================
-# Configuration
-# ============================================================
+REPO_ROOT = Path(__file__).resolve().parent
 
-ANALYSIS_JSON = Path(
-    "/home/xinyu/projects/third_paper/dataset/Java/analysis.json"
-)
 
-DATASET_ROOT = Path(
-    "/home/xinyu/projects/third_paper/dataset/Java"
-)
+ANALYSIS_JSON = Path(REPO_ROOT / "dataset" / "Java" / "analysis.json")
 
-TMP_ROOT = Path(
-    "/home/xinyu/projects/third_paper/tmp"
-)
+DATASET_ROOT = Path(REPO_ROOT / "dataset" / "Java")
 
-LOG_DIR = Path(
-    "/home/xinyu/projects/third_paper/logs"
-)
+TMP_ROOT = Path(REPO_ROOT / "tmp")
+
+LOG_DIR = Path(REPO_ROOT / "logs")
 
 LOG_FILE = LOG_DIR / "project_symbol_collection.log"
 
 CSV_NAME = "project_symbols.csv"
 
-TARGET_REPOS = {
-    "DataDog/dd-trace-java"
-}
+TARGET_REPOS = {"DataDog/dd-trace-java"}
 
 SKIP_REPOS = {
     "metasfresh/metasfresh",
@@ -60,10 +45,6 @@ CSV_HEADER = [
     "code",
 ]
 
-
-# ============================================================
-# Git helpers
-# ============================================================
 
 def run_git(cmd, cwd: Path):
     return subprocess.run(
@@ -92,16 +73,10 @@ def ensure_repo_at_commit(repo_url: str, repo_name: str, sha: str) -> Path:
         r = run_git(["git", "checkout", sha], workdir)
 
     if r.returncode != 0:
-        raise RuntimeError(
-            f"Cannot checkout {sha} in {workdir}:\n{r.stderr}"
-        )
+        raise RuntimeError(f"Cannot checkout {sha} in {workdir}:\n{r.stderr}")
 
     return workdir
 
-
-# ============================================================
-# Symbol flattening
-# ============================================================
 
 def flatten_symbols(symbols, abs_file_path: str, rel_file_path: str, container=None):
     flat = []
@@ -140,20 +115,13 @@ def flatten_symbols(symbols, abs_file_path: str, rel_file_path: str, container=N
     return flat
 
 
-# ============================================================
-# Symbol collection
-# ============================================================
-
 def collect_project_symbols_to_csv(workspace_root, csv_path, allowed_workspaces):
     manager = LSPManager()
     manager.set_workspace(str(workspace_root))
     lsp_client = manager.get_client()
 
     workspace_root = Path(workspace_root).resolve()
-    allowed_roots = [
-        (workspace_root / w).resolve()
-        for w in allowed_workspaces
-    ]
+    allowed_roots = [(workspace_root / w).resolve() for w in allowed_workspaces]
 
     if csv_path.exists():
         csv_path.unlink()
@@ -164,8 +132,7 @@ def collect_project_symbols_to_csv(workspace_root, csv_path, allowed_workspaces)
         root_path = Path(root).resolve()
 
         if not any(
-            root_path == ar or root_path.is_relative_to(ar)
-            for ar in allowed_roots
+            root_path == ar or root_path.is_relative_to(ar) for ar in allowed_roots
         ):
             continue
 
@@ -179,9 +146,7 @@ def collect_project_symbols_to_csv(workspace_root, csv_path, allowed_workspaces)
             try:
                 result = get_document_symbol(lsp_client, str(abs_file))
             except Exception as e:
-                logging.error(
-                    f"LSP document symbol failed: {abs_file}: {e}"
-                )
+                logging.error(f"LSP document symbol failed: {abs_file}: {e}")
                 continue
             flat = flatten_symbols(
                 result,
@@ -197,11 +162,6 @@ def collect_project_symbols_to_csv(workspace_root, csv_path, allowed_workspaces)
                     index=False,
                 )
 
-
-
-# ============================================================
-# Batch driver
-# ============================================================
 
 def process_all_projects():
     with open(ANALYSIS_JSON, "r", encoding="utf-8") as f:
@@ -223,9 +183,7 @@ def process_all_projects():
         allowed_workspaces = proj.get("workspace", [])
 
         if not allowed_workspaces:
-            logging.warning(
-                f"No workspace defined for {repo_name}, skipping"
-            )
+            logging.warning(f"No workspace defined for {repo_name}, skipping")
             continue
 
         result_dir = DATASET_ROOT / project_name
@@ -245,9 +203,7 @@ def process_all_projects():
                 sha=sha,
             )
         except Exception as e:
-            logging.warning(
-                f"Git setup failed for {repo_name}: {e}"
-            )
+            logging.warning(f"Git setup failed for {repo_name}: {e}")
             continue
 
         ProjectInfo.project_root = str(workdir)
@@ -260,10 +216,6 @@ def process_all_projects():
 
         logging.info(f"Finished {repo_name}")
 
-
-# ============================================================
-# Main
-# ============================================================
 
 if __name__ == "__main__":
     LOG_DIR.mkdir(parents=True, exist_ok=True)

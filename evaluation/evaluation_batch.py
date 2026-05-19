@@ -4,19 +4,15 @@ import re
 import pandas as pd
 import logging
 
-# ===============================
-# Global Config
-# ===============================
-ROOT_DIR = "/home/xinyu/projects/third_paper/output/java"
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT_DIR = os.path.join(REPO_ROOT, "output", "java")
 
 METHOD_JSONS = {
     "AutoGlue": "multi_agent.json",
-    # "Few-shot": "few_shot_baseline.json",
-    # "Plain Prompt": "prompt_baseline.json",
     "no Interpreter": "wo_interpreter_ablation.json",
     "No RAG": "wo_rag_ablation.json",
     "No Project": "wo_project_ablation.json",
-    
 }
 
 CODEBLEU_WEIGHTS = (0.1, 0.1, 0.4, 0.4)
@@ -25,9 +21,7 @@ LOG_DIR = "logs"
 LOG_PATH = os.path.join(LOG_DIR, "evaluation.log")
 os.makedirs(LOG_DIR, exist_ok=True)
 
-# ===============================
-# Logging setup
-# ===============================
+
 logging.basicConfig(
     filename=LOG_PATH,
     filemode="w",
@@ -39,12 +33,11 @@ logger = logging.getLogger(__name__)
 logger.info("=" * 80)
 logger.info("Evaluation started")
 
-# ===============================
-# Common utils
-# ===============================
+
 def remove_java_method_annotations(code: str) -> str:
     pattern = r"(?m)^\s*@.*(?:\n|$)"
     return re.sub(pattern, "", code)
+
 
 def iter_projects_with_methods():
     for project in sorted(os.listdir(ROOT_DIR)):
@@ -61,10 +54,9 @@ def iter_projects_with_methods():
         if len(paths) == len(METHOD_JSONS):
             yield project, paths
 
-# ===============================
-# CodeBLEU
-# ===============================
+
 from codebleu import calc_codebleu
+
 
 def eval_codebleu(json_path: str, mode: str):
     with open(json_path, encoding="utf-8") as f:
@@ -93,15 +85,16 @@ def eval_codebleu(json_path: str, mode: str):
         if sid not in best:
             best[sid] = score
         else:
-            best[sid] = max(best[sid], score) if mode == "multi" else min(best[sid], score)
+            best[sid] = (
+                max(best[sid], score) if mode == "multi" else min(best[sid], score)
+            )
 
     return sum(best.values()), len(best)
 
-# ===============================
-# METEOR
-# ===============================
+
 from nltk.translate import meteor
 from nltk.tokenize import word_tokenize
+
 
 def eval_meteor(json_path: str, mode: str):
     with open(json_path, encoding="utf-8") as f:
@@ -128,15 +121,17 @@ def eval_meteor(json_path: str, mode: str):
         if sid not in best:
             best[sid] = score
         else:
-            best[sid] = max(best[sid], score) if mode == "multi" else min(best[sid], score)
+            best[sid] = (
+                max(best[sid], score) if mode == "multi" else min(best[sid], score)
+            )
 
     return sum(best.values()), len(best)
 
-# ===============================
-# ROUGE-L
-# ===============================
+
 from rouge import Rouge
+
 rouge = Rouge()
+
 
 def eval_rouge_l(json_path: str, mode: str):
     with open(json_path, encoding="utf-8") as f:
@@ -163,19 +158,20 @@ def eval_rouge_l(json_path: str, mode: str):
         if sid not in best:
             best[sid] = score
         else:
-            best[sid] = max(best[sid], score) if mode == "multi" else min(best[sid], score)
+            best[sid] = (
+                max(best[sid], score) if mode == "multi" else min(best[sid], score)
+            )
 
     return sum(best.values()), len(best)
 
-# ===============================
-# API overlap
-# ===============================
+
 from tree_sitter import Language, Parser
 import tree_sitter_java as tsjava
 
 JAVA_LANGUAGE = Language(tsjava.language())
 parser = Parser()
 parser.language = JAVA_LANGUAGE
+
 
 def extract_entities(code: str):
     tree = parser.parse(bytes(code, "utf8"))
@@ -185,7 +181,7 @@ def extract_entities(code: str):
 
     def walk(node):
         if node.child_count == 0:
-            tok = code_bytes[node.start_byte:node.end_byte].decode("utf8")
+            tok = code_bytes[node.start_byte : node.end_byte].decode("utf8")
             if tok.isidentifier():
                 entities.add(tok)
         else:
@@ -194,6 +190,7 @@ def extract_entities(code: str):
 
     walk(root)
     return entities
+
 
 def api_metrics_one_pair(ref_code: str, pred_code: str):
     gt = extract_entities(ref_code)
@@ -204,6 +201,7 @@ def api_metrics_one_pair(ref_code: str, pred_code: str):
     r = len(inter) / len(gt) if gt else 0.0
     f1 = 2 * p * r / (p + r) if (p + r) > 0 else 0.0
     return p, r, f1
+
 
 def eval_api(json_path: str, mode: str):
     with open(json_path, encoding="utf-8") as f:
@@ -232,9 +230,9 @@ def eval_api(json_path: str, mode: str):
         else:
             bp, br, bf = best[sid]
             best[sid] = (
-                max(bp, p), max(br, r), max(bf, f1)
-            ) if mode == "multi" else (
-                min(bp, p), min(br, r), min(bf, f1)
+                (max(bp, p), max(br, r), max(bf, f1))
+                if mode == "multi"
+                else (min(bp, p), min(br, r), min(bf, f1))
             )
 
     p_sum = sum(v[0] for v in best.values())
@@ -242,9 +240,7 @@ def eval_api(json_path: str, mode: str):
     f1_sum = sum(v[2] for v in best.values())
     return p_sum, r_sum, f1_sum, len(best)
 
-# ===============================
-# Overall aggregation
-# ===============================
+
 def aggregate_metric(eval_fn, method_name):
     total_sum = total_steps = 0
     mode = "multi" if "AutoGlue" in method_name else "baseline"
@@ -255,6 +251,7 @@ def aggregate_metric(eval_fn, method_name):
         total_steps += c
 
     return total_sum / total_steps if total_steps > 0 else 0.0
+
 
 def aggregate_api(idx, method_name):
     total = steps = 0
@@ -267,9 +264,7 @@ def aggregate_api(idx, method_name):
 
     return total / steps if steps > 0 else 0.0
 
-# ===============================
-# Per-project aggregation
-# ===============================
+
 def aggregate_metric_per_project(eval_fn):
     records = {}
 
@@ -281,6 +276,7 @@ def aggregate_metric_per_project(eval_fn):
             records[project][method] = s / c if c > 0 else 0.0
 
     return pd.DataFrame.from_dict(records, orient="index")
+
 
 def aggregate_api_per_project(idx):
     records = {}
@@ -294,9 +290,7 @@ def aggregate_api_per_project(idx):
 
     return pd.DataFrame.from_dict(records, orient="index")
 
-# ===============================
-# Final tables
-# ===============================
+
 overall_rows = {
     "CodeBLEU": [],
     "METEOR": [],
@@ -323,9 +317,7 @@ proj_api_p = aggregate_api_per_project(0)
 proj_api_r = aggregate_api_per_project(1)
 proj_api_f1 = aggregate_api_per_project(2)
 
-# ===============================
-# Rounding (ONLY OUTPUT LEVEL)
-# ===============================
+
 pd.set_option("display.precision", 3)
 
 overall_table = overall_table.round(3)
@@ -336,9 +328,7 @@ proj_api_p = proj_api_p.round(3)
 proj_api_r = proj_api_r.round(3)
 proj_api_f1 = proj_api_f1.round(3)
 
-# ===============================
-# Output
-# ===============================
+
 logger.info("Overall results\n%s", overall_table.to_string())
 logger.info("Per-project CodeBLEU\n%s", proj_codebleu.to_string())
 logger.info("Per-project METEOR\n%s", proj_meteor.to_string())

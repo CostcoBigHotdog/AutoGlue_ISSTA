@@ -18,7 +18,6 @@ from multi_agents import agent_tools
 from shared_states import BDDRuntimeContext
 
 
-# ====== environment & logging settings ======
 load_dotenv()
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 MODEL_NAME = os.getenv("MODEL_NAME")
@@ -27,26 +26,22 @@ MODEL_NAME = os.getenv("MODEL_NAME")
 llm = ChatOpenAI(
     model=MODEL_NAME,
     api_key=OPENROUTER_API_KEY,
-    base_url="https://openrouter.ai/api/v1"
+    base_url="https://openrouter.ai/api/v1",
 )
 
 
-# ====== State definitions ======
 class BDDState(MessagesState):
     structured_response: str
 
 
-
-
-# ====== bdd_retriever  ======
 bdd_retriever = create_agent(
     model=llm,
     tools=[
         agent_tools.semantic_search_gherkin_steps,
-        agent_tools.semantic_search_step_definitions
+        agent_tools.semantic_search_step_definitions,
     ],
     middleware=[
-        ToolCallLimitMiddleware(run_limit=1, exit_behavior='continue'),
+        ToolCallLimitMiddleware(run_limit=1, exit_behavior="continue"),
     ],
     context_schema=BDDRuntimeContext,
     system_prompt="""
@@ -61,40 +56,43 @@ Guidelines:
 - Do not be exhaustive, only return the most relevant results that can help generate the step definition code. Do not return information that is not directly relevant.
 - Directly relevant information may include other steps that operate on the same objects, or use similar APIs. Try to find information that can be reused.
 - Do not generate step definition code yourself.
-"""
+""",
 )
+
 
 @tool
 async def call_bdd_retriever(request: str, runtime: ToolRuntime[BDDRuntimeContext]):
     """Call the BDD retriever to analyze other Gherkin steps and step definitions to help generate glue code from a Gherkin step."""
     logging.info(">>> calling BDD retriever")
     response = await bdd_retriever.ainvoke(
-        {"messages": [HumanMessage(content=request)]},
-        context = runtime.context
+        {"messages": [HumanMessage(content=request)]}, context=runtime.context
     )
 
     logging.info(
-        "Message within bdd_retriever\n" +
-        "\n".join(m.pretty_repr() for m in response["messages"])
+        "Message within bdd_retriever\n"
+        + "\n".join(m.pretty_repr() for m in response["messages"])
     )
 
     return response["messages"][-1].text
 
 
-
-
-# ====== project_retriever  ======
 project_retriever = create_agent(
     model=llm,
     tools=[
         agent_tools.get_project_structure,
         agent_tools.read_file_symbol_tree,
-        agent_tools.look_up_symbol_code
+        agent_tools.look_up_symbol_code,
     ],
     middleware=[
-        ToolCallLimitMiddleware(tool_name="get_project_structure", run_limit=1, exit_behavior='continue'),
-        ToolCallLimitMiddleware(tool_name="read_file_symbol_tree", run_limit=2, exit_behavior='continue'),
-        ToolCallLimitMiddleware(tool_name="look_up_symbol_code", run_limit=4, exit_behavior='continue'),
+        ToolCallLimitMiddleware(
+            tool_name="get_project_structure", run_limit=1, exit_behavior="continue"
+        ),
+        ToolCallLimitMiddleware(
+            tool_name="read_file_symbol_tree", run_limit=2, exit_behavior="continue"
+        ),
+        ToolCallLimitMiddleware(
+            tool_name="look_up_symbol_code", run_limit=4, exit_behavior="continue"
+        ),
     ],
     context_schema=BDDRuntimeContext,
     system_prompt="""
@@ -112,32 +110,30 @@ Guidelines:
 
 Return the useful code snippets that developer can use to generate the step definition code, prefer the minimal implementations that clearly fulfill the requirements.
 Do not generate step definition code yourself.
-"""
+""",
 )
 
+
 @tool
-async def call_project_retriever(request: str, runtime: ToolRuntime[BDDRuntimeContext] ):
+async def call_project_retriever(request: str, runtime: ToolRuntime[BDDRuntimeContext]):
     """Call the project retriever to explore project codebase and collect context for code generation."""
     logging.info(">>> calling Project retriever")
     response = await project_retriever.ainvoke(
-        {"messages": [HumanMessage(content=request)]},
-        context = runtime.context
+        {"messages": [HumanMessage(content=request)]}, context=runtime.context
     )
 
     logging.info(
-        "Message within project_retriever\n" +
-        "\n".join(m.pretty_repr() for m in response["messages"])
+        "Message within project_retriever\n"
+        + "\n".join(m.pretty_repr() for m in response["messages"])
     )
 
     return response["messages"][-1].text
 
 
-
-
-# ====== developer agent  ======
 class DeveloperResponse(BaseModel):
     result: str = Field(description="The generated Java step definition code")
     explanation: str = Field(description="The reasoning for the generation")
+
 
 developer_agent = create_agent(
     model=llm,
@@ -146,8 +142,12 @@ developer_agent = create_agent(
         call_project_retriever,
     ],
     middleware=[
-        ToolCallLimitMiddleware(tool_name="call_bdd_retriever",run_limit=1, exit_behavior='continue'),
-        ToolCallLimitMiddleware(tool_name="call_project_retriever",run_limit=1, exit_behavior='continue'),
+        ToolCallLimitMiddleware(
+            tool_name="call_bdd_retriever", run_limit=1, exit_behavior="continue"
+        ),
+        ToolCallLimitMiddleware(
+            tool_name="call_project_retriever", run_limit=1, exit_behavior="continue"
+        ),
     ],
     context_schema=BDDRuntimeContext,
     system_prompt="""
@@ -165,25 +165,23 @@ Guidelines:
 """,
     response_format=DeveloperResponse,
 )
+
+
 async def run_developer(state: BDDState, runtime: ToolRuntime[BDDRuntimeContext]):
-    response = await developer_agent.ainvoke({"messages": state["messages"]}, context=runtime.context)
+    response = await developer_agent.ainvoke(
+        {"messages": state["messages"]}, context=runtime.context
+    )
     logging.info(
-        "Message within developer\n" +
-        "\n".join(m.pretty_repr() for m in response["messages"])
+        "Message within developer\n"
+        + "\n".join(m.pretty_repr() for m in response["messages"])
     )
 
     last_message = response["messages"][-1]
     structured = response["structured_response"]
-    
-    return {
-        "messages": [last_message],
-        "structured_response": structured
-    }
+
+    return {"messages": [last_message], "structured_response": structured}
 
 
-
-
-# --------- Construct Graph ----------
 workflow = StateGraph(BDDState)
 workflow.add_node("developer", run_developer)
 
@@ -196,8 +194,12 @@ bdd_helper = workflow.compile()
 @traceable
 async def invoke_langgraph(runtime: BDDRuntimeContext, step_text: str):
     response = await bdd_helper.ainvoke(
-        {"messages": [HumanMessage(content=f"Generate glue code for the step:\n{step_text}\n")]},
-        context=runtime
+        {
+            "messages": [
+                HumanMessage(content=f"Generate glue code for the step:\n{step_text}\n")
+            ]
+        },
+        context=runtime,
     )
 
     logging.info(f"Full response keys: {list(response.keys())}")

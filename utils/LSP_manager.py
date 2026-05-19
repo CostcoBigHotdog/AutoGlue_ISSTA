@@ -1,6 +1,7 @@
 import logging
 from utils.LSP_client import LSPClient
 
+
 class LSPManager:
     _instance = None
 

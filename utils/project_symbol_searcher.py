@@ -12,7 +12,13 @@ def connect_project_db():
     return sqlite3.connect(shared_states.ProjectInfo.project_symbol_database_path)
 
 
-def extract_code_from_range_with_mask(runtime: BDDRuntimeContext, abs_file_path: str, start_line: int, end_line: int, context_lines: int = 0) -> str | None:
+def extract_code_from_range_with_mask(
+    runtime: BDDRuntimeContext,
+    abs_file_path: str,
+    start_line: int,
+    end_line: int,
+    context_lines: int = 0,
+) -> str | None:
     """
     Extract code from a file within the given JDTLS range.
     JDTLS/LSP: range.end is exclusive.
@@ -25,8 +31,7 @@ def extract_code_from_range_with_mask(runtime: BDDRuntimeContext, abs_file_path:
             return None
 
         gt_file_path = os.path.join(
-            runtime.project_info.project_root,
-            runtime.file_path
+            runtime.project_info.project_root, runtime.file_path
         )
 
         with open(abs_file_path, "r", encoding="utf-8") as f:
@@ -36,7 +41,7 @@ def extract_code_from_range_with_mask(runtime: BDDRuntimeContext, abs_file_path:
         end_idx = min(len(lines), end_line + context_lines)
 
         snippet_lines = []
-        # skip lines that belong to the Ground Truth region
+
         for i in range(start_idx, end_idx):
             if (
                 abs_file_path == gt_file_path
@@ -53,8 +58,9 @@ def extract_code_from_range_with_mask(runtime: BDDRuntimeContext, abs_file_path:
         return None
 
 
-
-def extract_code_from_range(file_path: str, start_line: int, end_line: int, context_lines: int = 0):
+def extract_code_from_range(
+    file_path: str, start_line: int, end_line: int, context_lines: int = 0
+):
     try:
         with open(file_path, "r", encoding="utf-8") as f:
             lines = f.readlines()
@@ -69,17 +75,19 @@ def extract_code_from_range(file_path: str, start_line: int, end_line: int, cont
         return None
 
 
-# TODO: exclude Ground Truth
 def search_symbol_sql(keyword: str):
     """Search symbols from SQLite database by name."""
     conn = connect_project_db()
     cur = conn.cursor()
-    cur.execute("""
+    cur.execute(
+        """
         SELECT name, kind, container, file_path, start_line, end_line
         FROM symbols
         WHERE name LIKE ?
         ORDER BY name
-    """, (f"%{keyword}%",))
+    """,
+        (f"%{keyword}%",),
+    )
     rows = cur.fetchall()
     conn.close()
     return rows

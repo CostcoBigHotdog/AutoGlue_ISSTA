@@ -19,13 +19,15 @@ def get_same_scenario_steps(step_text: str) -> List[Dict[str, Any]]:
     gt = shared_states.ground_truth.get()
     exclude_step_definition_id = gt.get("step_definition_id")
 
-    # Locate scenario_id and feature_id of the step
-    cur.execute("""
+    cur.execute(
+        """
         SELECT feature_id, scenario_id
         FROM steps
         WHERE step = ?
         LIMIT 1
-    """, (step_text,))
+    """,
+        (step_text,),
+    )
     row = cur.fetchone()
     if not row or row[1] is None:
         conn.close()
@@ -33,22 +35,27 @@ def get_same_scenario_steps(step_text: str) -> List[Dict[str, Any]]:
 
     feature_id, scenario_id = row
 
-    # Get all steps in the same scenario
     if exclude_step_definition_id is not None:
-        cur.execute("""
+        cur.execute(
+            """
             SELECT step, keyword, step_definition_id, is_background
             FROM steps
             WHERE scenario_id = ?
             AND step_definition_id != ?
             ORDER BY id
-        """, (scenario_id, exclude_step_definition_id))
+        """,
+            (scenario_id, exclude_step_definition_id),
+        )
     else:
-        cur.execute("""
+        cur.execute(
+            """
             SELECT step, keyword, step_definition_id, is_background
             FROM steps
             WHERE scenario_id = ?
             ORDER BY id
-        """, (scenario_id,))
+        """,
+            (scenario_id,),
+        )
 
     results = [
         {"step": s, "keyword": k, "step_definition_id": sid, "is_background": bool(b)}
@@ -69,13 +76,15 @@ def get_same_feature_steps(step_text: str) -> List[Dict[str, Any]]:
     gt = shared_states.ground_truth.get()
     exclude_step_definition_id = gt.get("step_definition_id")
 
-    # Locate feature_id and scenario_id of the step
-    cur.execute("""
+    cur.execute(
+        """
         SELECT feature_id, scenario_id
         FROM steps
         WHERE step = ?
         LIMIT 1
-    """, (step_text,))
+    """,
+        (step_text,),
+    )
     row = cur.fetchone()
     if not row:
         conn.close()
@@ -83,24 +92,29 @@ def get_same_feature_steps(step_text: str) -> List[Dict[str, Any]]:
 
     feature_id, scenario_id = row
 
-    # Get all steps in the same feature but not the same scenario
     if exclude_step_definition_id is not None:
-        cur.execute("""
+        cur.execute(
+            """
             SELECT step, keyword, step_definition_id, is_background
             FROM steps
             WHERE feature_id = ?
             AND (scenario_id IS NULL OR scenario_id != ?)
             AND step_definition_id != ?
             ORDER BY id
-        """, (feature_id, scenario_id, exclude_step_definition_id))
+        """,
+            (feature_id, scenario_id, exclude_step_definition_id),
+        )
     else:
-        cur.execute("""
+        cur.execute(
+            """
             SELECT step, keyword, step_definition_id, is_background
             FROM steps
             WHERE feature_id = ?
             AND (scenario_id IS NULL OR scenario_id != ?)
             ORDER BY id
-        """, (feature_id, scenario_id))
+        """,
+            (feature_id, scenario_id),
+        )
 
     results = [
         {"step": s, "keyword": k, "step_definition_id": sid, "is_background": bool(b)}
@@ -121,22 +135,28 @@ def search_steps_by_keyword(keyword: str, limit: int = 20) -> List[Dict[str, Any
     exclude_step_definition_id = gt.get("step_definition_id")
 
     if exclude_step_definition_id is not None:
-        cur.execute("""
+        cur.execute(
+            """
             SELECT step, keyword, step_definition_id, feature_id, scenario_id
             FROM steps
             WHERE step LIKE ?
             AND step_definition_id != ?
             ORDER BY id
             LIMIT ?
-        """, (f"%{keyword}%", exclude_step_definition_id, limit))
+        """,
+            (f"%{keyword}%", exclude_step_definition_id, limit),
+        )
     else:
-        cur.execute("""
+        cur.execute(
+            """
             SELECT step, keyword, step_definition_id, feature_id, scenario_id
             FROM steps
             WHERE step LIKE ?
             ORDER BY id
             LIMIT ?
-        """, (f"%{keyword}%", limit))
+        """,
+            (f"%{keyword}%", limit),
+        )
 
     results = [
         {
@@ -144,7 +164,7 @@ def search_steps_by_keyword(keyword: str, limit: int = 20) -> List[Dict[str, Any
             "keyword": k,
             "step_definition_id": sid,
             "feature_id": fid,
-            "scenario_id": scid
+            "scenario_id": scid,
         }
         for s, k, sid, fid, scid in cur.fetchall()
     ]

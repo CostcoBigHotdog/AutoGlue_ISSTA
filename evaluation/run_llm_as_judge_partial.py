@@ -12,9 +12,6 @@ from langchain_openai import ChatOpenAI
 from langgraph.graph import StateGraph, MessagesState, START, END
 
 
-# ===============================
-# Environment and logging
-# ===============================
 load_dotenv()
 
 LOG_PATH = "logs/run_llm_partial_classifier.log"
@@ -29,15 +26,13 @@ logger = logging.getLogger(__name__)
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 MODEL_NAME = os.getenv("MODEL_NAME")
 
-ROOT_DIR = "output/java"
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT_DIR = os.path.join(REPO_ROOT, "output", "java")
 TARGET_JSON_NAME = "multi_agent_judged.json"
 
 MAX_CONCURRENT_JUDGES = 20
 
 
-# ===============================
-# LLM setup
-# ===============================
 llm = ChatOpenAI(
     model=MODEL_NAME,
     api_key=OPENROUTER_API_KEY,
@@ -45,13 +40,10 @@ llm = ChatOpenAI(
 )
 
 
-# ===============================
-# Structured output
-# ===============================
 class PartialCategoryResponse(BaseModel):
     category: str = Field(
         ...,
-        description="Either MISSING_ACTION, INVOCATION_ORDER_MISMATCH, PARAMETER_MISMATCH, CONDITION_MISMATCH, or OVER_IMPLEMENTATION."
+        description="Either MISSING_ACTION, INVOCATION_ORDER_MISMATCH, PARAMETER_MISMATCH, CONDITION_MISMATCH, or OVER_IMPLEMENTATION.",
     )
 
 
@@ -62,9 +54,6 @@ class LLMJudgeState(MessagesState):
 judge_llm = llm.with_structured_output(PartialCategoryResponse)
 
 
-# ===============================
-# LangGraph node
-# ===============================
 async def judge_node(state: LLMJudgeState):
     result = await judge_llm.ainvoke(state["messages"])
     return {"structured_response": result}
@@ -77,9 +66,6 @@ graph.add_edge("judge_node", END)
 graph = graph.compile()
 
 
-# ===============================
-# Prompt
-# ===============================
 SYSTEM_PROMPT = """
 You are an expert Java developer with extensive experience in Behavior-Driven Development (BDD).
 
@@ -130,9 +116,6 @@ Previous Judge Rationale:
 """.strip()
 
 
-# ===============================
-# Single item judge
-# ===============================
 async def judge_one_item(
     item: Dict[str, Any],
     semaphore: asyncio.Semaphore,
@@ -160,9 +143,6 @@ async def judge_one_item(
         }
 
 
-# ===============================
-# Project-level processing
-# ===============================
 async def judge_one_project(project_dir: str, json_name: str):
     json_path = os.path.join(project_dir, json_name)
     if not os.path.exists(json_path):
@@ -174,8 +154,7 @@ async def judge_one_project(project_dir: str, json_name: str):
         data = json.load(f)
 
     partial_items = [
-        item for item in data
-        if 2.0 <= item.get("llm_judge_score", 0.0) < 4.0
+        item for item in data if 2.0 <= item.get("llm_judge_score", 0.0) < 4.0
     ]
 
     if not partial_items:
@@ -204,9 +183,6 @@ async def judge_one_project(project_dir: str, json_name: str):
     logger.info(f"Saved partial classification to {out_path}")
 
 
-# ===============================
-# Dataset runner
-# ===============================
 async def run_all_projects():
     project_names = sorted(os.listdir(ROOT_DIR))
 
